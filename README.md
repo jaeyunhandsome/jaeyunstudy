@@ -83,7 +83,7 @@ service cloud.firestore {
 
 ## 동작 방식
 
-- `index.html` 하나로 동작하며 외부 스크립트·스타일·이미지 리소스를 정적으로 불러오지 않습니다. (☁ 동기화는 기본 내장 Firebase 설정으로 시작할 때 Firebase SDK를 동적 `import()`로 불러옵니다.)
+- `index.html` 하나로 동작하며 외부 스크립트·스타일·이미지 리소스를 정적으로 불러오지 않습니다. (같은 폴더의 파비콘·홈 화면 아이콘·`manifest.webmanifest`만 불러옵니다. ☁ 동기화는 기본 내장 Firebase 설정으로 시작할 때 Firebase SDK를 동적 `import()`로 불러옵니다.)
 - 입력한 노트·자료·퀴즈 기록과 Gemini API 키는 브라우저의 `localStorage`에 저장됩니다. Gemini API 키는 `☁ 동기화`의 `Gemini API 키도 같이 동기화` 스위치(기본 켜짐)가 켜져 있고 Google 로그인 상태일 때만 본인 계정(uid)의 Firestore 문서로 동기화되고, 스위치를 끄면 기기마다 따로 보관됩니다. 기존에 저장해 둔 `asn_*` 값은 그대로 호환됩니다.
 - AI 기능을 사용할 때만 브라우저가 사용자의 키로 Google Gemini API(`generativelanguage.googleapis.com`)에 직접 요청합니다. 키는 저장소 코드·GitHub·별도 서버·백업 파일에 저장되지 않습니다. 공용 PC에서는 사용 후 `로그아웃`(스위치가 켜져 있으면 이 기기의 키가 자동 삭제)하거나 `키 삭제`를 눌러 주세요. (코드에 내장된 `AIza...` 값 하나는 Firebase 웹 공개 클라이언트 식별자 `DEFAULT_FIREBASE_CONFIG.apiKey`이며 Gemini API 키가 아닙니다. Gemini API 키 하드코딩은 0건입니다.)
 - 첫 방문 시에는 개인 기록 없이 깨끗한 기본 상태로 시작합니다.
@@ -92,7 +92,13 @@ service cloud.firestore {
 
 ```text
 .
-├── index.html    # AI 스터디 노트 (단일 HTML 웹앱)
+├── index.html            # AI 스터디 노트 (단일 HTML 웹앱)
+├── manifest.webmanifest  # 홈 화면 설치용 웹 앱 매니페스트 (이름·테마 #090c10·아이콘)
+├── icon.svg              # 앱 아이콘 원본 (다크 차콜 + 보라 펼친 책, 512×512)
+├── favicon-32.png        # 탭 파비콘 (32×32)
+├── apple-touch-icon.png  # iOS 홈 화면 아이콘 (180×180)
+├── icon-192.png          # Android·매니페스트 아이콘 (192×192, any + maskable)
+├── icon-512.png          # Android·매니페스트 아이콘 (512×512, any + maskable)
 ├── .nojekyll
 └── README.md
 ```

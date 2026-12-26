@@ -411,6 +411,9 @@
     color: var(--quiet); pointer-events: none; font-size: 12px;
   }
   .select { appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer; }
+  .mat-subject-row { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+  .mat-subject-row .select-wrap { flex: 1 1 auto; min-width: 0; }
+  .mat-subject-row .btn { flex: 0 0 auto; white-space: nowrap; }
   .file-row { display: flex; }
   .file-btn { width: 100%; }
   .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
@@ -781,7 +784,18 @@
         <p class="hint">강의 원문·메모·녹취를 붙여넣고 저장하면 노트 탭에 새 노트로 들어가요. ⚙ AI 설정에 무료 Gemini API 키를 저장하면 ✨ AI로 자동 정리로 요약·마인드맵·암기 체크·플래시카드·퀴즈를 한 번에 만들어요. PDF 파일은 최대 15MB까지 바로 읽어요.</p>
         <div class="field">
           <label class="field-label" for="matSubject">과목</label>
-          <div class="select-wrap"><select id="matSubject" class="input select"></select></div>
+          <div class="mat-subject-row">
+            <div class="select-wrap"><select id="matSubject" class="input select"></select></div>
+            <button type="button" class="btn small mat-subject-add-btn" id="matSubjectAddBtn" data-act="mat-subject-add-ask" aria-expanded="false" aria-controls="matSubjectForm">+ 과목 추가</button>
+          </div>
+          <div id="matSubjectForm" class="subject-form" hidden>
+            <div class="subject-form-row">
+              <input id="matSubjectNameInput" class="input" type="text" placeholder="새 과목 이름 (예: 유기화학)" autocomplete="off" maxlength="24">
+              <button type="button" class="btn primary" data-act="mat-subject-save">추가</button>
+              <button type="button" class="btn ghost" data-act="mat-subject-cancel">취소</button>
+            </div>
+            <p id="matSubjectErr" class="form-err" hidden>과목 이름을 입력해 주세요.</p>
+          </div>
         </div>
         <div class="field">
           <label class="field-label" for="matTag">주차 · 태그</label>
@@ -1819,6 +1833,9 @@ var state = {
   matPdfSize: 0,
   matErr: '',
   matMsg: '',
+  matSubjectForm: false,
+  matSubjectDraft: '',
+  matSubjectErr: false,
   aiPanel: false,
   aiSavedText: '',
   aiSetOpen: false,
@@ -3802,7 +3819,38 @@ function renderMaterialsView() {
   el = $('matTitle'); if (el && el.value !== state.matTitle) el.value = state.matTitle;
   el = $('matContent'); if (el && el.value !== state.matContent) el.value = state.matContent;
   el = $('matYoutube'); if (el && el.value !== state.matYoutube) el.value = state.matYoutube;
+  var msForm = $('matSubjectForm');
+  if (msForm) msForm.hidden = !state.matSubjectForm;
+  var msInput = $('matSubjectNameInput');
+  if (msInput && msInput.value !== state.matSubjectDraft) msInput.value = state.matSubjectDraft;
+  var msErr = $('matSubjectErr');
+  if (msErr) msErr.hidden = !state.matSubjectErr;
+  var msBtn = $('matSubjectAddBtn');
+  if (msBtn) msBtn.setAttribute('aria-expanded', state.matSubjectForm ? 'true' : 'false');
   renderMatFeedback();
+}
+function saveMatSubject() {
+  var input = $('matSubjectNameInput');
+  var name = String((input && input.value) || state.matSubjectDraft || '').replace(/\s+/g, ' ').trim();
+  if (!name) {
+    state.matSubjectErr = true;
+    var e = $('matSubjectErr'); if (e) e.hidden = false;
+    return;
+  }
+  state.matSubjectErr = false;
+  var subjects = getSubjects();
+  if (subjects.indexOf(name) < 0) {
+    var added = readJsonArray('asn_subjects');
+    added.push({ id: newId('sub'), name: name });
+    lsSet('asn_subjects', JSON.stringify(added));
+    toast('과목을 추가했어요');
+  }
+  state.matSubjectForm = false;
+  state.matSubjectDraft = '';
+  state.matSubject = name;
+  if (input) input.value = '';
+  saveMatDraft();
+  renderMaterialsView();
 }
 function renderMatFeedback() {
   var err = $('matError');
@@ -5864,6 +5912,15 @@ function handleAction(act, arg) {
     case 'mat-ai-ask': askAI(); break;
     case 'mat-ai-generate': aiGenerateFromMaterial(); break;
     case 'mat-pdf-clear': clearMaterialPdf(); break;
+    case 'mat-subject-add-ask':
+      state.matSubjectForm = !state.matSubjectForm;
+      state.matSubjectDraft = '';
+      state.matSubjectErr = false;
+      renderMaterialsView();
+      if (state.matSubjectForm) { var msInput = $('matSubjectNameInput'); if (msInput && msInput.focus) msInput.focus(); }
+      break;
+    case 'mat-subject-cancel': state.matSubjectForm = false; state.matSubjectDraft = ''; state.matSubjectErr = false; renderMaterialsView(); break;
+    case 'mat-subject-save': saveMatSubject(); break;
 
     case 'ai-settings-open':
       if (arg === 'ai') { state.settingsSection = 'ai'; openAiSettings(''); }
@@ -6008,6 +6065,8 @@ function bindEvents() {
   });
   var si = $('subjectNameInput');
   if (si) si.addEventListener('input', function () { state.subjectDraft = String(si.value || ''); });
+  var msi = $('matSubjectNameInput');
+  if (msi) msi.addEventListener('input', function () { state.matSubjectDraft = String(msi.value || ''); });
   var matFields = ['matTitle', 'matTag', 'matContent', 'matYoutube'];
   for (var i = 0; i < matFields.length; i++) {
     (function (id) {

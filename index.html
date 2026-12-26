@@ -80,7 +80,7 @@
   .brand h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
   .head-meta { font-size: 11.5px; color: var(--quiet); white-space: nowrap; }
   .tabbar {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
     margin-top: 8px; padding: 4px;
     background: var(--card); border: 1px solid var(--line); border-radius: 16px;
   }
@@ -297,10 +297,12 @@
   .row-tools .btn { flex: 1 1 120px; }
 
   /* ---------- 퀴즈 탭 ---------- */
-  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+  .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+  .seg.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .seg-btn {
     appearance: none; border: 0; border-radius: 12px; background: transparent;
-    color: var(--quiet); font-size: 13.5px; font-weight: 700; min-height: 44px; padding: 0 4px;
+    color: var(--quiet); font-size: 13px; font-weight: 700; min-height: 44px; padding: 0 2px;
+    letter-spacing: -0.02em;
     white-space: nowrap; transition: background 150ms ease-out, color 150ms ease-out, transform 120ms ease-out;
   }
   .seg-btn:active { transform: scale(.97); }
@@ -471,6 +473,7 @@
     .brand h1 { font-size: 16px; }
     .head-meta { font-size: 10.5px; }
     .tab { font-size: 13px; }
+    .seg-btn { font-size: 11.5px; letter-spacing: -0.03em; }
     .flashcard { padding: 18px 12px; min-height: 230px; }
     .fc-q { font-size: 18px; }
     .fc-a { font-size: 19px; }
@@ -528,20 +531,94 @@
   .tutor-msg.user .tutor-who { color: var(--purple); }
   .tutor-body { font-size: 14px; line-height: 1.62; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
   .tutor-input { min-height: 76px; resize: vertical; line-height: 1.55; }
+
+  /* ---------- 설정 시트 섹션 ---------- */
+  .brand-title-wrap { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .brand-sub { font-size: 12px; color: var(--quiet); line-height: 1.4; }
+  .set-sec { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .set-tabs { margin-top: 2px; }
+  .set-check-row { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13.5px; color: var(--text); }
+  .set-check-row input { width: 20px; height: 20px; accent-color: var(--purple); }
+  .set-list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .set-item { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .set-divider { height: 1px; background: var(--line); border: 0; margin: 2px 0; }
+
+  /* ---------- 노트 편집 ---------- */
+  .detail-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .note-edit-panel { gap: 14px; }
+  .edit-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .edit-row { display: flex; gap: 8px; align-items: flex-start; min-width: 0; }
+  .edit-row .input { flex: 1 1 auto; min-width: 0; }
+  .edit-row .btn { flex: 0 0 auto; }
+  .edit-formula { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--fill); min-width: 0; }
+  .edit-formula-row { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+  .edit-formula-row .input { flex: 1 1 140px; min-width: 0; }
+  .edit-formula-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .edit-formula-num { font-size: 12px; color: var(--quiet); font-weight: 700; }
+  .mm-edit-row { display: flex; gap: 6px; align-items: center; min-width: 0; margin-top: 6px; }
+  .mm-edit-row .input { flex: 1 1 auto; min-width: 0; }
+  .mm-edit-row .btn { flex: 0 0 auto; }
+  .edit-add-btn { align-self: flex-start; }
+
+  /* ---------- 과목 관리 ---------- */
+  .subject-mgr-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .subject-mgr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--fill); min-width: 0; }
+  .subject-mgr-name { font-size: 14px; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+  .subject-mgr-count { font-size: 12px; color: var(--quiet); }
+  .subject-mgr-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+
+  /* ---------- 카드 · 퀴즈 편집 도구 ---------- */
+  .q-tools { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+  .q-tool-btn { min-height: 44px; padding: 0 10px; font-size: 12.5px; }
+  .form-card { gap: 10px; }
+  .form-card .input { width: 100%; }
+  .form-card textarea.input { min-height: 60px; resize: vertical; line-height: 1.5; }
+  .quiz-list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .quiz-list-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .quiz-ans-line { font-size: 12.5px; color: var(--quiet); line-height: 1.55; }
+  .quiz-ans-line b { color: var(--ok); font-weight: 700; }
+  .quiz-pill { display: inline-flex; align-items: center; max-width: 100%; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--fill); font-size: 12.5px; line-height: 1.4; overflow-wrap: anywhere; }
+  .quiz-pill.on { border-color: var(--ok-line); background: var(--ok-soft); color: var(--ok); font-weight: 700; }
+  .type-toggle { display: flex; flex-wrap: wrap; gap: 6px; }
+  .edit-choice-row { display: flex; gap: 6px; align-items: center; min-width: 0; }
+  .edit-choice-row .input { flex: 1 1 auto; min-width: 0; }
+
+  /* ---------- AI 채팅 탭 ---------- */
+  .chat-top { gap: 10px; }
+  .chat-head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .chat-chip { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; line-height: 1.9; }
+  .chat-note-pick { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .chat-msgs { gap: 10px; }
+  .chat-msg-body { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+  .chat-rich strong { color: #e6dcff; font-weight: 800; }
+  .chat-code { margin: 6px 0 0; padding: 10px 12px; border-radius: 12px; background: #0c1017; border: 1px solid var(--line); font-family: var(--mono); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+  .chat-inline { font-family: var(--mono); font-size: 12.5px; padding: 1px 5px; border-radius: 6px; background: rgba(255, 255, 255, .07); }
+  .chat-files { font-size: 12px; color: var(--quiet); }
+  .chat-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chat-actions .btn { min-height: 44px; padding: 0 10px; font-size: 12.5px; }
+  .chat-save-box { margin-top: 6px; }
+  .chat-saved-line { font-size: 12.5px; color: var(--ok); }
+  .chat-compose { gap: 8px; }
+  .chat-attach-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chat-note-empty { font-size: 12.5px; color: var(--quiet); }
 </style>
 </head>
 <body>
 <div class="wrap" id="wrap">
   <header class="top" id="top">
     <div class="brand">
-      <h1>AI 스터디 노트</h1>
+      <div class="brand-title-wrap">
+        <h1 id="appTitle">AI 스터디 노트</h1>
+        <p id="appSubtitle" class="brand-sub" hidden></p>
+      </div>
       <div class="brand-tools">
         <span id="headMeta" class="head-meta mono">노트 4 · 카드 19 · 퀴즈 15</span>
-        <button type="button" id="aiSetBtn" class="btn small ai-set-btn" data-act="ai-settings-open" aria-haspopup="dialog">⚙ AI 설정</button>
+        <button type="button" id="aiSetBtn" class="btn small ai-set-btn" data-act="ai-settings-open" aria-haspopup="dialog">⚙ 설정</button>
       </div>
     </div>
     <nav class="tabbar" id="tabbar" role="tablist" aria-label="화면 전환">
       <button type="button" id="tabNotes" class="tab on" role="tab" aria-selected="true" data-act="tab" data-arg="notes">노트</button>
+      <button type="button" id="tabAi" class="tab" role="tab" aria-selected="false" data-act="tab" data-arg="ai">AI</button>
       <button type="button" id="tabCards" class="tab" role="tab" aria-selected="false" data-act="tab" data-arg="cards">카드</button>
       <button type="button" id="tabQuiz" class="tab" role="tab" aria-selected="false" data-act="tab" data-arg="quiz">퀴즈</button>
       <button type="button" id="tabMaterials" class="tab" role="tab" aria-selected="false" data-act="tab" data-arg="materials">자료</button>
@@ -553,6 +630,26 @@
     <section id="viewNotes" class="view" role="tabpanel" aria-label="노트">
       <div id="noteListWrap" class="view">
         <div id="noteSubjectChips" class="chiprow" aria-label="과목 필터"></div>
+        <div id="subjectManager" class="card subject-manager" hidden>
+          <div class="sec-head">과목 관리</div>
+          <p class="hint">과목 이름을 바꾸면 그 과목의 노트·카드·퀴즈에 모두 반영돼요. 삭제하면 그 과목의 노트는 ‘기타’로 옮겨져요. 위·아래 버튼으로 표시 순서를 바꿔요.</p>
+          <div id="subjectManagerList" class="subject-mgr-list"></div>
+          <div class="subject-form-row">
+            <input id="subjectMgrNew" class="input" type="text" placeholder="새 과목 이름 (예: 유기화학)" autocomplete="off" maxlength="24">
+            <button type="button" class="btn primary" data-act="subject-mgr-add">추가</button>
+          </div>
+          <p id="subjectMgrMsg" class="form-err" hidden></p>
+          <div id="subjectRenameForm" class="subject-form" hidden>
+            <div class="subject-form-row">
+              <input id="subjectRenameInput" class="input" type="text" placeholder="새 과목 이름" autocomplete="off" maxlength="24">
+              <button type="button" class="btn primary" data-act="subject-rename-save">저장</button>
+              <button type="button" class="btn ghost" data-act="subject-rename-cancel">취소</button>
+            </div>
+            <p id="subjectRenameErr" class="form-err" hidden></p>
+          </div>
+          <div id="subjectDeleteConfirm" hidden></div>
+          <button type="button" class="btn ghost" data-act="subject-manage-toggle">닫기</button>
+        </div>
         <div id="subjectForm" class="subject-form" hidden>
           <div class="subject-form-row">
             <input id="subjectNameInput" class="input" type="text" placeholder="새 과목 이름 (예: 유기화학)" autocomplete="off" maxlength="24">
@@ -567,15 +664,19 @@
       </div>
 
       <div id="noteDetail" class="view" hidden>
-        <button type="button" class="btn ghost back-btn" data-act="note-back">← 목록으로</button>
-        <article class="card detail-card">
+        <div class="detail-top-row">
+          <button type="button" class="btn ghost back-btn" data-act="note-back">← 목록으로</button>
+          <button type="button" class="btn small" id="noteEditBtn" data-act="note-edit-start">✎ 편집</button>
+        </div>
+        <div id="noteEditPanel" class="card note-edit-panel" hidden></div>
+        <article class="card detail-card" id="noteDetailCard">
           <div id="detailMeta" class="nc-meta"></div>
           <h2 id="detailTitle" class="detail-title"></h2>
           <p id="detailSummary" class="detail-summary"></p>
           <div id="noteSubChips" class="chiprow sub-chips" role="tablist" aria-label="노트 보기 방식"></div>
           <div id="noteSubBody" class="sub-body"></div>
         </article>
-        <div class="detail-actions">
+        <div class="detail-actions" id="noteDetailActions">
           <div id="noteActionTop" class="action-col"></div>
           <button type="button" class="btn prompt-btn wide" data-copy="AI 스터디 노트에서 방금 열어 본 노트 기준으로 추가 퀴즈 5문제랑 헷갈리는 개념 해설을 업데이트해 줘.">추가 문제·해설 프롬프트 클립보드 복사</button>
           <div id="noteDeleteArea" class="action-col"></div>
@@ -598,6 +699,50 @@
       </div>
     </section>
 
+    <!-- ================= AI 탭 (범용 채팅) ================= -->
+    <div id="viewAi" class="view narrow" role="tabpanel" aria-label="AI 채팅" hidden>
+      <div class="card chat-top">
+        <div class="chat-head-row">
+          <h2 class="sec-title">AI 채팅</h2>
+          <button type="button" class="btn small primary" id="chatNewBtn" data-act="chat-new">+ 새 대화</button>
+        </div>
+        <p class="hint">ChatGPT·Gemini처럼 무엇이든 바로 물어볼 수 있어요. 참고 노트를 고르면 내 노트 내용을 바탕으로 답하고, 고르지 않으면 일반 AI처럼 동작해요.</p>
+        <div id="chatList" class="chiprow" aria-label="대화 목록"></div>
+        <div id="chatRenameBox" class="subject-form" hidden>
+          <div class="subject-form-row">
+            <input id="chatTitleInput" class="input" type="text" placeholder="대화 이름" autocomplete="off" maxlength="40">
+            <button type="button" class="btn primary" data-act="chat-rename-save">이름 저장</button>
+            <button type="button" class="btn ghost" data-act="chat-rename-cancel">취소</button>
+          </div>
+        </div>
+        <div id="chatDeleteConfirm" hidden></div>
+        <div class="chat-note-pick">
+          <div class="sec-head">참고 노트 (선택사항)</div>
+          <p class="hint">노트를 고르면 그 내용을 AI에게 함께 보내요. 안 고르면 일반 범용 AI로 답해요.</p>
+          <div id="chatNoteChips" class="chiprow"></div>
+        </div>
+      </div>
+      <div id="chatMsgs" class="tutor-msgs chat-msgs" aria-live="polite"></div>
+      <p id="chatError" class="form-err" hidden></p>
+      <div id="chatKeyBox" class="confirm-box" hidden>
+        <p class="confirm-text">AI 채팅을 쓰려면 먼저 Gemini API 키를 저장해 주세요.</p>
+        <button type="button" class="btn prompt-btn" data-act="ai-settings-open" data-arg="ai">설정 → AI 설정 열기</button>
+      </div>
+      <div class="card chat-compose">
+        <div id="chatAttachRow" class="chat-attach-row" hidden></div>
+        <div class="row-tools">
+          <label class="btn small file-btn" for="chatFile">📎 PDF · TXT · MD 첨부</label>
+          <input id="chatFile" class="file-input" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown">
+        </div>
+        <textarea id="chatInput" class="input tutor-input" rows="3" placeholder="무엇이든 물어보세요. (Enter 전송 · Shift+Enter 줄바꿈)" maxlength="4000"></textarea>
+        <div class="confirm-row">
+          <button type="button" class="btn primary" id="chatSendBtn" data-act="chat-send">보내기</button>
+          <button type="button" class="btn ghost" id="chatRenameBtn" data-act="chat-rename-ask">이름 변경</button>
+          <button type="button" class="btn danger-ghost" id="chatDeleteBtn" data-act="chat-delete-ask">대화 삭제</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ================= 카드 탭 ================= -->
     <section id="viewCards" class="view narrow" role="tabpanel" aria-label="플래시카드" hidden>
       <div id="cardSubjectChips" class="chiprow" aria-label="과목 필터"></div>
@@ -617,6 +762,13 @@
         </div>
       </div>
       <div id="cardEmpty" class="empty" hidden></div>
+      <div class="row-tools card-edit-tools">
+        <button type="button" class="btn small" id="cardAddBtn" data-act="card-add-ask">+ 카드 추가</button>
+        <button type="button" class="btn small" id="cardEditBtn" data-act="card-edit-start">✎ 수정</button>
+        <button type="button" class="btn small danger-ghost" id="cardDeleteBtn" data-act="card-delete-ask">삭제</button>
+      </div>
+      <div id="cardDeleteConfirm" hidden></div>
+      <div id="cardForm" class="card form-card" hidden></div>
       <div class="row-tools">
         <button type="button" class="btn small" data-act="card-shuffle">셔플</button>
         <button type="button" class="btn small ghost" data-act="card-reset-ask">기록 초기화</button>
@@ -630,6 +782,10 @@
       <div id="quizSubjectChips" class="chiprow" aria-label="과목 필터"></div>
       <div id="quizNoteChips" class="chiprow" aria-label="노트 필터"></div>
       <div id="quizModes" class="seg" role="tablist" aria-label="퀴즈 모드"></div>
+      <div class="row-tools quiz-tools">
+        <button type="button" class="btn small" id="quizAddBtn" data-act="quiz-add-ask">+ 문제 추가</button>
+      </div>
+      <div id="quizForm" class="card form-card" hidden></div>
       <div id="quizBody" class="quiz-body"></div>
     </section>
 
@@ -691,10 +847,12 @@
 <div id="aiSetOverlay" class="ai-overlay" hidden>
   <div class="ai-sheet" role="dialog" aria-modal="true" aria-labelledby="aiSetTitle">
     <div class="ai-sheet-head">
-      <h2 id="aiSetTitle" class="sec-title">⚙ AI 설정</h2>
-      <button type="button" class="btn ghost small" data-act="ai-settings-close" aria-label="AI 설정 닫기">닫기</button>
+      <h2 id="aiSetTitle" class="sec-title">⚙ 설정</h2>
+      <button type="button" class="btn ghost small" data-act="ai-settings-close" aria-label="설정 닫기">닫기</button>
     </div>
-    <p class="field-hint">Google AI Studio에서 발급받은 무료 Gemini API 키를 넣으면 자료 자동 정리·추가 문제 생성·AI 튜터가 이 브라우저에서 바로 동작해요.</p>
+    <div id="settingsTabs" class="seg cols3 set-tabs" role="tablist" aria-label="설정 분류"></div>
+    <div id="setSecAi" class="set-sec">
+    <p class="field-hint">Google AI Studio에서 발급받은 무료 Gemini API 키를 넣으면 자료 자동 정리·추가 문제 생성·AI 튜터·AI 채팅이 이 브라우저에서 바로 동작해요.</p>
     <a class="ai-issue-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio에서 무료 API 키 발급 →</a>
     <div class="field">
       <label class="field-label" for="aiKeyInput">Gemini API 키</label>
@@ -728,6 +886,91 @@
     <div class="field">
       <button type="button" class="btn wide" id="aiTestBtn" data-act="ai-test">연결 테스트</button>
       <p id="aiTestMsg" class="field-hint" hidden></p>
+    </div>
+    <div class="set-divider"></div>
+    <div class="field">
+      <label class="field-label" for="aiSystemPrompt">AI 답변 스타일 (시스템 프롬프트)</label>
+      <textarea id="aiSystemPrompt" class="input textarea" rows="3" maxlength="600" placeholder="예: 친절하고 핵심 위주로 한국어로 설명해 줘."></textarea>
+      <p class="field-hint">AI 채팅과 AI 튜터가 답할 때마다 이 지침을 먼저 따릅니다. 비워 두면 기본 스타일(친절하고 핵심 위주로 한국어로 설명)로 답해요.</p>
+      <div class="ai-btn-row">
+        <button type="button" class="btn primary" id="aiSysPromptSave" data-act="ai-sysprompt-save">스타일 저장</button>
+        <button type="button" class="btn ghost" id="aiSysPromptReset" data-act="ai-sysprompt-reset">기본값 복원</button>
+      </div>
+      <p id="aiSysPromptMsg" class="field-hint" hidden></p>
+    </div>
+    </div>
+    <div id="setSecStudy" class="set-sec" hidden>
+      <p class="field-hint">앱 이름·기본 시작 탭·실전 퀴즈 기본 시간을 바꿔요. 바꾼 값은 이 브라우저에만 저장돼요.</p>
+      <div class="set-list">
+        <div class="set-item">
+          <label class="field-label" for="setAppTitle">앱 표시 이름</label>
+          <input id="setAppTitle" class="input" type="text" maxlength="30" placeholder="AI 스터디 노트" autocomplete="off">
+        </div>
+        <div class="set-item">
+          <label class="field-label" for="setAppSubtitle">부제 (선택)</label>
+          <input id="setAppSubtitle" class="input" type="text" maxlength="50" placeholder="예: 2027학년도 대비 정리 노트" autocomplete="off">
+        </div>
+        <div class="set-item">
+          <label class="field-label" for="setDefaultTab">기본 시작 탭</label>
+          <div class="select-wrap">
+            <select id="setDefaultTab" class="input select">
+              <option value="notes">노트</option>
+              <option value="ai">AI</option>
+              <option value="cards">카드</option>
+              <option value="quiz">퀴즈</option>
+              <option value="materials">자료</option>
+            </select>
+          </div>
+        </div>
+        <div class="set-item">
+          <label class="field-label" for="setQuizSecPerQ">실전 퀴즈 기본 시간 (문항당)</label>
+          <div class="select-wrap">
+            <select id="setQuizSecPerQ" class="input select">
+              <option value="30">30초</option>
+              <option value="45">45초 (기본)</option>
+              <option value="60">60초</option>
+              <option value="90">90초</option>
+            </select>
+          </div>
+          <p class="field-hint">실전 타이머 시험 설정과 진행 화면에 권장 시간으로 표시돼요.</p>
+        </div>
+        <div class="set-item">
+          <div class="sec-head">기본 샘플 노트</div>
+          <p id="setBuiltinState" class="field-hint"></p>
+          <button type="button" class="btn wide" id="setBuiltinBtn" data-act="settings-builtin-toggle">내장 샘플 노트 숨기기</button>
+        </div>
+      </div>
+      <div class="ai-btn-row">
+        <button type="button" class="btn primary" id="settingsStudySave" data-act="settings-study-save">학습·화면 설정 저장</button>
+        <button type="button" class="btn ghost" id="settingsStudyReset" data-act="settings-study-reset">기본값 복원</button>
+      </div>
+      <p id="setStudyMsg" class="field-hint" hidden></p>
+    </div>
+    <div id="setSecData" class="set-sec" hidden>
+      <p class="field-hint">노트·카드·퀴즈·채팅·설정을 JSON 파일 하나로 백업하고 다시 불러와요. <b>Gemini API 키는 백업 파일에 절대 포함하지 않아요.</b></p>
+      <button type="button" class="btn wide" id="backupExportBtn" data-act="backup-export">JSON 백업 내보내기</button>
+      <div class="file-row">
+        <label class="btn file-btn" for="backupFile">JSON 백업 불러오기</label>
+        <input id="backupFile" class="file-input" type="file" accept=".json,application/json">
+      </div>
+      <div id="backupPreview" class="confirm-box" hidden></div>
+      <div class="set-divider"></div>
+      <div id="dataResetProgress" hidden></div>
+      <div id="dataResetAll" hidden>
+        <div class="confirm-box">
+          <p class="confirm-text">노트·카드·퀴즈·채팅·설정 등 이 브라우저에 저장된 모든 데이터를 지울까요? 되돌릴 수 없어요.</p>
+          <label class="set-check-row" for="resetKeepKey"><input type="checkbox" id="resetKeepKey" checked> Gemini API 키는 유지</label>
+          <div class="confirm-row">
+            <button type="button" class="btn danger" data-act="data-reset-all-yes">전체 초기화</button>
+            <button type="button" class="btn ghost" data-act="data-reset-all-no">취소</button>
+          </div>
+        </div>
+      </div>
+      <div class="confirm-row">
+        <button type="button" class="btn danger-ghost" id="resetProgressBtn" data-act="data-reset-progress-ask">학습 기록 초기화</button>
+        <button type="button" class="btn danger-ghost" id="resetAllBtn" data-act="data-reset-all-ask">전체 데이터 초기화</button>
+      </div>
+      <p id="dataMsg" class="field-hint" hidden></p>
     </div>
     <p id="aiSetMsg" class="field-hint" hidden></p>
   </div>
@@ -1159,9 +1402,9 @@ var BUILTIN_NOTES = [
 
 var PDF_GUIDE = 'PDF는 PC 브라우저에서 ChatGPT·제미나이·Gemini Notebook에 직접 첨부해 프롬프트와 함께 붙여넣어 주세요.';
 
-var TAB_IDS = ['notes', 'cards', 'quiz', 'materials'];
-var TAB_ELS = { notes: 'tabNotes', cards: 'tabCards', quiz: 'tabQuiz', materials: 'tabMaterials' };
-var VIEW_ELS = { notes: 'viewNotes', cards: 'viewCards', quiz: 'viewQuiz', materials: 'viewMaterials' };
+var TAB_IDS = ['notes', 'ai', 'cards', 'quiz', 'materials'];
+var TAB_ELS = { notes: 'tabNotes', ai: 'tabAi', cards: 'tabCards', quiz: 'tabQuiz', materials: 'tabMaterials' };
+var VIEW_ELS = { notes: 'viewNotes', ai: 'viewAi', cards: 'viewCards', quiz: 'viewQuiz', materials: 'viewMaterials' };
 
 /* ---------- 저장소 도우미 ---------- */
 var _memLocal = {};
@@ -1230,6 +1473,118 @@ function shuffleCopy(arr) {
 }
 function isDeleted(id) { return lsGet('asn_deleted_' + id) === '1'; }
 
+/* ---------- 내장 항목 수정 오버레이 · 과목 편집 도우미 ---------- */
+function hasOwnKey(obj, k) { return Object.prototype.hasOwnProperty.call(obj, k); }
+function noteEditsMap() { return parseJsonObj(lsGet('asn_note_edits')) || {}; }
+function cardEditsMap() { return parseJsonObj(lsGet('asn_card_edits')) || {}; }
+function quizEditsMap() { return parseJsonObj(lsGet('asn_quiz_edits')) || {}; }
+function subjectEditsMap() { return parseJsonObj(lsGet('asn_subject_edits')) || {}; }
+function isCardDeleted(id) { return lsGet('asn_card_del_' + id) === '1'; }
+function isQuizDeleted(id) { return lsGet('asn_quiz_del_' + id) === '1'; }
+function areBuiltinsHidden() { return lsGet('asn_builtin_hidden') === '1'; }
+function resolveBuiltinSubject(rawSubject, edit) {
+  if (edit && edit.subject !== undefined && edit.subject !== null) return String(edit.subject);
+  var edits = subjectEditsMap();
+  var cur = String(rawSubject);
+  var guard = 0;
+  while (hasOwnKey(edits, cur) && guard < 8) { cur = String(edits[cur]); guard++; }
+  return cur;
+}
+function cleanTextList(list) {
+  var out = [];
+  if (!Array.isArray(list)) return out;
+  for (var i = 0; i < list.length; i++) {
+    var s = String(list[i] === null || list[i] === undefined ? '' : list[i]).trim();
+    if (s) out.push(s);
+  }
+  return out;
+}
+function cleanFormulaList(list) {
+  var out = [];
+  if (!Array.isArray(list)) return out;
+  for (var i = 0; i < list.length; i++) {
+    var f = list[i];
+    if (!f) continue;
+    if (typeof f === 'string') { var t = String(f).trim(); if (t) out.push({ label: '', text: t }); continue; }
+    var label = String(f.label || '').trim();
+    var text = String(f.text !== undefined && f.text !== null ? f.text : ((f.expr || '') + (f.note ? ' — ' + f.note : ''))).trim();
+    if (text) out.push({ label: label, text: text });
+  }
+  return out;
+}
+function cloneMindmapNormalized(list, depth) {
+  var out = [];
+  if (!Array.isArray(list)) return out;
+  for (var i = 0; i < list.length; i++) {
+    var nd = list[i];
+    if (!nd) continue;
+    var text = typeof nd === 'string' ? nd : String(nd.text || '');
+    text = text.trim();
+    if (!text) continue;
+    var kids = (depth < 2 && nd && Array.isArray(nd.children)) ? cloneMindmapNormalized(nd.children, depth + 1) : [];
+    out.push({ text: text, children: kids });
+  }
+  return out;
+}
+function decorateBuiltinNote(rawNote) {
+  var edit = noteEditsMap()[rawNote.id] || null;
+  var out = {
+    id: rawNote.id,
+    subject: resolveBuiltinSubject(rawNote.subject, edit),
+    tag: rawNote.tag || '',
+    title: rawNote.title || '',
+    summary: rawNote.summary || '',
+    points: rawNote.points || [],
+    formulas: rawNote.formulas || [],
+    mindmap: rawNote.mindmap || [],
+    checks: rawNote.checks || [],
+    raw: typeof rawNote.raw === 'string' ? rawNote.raw : '',
+    youtubeUrl: rawNote.youtubeUrl || rawNote.youtube || '',
+    pdfName: rawNote.pdfName || '',
+    pdfSize: Number(rawNote.pdfSize) || 0,
+    added: false
+  };
+  if (!edit) return out;
+  if (edit.tag !== undefined) out.tag = String(edit.tag);
+  if (edit.title !== undefined) out.title = String(edit.title);
+  if (edit.summary !== undefined) out.summary = String(edit.summary);
+  if (edit.points !== undefined) out.points = cleanTextList(edit.points);
+  if (edit.formulas !== undefined) out.formulas = cleanFormulaList(edit.formulas);
+  if (edit.mindmap !== undefined) out.mindmap = cloneMindmapNormalized(edit.mindmap, 0);
+  if (edit.checks !== undefined) out.checks = cleanTextList(edit.checks);
+  if (edit.youtubeUrl !== undefined) out.youtubeUrl = String(edit.youtubeUrl);
+  if (edit.pdfName !== undefined) out.pdfName = String(edit.pdfName);
+  return out;
+}
+function applyCardEditPatch(c) {
+  var e = cardEditsMap()[c.id];
+  if (!e) return c;
+  return {
+    id: c.id,
+    noteId: (e.noteId && noteById(e.noteId)) ? e.noteId : c.noteId,
+    q: e.q !== undefined ? String(e.q) : c.q,
+    a: e.a !== undefined ? String(e.a) : c.a,
+    ex: e.ex !== undefined ? String(e.ex) : c.ex
+  };
+}
+function applyQuizEditPatch(q) {
+  var e = quizEditsMap()[q.id];
+  if (!e) return q;
+  var type = e.type === 'ox' ? 'ox' : (e.type === 'mc' ? 'mc' : q.type);
+  var choices = (type === 'mc') ? (Array.isArray(e.choices) ? e.choices.map(function (x) { return String(x); }) : q.choices) : [];
+  var answer = e.answer !== undefined ? e.answer : q.answer;
+  return {
+    id: q.id,
+    noteId: (e.noteId && noteById(e.noteId)) ? e.noteId : q.noteId,
+    type: type,
+    q: e.q !== undefined ? String(e.q) : q.q,
+    choices: choices,
+    answer: answer,
+    explain: e.explain !== undefined ? String(e.explain) : q.explain
+  };
+}
+function invalidateNoteCaches() { _builtinHay = {}; _cardsCacheTag = null; }
+
 /* ---------- 데이터 읽기 ---------- */
 function normalizeNote(raw, idx) {
   if (!raw || typeof raw !== 'object') return null;
@@ -1281,7 +1636,9 @@ function getAddedNotes() {
 }
 function getNotes() {
   var out = [];
-  for (var i = 0; i < BUILTIN_NOTES.length; i++) if (!isDeleted(BUILTIN_NOTES[i].id)) out.push(BUILTIN_NOTES[i]);
+  if (!areBuiltinsHidden()) {
+    for (var i = 0; i < BUILTIN_NOTES.length; i++) if (!isDeleted(BUILTIN_NOTES[i].id)) out.push(decorateBuiltinNote(BUILTIN_NOTES[i]));
+  }
   var added = getAddedNotes();
   for (var j = 0; j < added.length; j++) if (!isDeleted(added[j].id)) out.push(added[j]);
   return out;
@@ -1289,11 +1646,13 @@ function getNotes() {
 function noteById(id) {
   if (!id) return null;
   if (isDeleted(id)) return null;
-  for (var i = 0; i < BUILTIN_NOTES.length; i++) if (BUILTIN_NOTES[i].id === id) return BUILTIN_NOTES[i];
+  for (var i = 0; i < BUILTIN_NOTES.length; i++) if (BUILTIN_NOTES[i].id === id) return areBuiltinsHidden() ? null : decorateBuiltinNote(BUILTIN_NOTES[i]);
   var added = getAddedNotes();
   for (var j = 0; j < added.length; j++) if (added[j].id === id) return added[j];
   return null;
 }
+function getSubjectOrder() { return readJsonArray('asn_subject_order').map(function (x) { return String(x); }); }
+function setSubjectOrder(list) { lsSet('asn_subject_order', JSON.stringify(list)); }
 function getSubjects() {
   var out = [];
   var all = getNotes();
@@ -1302,6 +1661,13 @@ function getSubjects() {
   for (var j = 0; j < saved.length; j++) {
     var nm = typeof saved[j] === 'string' ? saved[j] : (saved[j] && saved[j].name);
     if (nm && out.indexOf(String(nm)) < 0) out.push(String(nm));
+  }
+  var order = getSubjectOrder();
+  if (order.length) {
+    var ordered = [];
+    for (var k = 0; k < order.length; k++) if (out.indexOf(order[k]) >= 0 && ordered.indexOf(order[k]) < 0) ordered.push(order[k]);
+    for (var m = 0; m < out.length; m++) if (ordered.indexOf(out[m]) < 0) ordered.push(out[m]);
+    out = ordered;
   }
   return out;
 }
@@ -1348,10 +1714,16 @@ function getAllCards() {
     var n = BUILTIN_NOTES[b];
     if (!liveMap[n.id]) continue;
     var cs = n.cards || [];
-    for (var c = 0; c < cs.length; c++) out.push({ id: cs[c].id, noteId: n.id, q: cs[c].q, a: cs[c].a, ex: cs[c].ex || '' });
+    for (var c = 0; c < cs.length; c++) {
+      if (isCardDeleted(cs[c].id)) continue;
+      out.push(applyCardEditPatch({ id: cs[c].id, noteId: n.id, q: cs[c].q, a: cs[c].a, ex: cs[c].ex || '' }));
+    }
   }
   var extra = addedCards();
-  for (var e = 0; e < extra.length; e++) out.push(extra[e]);
+  for (var e = 0; e < extra.length; e++) {
+    if (isCardDeleted(extra[e].id)) continue;
+    out.push(applyCardEditPatch(extra[e]));
+  }
   return out;
 }
 function cardById(id) {
@@ -1403,11 +1775,15 @@ function getAllQuizzes() {
     if (!liveMap[n.id]) continue;
     var qs = n.quizzes || [];
     for (var q = 0; q < qs.length; q++) {
-      out.push({ id: qs[q].id, noteId: n.id, type: qs[q].type, q: qs[q].q, choices: qs[q].choices || [], answer: qs[q].answer, explain: qs[q].explain || '' });
+      if (isQuizDeleted(qs[q].id)) continue;
+      out.push(applyQuizEditPatch({ id: qs[q].id, noteId: n.id, type: qs[q].type, q: qs[q].q, choices: qs[q].choices || [], answer: qs[q].answer, explain: qs[q].explain || '' }));
     }
   }
   var extra = addedQuizzes();
-  for (var e = 0; e < extra.length; e++) out.push(extra[e]);
+  for (var e = 0; e < extra.length; e++) {
+    if (isQuizDeleted(extra[e].id)) continue;
+    out.push(applyQuizEditPatch(extra[e]));
+  }
   return out;
 }
 function quizById(id) {
@@ -1479,7 +1855,27 @@ var state = {
   aiBusy: false,
   aiQuizBusy: false,
   noteAiStatus: { text: '', kind: '' },
-  tutor: { noteId: null, msgs: [], busy: false, err: '' }
+  tutor: { noteId: null, msgs: [], busy: false, err: '' },
+  settingsSection: 'ai',
+  aiSysMsg: { text: '', kind: '' },
+  studyMsg: { text: '', kind: '' },
+  dataMsg: { text: '', kind: '' },
+  noteEditing: false,
+  noteEdit: null,
+  showSubjectManager: false,
+  subjectRename: null,
+  subjectRenameErr: '',
+  subjectDelete: null,
+  subjectMgrMsg: '',
+  cardForm: null,
+  cardDeleteConfirm: null,
+  quizForm: null,
+  quizDeleteConfirm: null,
+  pendingBackup: null,
+  resetProgressAsk: false,
+  resetAllAsk: false,
+  lastExport: null,
+  chat: { chats: [], currentId: null, msgs: [], noteIds: [], attachments: [], busy: false, err: '', renameOpen: false, deleteConfirm: false, saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {} }
 };
 
 var toastTimer = null;
@@ -1548,10 +1944,14 @@ function setTab(tab) {
     if (vw) vw.hidden = (t !== tab);
   }
   renderHeadMeta();
-  if (tab === 'notes') renderNotesView();
-  else if (tab === 'cards') renderCardsView();
-  else if (tab === 'quiz') renderQuizView();
-  else if (tab === 'materials') renderMaterialsView();
+  renderCurrentTab();
+}
+function renderCurrentTab() {
+  if (state.tab === 'notes') renderNotesView();
+  else if (state.tab === 'ai') renderAiChat();
+  else if (state.tab === 'cards') renderCardsView();
+  else if (state.tab === 'quiz') renderQuizView();
+  else if (state.tab === 'materials') renderMaterialsView();
 }
 function show(el, on) { if (el) el.hidden = !on; }
 
@@ -1599,6 +1999,7 @@ function renderNotesView() {
     html += chipHtml('note-subject', sub, sub, counts[sub] || 0, state.noteSubject === sub);
   }
   html += '<button type="button" class="chip add-chip" data-act="toggle-subject-form">+ 과목 추가</button>';
+  html += '<button type="button" class="chip add-chip" data-act="subject-manage-toggle">⚙ 과목 관리</button>';
   var chipsEl = $('noteSubjectChips');
   if (chipsEl) chipsEl.innerHTML = html;
 
@@ -1608,6 +2009,7 @@ function renderNotesView() {
   if (si && si.value !== state.subjectDraft) si.value = state.subjectDraft;
   var se = $('subjectErr');
   if (se) se.hidden = !state.subjectErr;
+  renderSubjectManager();
 
   if (state.openNoteId && noteById(state.openNoteId)) {
     show($('noteListWrap'), false);
@@ -1672,6 +2074,8 @@ function openNote(id) {
   state.mmState = {};
   state.deleteConfirmNoteId = null;
   state.rawMsg = '';
+  state.noteEditing = false;
+  state.noteEdit = null;
   state.noteAiStatus = { text: '', kind: '' };
   state.tutor = { noteId: id, msgs: [], busy: false, err: '' };
   ssSet('asn_s_open', id);
@@ -1679,7 +2083,15 @@ function openNote(id) {
 }
 function renderNoteDetail() {
   var n = noteById(state.openNoteId);
-  if (!n) { state.openNoteId = null; renderNotesView(); return; }
+  if (!n) { state.openNoteId = null; state.noteEditing = false; state.noteEdit = null; renderNotesView(); return; }
+  var editing = !!(state.noteEditing && state.noteEdit && state.noteEdit.id === n.id);
+  show($('noteEditBtn'), !editing);
+  show($('noteEditPanel'), editing);
+  show($('noteDetailCard'), !editing);
+  show($('noteDetailActions'), !editing);
+  show($('noteAiTutor'), !editing);
+  if (editing) { renderNoteEditor(); return; }
+  var epEl = $('noteEditPanel'); if (epEl && epEl.innerHTML) epEl.innerHTML = '';
   var meta = $('detailMeta');
   if (meta) meta.innerHTML = '<span class="nc-sub">' + esc(n.subject) + '</span>' + (n.tag ? '<span class="nc-tag">' + esc(n.tag) + '</span>' : '');
   var t = $('detailTitle'); if (t) t.textContent = n.title;
@@ -1833,6 +2245,246 @@ function saveSubject() {
   if (input) input.value = '';
   renderNotesView();
 }
+
+/* ================= 노트 편집 (내장 노트 포함) ================= */
+function noteEditStart(arg) {
+  var id = arg || state.openNoteId;
+  var n = noteById(id);
+  if (!n) return;
+  state.openNoteId = id;
+  state.noteEditing = true;
+  state.noteEdit = {
+    id: n.id,
+    subject: n.subject,
+    tag: n.tag || '',
+    title: n.title,
+    summary: n.summary || '',
+    points: (n.points || []).slice(),
+    formulas: (n.formulas || []).map(function (f) {
+      var label = f.label || '', text = String(f.text || ''), note = '', expr = text;
+      var pos = text.indexOf(' — ');
+      if (pos >= 0) { expr = text.slice(0, pos); note = text.slice(pos + 3); }
+      return { label: label, expr: expr, note: note };
+    }),
+    mindmap: cloneMindmapNormalized(n.mindmap || [], 0),
+    checks: (n.checks || []).slice(),
+    raw: getRaw(n),
+    err: ''
+  };
+  state.deleteConfirmNoteId = null;
+  state.mmState = {};
+  ssSet('asn_s_open', id);
+  renderNotesView();
+}
+function noteEditCancel() {
+  state.noteEditing = false;
+  state.noteEdit = null;
+  renderNoteDetail();
+}
+function mmPathParts(path) { return String(path || '').split('.').map(function (x) { return Number(x); }); }
+function mmNodeAt(nodes, path) {
+  var parts = mmPathParts(path);
+  var list = nodes, node = null;
+  for (var i = 0; i < parts.length; i++) {
+    var idx = parts[i];
+    if (!list || isNaN(idx) || idx < 0 || idx >= list.length) return null;
+    node = list[idx];
+    list = node.children || [];
+  }
+  return node;
+}
+function noteEditMmAddRoot() {
+  var d = state.noteEdit; if (!d) return;
+  d.mindmap.push({ text: '', children: [] });
+  renderNoteDetail();
+}
+function noteEditMmAddChild(path) {
+  var d = state.noteEdit; if (!d) return;
+  var parts = mmPathParts(path);
+  if (parts.length >= 3) return;
+  var node = mmNodeAt(d.mindmap, path);
+  if (!node) return;
+  if (!Array.isArray(node.children)) node.children = [];
+  node.children.push({ text: '', children: [] });
+  renderNoteDetail();
+}
+function noteEditMmDel(path) {
+  var d = state.noteEdit; if (!d) return;
+  var parts = mmPathParts(path);
+  if (!parts.length) return;
+  var last = parts[parts.length - 1];
+  var parentList = d.mindmap;
+  if (parts.length > 1) {
+    var parent = mmNodeAt(d.mindmap, parts.slice(0, -1).join('.'));
+    if (!parent || !Array.isArray(parent.children)) return;
+    parentList = parent.children;
+  }
+  if (isNaN(last) || last < 0 || last >= parentList.length) return;
+  parentList.splice(last, 1);
+  renderNoteDetail();
+}
+function noteEditPointAdd() { var d = state.noteEdit; if (!d) return; d.points.push(''); renderNoteDetail(); }
+function noteEditPointDel(arg) { var d = state.noteEdit; if (!d) return; var i = Number(arg); if (i >= 0 && i < d.points.length) d.points.splice(i, 1); renderNoteDetail(); }
+function noteEditFormulaAdd() { var d = state.noteEdit; if (!d) return; d.formulas.push({ label: '', expr: '', note: '' }); renderNoteDetail(); }
+function noteEditFormulaDel(arg) { var d = state.noteEdit; if (!d) return; var i = Number(arg); if (i >= 0 && i < d.formulas.length) d.formulas.splice(i, 1); renderNoteDetail(); }
+function noteEditCheckAdd() { var d = state.noteEdit; if (!d) return; d.checks.push(''); renderNoteDetail(); }
+function noteEditCheckDel(arg) { var d = state.noteEdit; if (!d) return; var i = Number(arg); if (i >= 0 && i < d.checks.length) d.checks.splice(i, 1); renderNoteDetail(); }
+function noteEditMmHtml(nodes, prefix, depth) {
+  var h = '';
+  for (var i = 0; i < nodes.length; i++) {
+    var p = prefix ? prefix + '.' + i : String(i);
+    var nd = nodes[i] || {};
+    var pad = depth * 14;
+    h += '<div class="mm-edit-row" style="margin-left:' + pad + 'px">'
+      + '<input class="input" type="text" id="neMm_' + p.replace(/\./g, '_') + '" data-ne="mm" data-ne-path="' + p + '" value="' + esc(nd.text || '') + '" maxlength="120" placeholder="' + (depth === 0 ? '대주제' : '소주제') + '">'
+      + (depth < 2 ? '<button type="button" class="btn small" data-act="note-edit-mm-add-child" data-arg="' + p + '" aria-label="하위 항목 추가">+ 하위</button>' : '')
+      + '<button type="button" class="btn small danger-ghost" data-act="note-edit-mm-del" data-arg="' + p + '" aria-label="항목 삭제">삭제</button>'
+      + '</div>';
+    var kids = Array.isArray(nd.children) ? nd.children : [];
+    if (kids.length && depth < 2) h += noteEditMmHtml(kids, p, depth + 1);
+  }
+  return h;
+}
+function noteEditHtml() {
+  var d = state.noteEdit;
+  if (!d) return '';
+  var subjects = getSubjects();
+  var h = '<div class="sec-head">✎ 노트 편집</div>';
+  if (d.err) h += '<p class="form-err" id="noteEditErr">' + esc(d.err) + '</p>';
+  h += '<div class="field"><label class="field-label" for="neTitle">제목</label><input id="neTitle" class="input" type="text" data-ne="title" value="' + esc(d.title) + '" maxlength="80"></div>';
+  h += '<div class="field"><label class="field-label" for="neSubject">과목</label><input id="neSubject" class="input" type="text" data-ne="subject" value="' + esc(d.subject) + '" maxlength="24" list="neSubjectList" autocomplete="off"><datalist id="neSubjectList">';
+  for (var i = 0; i < subjects.length; i++) h += '<option value="' + esc(subjects[i]) + '"></option>';
+  h += '</datalist></div>';
+  h += '<div class="field"><label class="field-label" for="neTag">주차 · 태그</label><input id="neTag" class="input" type="text" data-ne="tag" value="' + esc(d.tag) + '" maxlength="40"></div>';
+  h += '<div class="field"><label class="field-label" for="neSummary">요약</label><textarea id="neSummary" class="input" rows="3" data-ne="summary" maxlength="500">' + esc(d.summary) + '</textarea></div>';
+
+  h += '<div class="sec-head">핵심 포인트</div><div class="edit-list">';
+  for (var p = 0; p < d.points.length; p++) {
+    h += '<div class="edit-row"><textarea class="input" rows="2" id="nePoint_' + p + '" data-ne="point" data-ne-idx="' + p + '" maxlength="400">' + esc(d.points[p]) + '</textarea>'
+      + '<button type="button" class="btn small danger-ghost" data-act="note-edit-point-del" data-arg="' + p + '">삭제</button></div>';
+  }
+  if (!d.points.length) h += '<p class="field-hint">핵심 포인트가 없어요. 아래 버튼으로 추가해 보세요.</p>';
+  h += '</div><button type="button" class="btn small edit-add-btn" data-act="note-edit-point-add">+ 핵심 포인트 추가</button>';
+
+  h += '<div class="sec-head">공식 · 정의</div><div class="edit-list">';
+  for (var f = 0; f < d.formulas.length; f++) {
+    var fm = d.formulas[f] || {};
+    h += '<div class="edit-formula"><div class="edit-formula-head"><span class="edit-formula-num">공식 ' + (f + 1) + '</span>'
+      + '<button type="button" class="btn small danger-ghost" data-act="note-edit-formula-del" data-arg="' + f + '">삭제</button></div>'
+      + '<div class="edit-formula-row">'
+      + '<input class="input" type="text" id="neFormulaLabel_' + f + '" data-ne="formula-label" data-ne-idx="' + f + '" value="' + esc(fm.label || '') + '" placeholder="이름 (예: 몰 수)" maxlength="60">'
+      + '<input class="input" type="text" id="neFormulaExpr_' + f + '" data-ne="formula-expr" data-ne-idx="' + f + '" value="' + esc(fm.expr || '') + '" placeholder="식 또는 정의" maxlength="300">'
+      + '<input class="input" type="text" id="neFormulaNote_' + f + '" data-ne="formula-note" data-ne-idx="' + f + '" value="' + esc(fm.note || '') + '" placeholder="한 줄 메모 (선택)" maxlength="200">'
+      + '</div></div>';
+  }
+  if (!d.formulas.length) h += '<p class="field-hint">공식·정의가 없어요.</p>';
+  h += '</div><button type="button" class="btn small edit-add-btn" data-act="note-edit-formula-add">+ 공식 · 정의 추가</button>';
+
+  h += '<div class="sec-head">마인드맵</div><div class="edit-list">';
+  h += noteEditMmHtml(d.mindmap, '', 0);
+  if (!d.mindmap.length) h += '<p class="field-hint">마인드맵 항목이 없어요.</p>';
+  h += '</div><button type="button" class="btn small edit-add-btn" data-act="note-edit-mm-add-root">+ 대주제 추가</button>';
+
+  h += '<div class="sec-head">암기 체크</div><div class="edit-list">';
+  for (var c = 0; c < d.checks.length; c++) {
+    h += '<div class="edit-row"><input class="input" type="text" id="neCheck_' + c + '" data-ne="check" data-ne-idx="' + c + '" value="' + esc(d.checks[c]) + '" maxlength="300">'
+      + '<button type="button" class="btn small danger-ghost" data-act="note-edit-check-del" data-arg="' + c + '">삭제</button></div>';
+  }
+  if (!d.checks.length) h += '<p class="field-hint">암기 체크 항목이 없어요.</p>';
+  h += '</div><button type="button" class="btn small edit-add-btn" data-act="note-edit-check-add">+ 암기 체크 추가</button>';
+
+  h += '<div class="field"><label class="field-label" for="neRaw">원문 메모</label><textarea id="neRaw" class="input textarea raw-editor" rows="8" data-ne="raw">' + esc(d.raw) + '</textarea></div>';
+  h += '<div class="confirm-row"><button type="button" class="btn primary" id="noteEditSaveBtn" data-act="note-edit-save">저장</button><button type="button" class="btn ghost" id="noteEditCancelBtn" data-act="note-edit-cancel">취소</button></div>';
+  return h;
+}
+function onNoteEditorField(node) {
+  var d = state.noteEdit; if (!d || !node) return;
+  var k = node.getAttribute('data-ne');
+  var v = String(node.value === undefined || node.value === null ? '' : node.value);
+  var idxRaw = node.getAttribute('data-ne-idx');
+  var idx = (idxRaw === null || idxRaw === undefined) ? -1 : Number(idxRaw);
+  var path = node.getAttribute('data-ne-path');
+  if (k === 'title') d.title = v;
+  else if (k === 'subject') d.subject = v;
+  else if (k === 'tag') d.tag = v;
+  else if (k === 'summary') d.summary = v;
+  else if (k === 'raw') d.raw = v;
+  else if (k === 'point') { if (idx >= 0) d.points[idx] = v; }
+  else if (k === 'check') { if (idx >= 0) d.checks[idx] = v; }
+  else if (k === 'formula-label' || k === 'formula-expr' || k === 'formula-note') {
+    var fm = d.formulas[idx]; if (!fm) return;
+    if (k === 'formula-label') fm.label = v; else if (k === 'formula-expr') fm.expr = v; else fm.note = v;
+  } else if (k === 'mm') {
+    var nd = mmNodeAt(d.mindmap, path);
+    if (nd) nd.text = v;
+  }
+}
+function bindNoteEditorInputs(root) {
+  if (!root || typeof root.querySelectorAll !== 'function') return;
+  var els;
+  try { els = root.querySelectorAll('[data-ne]'); } catch (e) { return; }
+  if (!els || !els.length) return;
+  for (var i = 0; i < els.length; i++) {
+    (function (node) { node.addEventListener('input', function () { onNoteEditorField(node); }); })(els[i]);
+  }
+}
+function renderNoteEditor() {
+  var el = $('noteEditPanel');
+  if (!el) return;
+  el.innerHTML = noteEditHtml();
+  bindNoteEditorInputs(el);
+}
+function noteEditSave() {
+  var d = state.noteEdit;
+  if (!d) return;
+  var n = noteById(d.id);
+  if (!n) { noteEditCancel(); return; }
+  var title = String(d.title || '').trim();
+  if (!title) { d.err = '제목을 입력해 주세요.'; renderNoteDetail(); return; }
+  var subject = String(d.subject || '').trim() || '기타';
+  var tag = String(d.tag || '').trim();
+  var summary = String(d.summary || '').trim();
+  var points = [], i;
+  for (i = 0; i < d.points.length; i++) { var p = String(d.points[i] || '').trim(); if (p) points.push(p); }
+  var formulas = [];
+  for (i = 0; i < d.formulas.length; i++) {
+    var f = d.formulas[i] || {};
+    var label = String(f.label || '').trim();
+    var expr = String(f.expr || '').trim();
+    var note = String(f.note || '').trim();
+    var text = expr + (note ? (expr ? ' — ' : '') + note : '');
+    if (text) formulas.push({ label: label, text: text });
+  }
+  var mindmap = cloneMindmapNormalized(d.mindmap || [], 0);
+  var checks = [];
+  for (i = 0; i < d.checks.length; i++) { var c = String(d.checks[i] || '').trim(); if (c) checks.push(c); }
+  var raw = String(d.raw === null || d.raw === undefined ? '' : d.raw);
+  var patch = { subject: subject, tag: tag, title: title, summary: summary, points: points, formulas: formulas, mindmap: mindmap, checks: checks };
+  var notes = readJsonArray('asn_notes');
+  var found = false;
+  for (var a = 0; a < notes.length; a++) {
+    if (notes[a] && notes[a].id === d.id) {
+      found = true;
+      for (var pk in patch) if (hasOwnKey(patch, pk)) notes[a][pk] = patch[pk];
+      break;
+    }
+  }
+  if (found) {
+    lsSet('asn_notes', JSON.stringify(notes));
+  } else {
+    var map = noteEditsMap();
+    map[d.id] = patch;
+    lsSet('asn_note_edits', JSON.stringify(map));
+  }
+  lsSet('asn_raw_' + d.id, raw);
+  invalidateNoteCaches();
+  state.noteEditing = false;
+  state.noteEdit = null;
+  state.rawMsg = '';
+  toast('노트를 저장했어요');
+  renderHeadMeta();
+  renderNotesView();
+}
 function toggleCheck(idxStr) {
   var n = noteById(state.openNoteId);
   if (!n) return;
@@ -1869,6 +2521,205 @@ function deleteNote(id) {
   toast('노트를 삭제했어요');
   renderNotesView();
   renderHeadMeta();
+}
+
+/* ================= 과목 관리 (이름 변경 · 삭제 · 순서 · 추가) ================= */
+function resolveBuiltinSubjectWith(edits, raw, edit) {
+  if (edit && edit.subject !== undefined && edit.subject !== null) return String(edit.subject);
+  var cur = String(raw), guard = 0;
+  while (edits && hasOwnKey(edits, cur) && guard < 8) { cur = String(edits[cur]); guard++; }
+  return cur;
+}
+function renderSubjectManager() {
+  var panel = $('subjectManager');
+  if (panel) panel.hidden = !state.showSubjectManager;
+  var listEl = $('subjectManagerList');
+  var subjects = getSubjects();
+  var notes = getNotes();
+  var counts = {};
+  for (var i = 0; i < notes.length; i++) counts[notes[i].subject] = (counts[notes[i].subject] || 0) + 1;
+  var h = '';
+  for (var s = 0; s < subjects.length; s++) {
+    var nm = subjects[s];
+    h += '<div class="subject-mgr-row">'
+      + '<span class="subject-mgr-name">' + esc(nm) + '</span>'
+      + '<span class="subject-mgr-count">노트 ' + (counts[nm] || 0) + '</span>'
+      + '<div class="subject-mgr-actions">'
+      + '<button type="button" class="btn small" data-act="subject-rename-ask" data-arg="' + esc(nm) + '">✎ 이름 변경</button>'
+      + '<button type="button" class="btn small" data-act="subject-move-up" data-arg="' + esc(nm) + '" aria-label="위로">↑</button>'
+      + '<button type="button" class="btn small" data-act="subject-move-down" data-arg="' + esc(nm) + '" aria-label="아래로">↓</button>'
+      + '<button type="button" class="btn small danger-ghost" data-act="subject-delete-ask" data-arg="' + esc(nm) + '">삭제</button>'
+      + '</div></div>';
+  }
+  if (!subjects.length) h = '<p class="field-hint">아직 과목이 없어요.</p>';
+  if (listEl) listEl.innerHTML = h;
+  var rf = $('subjectRenameForm');
+  if (rf) rf.hidden = !state.subjectRename;
+  var re = $('subjectRenameErr');
+  if (re) { re.hidden = !state.subjectRenameErr; re.textContent = state.subjectRenameErr || ''; }
+  var dc = $('subjectDeleteConfirm');
+  if (dc) {
+    if (state.subjectDelete) {
+      var dn = state.subjectDelete;
+      dc.innerHTML = '<div class="confirm-box"><p class="confirm-text">‘' + esc(dn) + '’ 과목을 삭제할까요? 이 과목의 노트는 ‘기타’로 옮겨지고 카드·퀴즈는 그대로 남아요.</p>'
+        + '<div class="confirm-row"><button type="button" class="btn danger" data-act="subject-delete-yes" data-arg="' + esc(dn) + '">삭제</button>'
+        + '<button type="button" class="btn ghost" data-act="subject-delete-no">취소</button></div></div>';
+      dc.hidden = false;
+    } else { dc.innerHTML = ''; dc.hidden = true; }
+  }
+  var mm = $('subjectMgrMsg');
+  if (mm) { mm.hidden = !state.subjectMgrMsg; mm.textContent = state.subjectMgrMsg || ''; }
+}
+function subjectManagerToggle() {
+  state.showSubjectManager = !state.showSubjectManager;
+  state.subjectRename = null;
+  state.subjectRenameErr = '';
+  state.subjectDelete = null;
+  state.subjectMgrMsg = '';
+  renderNotesView();
+}
+function subjectRenameAsk(name) {
+  if (!name) return;
+  state.subjectRename = String(name);
+  state.subjectRenameErr = '';
+  state.subjectDelete = null;
+  var inp = $('subjectRenameInput');
+  if (inp) inp.value = state.subjectRename;
+  renderSubjectManager();
+}
+function subjectRenameCancel() {
+  state.subjectRename = null;
+  state.subjectRenameErr = '';
+  renderSubjectManager();
+}
+function subjectRenameSave() {
+  var oldName = state.subjectRename;
+  if (!oldName) return;
+  var inp = $('subjectRenameInput');
+  var newName = String((inp && inp.value) || '').replace(/\s+/g, ' ').trim();
+  if (!newName) { state.subjectRenameErr = '새 과목 이름을 입력해 주세요.'; renderSubjectManager(); return; }
+  if (newName === oldName) { state.subjectRename = null; state.subjectRenameErr = ''; renderNotesView(); return; }
+  if (getSubjects().indexOf(newName) >= 0) { state.subjectRenameErr = '이미 있는 과목 이름이에요. 다른 이름을 써 주세요.'; renderSubjectManager(); return; }
+  renameSubject(oldName, newName);
+  state.subjectRename = null;
+  state.subjectRenameErr = '';
+  state.subjectMgrMsg = '';
+  toast('과목 이름을 바꿨어요: ' + newName);
+  renderHeadMeta();
+  renderNotesView();
+}
+function renameSubject(oldName, newName) {
+  oldName = String(oldName); newName = String(newName);
+  var edits = subjectEditsMap();
+  if (hasOwnKey(edits, newName)) delete edits[newName];
+  for (var k in edits) {
+    if (!hasOwnKey(edits, k)) continue;
+    if (String(edits[k]) === oldName) edits[k] = newName;
+  }
+  var ne = noteEditsMap();
+  var neChanged = false;
+  for (var i = 0; i < BUILTIN_NOTES.length; i++) {
+    var bn = BUILTIN_NOTES[i];
+    var pe = ne[bn.id];
+    var eff = resolveBuiltinSubjectWith(edits, bn.subject, pe);
+    if (eff !== oldName) continue;
+    if (pe && pe.subject !== undefined) { pe.subject = newName; neChanged = true; }
+    else { edits[bn.subject] = newName; }
+  }
+  var notes = readJsonArray('asn_notes');
+  var nChanged = false;
+  for (var j = 0; j < notes.length; j++) {
+    if (notes[j] && String(notes[j].subject || '기타') === oldName) { notes[j].subject = newName; nChanged = true; }
+  }
+  var subs = readJsonArray('asn_subjects');
+  var sChanged = false;
+  for (var s = 0; s < subs.length; s++) {
+    var nm = typeof subs[s] === 'string' ? subs[s] : (subs[s] && subs[s].name);
+    if (nm === oldName) {
+      if (typeof subs[s] === 'string') subs[s] = newName; else subs[s].name = newName;
+      sChanged = true;
+    }
+  }
+  lsSet('asn_subject_edits', JSON.stringify(edits));
+  if (neChanged) lsSet('asn_note_edits', JSON.stringify(ne));
+  if (nChanged) lsSet('asn_notes', JSON.stringify(notes));
+  if (sChanged) lsSet('asn_subjects', JSON.stringify(subs));
+  var order = getSubjectOrder();
+  if (order.length) {
+    var next = [];
+    for (var o = 0; o < order.length; o++) {
+      var v = order[o] === oldName ? newName : order[o];
+      if (next.indexOf(v) < 0) next.push(v);
+    }
+    setSubjectOrder(next);
+  }
+  if (state.noteSubject === oldName) state.noteSubject = newName;
+  if (state.cardSubject === oldName) state.cardSubject = newName;
+  if (state.quizSubject === oldName) state.quizSubject = newName;
+  invalidateNoteCaches();
+}
+function subjectDeleteAsk(name) {
+  if (!name) return;
+  state.subjectDelete = String(name);
+  state.subjectRename = null;
+  state.subjectRenameErr = '';
+  renderSubjectManager();
+}
+function subjectDeleteNo() {
+  state.subjectDelete = null;
+  renderSubjectManager();
+}
+function subjectDeleteYes(arg) {
+  var name = String(arg || state.subjectDelete || '');
+  if (!name) return;
+  if (name === '기타') {
+    state.subjectMgrMsg = '‘기타’는 노트가 옮겨지는 기본 과목이라 삭제할 수 없어요.';
+    state.subjectDelete = null;
+    renderSubjectManager();
+    return;
+  }
+  renameSubject(name, '기타');
+  var subs = readJsonArray('asn_subjects');
+  var out = [];
+  for (var i = 0; i < subs.length; i++) {
+    var nm = typeof subs[i] === 'string' ? subs[i] : (subs[i] && subs[i].name);
+    if (nm === '기타') continue;
+    out.push(subs[i]);
+  }
+  lsSet('asn_subjects', JSON.stringify(out));
+  state.subjectDelete = null;
+  state.subjectRename = null;
+  state.subjectMgrMsg = '';
+  if (state.noteSubject === name) state.noteSubject = 'all';
+  if (state.cardSubject === name) state.cardSubject = 'all';
+  if (state.quizSubject === name) state.quizSubject = 'all';
+  toast('과목을 삭제했어요 — 노트는 ‘기타’로 옮겼어요');
+  renderHeadMeta();
+  renderNotesView();
+}
+function subjectMove(name, dir) {
+  var list = getSubjects();
+  var idx = list.indexOf(name);
+  if (idx < 0) return;
+  var t = idx + dir;
+  if (t < 0 || t >= list.length) return;
+  var tmp = list[idx]; list[idx] = list[t]; list[t] = tmp;
+  setSubjectOrder(list);
+  state.subjectMgrMsg = '';
+  renderNotesView();
+}
+function subjectMgrAdd() {
+  var inp = $('subjectMgrNew');
+  var name = String((inp && inp.value) || '').replace(/\s+/g, ' ').trim();
+  if (!name) { state.subjectMgrMsg = '추가할 과목 이름을 입력해 주세요.'; renderSubjectManager(); return; }
+  if (getSubjects().indexOf(name) >= 0) { state.subjectMgrMsg = '이미 있는 과목 이름이에요.'; renderSubjectManager(); return; }
+  var added = readJsonArray('asn_subjects');
+  added.push({ id: newId('sub'), name: name });
+  lsSet('asn_subjects', JSON.stringify(added));
+  if (inp) inp.value = '';
+  state.subjectMgrMsg = '';
+  toast('과목을 추가했어요: ' + name);
+  renderNotesView();
 }
 function openNoteCards(id) {
   if (!noteById(id)) return;
@@ -2038,6 +2889,7 @@ function renderCardsView() {
       rc.hidden = true;
     }
   }
+  renderCardDeleteConfirm();
 }
 function stepCard(delta) {
   var len = state.cardDeck.length;
@@ -2073,12 +2925,188 @@ function shuffleDeck() {
 }
 function resetCardRecords() {
   var keys = lsKeys();
-  for (var i = 0; i < keys.length; i++) if (keys[i].indexOf('asn_card_') === 0) lsDel(keys[i]);
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    if (k.indexOf('asn_card_') !== 0) continue;
+    if (k === 'asn_card_edits' || k.indexOf('asn_card_del_') === 0) continue;
+    lsDel(k);
+  }
   state.resetCardsConfirm = false;
   state.cardShuffled = false;
   resetDeck();
   renderCardsView();
   toast('카드 기록을 초기화했어요');
+}
+
+/* ---------- 카드 추가 · 수정 · 삭제 (내장 카드 포함) ---------- */
+function renderCardDeleteConfirm() {
+  var el = $('cardDeleteConfirm');
+  if (!el) return;
+  var cid = state.cardDeleteConfirm;
+  if (cid) {
+    var c = cardById(cid);
+    if (!c) { state.cardDeleteConfirm = null; el.innerHTML = ''; el.hidden = true; return; }
+    el.innerHTML = '<div class="confirm-box"><p class="confirm-text">이 카드를 삭제할까요? 「' + esc(String(c.q).slice(0, 40)) + '」</p>'
+      + '<div class="confirm-row"><button type="button" class="btn danger" data-act="card-delete-yes" data-arg="' + esc(cid) + '">삭제</button>'
+      + '<button type="button" class="btn ghost" data-act="card-delete-no">취소</button></div></div>';
+    el.hidden = false;
+  } else { el.innerHTML = ''; el.hidden = true; }
+}
+function cardFormHtml() {
+  var f = state.cardForm;
+  if (!f) return '';
+  var notes = getNotes();
+  var subjects = getSubjects();
+  var h = '<div class="sec-head">' + (f.mode === 'add' ? '+ 카드 추가' : '✎ 카드 수정') + '</div>';
+  if (f.mode === 'add') {
+    h += '<div class="field"><label class="field-label" for="cardFormSubject">과목</label><div class="select-wrap"><select id="cardFormSubject" class="input select" data-cf="subject">';
+    for (var s = 0; s < subjects.length; s++) h += '<option value="' + esc(subjects[s]) + '"' + (subjects[s] === f.subject ? ' selected' : '') + '>' + esc(subjects[s]) + '</option>';
+    h += '</select></div></div>';
+    h += '<div class="field"><label class="field-label" for="cardFormNote">노트</label><div class="select-wrap"><select id="cardFormNote" class="input select" data-cf="noteId">';
+    var any = false;
+    for (var n = 0; n < notes.length; n++) {
+      if (notes[n].subject !== f.subject) continue;
+      any = true;
+      h += '<option value="' + esc(notes[n].id) + '"' + (notes[n].id === f.noteId ? ' selected' : '') + '>' + esc(notes[n].title) + '</option>';
+    }
+    if (!any) h += '<option value="">이 과목에 노트가 없어요</option>';
+    h += '</select></div></div>';
+  } else {
+    var cn = noteById(f.noteId);
+    h += '<p class="field-hint">노트: ' + esc(cn ? (cn.subject + ' · ' + cn.title) : '') + '</p>';
+  }
+  h += '<div class="field"><label class="field-label" for="cardFormQ">질문</label><textarea id="cardFormQ" class="input" rows="2" data-cf="q" maxlength="300">' + esc(f.q) + '</textarea></div>';
+  h += '<div class="field"><label class="field-label" for="cardFormA">정답</label><textarea id="cardFormA" class="input" rows="2" data-cf="a" maxlength="400">' + esc(f.a) + '</textarea></div>';
+  h += '<div class="field"><label class="field-label" for="cardFormEx">한 줄 해설 (선택)</label><textarea id="cardFormEx" class="input" rows="2" data-cf="ex" maxlength="400">' + esc(f.ex) + '</textarea></div>';
+  if (f.err) h += '<p class="form-err" id="cardFormErr">' + esc(f.err) + '</p>';
+  h += '<div class="confirm-row"><button type="button" class="btn primary" data-act="card-form-save">' + (f.mode === 'add' ? '카드 추가' : '수정 저장') + '</button>'
+    + '<button type="button" class="btn ghost" data-act="card-form-cancel">취소</button></div>';
+  return h;
+}
+function bindCardFormInputs(el) {
+  if (!el || typeof el.querySelectorAll !== 'function') return;
+  var els;
+  try { els = el.querySelectorAll('[data-cf]'); } catch (e) { return; }
+  if (!els || !els.length) return;
+  for (var i = 0; i < els.length; i++) {
+    (function (node) {
+      var evt = (String(node.tagName || '').toUpperCase() === 'SELECT') ? 'change' : 'input';
+      node.addEventListener(evt, function () {
+        var f = state.cardForm; if (!f) return;
+        var k = node.getAttribute('data-cf');
+        var v = String(node.value === undefined || node.value === null ? '' : node.value);
+        if (k === 'subject') {
+          f.subject = v;
+          var ns = getNotes(), firstId = '';
+          for (var j = 0; j < ns.length; j++) if (ns[j].subject === f.subject) { firstId = ns[j].id; break; }
+          f.noteId = firstId;
+          renderCardForm();
+        } else if (k === 'noteId') { f.noteId = v; }
+        else if (k === 'q' || k === 'a' || k === 'ex') { f[k] = v; }
+      });
+    })(els[i]);
+  }
+}
+function renderCardForm() {
+  var el = $('cardForm');
+  if (!el) return;
+  if (!state.cardForm) { el.innerHTML = ''; el.hidden = true; return; }
+  el.innerHTML = cardFormHtml();
+  el.hidden = false;
+  bindCardFormInputs(el);
+}
+function cardAddAsk() {
+  var notes = getNotes();
+  if (!notes.length) { toast('먼저 노트가 있어야 카드를 추가할 수 있어요'); return; }
+  var noteId = (state.cardNote !== 'all' && noteById(state.cardNote)) ? state.cardNote : notes[0].id;
+  var note = noteById(noteId) || notes[0];
+  state.cardDeleteConfirm = null;
+  state.cardForm = { mode: 'add', id: null, subject: note.subject, noteId: note.id, q: '', a: '', ex: '', err: '' };
+  renderCardDeleteConfirm();
+  renderCardForm();
+}
+function cardEditStart() {
+  var deck = state.cardDeck;
+  var cid = (deck && deck.length) ? deck[state.cardIdx] : null;
+  var card = cid ? cardById(cid) : null;
+  if (!card) { toast('수정할 카드가 없어요'); return; }
+  state.cardDeleteConfirm = null;
+  state.cardForm = { mode: 'edit', id: card.id, subject: '', noteId: card.noteId, q: card.q, a: card.a, ex: card.ex || '', err: '' };
+  renderCardDeleteConfirm();
+  renderCardForm();
+}
+function cardFormCancel() {
+  state.cardForm = null;
+  renderCardForm();
+}
+function cardFormSave() {
+  var f = state.cardForm;
+  if (!f) return;
+  var q = String(f.q || '').trim();
+  var a = String(f.a || '').trim();
+  var ex = String(f.ex || '').trim();
+  if (f.mode === 'add') {
+    var note = noteById(f.noteId);
+    if (!note) { f.err = '노트를 선택해 주세요.'; renderCardForm(); return; }
+    if (!q || !a) { f.err = '질문과 정답을 모두 입력해 주세요.'; renderCardForm(); return; }
+    var store = readJsonArray('asn_cards');
+    var id = newId('ac');
+    var guard = 0;
+    while (cardById(id) && guard < 20) { id = newId('ac'); guard++; }
+    store.push({ id: id, noteId: note.id, q: q, a: a, ex: ex });
+    lsSet('asn_cards', JSON.stringify(store));
+    state.cardForm = null;
+    invalidateNoteCaches();
+    renderCardForm();
+    renderCardsView();
+    renderHeadMeta();
+    toast('카드를 추가했어요');
+    return;
+  }
+  if (!q || !a) { f.err = '질문과 정답을 모두 입력해 주세요.'; renderCardForm(); return; }
+  var store2 = readJsonArray('asn_cards');
+  var found = false;
+  for (var j = 0; j < store2.length; j++) {
+    if (store2[j] && store2[j].id === f.id) { store2[j].q = q; store2[j].a = a; store2[j].ex = ex; found = true; break; }
+  }
+  if (found) lsSet('asn_cards', JSON.stringify(store2));
+  else {
+    var em = cardEditsMap();
+    em[f.id] = { q: q, a: a, ex: ex };
+    lsSet('asn_card_edits', JSON.stringify(em));
+  }
+  state.cardForm = null;
+  invalidateNoteCaches();
+  renderCardForm();
+  renderCardsView();
+  renderHeadMeta();
+  toast('카드를 수정했어요');
+}
+function cardDeleteAsk() {
+  var deck = state.cardDeck;
+  var cid = (deck && deck.length) ? deck[state.cardIdx] : null;
+  if (!cid || !cardById(cid)) { toast('삭제할 카드가 없어요'); return; }
+  state.cardDeleteConfirm = cid;
+  if (state.cardForm && state.cardForm.id === cid) { state.cardForm = null; renderCardForm(); }
+  renderCardDeleteConfirm();
+}
+function cardDeleteNo() {
+  state.cardDeleteConfirm = null;
+  renderCardDeleteConfirm();
+}
+function cardDeleteYes(arg) {
+  var id = arg || state.cardDeleteConfirm;
+  if (!id || !cardById(id)) { state.cardDeleteConfirm = null; renderCardDeleteConfirm(); return; }
+  lsSet('asn_card_del_' + id, '1');
+  lsDel('asn_card_' + id);
+  state.cardDeleteConfirm = null;
+  if (state.cardForm && state.cardForm.id === id) { state.cardForm = null; renderCardForm(); }
+  invalidateNoteCaches();
+  resetDeck();
+  if (state.cardIdx >= state.cardDeck.length) state.cardIdx = 0;
+  renderCardsView();
+  renderHeadMeta();
+  toast('카드를 삭제했어요');
 }
 
 /* ================= 퀴즈 탭 ================= */
@@ -2217,7 +3245,8 @@ function renderQuizView() {
   var modes = [
     { k: 'practice', label: '연습' },
     { k: 'wrong', label: '오답만' + (wrongN ? ' ' + wrongN : '') },
-    { k: 'exam', label: '실전 타이머' }
+    { k: 'exam', label: '실전 타이머' },
+    { k: 'list', label: '목록' }
   ];
   var mh = '';
   for (var mi = 0; mi < modes.length; mi++) {
@@ -2235,6 +3264,7 @@ function renderQuizBody() {
   var el = $('quizBody');
   if (!el) return;
   if (state.quizMode === 'exam') { el.innerHTML = examBodyHtml(); return; }
+  if (state.quizMode === 'list') { el.innerHTML = quizListHtml(); return; }
   var pool = currentPracticePool();
   if (!pool.length) {
     el.innerHTML = '<div class="empty">' + (state.quizMode === 'wrong'
@@ -2254,7 +3284,10 @@ function practiceCardHtml(pool) {
   h += '<div class="q-top"><span class="q-count mono">' + (state.quizIdx + 1) + ' / ' + pool.length + '</span>'
     + '<span class="q-type">' + (q.type === 'ox' ? 'OX' : '객관식') + '</span>'
     + (lsGet('asn_qwrong_' + q.id) === '1' ? '<span class="q-wrongflag">오답 기록</span>' : '')
+    + '<span class="q-tools"><button type="button" class="btn small q-tool-btn" data-act="quiz-edit-start" data-arg="' + esc(q.id) + '">✎ 수정</button>'
+    + '<button type="button" class="btn small danger-ghost q-tool-btn" data-act="quiz-delete-ask" data-arg="' + esc(q.id) + '">삭제</button></span>'
     + '</div>';
+  if (state.quizDeleteConfirm === q.id) h += quizDeleteConfirmHtml(q.id);
   h += '<div class="q-note">' + esc(n ? n.title : '') + '</div>';
   h += '<h3 class="q-text">' + esc(q.q) + '</h3>';
   h += choicesHtml(q, state.quizPicked, 'practice', state.quizAnswered);
@@ -2282,6 +3315,277 @@ function practiceDoneHtml() {
   else if (countWrong() > 0) h += '<button type="button" class="btn" data-act="quiz-go-wrong">오답만 풀기</button>';
   h += '</div></div>';
   return h;
+}
+
+/* ---------- 퀴즈 추가 · 수정 · 삭제 (내장 문제 포함) ---------- */
+function quizDeleteConfirmHtml(qid) {
+  var q = quizById(qid);
+  if (!q) return '';
+  return '<div class="confirm-box"><p class="confirm-text">이 문제를 삭제할까요? 「' + esc(String(q.q).slice(0, 40)) + '」</p>'
+    + '<div class="confirm-row"><button type="button" class="btn danger" data-act="quiz-delete-yes" data-arg="' + esc(qid) + '">삭제</button>'
+    + '<button type="button" class="btn ghost" data-act="quiz-delete-no">취소</button></div></div>';
+}
+function quizListHtml() {
+  var pool = quizScope();
+  if (!pool.length) return '<div class="empty">이 조건에 맞는 퀴즈가 없어요. ‘+ 문제 추가’로 새 문제를 만들어 보세요.</div>';
+  var h = '<div class="quiz-list">';
+  for (var i = 0; i < pool.length; i++) {
+    var q = pool[i];
+    var n = noteById(q.noteId);
+    h += '<div class="q-card">';
+    h += '<div class="q-top"><span class="q-count mono">' + (i + 1) + '</span>'
+      + '<span class="q-type">' + (q.type === 'ox' ? 'OX' : '객관식') + '</span>'
+      + (lsGet('asn_qwrong_' + q.id) === '1' ? '<span class="q-wrongflag">오답 기록</span>' : '')
+      + '<span class="q-tools"><button type="button" class="btn small q-tool-btn" data-act="quiz-edit-start" data-arg="' + esc(q.id) + '">✎ 수정</button>'
+      + '<button type="button" class="btn small danger-ghost q-tool-btn" data-act="quiz-delete-ask" data-arg="' + esc(q.id) + '">삭제</button></span></div>';
+    if (state.quizDeleteConfirm === q.id) h += quizDeleteConfirmHtml(q.id);
+    h += '<div class="q-note">' + esc(n ? (n.subject + ' · ' + n.title) : '') + '</div>';
+    h += '<h3 class="q-text">' + esc(q.q) + '</h3>';
+    if (q.type === 'ox') {
+      h += '<p class="quiz-ans-line">정답: <b>' + (q.answer ? 'O' : 'X') + '</b></p>';
+    } else {
+      h += '<div class="quiz-list-chips">';
+      for (var c = 0; c < (q.choices || []).length; c++) {
+        h += '<span class="quiz-pill' + (c === q.answer ? ' on' : '') + '">' + esc(q.choices[c]) + '</span>';
+      }
+      h += '</div><p class="quiz-ans-line">정답: <b>' + esc(answerText(q)) + '</b></p>';
+    }
+    if (q.explain) h += '<div class="ex-body">' + esc(q.explain) + '</div>';
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function quizFormHtml() {
+  var f = state.quizForm;
+  if (!f) return '';
+  var notes = getNotes();
+  var subjects = getSubjects();
+  var h = '<div class="sec-head">' + (f.mode === 'add' ? '+ 문제 추가' : '✎ 문제 수정') + '</div>';
+  h += '<div class="field"><label class="field-label" for="qfSubject">과목</label><div class="select-wrap"><select id="qfSubject" class="input select" data-qf="subject">';
+  for (var s = 0; s < subjects.length; s++) h += '<option value="' + esc(subjects[s]) + '"' + (subjects[s] === f.subject ? ' selected' : '') + '>' + esc(subjects[s]) + '</option>';
+  h += '</select></div></div>';
+  h += '<div class="field"><label class="field-label" for="qfNote">노트</label><div class="select-wrap"><select id="qfNote" class="input select" data-qf="noteId">';
+  var any = false;
+  for (var n = 0; n < notes.length; n++) {
+    if (notes[n].subject !== f.subject) continue;
+    any = true;
+    h += '<option value="' + esc(notes[n].id) + '"' + (notes[n].id === f.noteId ? ' selected' : '') + '>' + esc(notes[n].title) + '</option>';
+  }
+  if (!any) h += '<option value="">이 과목에 노트가 없어요</option>';
+  h += '</select></div></div>';
+  h += '<div class="field"><div class="field-label">유형</div><div class="type-toggle">'
+    + '<button type="button" class="btn small' + (f.type === 'mc' ? ' primary' : '') + '" data-act="quiz-form-type" data-arg="mc" aria-pressed="' + (f.type === 'mc' ? 'true' : 'false') + '">객관식</button>'
+    + '<button type="button" class="btn small' + (f.type === 'ox' ? ' primary' : '') + '" data-act="quiz-form-type" data-arg="ox" aria-pressed="' + (f.type === 'ox' ? 'true' : 'false') + '">OX</button>'
+    + '</div></div>';
+  h += '<div class="field"><label class="field-label" for="qfQ">문제</label><textarea id="qfQ" class="input" rows="2" data-qf="q" maxlength="500">' + esc(f.q) + '</textarea></div>';
+  if (f.type === 'mc') {
+    h += '<div class="field"><div class="field-label">보기</div><div class="edit-list">';
+    for (var c = 0; c < f.choices.length; c++) {
+      h += '<div class="edit-choice-row"><span class="cnum">' + (c + 1) + '</span>'
+        + '<input class="input" type="text" id="qfChoice_' + c + '" data-qf="choice" data-qf-idx="' + c + '" value="' + esc(f.choices[c]) + '" maxlength="200" placeholder="보기 ' + (c + 1) + '">'
+        + (f.choices.length > 2 ? '<button type="button" class="btn small danger-ghost" data-act="quiz-form-choice-del" data-arg="' + c + '" aria-label="보기 삭제">×</button>' : '')
+        + '</div>';
+    }
+    h += '</div>' + (f.choices.length < 6 ? '<button type="button" class="btn small edit-add-btn" data-act="quiz-form-choice-add">+ 보기 추가</button>' : '') + '</div>';
+    h += '<div class="field"><label class="field-label" for="qfAnswer">정답</label><div class="select-wrap"><select id="qfAnswer" class="input select" data-qf="answer">';
+    for (var a = 0; a < f.choices.length; a++) h += '<option value="' + a + '"' + (Number(f.answer) === a ? ' selected' : '') + '>보기 ' + (a + 1) + (f.choices[a] ? ' — ' + esc(String(f.choices[a]).slice(0, 30)) : '') + '</option>';
+    h += '</select></div></div>';
+  } else {
+    h += '<div class="field"><label class="field-label" for="qfAnswer">정답</label><div class="select-wrap"><select id="qfAnswer" class="input select" data-qf="answer">'
+      + '<option value="true"' + (f.answer === true ? ' selected' : '') + '>O (맞다)</option>'
+      + '<option value="false"' + (f.answer !== true ? ' selected' : '') + '>X (틀리다)</option>'
+      + '</select></div></div>';
+  }
+  h += '<div class="field"><label class="field-label" for="qfExplain">해설 (선택)</label><textarea id="qfExplain" class="input" rows="2" data-qf="explain" maxlength="600">' + esc(f.explain) + '</textarea></div>';
+  if (f.err) h += '<p class="form-err" id="quizFormErr">' + esc(f.err) + '</p>';
+  h += '<div class="confirm-row"><button type="button" class="btn primary" data-act="quiz-form-save">' + (f.mode === 'add' ? '문제 추가' : '수정 저장') + '</button>'
+    + '<button type="button" class="btn ghost" data-act="quiz-form-cancel">취소</button></div>';
+  return h;
+}
+function bindQuizFormInputs(el) {
+  if (!el || typeof el.querySelectorAll !== 'function') return;
+  var els;
+  try { els = el.querySelectorAll('[data-qf]'); } catch (e) { return; }
+  if (!els || !els.length) return;
+  for (var i = 0; i < els.length; i++) {
+    (function (node) {
+      var isSelect = String(node.tagName || '').toUpperCase() === 'SELECT';
+      node.addEventListener(isSelect ? 'change' : 'input', function () {
+        var f = state.quizForm; if (!f) return;
+        var k = node.getAttribute('data-qf');
+        var v = String(node.value === undefined || node.value === null ? '' : node.value);
+        if (k === 'subject') {
+          f.subject = v;
+          var ns = getNotes(), firstId = '';
+          for (var j = 0; j < ns.length; j++) if (ns[j].subject === f.subject) { firstId = ns[j].id; break; }
+          f.noteId = firstId;
+          renderQuizForm();
+        } else if (k === 'noteId') { f.noteId = v; }
+        else if (k === 'q') { f.q = v; }
+        else if (k === 'explain') { f.explain = v; }
+        else if (k === 'choice') { var ci = Number(node.getAttribute('data-qf-idx')); if (ci >= 0 && ci < f.choices.length) f.choices[ci] = v; }
+        else if (k === 'answer') {
+          if (f.type === 'ox') f.answer = (v === 'true');
+          else f.answer = Number(v) || 0;
+        }
+      });
+    })(els[i]);
+  }
+}
+function renderQuizForm() {
+  var el = $('quizForm');
+  if (!el) return;
+  if (!state.quizForm) { el.innerHTML = ''; el.hidden = true; return; }
+  el.innerHTML = quizFormHtml();
+  el.hidden = false;
+  bindQuizFormInputs(el);
+}
+function quizAddAsk() {
+  var notes = getNotes();
+  if (!notes.length) { toast('먼저 노트가 있어야 문제를 추가할 수 있어요'); return; }
+  var noteId = (state.quizNote !== 'all' && noteById(state.quizNote)) ? state.quizNote : notes[0].id;
+  var note = noteById(noteId) || notes[0];
+  state.quizDeleteConfirm = null;
+  state.quizForm = { mode: 'add', id: null, subject: note.subject, noteId: note.id, type: 'mc', q: '', choices: ['', '', '', ''], answer: 0, explain: '', err: '' };
+  renderQuizForm();
+  renderQuizBody();
+}
+function quizEditStart(qid) {
+  var q = quizById(qid);
+  if (!q) return;
+  var n = noteById(q.noteId);
+  state.quizDeleteConfirm = null;
+  state.quizForm = {
+    mode: 'edit', id: q.id, subject: n ? n.subject : (getSubjects()[0] || ''), noteId: q.noteId,
+    type: q.type === 'ox' ? 'ox' : 'mc',
+    q: q.q, choices: (q.type === 'ox') ? ['', '', '', ''] : (q.choices || []).slice(),
+    answer: q.type === 'ox' ? !!q.answer : Number(q.answer) || 0,
+    explain: q.explain || '', err: ''
+  };
+  if (state.quizForm.choices.length < 2) state.quizForm.choices = ['', '', '', ''];
+  renderQuizForm();
+  renderQuizBody();
+}
+function quizFormType(type) {
+  var f = state.quizForm; if (!f) return;
+  if (type !== 'mc' && type !== 'ox') return;
+  if (f.type === type) return;
+  f.type = type;
+  f.err = '';
+  if (type === 'ox') f.answer = (f.answer === true || f.answer === 1);
+  else { f.answer = 0; if (!Array.isArray(f.choices) || f.choices.length < 2) f.choices = ['', '', '', '']; }
+  renderQuizForm();
+}
+function quizFormChoiceAdd() {
+  var f = state.quizForm; if (!f) return;
+  if (f.choices.length >= 6) return;
+  f.choices.push('');
+  renderQuizForm();
+}
+function quizFormChoiceDel(arg) {
+  var f = state.quizForm; if (!f) return;
+  if (f.choices.length <= 2) return;
+  var idx = Number(arg);
+  if (isNaN(idx) || idx < 0 || idx >= f.choices.length) return;
+  f.choices.splice(idx, 1);
+  if (Number(f.answer) === idx) f.answer = 0;
+  else if (Number(f.answer) > idx) f.answer = Number(f.answer) - 1;
+  renderQuizForm();
+}
+function quizFormCancel() {
+  state.quizForm = null;
+  renderQuizForm();
+  renderQuizBody();
+}
+function quizFormSave() {
+  var f = state.quizForm;
+  if (!f) return;
+  var qtext = String(f.q || '').trim();
+  if (!qtext) { f.err = '문제를 입력해 주세요.'; renderQuizForm(); return; }
+  var note = noteById(f.noteId);
+  if (!note) { f.err = '노트를 선택해 주세요.'; renderQuizForm(); return; }
+  var explain = String(f.explain || '').trim();
+  var rec;
+  if (f.type === 'ox') {
+    rec = { type: 'ox', q: qtext, choices: [], answer: !!f.answer, explain: explain };
+  } else {
+    var kept = [], map = {};
+    for (var i = 0; i < f.choices.length; i++) {
+      var t = String(f.choices[i] || '').trim();
+      if (!t) continue;
+      map[i] = kept.length;
+      kept.push(t);
+    }
+    if (kept.length < 2) { f.err = '보기를 2개 이상 입력해 주세요.'; renderQuizForm(); return; }
+    var ans = Number(f.answer);
+    if (!hasOwnKey(map, ans)) { f.err = '정답 보기를 확인해 주세요. 비어 있는 보기는 정답이 될 수 없어요.'; renderQuizForm(); return; }
+    rec = { type: 'mc', q: qtext, choices: kept, answer: map[ans], explain: explain };
+  }
+  rec.noteId = note.id;
+  if (f.mode === 'add') {
+    var store = readJsonArray('asn_quizzes');
+    var id = newId('aq');
+    var guard = 0;
+    while (quizById(id) && guard < 20) { id = newId('aq'); guard++; }
+    store.push({ id: id, noteId: rec.noteId, type: rec.type, q: rec.q, choices: rec.choices, answer: rec.answer, explain: rec.explain });
+    lsSet('asn_quizzes', JSON.stringify(store));
+    state.quizForm = null;
+    invalidateNoteCaches();
+    if (state.quizMode === 'practice' || state.quizMode === 'wrong') rebuildQuizPool();
+    else if (state.quizMode === 'exam' && !state.exam.active) state.exam = freshExam(state.exam.count);
+    renderQuizForm();
+    renderQuizView();
+    renderHeadMeta();
+    toast('문제를 추가했어요');
+    return;
+  }
+  var store2 = readJsonArray('asn_quizzes');
+  var found = false;
+  for (var j = 0; j < store2.length; j++) {
+    if (store2[j] && store2[j].id === f.id) {
+      store2[j].noteId = rec.noteId; store2[j].type = rec.type; store2[j].q = rec.q;
+      store2[j].choices = rec.choices; store2[j].answer = rec.answer; store2[j].explain = rec.explain;
+      found = true; break;
+    }
+  }
+  if (found) lsSet('asn_quizzes', JSON.stringify(store2));
+  else {
+    var em = quizEditsMap();
+    em[f.id] = { noteId: rec.noteId, type: rec.type, q: rec.q, choices: rec.choices, answer: rec.answer, explain: rec.explain };
+    lsSet('asn_quiz_edits', JSON.stringify(em));
+  }
+  state.quizForm = null;
+  invalidateNoteCaches();
+  if (state.quizMode === 'practice' || state.quizMode === 'wrong') rebuildQuizPool();
+  else if (state.quizMode === 'exam' && !state.exam.active) state.exam = freshExam(state.exam.count);
+  renderQuizForm();
+  renderQuizView();
+  renderHeadMeta();
+  toast('문제를 수정했어요');
+}
+function quizDeleteAsk(qid) {
+  if (!qid || !quizById(qid)) return;
+  state.quizDeleteConfirm = qid;
+  if (state.quizForm && state.quizForm.id === qid) { state.quizForm = null; renderQuizForm(); }
+  renderQuizBody();
+}
+function quizDeleteNo() {
+  state.quizDeleteConfirm = null;
+  renderQuizBody();
+}
+function quizDeleteYes(arg) {
+  var id = arg || state.quizDeleteConfirm;
+  if (!id || !quizById(id)) { state.quizDeleteConfirm = null; renderQuizBody(); return; }
+  lsSet('asn_quiz_del_' + id, '1');
+  lsDel('asn_qwrong_' + id);
+  state.quizDeleteConfirm = null;
+  if (state.quizForm && state.quizForm.id === id) { state.quizForm = null; renderQuizForm(); }
+  invalidateNoteCaches();
+  if (state.quizMode === 'practice' || state.quizMode === 'wrong') rebuildQuizPool();
+  else if (state.quizMode === 'exam' && !state.exam.active) state.exam = freshExam(state.exam.count);
+  renderQuizView();
+  renderHeadMeta();
+  toast('문제를 삭제했어요');
 }
 function pickQuiz(arg) {
   if (state.quizAnswered) return;
@@ -2339,10 +3643,10 @@ function setQuizFilter(kind, value) {
 }
 function setQuizMode(mode) {
   if (state.exam.active) return;
-  if (mode !== 'practice' && mode !== 'wrong' && mode !== 'exam') return;
+  if (mode !== 'practice' && mode !== 'wrong' && mode !== 'exam' && mode !== 'list') return;
   if (mode === state.quizMode) return;
   state.quizMode = mode;
-  if (mode !== 'exam') { stopTimer(); state.exam = freshExam(state.exam.count); rebuildQuizPool(); }
+  if (mode !== 'exam') { stopTimer(); state.exam = freshExam(state.exam.count); if (mode !== 'list') rebuildQuizPool(); }
   renderQuizView();
 }
 
@@ -2365,7 +3669,7 @@ function examSetupHtml() {
   }
   h += '</div>';
   h += '<div class="exam-timer-row"><div><div class="exam-timer-label">경과 시간</div><div id="examTimer" class="exam-timer">00:00</div></div>'
-    + '<div class="exam-start-info">' + pool.length + '문제 중 ' + n + '문항 출제 · 아직 시작 전</div></div>';
+    + '<div class="exam-start-info">' + pool.length + '문제 중 ' + n + '문항 출제 · 아직 시작 전<br>문항당 ' + getQuizSecPerQ() + '초 기준 · 권장 시간 ' + fmtTime(n * getQuizSecPerQ()) + '</div></div>';
   h += '<button type="button" class="btn primary wide" data-act="exam-start">시험 시작</button>';
   h += '</div>';
   return h;
@@ -2384,6 +3688,10 @@ function examRunningHtml() {
   var picked = ex.answers[q.id];
   var h = '<div class="exam-bar"><span class="q-count mono">문제 ' + (ex.idx + 1) + ' / ' + ex.qids.length + '</span>'
     + '<span class="exam-timer-live"><span class="exam-timer-label">경과</span><span id="examTimer" class="exam-timer mono">' + fmtTime(ex.elapsed) + '</span></span></div>';
+  var secPerQ = getQuizSecPerQ();
+  var limitSec = ex.qids.length * secPerQ;
+  h += '<p class="field-hint exam-limit" id="examLimit">문항당 ' + secPerQ + '초 기준 · 권장 시간 ' + fmtTime(limitSec)
+    + (ex.elapsed > limitSec ? ' · 권장 시간을 넘었어요' : ' · 남은 권장 시간 ' + fmtTime(limitSec - ex.elapsed)) + '</p>';
   h += '<div class="q-card">';
   h += '<div class="q-top"><span class="q-type">' + (q.type === 'ox' ? 'OX' : '객관식') + '</span><span class="q-note">' + esc(n ? n.title : '') + '</span></div>';
   h += '<h3 class="q-text">' + esc(q.q) + '</h3>';
@@ -2756,6 +4064,45 @@ var AI_KEY_STORE = 'asn_gemini_key';
 var AI_MODEL_STORE = 'asn_gemini_model';
 var PDF_MAX_BYTES = 15 * 1024 * 1024;
 var _matPdfData = '';
+var AI_SYSTEM_PROMPT_DEFAULT = '친절하고 핵심 위주로 한국어로 설명해 줘.';
+var AI_SYSTEM_PROMPT_STORE = 'asn_ai_system_prompt';
+var APP_TITLE_DEFAULT = 'AI 스터디 노트';
+var DEFAULT_TAB_FALLBACK = 'notes';
+var QUIZ_SEC_OPTIONS = [30, 45, 60, 90];
+var QUIZ_SEC_DEFAULT = 45;
+var CHAT_ATTACH_TEXT_MAX = 30000;
+
+function getSystemPrompt() {
+  var s = lsGet(AI_SYSTEM_PROMPT_STORE);
+  s = s ? String(s).trim() : '';
+  return s || AI_SYSTEM_PROMPT_DEFAULT;
+}
+function getAppTitle() {
+  var t = lsGet('asn_app_title');
+  t = t ? String(t).trim() : '';
+  return t || APP_TITLE_DEFAULT;
+}
+function getAppSubtitle() {
+  var s = lsGet('asn_app_subtitle');
+  return s ? String(s).trim() : '';
+}
+function applyBrand() {
+  var title = getAppTitle();
+  var sub = getAppSubtitle();
+  var el = $('appTitle'); if (el) el.textContent = title;
+  var se = $('appSubtitle');
+  if (se) { se.textContent = sub; se.hidden = !sub; }
+  try { document.title = title; } catch (e) {}
+}
+function getDefaultTab() {
+  var t = lsGet('asn_default_tab');
+  t = t ? String(t).trim() : '';
+  return TAB_IDS.indexOf(t) >= 0 ? t : DEFAULT_TAB_FALLBACK;
+}
+function getQuizSecPerQ() {
+  var n = Number(lsGet('asn_quiz_sec_per_q'));
+  return QUIZ_SEC_OPTIONS.indexOf(n) >= 0 ? n : QUIZ_SEC_DEFAULT;
+}
 
 function getApiKey() {
   var k = lsGet(AI_KEY_STORE);
@@ -3286,11 +4633,8 @@ function tutorResetForNote(noteId) {
     state.tutor = { noteId: noteId, msgs: [], busy: false, err: '' };
   }
 }
-function buildTutorContext(n) {
+function noteContextText(n, rawLimit) {
   var lines = [];
-  lines.push('너는 학생의 AI 학습 튜터야. 아래 노트 내용을 바탕으로 학생의 질문에 친절하고 정확하게 한국어로 답해 줘.');
-  lines.push('노트에 없는 내용을 물으면 일반 지식으로 답하되 노트 내용과 구분해서 설명해 줘. 핵심부터 간결하게 정리해 줘.');
-  lines.push('--- 노트 ---');
   lines.push('제목: ' + n.title);
   if (n.subject) lines.push('과목: ' + n.subject + (n.tag ? ' / ' + n.tag : ''));
   if (n.summary) lines.push('요약: ' + n.summary);
@@ -3302,7 +4646,17 @@ function buildTutorContext(n) {
   }
   if (n.checks && n.checks.length) lines.push('암기 체크:\n- ' + n.checks.join('\n- '));
   var raw = String(getRaw(n) || '');
-  if (raw) lines.push('원문 메모:\n' + raw.slice(0, 8000));
+  if (raw) lines.push('원문 메모:\n' + raw.slice(0, rawLimit || 8000));
+  return lines.join('\n');
+}
+function buildTutorContext(n) {
+  var lines = [];
+  lines.push('너는 학생의 AI 학습 튜터야. 아래 노트 내용을 바탕으로 학생의 질문에 친절하고 정확하게 한국어로 답해 줘.');
+  lines.push('노트에 없는 내용을 물으면 일반 지식으로 답하되 노트 내용과 구분해서 설명해 줘. 핵심부터 간결하게 정리해 줘.');
+  lines.push('--- 노트 ---');
+  lines.push(noteContextText(n, 8000));
+  lines.push('');
+  lines.push('답변 스타일: ' + getSystemPrompt());
   return lines.join('\n');
 }
 function tutorSend() {
@@ -3382,6 +4736,530 @@ function renderNoteAiTutor() {
   if (send) { send.disabled = !!state.tutor.busy; send.textContent = state.tutor.busy ? '답변 기다리는 중…' : '질문 보내기'; }
 }
 
+/* ================= AI 탭 — 범용 생성형 AI 채팅 (세션 · 참고 노트 · 파일 첨부) ================= */
+function newChatId() { return 'ch_' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+function cleanChatTitle(text) {
+  var t = String(text === null || text === undefined ? '' : text).replace(/```/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!t) return '새 대화';
+  if (t.length > 24) t = t.slice(0, 24) + '…';
+  return t;
+}
+function loadChatList() {
+  var arr = readJsonArray('asn_chats');
+  var out = [];
+  for (var i = 0; i < arr.length; i++) {
+    var c = arr[i];
+    if (!c || typeof c !== 'object') continue;
+    var id = String(c.id || '');
+    if (!id) continue;
+    out.push({ id: id, title: String(c.title || '새 대화'), createdAt: String(c.createdAt || ''), updatedAt: String(c.updatedAt || '') });
+  }
+  return out;
+}
+function loadChatMsgs(id) {
+  var arr = readJsonArray('asn_chat_msgs_' + id);
+  var out = [];
+  for (var i = 0; i < arr.length; i++) {
+    var m = arr[i];
+    if (!m || typeof m !== 'object') continue;
+    out.push({
+      role: m.role === 'assistant' ? 'assistant' : 'user',
+      text: String(m.text || ''),
+      files: Array.isArray(m.files) ? m.files.map(function (x) { return String(x); }) : [],
+      at: String(m.at || '')
+    });
+  }
+  return out;
+}
+function initChat() {
+  var chats = loadChatList();
+  var cur = null, msgs = [];
+  if (chats.length) { cur = chats[0].id; msgs = loadChatMsgs(cur); }
+  state.chat = {
+    chats: chats, currentId: cur, msgs: msgs, noteIds: [], attachments: [],
+    busy: false, err: '', renameOpen: false, deleteConfirm: false,
+    saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}
+  };
+}
+function chatCurrent() {
+  var ch = state.chat;
+  if (!ch || !ch.currentId) return null;
+  for (var i = 0; i < ch.chats.length; i++) if (ch.chats[i].id === ch.currentId) return ch.chats[i];
+  return null;
+}
+function saveChatList() { lsSet('asn_chats', JSON.stringify(state.chat.chats)); }
+function persistChat() {
+  var ch = state.chat;
+  if (!ch || !ch.currentId) return;
+  lsSet('asn_chat_msgs_' + ch.currentId, JSON.stringify(ch.msgs));
+}
+function touchChat(id) {
+  var ch = state.chat;
+  for (var i = 0; i < ch.chats.length; i++) {
+    if (ch.chats[i].id === id) {
+      ch.chats[i].updatedAt = new Date().toISOString();
+      var item = ch.chats.splice(i, 1)[0];
+      ch.chats.unshift(item);
+      break;
+    }
+  }
+  saveChatList();
+}
+function chatNew() {
+  var ch = state.chat;
+  if (!ch || ch.busy) return;
+  ch.currentId = null;
+  ch.msgs = [];
+  ch.attachments = [];
+  ch.err = '';
+  ch.renameOpen = false;
+  ch.deleteConfirm = false;
+  ch.saveIdx = null;
+  renderAiChat();
+  var inp = $('chatInput'); if (inp && inp.focus) { try { inp.focus(); } catch (e) {} }
+}
+function chatOpen(id) {
+  var ch = state.chat;
+  if (!ch || ch.busy) return;
+  var found = null;
+  for (var i = 0; i < ch.chats.length; i++) if (ch.chats[i].id === id) { found = ch.chats[i]; break; }
+  if (!found) return;
+  ch.currentId = found.id;
+  ch.msgs = loadChatMsgs(found.id);
+  ch.attachments = [];
+  ch.err = '';
+  ch.renameOpen = false;
+  ch.deleteConfirm = false;
+  ch.saveIdx = null;
+  ch.savedNote = {};
+  renderAiChat();
+}
+function chatRenameAsk() {
+  var ch = state.chat;
+  if (!ch || ch.busy) return;
+  var cur = chatCurrent();
+  if (!cur) return;
+  ch.renameOpen = true;
+  ch.deleteConfirm = false;
+  var inp = $('chatTitleInput');
+  if (inp) inp.value = cur.title;
+  renderAiChat();
+}
+function chatRenameCancel() { state.chat.renameOpen = false; renderAiChat(); }
+function chatRenameSave() {
+  var ch = state.chat;
+  var cur = chatCurrent();
+  if (!ch || !cur) return;
+  var inp = $('chatTitleInput');
+  var t = String((inp && inp.value) || '').replace(/\s+/g, ' ').trim();
+  if (!t) { ch.err = '대화 이름을 입력해 주세요.'; renderAiChat(); return; }
+  cur.title = t.slice(0, 40);
+  ch.renameOpen = false;
+  ch.err = '';
+  saveChatList();
+  renderAiChat();
+  toast('대화 이름을 바꿨어요');
+}
+function chatDeleteAsk() {
+  var ch = state.chat;
+  if (!ch || ch.busy) return;
+  if (!chatCurrent()) return;
+  ch.deleteConfirm = true;
+  ch.renameOpen = false;
+  renderAiChat();
+}
+function chatDeleteNo() { state.chat.deleteConfirm = false; renderAiChat(); }
+function chatDeleteYes() {
+  var ch = state.chat;
+  if (!ch || ch.busy) return;
+  var id = ch.currentId;
+  if (!id) return;
+  ch.chats = ch.chats.filter(function (c) { return c.id !== id; });
+  lsDel('asn_chat_msgs_' + id);
+  saveChatList();
+  ch.currentId = ch.chats.length ? ch.chats[0].id : null;
+  ch.msgs = ch.currentId ? loadChatMsgs(ch.currentId) : [];
+  ch.deleteConfirm = false;
+  ch.err = '';
+  ch.attachments = [];
+  ch.saveIdx = null;
+  ch.savedNote = {};
+  renderAiChat();
+  toast('대화를 삭제했어요');
+}
+function chatNoteToggle(id) {
+  var ch = state.chat;
+  if (!ch || !id || !noteById(id)) return;
+  var i = ch.noteIds.indexOf(id);
+  if (i >= 0) ch.noteIds.splice(i, 1); else ch.noteIds.push(id);
+  renderAiChat();
+}
+function chatNoteClear() { if (state.chat) { state.chat.noteIds = []; renderAiChat(); } }
+function onChatFileChange(e) {
+  var ch = state.chat;
+  if (!ch) return;
+  var input = (e && e.target) || $('chatFile');
+  var file = input && input.files && input.files[0];
+  if (!file) return;
+  var fname = String(file.name || '파일');
+  var isPdf = (file.type === 'application/pdf') || /\.pdf$/i.test(fname);
+  var isText = /\.(txt|md|markdown)$/i.test(fname) || /^text\/(plain|markdown|x-markdown)$/i.test(String(file.type || ''));
+  if (!isPdf && !isText) {
+    ch.err = 'PDF · TXT · MD 파일만 첨부할 수 있어요.';
+    if (input) { try { input.value = ''; } catch (err0) {} }
+    renderAiChat();
+    return;
+  }
+  if (ch.attachments.length >= 3) {
+    ch.err = '한 번에 최대 3개 파일까지 첨부할 수 있어요.';
+    if (input) { try { input.value = ''; } catch (err1) {} }
+    renderAiChat();
+    return;
+  }
+  if (isPdf) {
+    var size = Number(file.size) || 0;
+    if (size > PDF_MAX_BYTES) {
+      ch.err = 'PDF 파일이 너무 커요 (' + fmtBytes(size) + '). 최대 15MB까지 첨부할 수 있어요.';
+      if (input) { try { input.value = ''; } catch (err2) {} }
+      renderAiChat();
+      return;
+    }
+    if (typeof FileReader === 'undefined') { ch.err = '이 브라우저에서는 PDF를 읽을 수 없어요.'; renderAiChat(); return; }
+    try {
+      var reader = new FileReader();
+      reader.onload = function (ev) {
+        var res = '';
+        if (ev && ev.target && typeof ev.target.result === 'string') res = ev.target.result;
+        else if (typeof reader.result === 'string') res = reader.result;
+        var comma = res.indexOf(',');
+        var b64 = comma >= 0 ? res.slice(comma + 1) : res;
+        ch.attachments.push({ kind: 'pdf', name: fname, size: size, mime: 'application/pdf', data: b64 });
+        ch.err = '';
+        renderAiChat();
+        toast('PDF를 첨부했어요');
+      };
+      reader.onerror = function () { ch.err = 'PDF 파일을 읽지 못했어요. 파일을 다시 선택해 주세요.'; renderAiChat(); };
+      reader.readAsDataURL(file);
+    } catch (err3) { ch.err = 'PDF 파일을 읽지 못했어요. 파일을 다시 선택해 주세요.'; renderAiChat(); }
+    return;
+  }
+  if (typeof FileReader === 'undefined') { ch.err = '이 브라우저에서는 파일을 읽을 수 없어요.'; renderAiChat(); return; }
+  try {
+    var tr = new FileReader();
+    tr.onload = function (ev) {
+      var text = '';
+      if (ev && ev.target && typeof ev.target.result === 'string') text = ev.target.result;
+      else if (typeof tr.result === 'string') text = tr.result;
+      ch.attachments.push({ kind: 'text', name: fname, size: text.length, mime: 'text/plain', text: text.slice(0, CHAT_ATTACH_TEXT_MAX) });
+      ch.err = '';
+      renderAiChat();
+      toast('파일을 첨부했어요');
+    };
+    tr.onerror = function () { ch.err = '파일을 읽지 못했어요. .txt 또는 .md 파일인지 확인해 주세요.'; renderAiChat(); };
+    tr.readAsText(file);
+  } catch (err4) { ch.err = '파일을 읽지 못했어요. .txt 또는 .md 파일인지 확인해 주세요.'; renderAiChat(); }
+}
+function chatAttachClear(arg) {
+  var ch = state.chat;
+  if (!ch) return;
+  var i = Number(arg);
+  if (isNaN(i) || i < 0 || i >= ch.attachments.length) return;
+  ch.attachments.splice(i, 1);
+  var f = $('chatFile'); if (f) { try { f.value = ''; } catch (e) {} }
+  renderAiChat();
+}
+function buildChatSystemText() {
+  var lines = [];
+  lines.push('너는 사용자의 질문에 답하는 친절한 AI 어시스턴트야. 답은 읽기 쉽게 정리해 줘.');
+  lines.push('답변 스타일: ' + getSystemPrompt());
+  var ids = state.chat.noteIds || [];
+  var notes = [];
+  for (var i = 0; i < ids.length; i++) { var n = noteById(ids[i]); if (n) notes.push(n); }
+  if (notes.length) {
+    lines.push('');
+    lines.push('아래는 사용자가 참고 자료로 고른 노트야. 질문과 관련된 내용이 있으면 이 노트를 우선 근거로 답하고, 노트에 없는 내용은 일반 지식으로 답하되 노트 근거와 구분해서 설명해 줘.');
+    for (var j = 0; j < notes.length; j++) {
+      lines.push('');
+      lines.push('--- 참고 노트 ' + (j + 1) + ' ---');
+      lines.push(noteContextText(notes[j], 6000));
+    }
+  }
+  return lines.join('\n');
+}
+function buildChatBody(attachments) {
+  var msgs = state.chat.msgs;
+  var contents = [];
+  for (var i = 0; i < msgs.length; i++) {
+    var m = msgs[i];
+    var role = m.role === 'assistant' ? 'model' : 'user';
+    var parts = [];
+    if (i === msgs.length - 1 && m.role !== 'assistant' && attachments && attachments.length) {
+      var extraText = '';
+      for (var a = 0; a < attachments.length; a++) {
+        if (attachments[a].kind === 'text') extraText += '\n\n--- 첨부 파일: ' + attachments[a].name + ' ---\n' + String(attachments[a].text || '');
+      }
+      parts.push({ text: m.text + extraText });
+      for (var b = 0; b < attachments.length; b++) {
+        if (attachments[b].kind === 'pdf') parts.push({ inlineData: { mimeType: 'application/pdf', data: attachments[b].data } });
+      }
+    } else {
+      parts.push({ text: m.text });
+    }
+    contents.push({ role: role, parts: parts });
+  }
+  return {
+    systemInstruction: { parts: [{ text: buildChatSystemText() }] },
+    contents: contents,
+    generationConfig: { temperature: 0.6, maxOutputTokens: 2048 }
+  };
+}
+function chatSend() {
+  var ch = state.chat;
+  if (!ch || ch.busy) return;
+  var inp = $('chatInput');
+  var text = String((inp && inp.value) || '').trim();
+  var atts = (ch.attachments || []).slice();
+  if (!text && !atts.length) { ch.err = '질문을 입력해 주세요.'; renderAiChat(); return; }
+  if (!text) text = '첨부한 파일의 내용을 읽고 핵심을 정리해 줘.';
+  var key = getApiKey();
+  if (!key) { ch.err = ''; renderAiChat(); return; }
+  var createdNew = false;
+  if (!ch.currentId) {
+    ch.currentId = newChatId();
+    var nowIso = new Date().toISOString();
+    ch.chats.unshift({ id: ch.currentId, title: cleanChatTitle(text), createdAt: nowIso, updatedAt: nowIso });
+    ch.msgs = [];
+    saveChatList();
+    createdNew = true;
+  }
+  ch.msgs.push({ role: 'user', text: text, files: atts.map(function (a) { return a.name; }), at: new Date().toISOString() });
+  ch.busy = true;
+  ch.err = '';
+  ch.saveIdx = null;
+  ch.deleteConfirm = false;
+  if (inp) inp.value = '';
+  persistChat();
+  renderAiChat();
+  var body = buildChatBody(atts);
+  var model = getModel();
+  var chatId = ch.currentId;
+  geminiGenerate(model, key, body).then(function (data) {
+    if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
+    var txt = geminiText(data);
+    if (txt.error) throw new Error(txt.error);
+    ch.msgs.push({ role: 'assistant', text: String(txt.text).trim(), files: [], at: new Date().toISOString() });
+    ch.busy = false;
+    ch.attachments = [];
+    ch.err = '';
+    if (ch.currentId === chatId) { touchChat(chatId); persistChat(); }
+    renderAiChat();
+  }).then(null, function (err) {
+    ch.busy = false;
+    if (ch.currentId === chatId) {
+      if (ch.msgs.length && ch.msgs[ch.msgs.length - 1].role === 'user') ch.msgs.pop();
+      if (createdNew && !ch.msgs.length) {
+        ch.chats = ch.chats.filter(function (c) { return c.id !== chatId; });
+        lsDel('asn_chat_msgs_' + chatId);
+        ch.currentId = null;
+        saveChatList();
+      } else {
+        persistChat();
+        touchChat(chatId);
+      }
+      var inp2 = $('chatInput');
+      if (inp2 && !String(inp2.value || '').trim()) inp2.value = text;
+      ch.attachments = atts;
+    }
+    ch.err = 'AI 답변 실패: ' + aiErrMsg(err);
+    renderAiChat();
+  });
+}
+function chatCopy(idx) {
+  var ch = state.chat;
+  var m = ch && ch.msgs[Number(idx)];
+  if (!m || m.role !== 'assistant') return;
+  var text = String(m.text || '');
+  var done = function (ok) { toast(ok ? '답변을 복사했어요' : '복사하지 못했어요 — 길게 눌러 직접 복사해 주세요'); };
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      return;
+    }
+  } catch (e) {}
+  done(false);
+}
+function chatAnswerTitle(text) {
+  var lines = String(text || '').split('\n');
+  var first = '';
+  for (var i = 0; i < lines.length; i++) {
+    var t = lines[i].replace(/[#*`>_~\-]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (t) { first = t; break; }
+  }
+  if (!first) return 'AI 답변 노트';
+  if (first.length > 36) first = first.slice(0, 36) + '…';
+  return first;
+}
+function chatSaveNoteAsk(idx) {
+  var ch = state.chat;
+  var m = ch && ch.msgs[Number(idx)];
+  if (!m || m.role !== 'assistant') return;
+  ch.saveIdx = Number(idx);
+  ch.saveTitle = chatAnswerTitle(m.text);
+  var subj = '';
+  for (var i = 0; i < ch.noteIds.length; i++) { var n = noteById(ch.noteIds[i]); if (n) { subj = n.subject; break; } }
+  if (!subj) { var subs = getSubjects(); subj = subs[0] || '기타'; }
+  ch.saveSubject = subj;
+  renderAiChat();
+}
+function chatSaveNoteCancel() { if (state.chat) { state.chat.saveIdx = null; renderAiChat(); } }
+function chatSaveNoteYes(idx) {
+  var ch = state.chat;
+  var m = ch && ch.msgs[Number(idx)];
+  if (!m || m.role !== 'assistant') return;
+  var tEl = $('chatSaveTitle');
+  var sEl = $('chatSaveSubject');
+  var title = String((tEl && tEl.value) || '').trim();
+  if (!title) title = ch.saveTitle || chatAnswerTitle(m.text);
+  var subject = String((sEl && sEl.value) || '').trim();
+  if (!subject) subject = ch.saveSubject || (getSubjects()[0] || '기타');
+  title = title.slice(0, 80);
+  subject = subject.slice(0, 24);
+  var id = newNoteId();
+  var nowIso = new Date().toISOString();
+  var notes = readJsonArray('asn_notes');
+  notes.push({ id: id, subject: subject, tag: 'AI 채팅', title: title, summary: '', points: [], formulas: [], mindmap: [], checks: [], raw: '', youtubeUrl: '', pdfName: '', pdfSize: 0, createdAt: nowIso, added: true });
+  lsSet('asn_notes', JSON.stringify(notes));
+  lsSet('asn_raw_' + id, String(m.text || ''));
+  ch.saveIdx = null;
+  ch.savedNote = ch.savedNote || {};
+  ch.savedNote[Number(idx)] = id;
+  invalidateNoteCaches();
+  renderHeadMeta();
+  renderAiChat();
+  toast('노트로 저장했어요 — 노트 탭에서 확인할 수 있어요');
+}
+function chatRichHtml(text) {
+  var raw = String(text === null || text === undefined ? '' : text);
+  var parts = raw.split('```');
+  var out = '';
+  for (var i = 0; i < parts.length; i++) {
+    if (i % 2 === 1) {
+      var block = parts[i].replace(/^[A-Za-z0-9_+\-]*\r?\n/, '');
+      out += '<pre class="chat-code"><code>' + esc(block) + '</code></pre>';
+    } else {
+      var seg = esc(parts[i]);
+      seg = seg.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+      seg = seg.replace(/`([^`\n]+)`/g, '<code class="chat-inline">$1</code>');
+      out += seg;
+    }
+  }
+  return out;
+}
+function chatMsgHtml(m, idx) {
+  var ch = state.chat;
+  if (m.role === 'user') {
+    var files = (m.files && m.files.length) ? '<div class="chat-files">📎 첨부: ' + esc(m.files.join(', ')) + '</div>' : '';
+    return '<div class="tutor-msg user"><div class="tutor-who">나</div><div class="tutor-body chat-msg-body">' + esc(m.text) + '</div>' + files + '</div>';
+  }
+  var h = '<div class="tutor-msg ai"><div class="tutor-who">AI</div><div class="tutor-body chat-msg-body chat-rich">' + chatRichHtml(m.text) + '</div>';
+  h += '<div class="chat-actions">'
+    + '<button type="button" class="btn small" data-act="chat-copy" data-arg="' + idx + '">복사</button>'
+    + '<button type="button" class="btn small" data-act="chat-save-note-ask" data-arg="' + idx + '">노트로 저장</button>'
+    + '</div>';
+  if (ch.savedNote && ch.savedNote[idx]) {
+    h += '<div class="chat-saved-line" id="chatSavedLine">노트에 저장됐어요 — 노트 탭에서 확인할 수 있어요.</div>';
+  }
+  if (ch.saveIdx === idx) {
+    var subjects = getSubjects();
+    var opts = '';
+    for (var s = 0; s < subjects.length; s++) opts += '<option value="' + esc(subjects[s]) + '"' + (subjects[s] === ch.saveSubject ? ' selected' : '') + '>' + esc(subjects[s]) + '</option>';
+    h += '<div class="confirm-box chat-save-box">'
+      + '<label class="field-label" for="chatSaveTitle">노트 제목</label>'
+      + '<input id="chatSaveTitle" class="input" type="text" value="' + esc(ch.saveTitle) + '" maxlength="80">'
+      + '<label class="field-label" for="chatSaveSubject">과목</label>'
+      + '<div class="select-wrap"><select id="chatSaveSubject" class="input select">' + opts + '</select></div>'
+      + '<div class="confirm-row"><button type="button" class="btn primary" data-act="chat-save-note-yes" data-arg="' + idx + '">저장</button>'
+      + '<button type="button" class="btn ghost" data-act="chat-save-note-no">취소</button></div></div>';
+  }
+  return h + '</div>';
+}
+function renderAiChat() {
+  var ch = state.chat;
+  if (!ch) return;
+  var notes = getNotes();
+  var alive = {};
+  for (var n = 0; n < notes.length; n++) alive[notes[n].id] = 1;
+  var keepIds = [];
+  for (var q = 0; q < ch.noteIds.length; q++) if (alive[ch.noteIds[q]] && keepIds.indexOf(ch.noteIds[q]) < 0) keepIds.push(ch.noteIds[q]);
+  ch.noteIds = keepIds;
+
+  var listEl = $('chatList');
+  var lh = '';
+  for (var i = 0; i < ch.chats.length; i++) {
+    var c = ch.chats[i];
+    lh += '<button type="button" class="chip chat-chip' + (c.id === ch.currentId ? ' on' : '') + '" data-act="chat-open" data-arg="' + esc(c.id) + '">' + esc(c.title) + '</button>';
+  }
+  if (listEl) listEl.innerHTML = lh || '<span class="field-hint">아직 저장된 대화가 없어요.</span>';
+
+  var rb = $('chatRenameBox');
+  if (rb) rb.hidden = !(ch.renameOpen && !!ch.currentId);
+  var dc = $('chatDeleteConfirm');
+  if (dc) {
+    var curChat = chatCurrent();
+    if (ch.deleteConfirm && curChat) {
+      dc.innerHTML = '<div class="confirm-box"><p class="confirm-text">대화 「' + esc(curChat.title) + '」을(를) 삭제할까요? 이 대화의 모든 메시지가 지워지고 되돌릴 수 없어요.</p>'
+        + '<div class="confirm-row"><button type="button" class="btn danger" data-act="chat-delete-yes">삭제</button>'
+        + '<button type="button" class="btn ghost" data-act="chat-delete-no">취소</button></div></div>';
+      dc.hidden = false;
+    } else { dc.innerHTML = ''; dc.hidden = true; }
+  }
+
+  var chips = $('chatNoteChips');
+  if (chips) {
+    var nh = '';
+    for (var k = 0; k < notes.length; k++) {
+      var on = ch.noteIds.indexOf(notes[k].id) >= 0;
+      nh += '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="chat-note-toggle" data-arg="' + esc(notes[k].id) + '">' + esc(notes[k].subject + ' · ' + notes[k].title) + '</button>';
+    }
+    if (!notes.length) nh = '<span class="chat-note-empty">참고할 노트가 없어요. 자료 탭에서 노트를 추가해 보세요.</span>';
+    if (ch.noteIds.length) nh += '<button type="button" class="chip add-chip" data-act="chat-note-clear">선택 해제</button>';
+    chips.innerHTML = nh;
+  }
+
+  var box = $('chatMsgs');
+  if (box) {
+    var mh = '';
+    for (var m = 0; m < ch.msgs.length; m++) mh += chatMsgHtml(ch.msgs[m], m);
+    if (ch.busy) mh += '<div class="tutor-msg ai pending"><div class="tutor-who">AI</div><div class="tutor-body">답변 생성 중…</div></div>';
+    if (!ch.msgs.length && !ch.busy) mh = '<div class="empty-inline">아직 대화가 없어요. 궁금한 것을 입력하거나, 참고할 노트를 골라 질문해 보세요.</div>';
+    box.innerHTML = mh;
+  }
+
+  var errEl = $('chatError');
+  if (errEl) { errEl.textContent = ch.err || ''; errEl.hidden = !ch.err; }
+  show($('chatKeyBox'), !getApiKey());
+
+  var ar = $('chatAttachRow');
+  if (ar) {
+    if (ch.attachments && ch.attachments.length) {
+      var ah = '';
+      for (var a = 0; a < ch.attachments.length; a++) {
+        var at = ch.attachments[a];
+        ah += '<span class="file-chip"><span class="file-chip-name">' + (at.kind === 'pdf' ? 'PDF' : 'TEXT') + ' · ' + esc(at.name) + '</span>'
+          + (fmtBytes(at.size) ? '<span class="file-chip-size">' + esc(fmtBytes(at.size)) + '</span>' : '')
+          + '<button type="button" class="file-chip-x" data-act="chat-attach-clear" data-arg="' + a + '" aria-label="첨부 빼기">×</button></span>';
+      }
+      ar.innerHTML = ah;
+      ar.hidden = false;
+    } else { ar.innerHTML = ''; ar.hidden = true; }
+  }
+
+  var send = $('chatSendBtn');
+  if (send) { send.disabled = !!ch.busy; send.textContent = ch.busy ? '답변 생성 중…' : '보내기'; }
+  var rn = $('chatRenameBtn'); if (rn) rn.disabled = !ch.currentId || !!ch.busy;
+  var dl = $('chatDeleteBtn'); if (dl) dl.disabled = !ch.currentId || !!ch.busy;
+}
+
 /* ----- AI 설정 패널 ----- */
 function renderAiModelSelect() {
   var sel = $('aiModelSelect');
@@ -3398,6 +5276,7 @@ function renderAiModelSelect() {
 function openAiSettings(msg) {
   state.aiSetOpen = true;
   state.aiSetMsg = msg || '';
+  if (msg) state.settingsSection = 'ai';
   state.aiTestStatus = { text: '', kind: '' };
   state.aiModelErr = '';
   state.aiModelLoadMsg = { text: '', kind: '' };
@@ -3462,6 +5341,7 @@ function renderAiSettings() {
   }
   var sm = $('aiSetMsg');
   if (sm) { sm.hidden = !state.aiSetMsg; sm.textContent = state.aiSetMsg || ''; sm.className = 'field-hint ai-msg-info'; }
+  renderSettingsSections();
 }
 function toggleAiKeyShow() {
   state.aiKeyShow = !state.aiKeyShow;
@@ -3618,6 +5498,413 @@ function refreshAiViews() {
     renderNoteActionButtons(noteById(state.openNoteId));
     renderNoteAiTutor();
   }
+  if (state.chat) renderAiChat();
+}
+
+/* ================= 통합 설정: 학습·화면 / 데이터 관리 ================= */
+function setSettingsSection(sec) {
+  if (sec !== 'ai' && sec !== 'study' && sec !== 'data') sec = 'ai';
+  state.settingsSection = sec;
+  renderAiSettings();
+}
+function saveAiSystemPrompt() {
+  var el = $('aiSystemPrompt');
+  var v = String((el && el.value) || '').trim();
+  if (!v) {
+    lsDel(AI_SYSTEM_PROMPT_STORE);
+    state.aiSysMsg = { text: '비워 두어 기본 AI 답변 스타일로 되돌렸어요.', kind: 'ok' };
+  } else {
+    lsSet(AI_SYSTEM_PROMPT_STORE, v.slice(0, 600));
+    state.aiSysMsg = { text: 'AI 답변 스타일을 저장했어요. AI 채팅과 AI 튜터에 바로 적용돼요.', kind: 'ok' };
+  }
+  renderAiSettings();
+  toast('AI 답변 스타일을 저장했어요');
+}
+function resetAiSystemPrompt() {
+  lsDel(AI_SYSTEM_PROMPT_STORE);
+  var el = $('aiSystemPrompt');
+  if (el) el.value = '';
+  state.aiSysMsg = { text: '기본 AI 답변 스타일로 복원했어요.', kind: 'ok' };
+  renderAiSettings();
+  toast('기본 AI 답변 스타일로 복원했어요');
+}
+function saveStudySettings() {
+  var tEl = $('setAppTitle'), sEl = $('setAppSubtitle'), dEl = $('setDefaultTab'), qEl = $('setQuizSecPerQ');
+  var title = String((tEl && tEl.value) || '').replace(/\s+/g, ' ').trim();
+  var sub = String((sEl && sEl.value) || '').replace(/\s+/g, ' ').trim();
+  var tab = String((dEl && dEl.value) || '').trim();
+  var sec = Number((qEl && qEl.value));
+  if (!title) { state.studyMsg = { text: '앱 표시 이름을 입력해 주세요.', kind: 'err' }; renderAiSettings(); return; }
+  if (TAB_IDS.indexOf(tab) < 0) tab = getDefaultTab();
+  if (QUIZ_SEC_OPTIONS.indexOf(sec) < 0) sec = QUIZ_SEC_DEFAULT;
+  if (title === APP_TITLE_DEFAULT) lsDel('asn_app_title'); else lsSet('asn_app_title', title.slice(0, 30));
+  if (!sub) lsDel('asn_app_subtitle'); else lsSet('asn_app_subtitle', sub.slice(0, 50));
+  lsSet('asn_default_tab', tab);
+  lsSet('asn_quiz_sec_per_q', String(sec));
+  applyBrand();
+  state.studyMsg = { text: '저장했어요. 기본 시작 탭은 다음에 열 때 적용되고, 실전 퀴즈 권장 시간은 바로 반영돼요.', kind: 'ok' };
+  renderAiSettings();
+  renderHeadMeta();
+  if (state.tab === 'quiz') renderQuizView();
+  toast('학습·화면 설정을 저장했어요');
+}
+function resetStudySettings() {
+  lsDel('asn_app_title');
+  lsDel('asn_app_subtitle');
+  lsDel('asn_default_tab');
+  lsDel('asn_quiz_sec_per_q');
+  applyBrand();
+  state.studyMsg = { text: '앱 이름·부제·기본 시작 탭·퀴즈 시간을 기본값으로 되돌렸어요.', kind: 'ok' };
+  renderAiSettings();
+  if (state.tab === 'quiz') renderQuizView();
+  toast('학습·화면 설정을 기본값으로 되돌렸어요');
+}
+function toggleBuiltinSamples() {
+  var hid = !areBuiltinsHidden();
+  if (hid) lsSet('asn_builtin_hidden', '1'); else lsDel('asn_builtin_hidden');
+  invalidateNoteCaches();
+  sanitizeFilters();
+  resetDeck();
+  if (state.quizMode === 'practice' || state.quizMode === 'wrong') rebuildQuizPool();
+  else if (state.quizMode === 'exam' && !state.exam.active) state.exam = freshExam(state.exam.count);
+  state.studyMsg = { text: hid ? ('내장 샘플 노트 ' + BUILTIN_NOTES.length + '개를 숨겼어요. 내 노트만 보여요.') : ('내장 샘플 노트 ' + BUILTIN_NOTES.length + '개를 다시 보이게 했어요.'), kind: 'ok' };
+  renderHeadMeta();
+  renderCurrentTab();
+  renderAiSettings();
+  toast(hid ? '내장 샘플 노트를 숨겼어요' : '내장 샘플 노트를 다시 보여요');
+}
+function renderSettingsSections() {
+  var sec = state.settingsSection || 'ai';
+  if (sec !== 'ai' && sec !== 'study' && sec !== 'data') sec = 'ai';
+  show($('setSecAi'), sec === 'ai');
+  show($('setSecStudy'), sec === 'study');
+  show($('setSecData'), sec === 'data');
+  var tabs = [['ai', 'AI 설정'], ['study', '학습 · 화면'], ['data', '데이터 관리']];
+  var th = '';
+  for (var i = 0; i < tabs.length; i++) {
+    th += '<button type="button" class="seg-btn' + (sec === tabs[i][0] ? ' on' : '') + '" role="tab" aria-selected="' + (sec === tabs[i][0] ? 'true' : 'false') + '" data-act="settings-section" data-arg="' + tabs[i][0] + '">' + tabs[i][1] + '</button>';
+  }
+  var tc = $('settingsTabs');
+  if (tc) tc.innerHTML = th;
+
+  var sp = $('aiSystemPrompt');
+  if (sp && document.activeElement !== sp) sp.value = lsGet(AI_SYSTEM_PROMPT_STORE) || '';
+  var spm = $('aiSysPromptMsg');
+  if (spm) {
+    spm.hidden = !state.aiSysMsg.text;
+    spm.textContent = state.aiSysMsg.text || '';
+    spm.className = 'field-hint ' + (state.aiSysMsg.kind === 'err' ? 'ai-msg-bad' : 'ai-msg-ok');
+  }
+
+  var at = $('setAppTitle'); if (at) at.value = getAppTitle();
+  var as = $('setAppSubtitle'); if (as) as.value = getAppSubtitle();
+  var dt = $('setDefaultTab'); if (dt) { try { dt.value = getDefaultTab(); } catch (e) {} }
+  var sq = $('setQuizSecPerQ'); if (sq) { try { sq.value = String(getQuizSecPerQ()); } catch (e) {} }
+  var bb = $('setBuiltinBtn'); if (bb) bb.textContent = areBuiltinsHidden() ? '내장 샘플 노트 다시 보이기' : '내장 샘플 노트 숨기기';
+  var bs = $('setBuiltinState');
+  if (bs) bs.textContent = areBuiltinsHidden()
+    ? ('지금 숨김 상태예요. 내장 샘플 노트 ' + BUILTIN_NOTES.length + '개(노트·카드·퀴즈)가 목록에서 빠져 있어요.')
+    : ('지금 표시 중이에요. 내장 샘플 노트 ' + BUILTIN_NOTES.length + '개를 함께 보여 줘요.');
+  var sm = $('setStudyMsg');
+  if (sm) {
+    sm.hidden = !state.studyMsg.text;
+    sm.textContent = state.studyMsg.text || '';
+    sm.className = 'field-hint ' + (state.studyMsg.kind === 'err' ? 'ai-msg-bad' : 'ai-msg-ok');
+  }
+  renderDataSection();
+}
+
+/* ----- 데이터 관리: JSON 백업 · 초기화 ----- */
+function buildBackupObject() {
+  var data = {};
+  var keys = lsKeys().sort();
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    if (k.indexOf('asn_') !== 0) continue;
+    if (k === AI_KEY_STORE) continue;
+    var v = lsGet(k);
+    if (v === null || v === undefined) continue;
+    data[k] = String(v);
+  }
+  return { app: 'ai-study-note', schema: 2, exportedAt: new Date().toISOString(), data: data };
+}
+function downloadJsonFile(name, text) {
+  try {
+    if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return false;
+    var blob = new Blob([text], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    if (typeof a.click === 'function') a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+    return true;
+  } catch (e) { return false; }
+}
+function exportBackup() {
+  var obj = buildBackupObject();
+  var json = JSON.stringify(obj, null, 2);
+  var d = new Date();
+  function pad(x) { return (x < 10 ? '0' : '') + x; }
+  var name = 'ai-study-note-backup-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '.json';
+  var itemCount = 0;
+  for (var k in obj.data) if (hasOwnKey(obj.data, k)) itemCount++;
+  state.lastExport = { filename: name, json: json, itemCount: itemCount, keyIncluded: json.indexOf(AI_KEY_STORE) >= 0 };
+  var downloaded = downloadJsonFile(name, json);
+  state.dataMsg = {
+    text: '백업 파일 「' + name + '」 ' + (downloaded ? '을 내보냈어요' : '을 만들었어요')
+      + ' (항목 ' + itemCount + '개 · 노트 ' + getNotes().length + ' · 카드 ' + getAllCards().length + ' · 퀴즈 ' + getAllQuizzes().length + ' · 대화 ' + state.chat.chats.length
+      + ' · Gemini API 키는 제외)',
+    kind: 'ok'
+  };
+  renderDataSection();
+  toast('JSON 백업을 내보냈어요 (API 키 제외)');
+}
+function onBackupFileChange(e) {
+  var input = (e && e.target) || $('backupFile');
+  var file = input && input.files && input.files[0];
+  if (!file) return;
+  if (typeof FileReader === 'undefined') {
+    state.dataMsg = { text: '이 브라우저에서는 파일을 읽을 수 없어요.', kind: 'err' };
+    renderDataSection();
+    return;
+  }
+  try {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var text = '';
+      if (ev && ev.target && typeof ev.target.result === 'string') text = ev.target.result;
+      else if (typeof reader.result === 'string') text = reader.result;
+      applyBackupText(text);
+    };
+    reader.onerror = function () {
+      state.dataMsg = { text: '백업 파일을 읽지 못했어요. 파일을 다시 선택해 주세요.', kind: 'err' };
+      renderDataSection();
+    };
+    reader.readAsText(file);
+  } catch (err) {
+    state.dataMsg = { text: '백업 파일을 읽지 못했어요. 파일을 다시 선택해 주세요.', kind: 'err' };
+    renderDataSection();
+  }
+}
+function applyBackupText(text) {
+  state.pendingBackup = null;
+  var obj = parseJsonObj(text);
+  if (!obj) {
+    state.dataMsg = { text: '백업 파일을 읽지 못했어요. AI 스터디 노트에서 내보낸 JSON 파일인지 확인해 주세요.', kind: 'err' };
+    renderDataSection();
+    return;
+  }
+  var src = (obj.data && typeof obj.data === 'object' && !Array.isArray(obj.data)) ? obj.data : obj;
+  var data = {};
+  var count = 0;
+  for (var k in src) {
+    if (!hasOwnKey(src, k)) continue;
+    if (k.indexOf('asn_') !== 0) continue;
+    if (k === AI_KEY_STORE) continue;
+    var v = src[k];
+    if (v === null || v === undefined) continue;
+    data[k] = (typeof v === 'string') ? v : JSON.stringify(v);
+    count++;
+  }
+  if (!count) {
+    state.dataMsg = { text: '이 파일은 AI 스터디 노트 백업이 아닌 것 같아요. 백업 항목을 찾지 못했어요.', kind: 'err' };
+    renderDataSection();
+    return;
+  }
+  function arrLen(key) {
+    if (!data[key]) return 0;
+    try { var a = JSON.parse(data[key]); return Array.isArray(a) ? a.length : 0; } catch (e2) { return 0; }
+  }
+  state.pendingBackup = {
+    data: data, keyCount: count,
+    notes: arrLen('asn_notes'), cards: arrLen('asn_cards'), quizzes: arrLen('asn_quizzes'), chats: arrLen('asn_chats'),
+    exportedAt: String(obj.exportedAt || '')
+  };
+  state.dataMsg = { text: '백업 파일을 불러왔어요. 아래 요약을 확인하고 덮어쓰기나 병합을 골라 주세요.', kind: 'info' };
+  renderDataSection();
+}
+function cancelBackup() {
+  state.pendingBackup = null;
+  state.dataMsg = { text: '백업 불러오기를 취소했어요.', kind: 'info' };
+  var f = $('backupFile'); if (f) { try { f.value = ''; } catch (e) {} }
+  renderDataSection();
+}
+function mergeBackupData(data) {
+  var arrayKeys = ['asn_notes', 'asn_cards', 'asn_quizzes', 'asn_subjects', 'asn_chats'];
+  var objKeys = ['asn_note_edits', 'asn_card_edits', 'asn_quiz_edits', 'asn_subject_edits'];
+  for (var k in data) {
+    if (!hasOwnKey(data, k)) continue;
+    if (arrayKeys.indexOf(k) >= 0) {
+      var cur = readJsonArray(k);
+      var seen = {};
+      for (var i = 0; i < cur.length; i++) {
+        var c = cur[i];
+        var cid = (c && typeof c === 'object') ? String(c.id || c.name || JSON.stringify(c)) : String(c);
+        seen[cid] = 1;
+      }
+      var incoming = [];
+      try { incoming = JSON.parse(data[k]); } catch (e) { incoming = []; }
+      var merged = cur.slice();
+      if (Array.isArray(incoming)) {
+        for (var j = 0; j < incoming.length; j++) {
+          var item = incoming[j];
+          var id = (item && typeof item === 'object') ? String(item.id || item.name || JSON.stringify(item)) : String(item);
+          if (seen[id]) continue;
+          seen[id] = 1;
+          merged.push(item);
+        }
+      }
+      lsSet(k, JSON.stringify(merged));
+    } else if (objKeys.indexOf(k) >= 0) {
+      var curObj = parseJsonObj(lsGet(k)) || {};
+      var inc = parseJsonObj(data[k]);
+      if (inc) {
+        for (var kk in inc) {
+          if (!hasOwnKey(inc, kk)) continue;
+          if (!hasOwnKey(curObj, kk)) curObj[kk] = inc[kk];
+        }
+        lsSet(k, JSON.stringify(curObj));
+      }
+    } else if (lsGet(k) === null) {
+      lsSet(k, data[k]);
+    }
+  }
+}
+function afterDataRestore() {
+  invalidateNoteCaches();
+  state.openNoteId = null; ssDel('asn_s_open');
+  state.noteEditing = false; state.noteEdit = null;
+  state.deleteConfirmNoteId = null;
+  state.showSubjectForm = false; state.showSubjectManager = false;
+  state.subjectRename = null; state.subjectRenameErr = ''; state.subjectDelete = null; state.subjectMgrMsg = '';
+  state.cardForm = null; state.cardDeleteConfirm = null;
+  state.quizForm = null; state.quizDeleteConfirm = null;
+  if (state.quizMode === 'exam') state.quizMode = 'practice';
+  stopTimer();
+  state.exam = freshExam(state.exam.count);
+  state.cardSubject = 'all'; state.cardNote = 'all'; state.cardStatus = 'all';
+  state.quizSubject = 'all'; state.quizNote = 'all';
+  state.noteSubject = 'all';
+  state.resetProgressAsk = false; state.resetAllAsk = false;
+  state.pendingBackup = null;
+  state.aiFetchedModels = [];
+  state.aiSetMsg = '';
+  state.aiTestStatus = { text: '', kind: '' };
+  state.aiModelLoadMsg = { text: '', kind: '' };
+  state.studyMsg = { text: '', kind: '' };
+  state.aiSysMsg = { text: '', kind: '' };
+  initChat();
+  resetDeck();
+  rebuildQuizPool();
+  applyBrand();
+  renderAiSettings();
+  renderCurrentTab();
+  renderHeadMeta();
+}
+function applyBackup(mode) {
+  var pb = state.pendingBackup;
+  if (!pb) return;
+  var data = pb.data, k;
+  if (mode === 'overwrite') {
+    var keys = lsKeys();
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].indexOf('asn_') === 0 && keys[i] !== AI_KEY_STORE) lsDel(keys[i]);
+    }
+    for (k in data) if (hasOwnKey(data, k) && k !== AI_KEY_STORE && k.indexOf('asn_') === 0) lsSet(k, data[k]);
+    state.dataMsg = { text: '백업으로 덮어썼어요.' + (getApiKey() ? ' 저장된 Gemini API 키는 그대로 유지했어요.' : ''), kind: 'ok' };
+  } else {
+    mergeBackupData(data);
+    state.dataMsg = { text: '백업을 지금 데이터에 병합했어요. 겹치지 않는 노트·카드·퀴즈·채팅·설정을 더했어요.', kind: 'ok' };
+  }
+  var f = $('backupFile'); if (f) { try { f.value = ''; } catch (e) {} }
+  afterDataRestore();
+  toast(mode === 'overwrite' ? '백업으로 덮어썼어요' : '백업을 병합했어요');
+}
+function dataResetProgressAsk() {
+  state.resetProgressAsk = true;
+  state.resetAllAsk = false;
+  state.pendingBackup = null;
+  state.dataMsg = { text: '', kind: '' };
+  renderDataSection();
+}
+function dataResetProgressNo() { state.resetProgressAsk = false; renderDataSection(); }
+function dataResetProgressYes() {
+  var keys = lsKeys();
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    if (k.indexOf('asn_chk_') === 0 || k.indexOf('asn_qwrong_') === 0) { lsDel(k); continue; }
+    if (k.indexOf('asn_card_') === 0 && k !== 'asn_card_edits' && k.indexOf('asn_card_del_') !== 0) lsDel(k);
+  }
+  state.resetProgressAsk = false;
+  state.resetCardsConfirm = false;
+  state.quizDone = false;
+  resetDeck();
+  rebuildQuizPool();
+  state.dataMsg = { text: '학습 기록(암기 체크·카드 학습 상태·퀴즈 오답)을 초기화했어요. 노트·카드·퀴즈 내용은 그대로예요.', kind: 'ok' };
+  renderDataSection();
+  if (state.tab === 'notes' || state.tab === 'cards' || state.tab === 'quiz') renderCurrentTab();
+  renderHeadMeta();
+  toast('학습 기록을 초기화했어요');
+}
+function dataResetAllAsk() {
+  state.resetAllAsk = true;
+  state.resetProgressAsk = false;
+  state.pendingBackup = null;
+  state.dataMsg = { text: '', kind: '' };
+  var cb = $('resetKeepKey'); if (cb) cb.checked = true;
+  renderDataSection();
+}
+function dataResetAllNo() { state.resetAllAsk = false; renderDataSection(); }
+function dataResetAllYes() {
+  var cb = $('resetKeepKey');
+  var keep = cb ? !!cb.checked : true;
+  var keys = lsKeys();
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    if (k.indexOf('asn_') !== 0) continue;
+    if (keep && k === AI_KEY_STORE) continue;
+    lsDel(k);
+  }
+  state.resetAllAsk = false;
+  state.dataMsg = { text: '전체 데이터를 초기화했어요.' + ((keep && getApiKey()) ? ' 저장된 Gemini API 키는 유지했어요.' : ''), kind: 'ok' };
+  afterDataRestore();
+  toast('전체 데이터를 초기화했어요');
+}
+function renderDataSection() {
+  var pv = $('backupPreview');
+  if (pv) {
+    var pb = state.pendingBackup;
+    if (pb) {
+      var lines = '노트 ' + pb.notes + '개 · 카드 ' + pb.cards + '장 · 퀴즈 ' + pb.quizzes + '문항 · 대화 ' + pb.chats + '개 · 저장 항목 ' + pb.keyCount + '개';
+      pv.innerHTML = '<p class="confirm-text"><b>백업 요약</b><br>' + esc(lines) + (pb.exportedAt ? '<br>내보낸 시각: ' + esc(pb.exportedAt) : '')
+        + '<br><span class="quiet">덮어쓰기: 지금 데이터를 지우고 백업으로 바꿔요(저장된 API 키는 유지). 병합: 지금 데이터는 두고 백업의 새 항목만 더해요.</span></p>'
+        + '<div class="confirm-row"><button type="button" class="btn danger" data-act="backup-apply-overwrite">덮어쓰기</button>'
+        + '<button type="button" class="btn primary" data-act="backup-apply-merge">병합</button>'
+        + '<button type="button" class="btn ghost" data-act="backup-cancel">취소</button></div>';
+      pv.hidden = false;
+    } else { pv.innerHTML = ''; pv.hidden = true; }
+  }
+  var rp = $('dataResetProgress');
+  if (rp) {
+    if (state.resetProgressAsk) {
+      rp.innerHTML = '<div class="confirm-box"><p class="confirm-text">암기 체크·카드 학습 상태(알고 있음·헷갈림)·퀴즈 오답 기록을 모두 지울까요? 노트·카드·퀴즈 내용은 그대로 남아요.</p>'
+        + '<div class="confirm-row"><button type="button" class="btn danger" data-act="data-reset-progress-yes">초기화</button>'
+        + '<button type="button" class="btn ghost" data-act="data-reset-progress-no">취소</button></div></div>';
+      rp.hidden = false;
+    } else { rp.innerHTML = ''; rp.hidden = true; }
+  }
+  show($('dataResetAll'), !!state.resetAllAsk);
+  var dm = $('dataMsg');
+  if (dm) {
+    dm.hidden = !state.dataMsg.text;
+    dm.textContent = state.dataMsg.text || '';
+    dm.className = 'field-hint ' + (state.dataMsg.kind === 'err' ? 'ai-msg-bad' : (state.dataMsg.kind === 'ok' ? 'ai-msg-ok' : 'ai-msg-info'));
+  }
 }
 
 /* ================= 동작 처리 ================= */
@@ -3695,7 +5982,10 @@ function handleAction(act, arg) {
     case 'mat-ai-generate': aiGenerateFromMaterial(); break;
     case 'mat-pdf-clear': clearMaterialPdf(); break;
 
-    case 'ai-settings-open': openAiSettings(arg || ''); break;
+    case 'ai-settings-open':
+      if (arg === 'ai') { state.settingsSection = 'ai'; openAiSettings(''); }
+      else openAiSettings(arg || '');
+      break;
     case 'ai-settings-close': closeAiSettings(); break;
     case 'ai-key-toggle': toggleAiKeyShow(); break;
     case 'ai-key-save': saveAiKey(); break;
@@ -3705,6 +5995,91 @@ function handleAction(act, arg) {
     case 'note-ai-quiz': aiGenerateNoteQuizzes(); break;
     case 'tutor-send': tutorSend(); break;
     case 'tutor-clear': tutorClear(); break;
+
+    /* 설정 */
+    case 'settings-section': setSettingsSection(arg); break;
+    case 'settings-study-save': saveStudySettings(); break;
+    case 'settings-study-reset': resetStudySettings(); break;
+    case 'settings-builtin-toggle': toggleBuiltinSamples(); break;
+    case 'ai-sysprompt-save': saveAiSystemPrompt(); break;
+    case 'ai-sysprompt-reset': resetAiSystemPrompt(); break;
+
+    /* 데이터 관리 */
+    case 'backup-export': exportBackup(); break;
+    case 'backup-apply-overwrite': applyBackup('overwrite'); break;
+    case 'backup-apply-merge': applyBackup('merge'); break;
+    case 'backup-cancel': cancelBackup(); break;
+    case 'data-reset-progress-ask': dataResetProgressAsk(); break;
+    case 'data-reset-progress-yes': dataResetProgressYes(); break;
+    case 'data-reset-progress-no': dataResetProgressNo(); break;
+    case 'data-reset-all-ask': dataResetAllAsk(); break;
+    case 'data-reset-all-yes': dataResetAllYes(); break;
+    case 'data-reset-all-no': dataResetAllNo(); break;
+
+    /* AI 채팅 */
+    case 'chat-new': chatNew(); break;
+    case 'chat-open': chatOpen(arg); break;
+    case 'chat-rename-ask': chatRenameAsk(); break;
+    case 'chat-rename-save': chatRenameSave(); break;
+    case 'chat-rename-cancel': chatRenameCancel(); break;
+    case 'chat-delete-ask': chatDeleteAsk(); break;
+    case 'chat-delete-yes': chatDeleteYes(); break;
+    case 'chat-delete-no': chatDeleteNo(); break;
+    case 'chat-note-toggle': chatNoteToggle(arg); break;
+    case 'chat-note-clear': chatNoteClear(); break;
+    case 'chat-attach-clear': chatAttachClear(arg); break;
+    case 'chat-send': chatSend(); break;
+    case 'chat-copy': chatCopy(arg); break;
+    case 'chat-save-note-ask': chatSaveNoteAsk(arg); break;
+    case 'chat-save-note-yes': chatSaveNoteYes(arg); break;
+    case 'chat-save-note-no': chatSaveNoteCancel(); break;
+
+    /* 노트 편집 */
+    case 'note-edit-start': noteEditStart(arg); break;
+    case 'note-edit-cancel': noteEditCancel(); break;
+    case 'note-edit-save': noteEditSave(); break;
+    case 'note-edit-point-add': noteEditPointAdd(); break;
+    case 'note-edit-point-del': noteEditPointDel(arg); break;
+    case 'note-edit-formula-add': noteEditFormulaAdd(); break;
+    case 'note-edit-formula-del': noteEditFormulaDel(arg); break;
+    case 'note-edit-mm-add-root': noteEditMmAddRoot(); break;
+    case 'note-edit-mm-add-child': noteEditMmAddChild(arg); break;
+    case 'note-edit-mm-del': noteEditMmDel(arg); break;
+    case 'note-edit-check-add': noteEditCheckAdd(); break;
+    case 'note-edit-check-del': noteEditCheckDel(arg); break;
+
+    /* 과목 관리 */
+    case 'subject-manage-toggle': subjectManagerToggle(); break;
+    case 'subject-rename-ask': subjectRenameAsk(arg); break;
+    case 'subject-rename-save': subjectRenameSave(); break;
+    case 'subject-rename-cancel': subjectRenameCancel(); break;
+    case 'subject-delete-ask': subjectDeleteAsk(arg); break;
+    case 'subject-delete-yes': subjectDeleteYes(arg); break;
+    case 'subject-delete-no': subjectDeleteNo(); break;
+    case 'subject-move-up': subjectMove(arg, -1); break;
+    case 'subject-move-down': subjectMove(arg, 1); break;
+    case 'subject-mgr-add': subjectMgrAdd(); break;
+
+    /* 카드 관리 */
+    case 'card-add-ask': cardAddAsk(); break;
+    case 'card-edit-start': cardEditStart(); break;
+    case 'card-form-save': cardFormSave(); break;
+    case 'card-form-cancel': cardFormCancel(); break;
+    case 'card-delete-ask': cardDeleteAsk(); break;
+    case 'card-delete-yes': cardDeleteYes(arg); break;
+    case 'card-delete-no': cardDeleteNo(); break;
+
+    /* 퀴즈 관리 */
+    case 'quiz-add-ask': quizAddAsk(); break;
+    case 'quiz-edit-start': quizEditStart(arg); break;
+    case 'quiz-form-type': quizFormType(arg); break;
+    case 'quiz-form-choice-add': quizFormChoiceAdd(); break;
+    case 'quiz-form-choice-del': quizFormChoiceDel(arg); break;
+    case 'quiz-form-save': quizFormSave(); break;
+    case 'quiz-form-cancel': quizFormCancel(); break;
+    case 'quiz-delete-ask': quizDeleteAsk(arg); break;
+    case 'quiz-delete-yes': quizDeleteYes(arg); break;
+    case 'quiz-delete-no': quizDeleteNo(); break;
   }
 }
 
@@ -3779,11 +6154,28 @@ function bindEvents() {
       tutorSend();
     }
   });
+  var bf = $('backupFile');
+  if (bf) bf.addEventListener('change', onBackupFileChange);
+  var cf = $('chatFile');
+  if (cf) cf.addEventListener('change', onChatFileChange);
+  var ci = $('chatInput');
+  if (ci) ci.addEventListener('keydown', function (ev) {
+    if (!ev || ev.isComposing) return;
+    if (ev.key === 'Enter' && !ev.shiftKey) {
+      if (ev.preventDefault) ev.preventDefault();
+      chatSend();
+    }
+  });
+  var cti = $('chatTitleInput');
+  if (cti) cti.addEventListener('input', function () { /* 값은 저장 시 읽는다 */ });
 }
 function init() {
   // sessionStorage 복원 (localStorage에는 아무것도 쓰지 않는다)
+  applyBrand();
+  initChat();
   var savedTab = ssGet('asn_s_tab');
   if (savedTab && TAB_IDS.indexOf(savedTab) >= 0) state.tab = savedTab;
+  else state.tab = getDefaultTab();
   var savedQ = ssGet('asn_s_q');
   if (savedQ) state.noteQuery = savedQ;
   var draft = parseJsonObj(ssGet('asn_s_draft'));

@@ -449,6 +449,27 @@
     min-width: 44px; min-height: 44px; border-radius: 999px; font-size: 16px; line-height: 1;
   }
   .file-chip-x:active { transform: scale(.95); }
+  /* 사진 첨부 칩 — 썸네일 + 파일명/크기 + × (자료 · AI 채팅 공용, 가로 넘침 없음) */
+  .img-chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+  .img-chip {
+    display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%;
+    padding: 4px 2px 4px 5px; border-radius: 16px;
+    background: var(--fill); border: 1px solid var(--line); color: var(--text);
+  }
+  .img-chip-thumb {
+    flex: 0 0 40px; width: 40px; height: 40px; border-radius: 10px; object-fit: cover;
+    background: var(--panel); border: 1px solid var(--line); display: block;
+  }
+  .img-chip-thumb.noimg {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .02em; color: var(--faint);
+  }
+  .img-chip-meta { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .img-chip-name {
+    font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.3;
+    max-width: 156px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .img-chip-size { font-family: var(--mono); font-size: 11px; color: var(--quiet); white-space: nowrap; line-height: 1.3; }
   .raw-media {
     display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline;
     font-size: 13px; color: var(--quiet); line-height: 1.55;
@@ -654,7 +675,10 @@
   .chat-save-box { margin-top: 6px; }
   .chat-saved-line { font-size: 12.5px; color: var(--ok); }
   .chat-compose { gap: 8px; }
+  .chat-compose.dragover { border-color: var(--purple-line); background: var(--purple-soft); }
+  .chat-compose.dragover .chat-attach-hint { color: var(--purple); }
   .chat-attach-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chat-attach-hint { margin-top: -2px; }
   .chat-note-empty { font-size: 12.5px; color: var(--quiet); }
 
   /* 사이드바 접기/펼치기 버튼 — 모바일(<900px)에서는 숨김 */
@@ -855,12 +879,13 @@
         <p class="confirm-text">AI 채팅을 쓰려면 먼저 Gemini API 키를 저장해 주세요.</p>
         <button type="button" class="btn prompt-btn" data-act="ai-settings-open" data-arg="ai">설정 → AI 설정 열기</button>
       </div>
-      <div class="card chat-compose">
+      <div class="card chat-compose" id="chatCompose">
         <div id="chatAttachRow" class="chat-attach-row" hidden></div>
         <div class="row-tools">
-          <label class="btn small file-btn" for="chatFile">📎 PDF · TXT · MD 첨부</label>
-          <input id="chatFile" class="file-input" type="file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown">
+          <label class="btn small file-btn" for="chatFile">📎 사진 · PDF · TXT · MD 첨부</label>
+          <input id="chatFile" class="file-input" type="file" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.pdf,.txt,.md,application/pdf,text/plain,text/markdown">
         </div>
+        <p class="hint chat-attach-hint">사진은 최대 5장까지 — 여러 장 한 번에 고르거나, 스크린샷을 이 영역에 붙여넣기(Ctrl+V)하거나, 끌어다 놓아도 돼요.</p>
         <textarea id="chatInput" class="input tutor-input" rows="3" placeholder="무엇이든 물어보세요. (Enter 전송 · Shift+Enter 줄바꿈)" maxlength="4000"></textarea>
         <div class="confirm-row">
           <button type="button" class="btn primary" id="chatSendBtn" data-act="chat-send">보내기</button>
@@ -920,7 +945,7 @@
     <section id="viewMaterials" class="view narrow" role="tabpanel" aria-label="자료" hidden>
       <div class="card mat-card">
         <h2 class="sec-title">새 강의 자료 추가</h2>
-        <p class="hint">강의 원문·메모·녹취를 붙여넣고 저장하면 노트 탭에 새 노트로 들어가요. ⚙ AI 설정에 무료 Gemini API 키를 저장하면 ✨ AI로 자동 정리로 요약·마인드맵·암기 체크·플래시카드·퀴즈를 한 번에 만들어요. PDF 파일은 최대 15MB까지 바로 읽어요.</p>
+        <p class="hint">강의 원문·메모·녹취를 붙여넣고 저장하면 노트 탭에 새 노트로 들어가요. ⚙ AI 설정에 무료 Gemini API 키를 저장하면 ✨ AI로 자동 정리로 요약·마인드맵·암기 체크·플래시카드·퀴즈를 한 번에 만들어요. PDF 파일은 최대 15MB까지, 강의 슬라이드·칠판·교재 사진은 최대 5장까지 바로 읽어요.</p>
         <div class="field">
           <label class="field-label" for="matSubject">과목</label>
           <div class="mat-subject-row">
@@ -953,9 +978,11 @@
           <input id="matYoutube" class="input" type="url" inputmode="url" placeholder="youtu.be/... 또는 youtube.com/watch?v=..." autocomplete="off" maxlength="300">
         </div>
         <div class="file-row">
-          <label class="btn file-btn" for="matFile">.txt / .md / .pdf 파일 불러오기</label>
-          <input id="matFile" class="file-input" type="file" accept=".txt,.md,.pdf,text/plain,application/pdf">
+          <label class="btn file-btn" for="matFile">📷 사진 / .txt / .md / .pdf 불러오기</label>
+          <input id="matFile" class="file-input" type="file" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.txt,.md,.pdf,text/plain,application/pdf">
         </div>
+        <p class="hint">사진은 최대 5장까지 여러 장 한 번에 고를 수 있어요. 긴 변 1600px·1.5MB가 넘는 사진은 보내기 전에 자동으로 줄여요.</p>
+        <div id="matImageRow" class="img-chip-row" hidden></div>
         <div id="matPdfRow" class="file-chip-row" hidden></div>
         <p id="matLoading" class="ai-loading" hidden>AI가 자료를 분석해 요약·퀴즈·카드를 만들고 있어요…</p>
         <p id="matError" class="form-err" hidden></p>
@@ -2036,6 +2063,7 @@ var state = {
   matYoutube: '',
   matPdfName: '',
   matPdfSize: 0,
+  matImages: [],
   matErr: '',
   matMsg: '',
   matSubjectForm: false,
@@ -4114,11 +4142,25 @@ function renderMatFeedback() {
       pdfRow.hidden = true;
     }
   }
+  var imgRow = $('matImageRow');
+  if (imgRow) {
+    var matImgs = state.matImages || [];
+    if (matImgs.length) {
+      var imgHtml = '';
+      for (var mi = 0; mi < matImgs.length; mi++) imgHtml += imageChipHtml(matImgs[mi], 'mat-image-clear', mi, '사진 빼기');
+      imgRow.innerHTML = imgHtml;
+      imgRow.hidden = false;
+    } else {
+      imgRow.innerHTML = '';
+      imgRow.hidden = true;
+    }
+  }
 }
 function saveMatDraft() {
   ssSet('asn_s_draft', JSON.stringify({
     subject: state.matSubject, tag: state.matTag, title: state.matTitle, content: state.matContent,
-    youtubeUrl: state.matYoutube, pdfName: state.matPdfName, pdfSize: state.matPdfSize
+    youtubeUrl: state.matYoutube, pdfName: state.matPdfName, pdfSize: state.matPdfSize,
+    images: (state.matImages || []).map(function (x) { return { name: x.name, mime: x.mime, size: x.size }; })
   }));
 }
 function syncMatDraft() {
@@ -4156,20 +4198,25 @@ function saveMaterial() {
   var youtubeUrl = String((ytEl && ytEl.value) || state.matYoutube || '').trim();
   var pdfName = state.matPdfName || '';
   var pdfSize = pdfName ? (Number(state.matPdfSize) || 0) : 0;
+  var matImgs = state.matImages || [];
+  var imgNames = [];
+  for (var mi = 0; mi < matImgs.length; mi++) imgNames.push(String(matImgs[mi].name || '사진'));
   var subject = String((subjEl && subjEl.value) || state.matSubject || getSubjects()[0] || '일반과목').trim() || '일반과목';
   if (!title) { state.matErr = '제목을 입력해 주세요.'; state.matMsg = ''; renderMatFeedback(); return false; }
-  if (!content && !pdfName) { state.matErr = '내용을 붙여넣거나 .txt / .md / .pdf 파일을 불러와 주세요.'; state.matMsg = ''; renderMatFeedback(); return false; }
+  if (!content && !pdfName && !imgNames.length) { state.matErr = '내용을 붙여넣거나 사진·.txt / .md / .pdf 파일을 불러와 주세요.'; state.matMsg = ''; renderMatFeedback(); return false; }
+  var rawText = content || (imgNames.length ? '[첨부한 사진 ' + imgNames.length + '장] ' + imgNames.join(', ') : '');
   var id = newNoteId();
   var nowIso = new Date().toISOString();
   var note = { id: id, subject: subject, tag: tag, title: title, summary: '', points: [], formulas: [], mindmap: [], checks: [], raw: '', youtubeUrl: youtubeUrl, pdfName: pdfName, pdfSize: pdfSize, createdAt: nowIso, added: true };
   var notes = readJsonArray('asn_notes');
   notes.push(note);
   lsSet('asn_notes', JSON.stringify(notes));
-  lsSet('asn_raw_' + id, content);
-  var latest = { id: id, title: title, subject: subject, tag: tag, raw: content, youtubeUrl: youtubeUrl, pdfName: pdfName, pdfSize: pdfSize, savedAt: nowIso, chars: content.length };
+  lsSet('asn_raw_' + id, rawText);
+  var latest = { id: id, title: title, subject: subject, tag: tag, raw: rawText, youtubeUrl: youtubeUrl, pdfName: pdfName, pdfSize: pdfSize, savedAt: nowIso, chars: rawText.length };
   lsSet('asn_raw_latest', JSON.stringify(latest));
   state.matTitle = ''; state.matContent = ''; state.matTag = ''; state.matYoutube = '';
   state.matPdfName = ''; state.matPdfSize = 0;
+  state.matImages = [];
   _matPdfData = '';
   state.matErr = ''; state.aiPanel = false; state.aiSavedText = '';
   state.matSubject = subject;
@@ -4181,6 +4228,7 @@ function saveMaterial() {
   if (fileEl) { try { fileEl.value = ''; } catch (e) {} }
   state.matMsg = '저장됐어요 — 노트 탭에서 「' + title + '」을 열면 원문 메모를 바로 볼 수 있어요.'
     + (pdfName ? ' PDF 파일명(' + pdfName + ')도 함께 저장했어요.' : '')
+    + (imgNames.length ? ' 사진 ' + imgNames.length + '장의 파일명도 함께 저장했어요(사진 원본은 저장되지 않아요).' : '')
     + (youtubeUrl ? ' 유튜브 링크도 함께 저장했어요.' : '');
   ssDel('asn_s_draft');
   renderMaterialsView();
@@ -4236,45 +4284,54 @@ function clearMaterialPdf() {
 }
 function onMaterialFileChange(e) {
   var input = (e && e.target) || $('matFile');
-  var file = input && input.files && input.files[0];
+  var files = (input && input.files) ? input.files : [];
+  if (!files || !files.length) return;
+  for (var fi = 0; fi < files.length; fi++) handleMaterialFile(files[fi]);
+  if (input) { try { input.value = ''; } catch (errAll) {} }
+}
+function handleMaterialFile(file) {
   if (!file) return;
   var fname = String(file.name || '');
+  if (isImageAttachmentFile(file)) { addMaterialImage(file); return; }
   var isPdf = (file.type === 'application/pdf') || /\.pdf$/i.test(fname);
-  if (isPdf) {
-    var size = Number(file.size) || 0;
-    if (size > PDF_MAX_BYTES) {
-      syncMatFieldsFromDom();
-      state.matErr = 'PDF 파일이 너무 커요 (' + fmtBytes(size) + '). 최대 15MB까지 AI로 바로 읽을 수 있어요. 페이지를 나누거나 텍스트로 붙여넣어 주세요.';
-      state.matMsg = '';
-      if (input) { try { input.value = ''; } catch (err0) {} }
-      renderMatFeedback();
-      toast('PDF는 15MB까지 첨부할 수 있어요');
-      return;
-    }
-    if (typeof FileReader === 'undefined') { applyMaterialPdf(fname || 'PDF 파일', size, ''); return; }
-    try {
-      var reader = new FileReader();
-      reader.onload = function (ev) {
-        var res = '';
-        if (ev && ev.target && typeof ev.target.result === 'string') res = ev.target.result;
-        else if (typeof reader.result === 'string') res = reader.result;
-        var comma = res.indexOf(',');
-        var b64 = comma >= 0 ? res.slice(comma + 1) : res;
-        applyMaterialPdf(fname || 'PDF 파일', size, b64);
-      };
-      reader.onerror = function () {
-        state.matErr = 'PDF 파일을 읽지 못했어요. 파일을 다시 선택해 주세요.';
-        state.matMsg = '';
-        renderMatFeedback();
-      };
-      reader.readAsDataURL(file);
-    } catch (err) {
+  if (isPdf) { handleMaterialPdfFile(file); return; }
+  handleMaterialTextFile(file);
+}
+function handleMaterialPdfFile(file) {
+  var fname = String(file.name || '');
+  var size = Number(file.size) || 0;
+  if (size > PDF_MAX_BYTES) {
+    syncMatFieldsFromDom();
+    state.matErr = 'PDF 파일이 너무 커요 (' + fmtBytes(size) + '). 최대 15MB까지 AI로 바로 읽을 수 있어요. 페이지를 나누거나 텍스트로 붙여넣어 주세요.';
+    state.matMsg = '';
+    renderMatFeedback();
+    toast('PDF는 15MB까지 첨부할 수 있어요');
+    return;
+  }
+  if (typeof FileReader === 'undefined') { applyMaterialPdf(fname || 'PDF 파일', size, ''); return; }
+  try {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var res = '';
+      if (ev && ev.target && typeof ev.target.result === 'string') res = ev.target.result;
+      else if (typeof reader.result === 'string') res = reader.result;
+      var comma = res.indexOf(',');
+      var b64 = comma >= 0 ? res.slice(comma + 1) : res;
+      applyMaterialPdf(fname || 'PDF 파일', size, b64);
+    };
+    reader.onerror = function () {
       state.matErr = 'PDF 파일을 읽지 못했어요. 파일을 다시 선택해 주세요.';
       state.matMsg = '';
       renderMatFeedback();
-    }
-    return;
+    };
+    reader.readAsDataURL(file);
+  } catch (err) {
+    state.matErr = 'PDF 파일을 읽지 못했어요. 파일을 다시 선택해 주세요.';
+    state.matMsg = '';
+    renderMatFeedback();
   }
+}
+function handleMaterialTextFile(file) {
   if (typeof FileReader === 'undefined') return;
   try {
     var reader = new FileReader();
@@ -4295,6 +4352,198 @@ function onMaterialFileChange(e) {
     state.matMsg = '';
     renderMatFeedback();
   }
+}
+function addMaterialImage(file, nameOverride) {
+  syncMatFieldsFromDom();
+  var imgs = state.matImages || (state.matImages = []);
+  var size = Number(file && file.size) || 0;
+  if (imgs.length >= IMAGE_MAX_COUNT) {
+    state.matErr = '사진은 최대 ' + IMAGE_MAX_COUNT + '장까지 첨부할 수 있어요.';
+    state.matMsg = '';
+    renderMatFeedback();
+    toast('사진은 최대 ' + IMAGE_MAX_COUNT + '장까지 첨부할 수 있어요');
+    return;
+  }
+  var used = 0;
+  for (var i = 0; i < imgs.length; i++) used += Number(imgs[i].size) || 0;
+  if (used + size > IMAGE_MAX_BYTES) {
+    state.matErr = '사진 용량이 너무 커요 (총 ' + fmtBytes(used + size) + '). 사진은 합쳐서 최대 15MB까지 첨부할 수 있어요.';
+    state.matMsg = '';
+    renderMatFeedback();
+    toast('사진은 합쳐서 15MB까지 첨부할 수 있어요');
+    return;
+  }
+  prepareImageAttachment(file, function (att, errMsg) {
+    if (!att) {
+      state.matErr = errMsg || '사진 파일을 읽지 못했어요. 다시 선택해 주세요.';
+      state.matMsg = '';
+      renderMatFeedback();
+      return;
+    }
+    if (state.matImages.length >= IMAGE_MAX_COUNT) {
+      state.matErr = '사진은 최대 ' + IMAGE_MAX_COUNT + '장까지 첨부할 수 있어요.';
+      state.matMsg = '';
+      renderMatFeedback();
+      return;
+    }
+    state.matImages.push(att);
+    state.matErr = '';
+    var t = $('matTitle');
+    var base = String(att.name || '').replace(/\.[^.]+$/, '').trim();
+    if (t && !String(t.value || '').trim() && base) { t.value = base; state.matTitle = base; }
+    saveMatDraft();
+    state.matMsg = '사진을 첨부했어요 (' + att.name + (fmtBytes(att.size) ? ', ' + fmtBytes(att.size) : '') + (att.resized ? ', 자동 축소' : '') + '). ✨ AI로 자동 정리하면 사진 속 내용을 바로 읽어요.';
+    renderMatFeedback();
+    toast(att.resized ? '사진을 첨부했어요 (자동 축소)' : '사진을 첨부했어요');
+  }, nameOverride);
+}
+function removeMaterialImage(arg) {
+  syncMatFieldsFromDom();
+  var i = Number(arg);
+  var imgs = state.matImages || [];
+  if (isNaN(i) || i < 0 || i >= imgs.length) return;
+  imgs.splice(i, 1);
+  saveMatDraft();
+  state.matErr = '';
+  state.matMsg = '';
+  renderMatFeedback();
+  toast('사진을 뺐어요');
+}
+
+/* ================= 사진 첨부 공용 도우미 (자료 · AI 채팅) ================= */
+var IMAGE_MAX_COUNT = 5;
+var IMAGE_MAX_BYTES = 15 * 1024 * 1024;
+var IMAGE_RESIZE_BYTES = 1.5 * 1024 * 1024;
+var IMAGE_MAX_SIDE = 1600;
+var IMAGE_JPEG_QUALITY = 0.82;
+var IMAGE_GEMINI_MIMES = ['image/png', 'image/jpeg', 'image/webp', 'image/heic', 'image/heif'];
+var IMAGE_EXT_RE = /\.(jpe?g|png|webp|gif|heic|heif|bmp|avif)$/i;
+var IMAGE_MIME_EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/heic': 'heic', 'image/heif': 'heif' };
+var CHAT_ATTACH_MAX = 5;
+
+function isImageAttachmentFile(file) {
+  if (!file) return false;
+  var t = String(file.type || '').toLowerCase();
+  if (t.indexOf('image/') === 0) return true;
+  return IMAGE_EXT_RE.test(String(file.name || ''));
+}
+function guessImageMime(name, type) {
+  var t = String(type || '').toLowerCase().trim();
+  if (t === 'image/jpg' || t === 'image/pjpeg') return 'image/jpeg';
+  if (t.indexOf('image/') === 0) return t;
+  var n = String(name || '').toLowerCase();
+  if (/\.jpe?g$/.test(n)) return 'image/jpeg';
+  if (/\.png$/.test(n)) return 'image/png';
+  if (/\.webp$/.test(n)) return 'image/webp';
+  if (/\.gif$/.test(n)) return 'image/gif';
+  if (/\.heic$/.test(n)) return 'image/heic';
+  if (/\.heif$/.test(n)) return 'image/heif';
+  if (/\.bmp$/.test(n)) return 'image/bmp';
+  if (/\.avif$/.test(n)) return 'image/avif';
+  return 'image/jpeg';
+}
+function isGeminiImageMime(m) { return IMAGE_GEMINI_MIMES.indexOf(String(m || '').toLowerCase()) >= 0; }
+function parseImageDataUrl(url) {
+  var s = String(url || '');
+  var comma = s.indexOf(',');
+  if (comma < 0) return null;
+  var mm = /^data:([^;,]+)/i.exec(s.slice(0, comma));
+  return { mime: mm ? String(mm[1] || '').toLowerCase() : '', data: s.slice(comma + 1) };
+}
+function imageAttachmentMeta(a) {
+  return { name: String((a && a.name) || '사진'), mimeType: String((a && a.mime) || 'image/jpeg'), size: Number(a && a.size) || 0, isImage: true };
+}
+function pastedImageName(mime, seq) {
+  var ext = IMAGE_MIME_EXT[String(mime || '').toLowerCase()] || 'png';
+  return '붙여넣은 사진' + (seq ? ' ' + seq : '') + '.' + ext;
+}
+function imageChipHtml(att, act, idx, label) {
+  att = att || {};
+  var thumb = att.preview
+    ? '<img class="img-chip-thumb" src="' + esc(att.preview) + '" alt="">'
+    : '<span class="img-chip-thumb noimg" aria-hidden="true">IMG</span>';
+  var sub = fmtBytes(att.size) || '';
+  if (att.resized) sub += (sub ? ' · ' : '') + '자동 축소';
+  if (att.restored) sub += (sub ? ' · ' : '') + '다시 선택 필요';
+  return '<span class="img-chip">' + thumb
+    + '<span class="img-chip-meta"><span class="img-chip-name">' + esc(att.name || '사진') + '</span>'
+    + (sub ? '<span class="img-chip-size">' + esc(sub) + '</span>' : '')
+    + '</span>'
+    + '<button type="button" class="file-chip-x" data-act="' + esc(act) + '" data-arg="' + idx + '" aria-label="' + esc(label || '사진 빼기') + '">×</button></span>';
+}
+function prepareImageAttachment(file, onDone, nameOverride) {
+  var rawName = String((file && file.name) || '').replace(/\s+/g, ' ').trim();
+  var name = String(nameOverride || '').trim() || rawName || '사진';
+  var size = Number(file && file.size) || 0;
+  var fileMime = guessImageMime(name, file && file.type);
+  if (typeof FileReader === 'undefined') { onDone(null, '이 브라우저에서는 사진을 읽을 수 없어요.'); return; }
+  var reader;
+  try { reader = new FileReader(); } catch (e0) { onDone(null, '이 브라우저에서는 사진을 읽을 수 없어요.'); return; }
+  reader.onerror = function () { onDone(null, '사진 파일을 읽지 못했어요. 다시 선택해 주세요.'); };
+  reader.onload = function (ev) {
+    var res = '';
+    if (ev && ev.target && typeof ev.target.result === 'string') res = ev.target.result;
+    else if (typeof reader.result === 'string') res = reader.result;
+    var parsed = parseImageDataUrl(res);
+    if (!parsed || !parsed.data) { onDone(null, '사진 파일을 읽지 못했어요. 다시 선택해 주세요.'); return; }
+    var srcMime = (parsed.mime && parsed.mime.indexOf('image/') === 0) ? parsed.mime : fileMime;
+    var att = { kind: 'image', isImage: true, name: name, mime: srcMime, size: size, data: parsed.data, preview: res, width: 0, height: 0, resized: false, restored: false };
+    var needsResize = (size > IMAGE_RESIZE_BYTES) || !isGeminiImageMime(srcMime);
+    loadImageElement(res, function (img) {
+      var w = Number(img && (img.naturalWidth || img.width)) || 0;
+      var h = Number(img && (img.naturalHeight || img.height)) || 0;
+      att.width = w; att.height = h;
+      if (img && Math.max(w, h) > IMAGE_MAX_SIDE) needsResize = true;
+      if (!needsResize || !img) { onDone(att); return; }
+      resizeImageToJpeg(img, function (r) {
+        if (r && r.data) {
+          var overSide = Math.max(w, h) > IMAGE_MAX_SIDE;
+          var newBytes = Math.floor(r.data.length * 3 / 4);
+          var origBytes = Math.floor(parsed.data.length * 3 / 4);
+          if (overSide || !isGeminiImageMime(srcMime) || newBytes < origBytes) {
+            att.data = r.data; att.mime = 'image/jpeg'; att.preview = r.dataUrl; att.width = r.width; att.height = r.height; att.resized = true;
+          }
+        }
+        onDone(att);
+      });
+    });
+  };
+  try { reader.readAsDataURL(file); } catch (e1) { onDone(null, '사진 파일을 읽지 못했어요. 다시 선택해 주세요.'); }
+}
+function loadImageElement(dataUrl, cb) {
+  var called = false;
+  function done(img) { if (called) return; called = true; cb(img || null); }
+  if (typeof Image === 'undefined') { done(null); return; }
+  try {
+    var img = new Image();
+    img.onload = function () { done(img); };
+    img.onerror = function () { done(null); };
+    img.src = dataUrl;
+  } catch (e) { done(null); }
+}
+function resizeImageToJpeg(img, cb) {
+  var w = Number(img && (img.naturalWidth || img.width)) || 0;
+  var h = Number(img && (img.naturalHeight || img.height)) || 0;
+  if (!w || !h) { cb(null); return; }
+  var scale = Math.min(1, IMAGE_MAX_SIDE / Math.max(w, h));
+  var cw = Math.max(1, Math.round(w * scale));
+  var ch = Math.max(1, Math.round(h * scale));
+  var out = '';
+  try {
+    var canvas = document.createElement('canvas');
+    canvas.width = cw; canvas.height = ch;
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    if (ctx) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cw, ch);
+      try { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; } catch (e1) {}
+      ctx.drawImage(img, 0, 0, cw, ch);
+      out = String((canvas.toDataURL && canvas.toDataURL('image/jpeg', IMAGE_JPEG_QUALITY)) || '');
+    }
+  } catch (e2) { out = ''; }
+  var parsed = out ? parseImageDataUrl(out) : null;
+  if (!parsed || !parsed.data) { cb(null); return; }
+  cb({ data: parsed.data, dataUrl: out, width: cw, height: ch });
 }
 function askAI() {
   state.aiPanel = true;
@@ -4684,6 +4933,11 @@ function buildMaterialPrompt(info) {
   if (info.title) lines.push('- 학생이 적은 제목: ' + info.title);
   if (info.youtubeUrl) lines.push('- 참고용 유튜브 강의 링크(직접 열 수는 없으니 강의 원문 텍스트를 근거로 정리): ' + info.youtubeUrl);
   if (info.pdfData) lines.push('- PDF 파일(' + (info.pdfName || '강의 자료') + ')을 첨부했어. PDF 내용을 직접 읽고 정리해 줘.');
+  if (info.images && info.images.length) {
+    var imgNames = [];
+    for (var imi = 0; imi < info.images.length; imi++) imgNames.push(String((info.images[imi] && info.images[imi].name) || ('사진 ' + (imi + 1))));
+    lines.push('- 강의 사진 ' + info.images.length + '장(' + imgNames.join(', ') + ')을 첨부했어. 사진은 강의 슬라이드·칠판·교재를 찍은 것이야. 사진 속 글씨와 그림을 직접 읽고 정리해 줘.');
+  }
   return lines.join('\n');
 }
 function buildMaterialBody(info) {
@@ -4692,6 +4946,10 @@ function buildMaterialBody(info) {
   if (info.content) text += '\n\n--- 강의 원문 시작 ---\n' + info.content + '\n--- 강의 원문 끝 ---';
   parts.push({ text: text });
   if (info.pdfData) parts.push({ inlineData: { mimeType: 'application/pdf', data: info.pdfData } });
+  var imgs = info.images || [];
+  for (var i = 0; i < imgs.length; i++) {
+    if (imgs[i] && imgs[i].data) parts.push({ inlineData: { mimeType: imgs[i].mime || 'image/jpeg', data: imgs[i].data } });
+  }
   return {
     contents: [{ role: 'user', parts: parts }],
     generationConfig: { responseMimeType: 'application/json', temperature: 0.3 }
@@ -4728,6 +4986,7 @@ function saveAiMaterialNote(obj, info) {
   if (res.quizzes.length) lsSet('asn_quizzes', JSON.stringify(quizzes));
   state.matTitle = ''; state.matContent = ''; state.matTag = ''; state.matYoutube = '';
   state.matPdfName = ''; state.matPdfSize = 0; _matPdfData = '';
+  state.matImages = [];
   state.aiPanel = false; state.aiSavedText = '';
   state.matSubject = info.subject;
   var clearIds = ['matTitle', 'matContent', 'matTag', 'matYoutube', 'matFile'];
@@ -4758,13 +5017,19 @@ function aiGenerateFromMaterial() {
   var subject = String((($('matSubject') && $('matSubject').value) || state.matSubject || getSubjects()[0] || '일반과목')).trim() || '일반과목';
   var pdfName = state.matPdfName || '';
   var pdfData = (pdfName && _matPdfData) ? _matPdfData : '';
-  if (!content && !pdfData) {
+  var matImgs = state.matImages || [];
+  var imgList = [];
+  for (var imi = 0; imi < matImgs.length; imi++) if (matImgs[imi] && matImgs[imi].data) imgList.push({ name: matImgs[imi].name, mime: matImgs[imi].mime, data: matImgs[imi].data });
+  var missingImg = matImgs.length > 0 && !imgList.length;
+  if (!content && !pdfData && !imgList.length) {
     if (pdfName && !pdfData) {
       state.matErr = '첨부한 PDF 내용을 찾을 수 없어요. 페이지를 새로 고쳤다면 PDF 파일을 다시 선택해 주세요.';
+    } else if (missingImg) {
+      state.matErr = '첨부한 사진 내용을 찾을 수 없어요. 페이지를 새로 고쳤다면 사진을 다시 선택해 주세요.';
     } else if (youtubeUrl) {
-      state.matErr = '유튜브 링크만으로는 정리할 수 없어요. 강의 원문·메모를 붙여넣거나 PDF 파일을 함께 첨부해 주세요.';
+      state.matErr = '유튜브 링크만으로는 정리할 수 없어요. 강의 원문·메모를 붙여넣거나 사진·PDF 파일을 함께 첨부해 주세요.';
     } else {
-      state.matErr = '정리할 자료가 없어요. 내용을 붙여넣거나 PDF 파일을 첨부해 주세요.';
+      state.matErr = '정리할 자료가 없어요. 내용을 붙여넣거나 사진·PDF 파일을 첨부해 주세요.';
     }
     state.matMsg = '';
     renderMatFeedback();
@@ -4775,7 +5040,7 @@ function aiGenerateFromMaterial() {
   state.matMsg = '';
   renderMatFeedback();
   var model = getModel();
-  var info = { subject: subject, tag: tag, title: title, content: content, youtubeUrl: youtubeUrl, pdfName: pdfName, pdfData: pdfData };
+  var info = { subject: subject, tag: tag, title: title, content: content, youtubeUrl: youtubeUrl, pdfName: pdfName, pdfData: pdfData, images: imgList };
   var body = buildMaterialBody(info);
   geminiGenerate(model, key, body).then(function (data) {
     if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
@@ -4922,16 +5187,39 @@ function loadChatList() {
   }
   return out;
 }
+function sanitizeChatImageMeta(x) {
+  x = (x && typeof x === 'object') ? x : {};
+  return { name: String(x.name || '사진'), mimeType: String(x.mimeType || 'image/jpeg'), size: Number(x.size) || 0, isImage: true };
+}
+function chatMsgForStorage(m) {
+  if (!m || typeof m !== 'object') return null;
+  var out = {
+    role: m.role === 'assistant' ? 'assistant' : 'user',
+    text: String(m.text || ''),
+    files: Array.isArray(m.files) ? m.files.map(function (x) { return String(x); }) : [],
+    at: String(m.at || '')
+  };
+  if (Array.isArray(m.images) && m.images.length) {
+    out.images = [];
+    for (var i = 0; i < m.images.length && i < IMAGE_MAX_COUNT; i++) out.images.push(sanitizeChatImageMeta(m.images[i]));
+  }
+  return out;
+}
 function loadChatMsgs(id) {
   var arr = readJsonArray('asn_chat_msgs_' + id);
   var out = [];
   for (var i = 0; i < arr.length; i++) {
     var m = arr[i];
     if (!m || typeof m !== 'object') continue;
+    var imgs = [];
+    if (Array.isArray(m.images)) {
+      for (var j = 0; j < m.images.length && imgs.length < IMAGE_MAX_COUNT; j++) imgs.push(sanitizeChatImageMeta(m.images[j]));
+    }
     out.push({
       role: m.role === 'assistant' ? 'assistant' : 'user',
       text: String(m.text || ''),
       files: Array.isArray(m.files) ? m.files.map(function (x) { return String(x); }) : [],
+      images: imgs,
       at: String(m.at || '')
     });
   }
@@ -4957,7 +5245,13 @@ function saveChatList() { lsSet('asn_chats', JSON.stringify(state.chat.chats)); 
 function persistChat() {
   var ch = state.chat;
   if (!ch || !ch.currentId) return;
-  lsSet('asn_chat_msgs_' + ch.currentId, JSON.stringify(ch.msgs));
+  /* 저장 정리: 원본 사진 base64는 절대 localStorage에 넣지 않고 메타데이터(이름·형식·크기)만 남긴다 */
+  var stored = [];
+  for (var i = 0; i < ch.msgs.length; i++) {
+    var s = chatMsgForStorage(ch.msgs[i]);
+    if (s) stored.push(s);
+  }
+  lsSet('asn_chat_msgs_' + ch.currentId, JSON.stringify(stored));
 }
 function touchChat(id) {
   var ch = state.chat;
@@ -5065,20 +5359,25 @@ function onChatFileChange(e) {
   var ch = state.chat;
   if (!ch) return;
   var input = (e && e.target) || $('chatFile');
-  var file = input && input.files && input.files[0];
-  if (!file) return;
+  var files = (input && input.files) ? input.files : [];
+  if (!files || !files.length) return;
+  for (var fi = 0; fi < files.length; fi++) addChatFile(files[fi]);
+  if (input) { try { input.value = ''; } catch (errAll) {} }
+}
+function addChatFile(file) {
+  var ch = state.chat;
+  if (!ch || !file) return;
   var fname = String(file.name || '파일');
+  if (isImageAttachmentFile(file)) { addChatImageFile(file); return; }
   var isPdf = (file.type === 'application/pdf') || /\.pdf$/i.test(fname);
   var isText = /\.(txt|md|markdown)$/i.test(fname) || /^text\/(plain|markdown|x-markdown)$/i.test(String(file.type || ''));
   if (!isPdf && !isText) {
-    ch.err = 'PDF · TXT · MD 파일만 첨부할 수 있어요.';
-    if (input) { try { input.value = ''; } catch (err0) {} }
+    ch.err = 'PDF · TXT · MD · 사진 파일만 첨부할 수 있어요.';
     renderAiChat();
     return;
   }
-  if (ch.attachments.length >= 3) {
-    ch.err = '한 번에 최대 3개 파일까지 첨부할 수 있어요.';
-    if (input) { try { input.value = ''; } catch (err1) {} }
+  if (ch.attachments.length >= CHAT_ATTACH_MAX) {
+    ch.err = '한 번에 최대 ' + CHAT_ATTACH_MAX + '개 파일까지 첨부할 수 있어요.';
     renderAiChat();
     return;
   }
@@ -5086,7 +5385,6 @@ function onChatFileChange(e) {
     var size = Number(file.size) || 0;
     if (size > PDF_MAX_BYTES) {
       ch.err = 'PDF 파일이 너무 커요 (' + fmtBytes(size) + '). 최대 15MB까지 첨부할 수 있어요.';
-      if (input) { try { input.value = ''; } catch (err2) {} }
       renderAiChat();
       return;
     }
@@ -5124,6 +5422,131 @@ function onChatFileChange(e) {
     tr.onerror = function () { ch.err = '파일을 읽지 못했어요. .txt 또는 .md 파일인지 확인해 주세요.'; renderAiChat(); };
     tr.readAsText(file);
   } catch (err4) { ch.err = '파일을 읽지 못했어요. .txt 또는 .md 파일인지 확인해 주세요.'; renderAiChat(); }
+}
+function addChatImageFile(file, fromPaste, pasteSeq) {
+  var ch = state.chat;
+  if (!ch || !file) return;
+  var size = Number(file && file.size) || 0;
+  if (ch.attachments.length >= CHAT_ATTACH_MAX) {
+    ch.err = '한 번에 최대 ' + CHAT_ATTACH_MAX + '개 파일까지 첨부할 수 있어요.';
+    renderAiChat();
+    return;
+  }
+  var used = 0;
+  for (var i = 0; i < ch.attachments.length; i++) used += Number(ch.attachments[i].size) || 0;
+  if (used + size > IMAGE_MAX_BYTES) {
+    ch.err = '첨부 용량이 너무 커요 (총 ' + fmtBytes(used + size) + '). 한 번에 합쳐서 최대 15MB까지 첨부할 수 있어요.';
+    renderAiChat();
+    return;
+  }
+  var nameOverride = '';
+  if (fromPaste) {
+    var rawName = String(file.name || '').trim();
+    var rawMime = String(file.type || '').toLowerCase();
+    if (!rawName || rawName === 'image.png' || rawName === 'image.jpg' || rawName === 'blob') nameOverride = pastedImageName(rawMime || guessImageMime(rawName, rawMime), pasteSeq || 0);
+  }
+  prepareImageAttachment(file, function (att, errMsg) {
+    if (!att) { ch.err = errMsg || '사진 파일을 읽지 못했어요. 다시 선택해 주세요.'; renderAiChat(); return; }
+    if (ch.attachments.length >= CHAT_ATTACH_MAX) {
+      ch.err = '한 번에 최대 ' + CHAT_ATTACH_MAX + '개 파일까지 첨부할 수 있어요.';
+      renderAiChat();
+      return;
+    }
+    ch.attachments.push(att);
+    ch.err = '';
+    renderAiChat();
+    toast(att.resized ? '사진을 첨부했어요 (자동 축소)' : '사진을 첨부했어요');
+  }, nameOverride);
+}
+function chatClipboardImageFiles(ev) {
+  var out = [];
+  var cd = ev && (ev.clipboardData || (ev.originalEvent && ev.originalEvent.clipboardData));
+  if (!cd) return out;
+  var items = cd.items;
+  if (items && items.length) {
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!it) continue;
+      var kind = String(it.kind || 'file').toLowerCase();
+      if (kind !== 'file') continue;
+      var ty = String(it.type || '').toLowerCase();
+      if (ty.indexOf('image/') !== 0) continue;
+      var f = null;
+      try { f = it.getAsFile ? it.getAsFile() : null; } catch (e) { f = null; }
+      if (f) out.push(f);
+    }
+  }
+  if (!out.length && cd.files && cd.files.length) {
+    for (var j = 0; j < cd.files.length; j++) {
+      var ff = cd.files[j];
+      if (ff && String(ff.type || '').toLowerCase().indexOf('image/') === 0) out.push(ff);
+    }
+  }
+  return out;
+}
+var _chatPasteHandledAt = 0;
+function chatAttachPastedImages(e, files) {
+  if (e) { try { e.__asnImgPaste = 1; } catch (e0) {} }
+  _chatPasteHandledAt = Date.now();
+  if (e && e.preventDefault) e.preventDefault();
+  for (var i = 0; i < files.length; i++) addChatImageFile(files[i], true, files.length > 1 ? (i + 1) : 0);
+}
+function onChatPaste(e) {
+  var ch = state.chat;
+  if (!ch || ch.busy) return;
+  var files = chatClipboardImageFiles(e);
+  if (!files.length) return;
+  chatAttachPastedImages(e, files);
+}
+/* AI 탭 어디에 포커스가 있어도 Ctrl+V 스크린샷을 받도록 문서에도 붙인다(chatCompose에서 먼저 처리된 이벤트는 건너뜀) */
+function onDocPaste(e) {
+  if (!e || e.__asnImgPaste) return;
+  if (Date.now() - _chatPasteHandledAt < 60) return;
+  if (state.tab !== 'ai') return;
+  var ch = state.chat;
+  if (!ch || ch.busy) return;
+  var ov = $('aiSetOverlay');
+  if (ov && !ov.hidden) return;
+  var files = chatClipboardImageFiles(e);
+  if (!files.length) return;
+  chatAttachPastedImages(e, files);
+}
+function chatDragHasFiles(e) {
+  var dt = e && e.dataTransfer;
+  if (!dt) return false;
+  if (dt.files && dt.files.length) return true;
+  var types = dt.types;
+  if (types && types.length) {
+    for (var i = 0; i < types.length; i++) if (String(types[i]).toLowerCase() === 'files') return true;
+    return false;
+  }
+  return true;
+}
+function onChatDragOver(e) {
+  if (!e || !chatDragHasFiles(e)) return;
+  if (e.preventDefault) e.preventDefault();
+  try { if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy'; } catch (e1) {}
+  var box = $('chatCompose');
+  if (box && box.classList) box.classList.add('dragover');
+}
+function onChatDragLeave(e) {
+  var box = $('chatCompose');
+  if (!box || !box.classList) return;
+  if (e && e.relatedTarget && box.contains) {
+    try { if (box.contains(e.relatedTarget)) return; } catch (e1) {}
+  }
+  box.classList.remove('dragover');
+}
+function onChatDrop(e) {
+  var box = $('chatCompose');
+  if (box && box.classList) box.classList.remove('dragover');
+  if (e && e.preventDefault) e.preventDefault();
+  var ch = state.chat;
+  if (!ch || ch.busy) return;
+  var dt = e && e.dataTransfer;
+  var files = (dt && dt.files) ? dt.files : [];
+  if (!files || !files.length) return;
+  for (var i = 0; i < files.length; i++) addChatFile(files[i]);
 }
 function chatAttachClear(arg) {
   var ch = state.chat;
@@ -5166,7 +5589,9 @@ function buildChatBody(attachments) {
       }
       parts.push({ text: m.text + extraText });
       for (var b = 0; b < attachments.length; b++) {
-        if (attachments[b].kind === 'pdf') parts.push({ inlineData: { mimeType: 'application/pdf', data: attachments[b].data } });
+        var ab = attachments[b];
+        if (ab.kind === 'pdf') parts.push({ inlineData: { mimeType: 'application/pdf', data: ab.data } });
+        else if (ab.kind === 'image' && ab.data) parts.push({ inlineData: { mimeType: ab.mime || 'image/jpeg', data: ab.data } });
       }
     } else {
       parts.push({ text: m.text });
@@ -5186,7 +5611,11 @@ function chatSend() {
   var text = String((inp && inp.value) || '').trim();
   var atts = (ch.attachments || []).slice();
   if (!text && !atts.length) { ch.err = '질문을 입력해 주세요.'; renderAiChat(); return; }
-  if (!text) text = '첨부한 파일의 내용을 읽고 핵심을 정리해 줘.';
+  if (!text) {
+    var hasImageAtt = false;
+    for (var im0 = 0; im0 < atts.length; im0++) if (atts[im0].kind === 'image') { hasImageAtt = true; break; }
+    text = hasImageAtt ? '이 이미지를 분석해 설명해 줘.' : '첨부한 파일의 내용을 읽고 핵심을 정리해 줘.';
+  }
   var key = getApiKey();
   if (!key) { ch.err = ''; renderAiChat(); return; }
   var createdNew = false;
@@ -5198,7 +5627,9 @@ function chatSend() {
     saveChatList();
     createdNew = true;
   }
-  ch.msgs.push({ role: 'user', text: text, files: atts.map(function (a) { return a.name; }), at: new Date().toISOString() });
+  var attImageMeta = [];
+  for (var im1 = 0; im1 < atts.length; im1++) if (atts[im1].kind === 'image') attImageMeta.push(imageAttachmentMeta(atts[im1]));
+  ch.msgs.push({ role: 'user', text: text, files: atts.map(function (a) { return a.name; }), images: attImageMeta, at: new Date().toISOString() });
   ch.busy = true;
   ch.err = '';
   ch.saveIdx = null;
@@ -5324,7 +5755,7 @@ function chatRichHtml(text) {
 function chatMsgHtml(m, idx) {
   var ch = state.chat;
   if (m.role === 'user') {
-    var files = (m.files && m.files.length) ? '<div class="chat-files">📎 첨부: ' + esc(m.files.join(', ')) + '</div>' : '';
+    var files = (m.files && m.files.length) ? '<div class="chat-files">📎 첨부: ' + esc(m.files.join(', ')) + ((m.images && m.images.length) ? ' · 🖼 사진 ' + m.images.length + '장' : '') + '</div>' : '';
     return '<div class="tutor-msg user"><div class="tutor-who">나</div><div class="tutor-body chat-msg-body">' + esc(m.text) + '</div>' + files + '</div>';
   }
   var h = '<div class="tutor-msg ai"><div class="tutor-who">AI</div><div class="tutor-body chat-msg-body chat-rich">' + chatRichHtml(m.text) + '</div>';
@@ -5411,6 +5842,10 @@ function renderAiChat() {
       var ah = '';
       for (var a = 0; a < ch.attachments.length; a++) {
         var at = ch.attachments[a];
+        if (at.kind === 'image') {
+          ah += imageChipHtml(at, 'chat-attach-clear', a, '사진 빼기');
+          continue;
+        }
         ah += '<span class="file-chip"><span class="file-chip-name">' + (at.kind === 'pdf' ? 'PDF' : 'TEXT') + ' · ' + esc(at.name) + '</span>'
           + (fmtBytes(at.size) ? '<span class="file-chip-size">' + esc(fmtBytes(at.size)) + '</span>' : '')
           + '<button type="button" class="file-chip-x" data-act="chat-attach-clear" data-arg="' + a + '" aria-label="첨부 빼기">×</button></span>';
@@ -7278,6 +7713,7 @@ function handleAction(act, arg) {
     case 'mat-ai-ask': askAI(); break;
     case 'mat-ai-generate': aiGenerateFromMaterial(); break;
     case 'mat-pdf-clear': clearMaterialPdf(); break;
+    case 'mat-image-clear': removeMaterialImage(arg); break;
     case 'mat-subject-add-ask':
       state.matSubjectForm = !state.matSubjectForm;
       state.matSubjectDraft = '';
@@ -7435,6 +7871,7 @@ function bindEvents() {
   if (document.addEventListener) {
     document.addEventListener('click', onDocClick);
     document.addEventListener('keydown', onDocKeydown);
+    document.addEventListener('paste', onDocPaste);
   }
   var ns = $('noteSearch');
   if (ns) ns.addEventListener('input', function () {
@@ -7471,6 +7908,14 @@ function bindEvents() {
   if (sci) sci.addEventListener('input', function () { state.fbSync.configDraft = String(sci.value || ''); });
   var cf = $('chatFile');
   if (cf) cf.addEventListener('change', onChatFileChange);
+  var cc = $('chatCompose');
+  if (cc) {
+    cc.addEventListener('paste', onChatPaste);
+    cc.addEventListener('dragover', onChatDragOver);
+    cc.addEventListener('dragenter', onChatDragOver);
+    cc.addEventListener('dragleave', onChatDragLeave);
+    cc.addEventListener('drop', onChatDrop);
+  }
   var ci = $('chatInput');
   if (ci) ci.addEventListener('keydown', function (ev) {
     if (!ev || ev.isComposing) return;
@@ -7502,6 +7947,12 @@ function init() {
     state.matYoutube = String(draft.youtubeUrl || '');
     state.matPdfName = String(draft.pdfName || '');
     state.matPdfSize = Number(draft.pdfSize) || 0;
+    var draftImgs = Array.isArray(draft.images) ? draft.images : [];
+    state.matImages = [];
+    for (var di = 0; di < draftImgs.length && di < IMAGE_MAX_COUNT; di++) {
+      var dImg = draftImgs[di] || {};
+      state.matImages.push({ kind: 'image', isImage: true, name: String(dImg.name || '사진'), mime: String(dImg.mime || 'image/jpeg'), size: Number(dImg.size) || 0, data: '', preview: '', width: 0, height: 0, resized: false, restored: true });
+    }
   }
   var savedOpen = ssGet('asn_s_open');
   if (savedOpen && noteById(savedOpen)) { state.openNoteId = savedOpen; state.noteSub = 'summary'; }

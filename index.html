@@ -470,6 +470,36 @@
     max-width: 156px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .img-chip-size { font-family: var(--mono); font-size: 11px; color: var(--quiet); white-space: nowrap; line-height: 1.3; }
+  /* 오디오 첨부 칩 — 🎙 파일명·크기 + 재생 미리보기(<audio controls>) + × (자료 · AI 채팅 공용, 가로 넘침 0) */
+  .audio-chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; min-width: 0; max-width: 100%; }
+  .audio-chip {
+    display: flex; flex-direction: column; gap: 2px; min-width: 0; max-width: 100%;
+    padding: 4px 4px 6px 10px; border-radius: 16px;
+    background: var(--purple-soft); border: 1px solid var(--purple-line); color: var(--text);
+  }
+  .audio-chip-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .audio-chip-name { min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.3; overflow-wrap: anywhere; }
+  .audio-chip-size { font-family: var(--mono); font-size: 11px; color: var(--quiet); white-space: nowrap; flex: 0 0 auto; }
+  .audio-chip-player { display: block; width: 100%; max-width: 100%; min-width: 0; height: 36px; margin: 0; border-radius: 10px; }
+  /* 마이크 녹음 — 🎙 녹음 버튼 · 녹음 중 빨간 점 + 경과 타이머 + ■ 정지 + 화면 꺼짐 주의 안내 */
+  .rec-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+  .rec-btn { flex: 0 0 auto; white-space: nowrap; }
+  .rec-btn.rec-on { border-color: var(--bad); color: var(--bad); }
+  .rec-hint { flex: 1 1 160px; min-width: 0; margin: 0; }
+  .rec-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; max-width: 100%;
+    padding: 8px 10px; border-radius: 12px; background: rgba(248, 113, 113, .1); border: 1px solid rgba(248, 113, 113, .4);
+  }
+  .rec-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: var(--bad); display: inline-block; }
+  .rec-time { font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  .rec-stop-btn { flex: 0 0 auto; }
+  .rec-note { flex: 1 1 180px; min-width: 0; font-size: 12px; line-height: 1.5; color: var(--quiet); overflow-wrap: anywhere; }
+  .rec-pending { font-size: 12.5px; color: var(--quiet); }
+  .rec-err { overflow-wrap: anywhere; }
+  .chat-media-audio { display: inline-flex; flex-direction: column; gap: 2px; min-width: 0; max-width: 100%; }
+  .chat-audio-player { display: block; width: 100%; max-width: 240px; min-width: 0; height: 36px; }
+  .chat-media-audio-name { font-size: 11.5px; color: var(--quiet); overflow-wrap: anywhere; }
+  .chat-media-modal audio { width: 100%; max-width: 100%; min-width: 0; }
   .raw-media {
     display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline;
     font-size: 13px; color: var(--quiet); line-height: 1.55;
@@ -973,10 +1003,13 @@
       <div class="card chat-compose" id="chatCompose">
         <div id="chatAttachRow" class="chat-attach-row" hidden></div>
         <div class="row-tools">
-          <label class="btn small file-btn" for="chatFile">📎 사진 · PDF · TXT · MD 첨부</label>
-          <input id="chatFile" class="file-input" type="file" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.pdf,.txt,.md,application/pdf,text/plain,text/markdown">
+          <label class="btn small file-btn" for="chatFile">📎 사진 · PDF · 오디오 · TXT · MD 첨부</label>
+          <input id="chatFile" class="file-input" type="file" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.pdf,.txt,.md,audio/*,.m4a,.mp3,.wav,.ogg,.webm,.aac,.flac,application/pdf,text/plain,text/markdown">
+          <button type="button" class="btn small rec-btn" id="chatRecBtn" data-act="chat-rec-toggle" aria-pressed="false">🎙 녹음</button>
         </div>
-        <p class="hint chat-attach-hint">사진은 최대 5장까지 — 여러 장 한 번에 고르거나, 스크린샷을 이 영역에 붙여넣기(Ctrl+V)하거나, 끌어다 놓아도 돼요.</p>
+        <div id="chatRecBar" class="rec-bar" hidden></div>
+        <p id="chatRecErr" class="form-err rec-err" hidden></p>
+        <p class="hint chat-attach-hint">사진·오디오는 최대 5개까지 — 여러 개 한 번에 고르거나, 스크린샷을 이 영역에 붙여넣기(Ctrl+V)하거나, 끌어다 놓아도 돼요. 오디오만 올리고 바로 보내면 녹음 내용을 정리해 설명해요.</p>
         <textarea id="chatInput" class="input tutor-input" rows="3" placeholder="무엇이든 물어보세요. (Enter 전송 · Shift+Enter 줄바꿈)" maxlength="4000"></textarea>
         <div class="confirm-row">
           <button type="button" class="btn primary" id="chatSendBtn" data-act="chat-send">보내기</button>
@@ -1036,7 +1069,7 @@
     <section id="viewMaterials" class="view narrow" role="tabpanel" aria-label="자료" hidden>
       <div class="card mat-card">
         <h2 class="sec-title">새 강의 자료 추가</h2>
-        <p class="hint">강의 원문·메모·녹취를 붙여넣고 저장하면 노트 탭에 새 노트로 들어가요. ⚙ AI 설정에 무료 Gemini API 키를 저장하면 ✨ AI로 자동 정리로 요약·마인드맵·암기 체크·플래시카드·퀴즈를 한 번에 만들어요. PDF 파일은 최대 15MB까지, 강의 슬라이드·칠판·교재 사진은 최대 5장까지 바로 읽어요.</p>
+        <p class="hint">강의 원문·메모·녹취를 붙여넣고 저장하면 노트 탭에 새 노트로 들어가요. ⚙ AI 설정에 무료 Gemini API 키를 저장하면 ✨ AI로 자동 정리로 요약·마인드맵·암기 체크·플래시카드·퀴즈를 한 번에 만들어요. PDF 파일은 최대 15MB까지, 강의 슬라이드·칠판·교재 사진은 최대 5장까지, 강의 녹음 오디오(.m4a·.mp3·.wav·.webm 등)는 15MB까지 바로 읽어요. 🎙 녹음 버튼으로 마이크에 대고 강의를 직접 녹음할 수도 있어요.</p>
         <div class="field">
           <label class="field-label" for="matSubject">과목</label>
           <div class="mat-subject-row">
@@ -1069,10 +1102,17 @@
           <input id="matYoutube" class="input" type="url" inputmode="url" placeholder="youtu.be/... 또는 youtube.com/watch?v=..." autocomplete="off" maxlength="300">
         </div>
         <div class="file-row">
-          <label class="btn file-btn" for="matFile">📷 사진 / .txt / .md / .pdf 불러오기</label>
-          <input id="matFile" class="file-input" type="file" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.txt,.md,.pdf,text/plain,application/pdf">
+          <label class="btn file-btn" for="matFile">📷 사진 · 🎙 오디오 · .txt / .md / .pdf 불러오기</label>
+          <input id="matFile" class="file-input" type="file" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.txt,.md,.pdf,audio/*,.m4a,.mp3,.wav,.ogg,.webm,.aac,.flac,text/plain,application/pdf">
         </div>
-        <p class="hint">사진은 최대 5장까지 여러 장 한 번에 고를 수 있어요. 긴 변 1600px·1.5MB가 넘는 사진은 보내기 전에 자동으로 줄여요.</p>
+        <div class="rec-row">
+          <button type="button" class="btn small rec-btn" id="matRecBtn" data-act="mat-rec-toggle" aria-pressed="false">🎙 녹음</button>
+          <span class="field-hint rec-hint">마이크 권한을 허용하면 수업을 바로 녹음해 오디오로 첨부해요.</span>
+        </div>
+        <div id="matRecBar" class="rec-bar" hidden></div>
+        <p id="matRecErr" class="form-err rec-err" hidden></p>
+        <p class="hint">사진은 최대 5장까지 여러 장 한 번에 고를 수 있어요. 긴 변 1600px·1.5MB가 넘는 사진은 보내기 전에 자동으로 줄여요. 오디오는 15MB 이하를 권장하고, 넘으면 나눠 올리거나 클로바노트로 글을 뽑아 .txt로 붙여넣어 주세요.</p>
+        <div id="matAudioRow" class="audio-chip-row" hidden></div>
         <div id="matImageRow" class="img-chip-row" hidden></div>
         <div id="matPdfRow" class="file-chip-row" hidden></div>
         <div id="matPdfChunkPanel" class="chunk-panel" hidden></div>
@@ -1091,7 +1131,7 @@
         </div>
       </div>
 
-      <p class="note-line">실시간 수업 녹음은 브라우저 권한상 막혀 있어요. 휴대폰 녹음이나 클로바노트로 글만 뽑아 붙여넣으면 똑같이 정리해 드려요.</p>
+      <p class="note-line">🎙 녹음은 이 브라우저에서 마이크 권한을 허용하면 바로 쓸 수 있어요. 폰 화면을 끄면 녹음이 끊길 수 있어요. 긴 수업은 기본 녹음기/클로바노트 파일 업로드를 권장해요.</p>
     </section>
   </main>
 </div>
@@ -2178,6 +2218,8 @@ var state = {
   notePrintOpen: false,
   notePrintOpts: { summary: true, mindmap: true, checks: true, cards: true, quiz: true, raw: false },
   matImages: [],
+  matAudio: null,
+  rec: { active: false, target: '', elapsed: 0, stopping: false, pending: '', err: { mat: '', chat: '' } },
   matErr: '',
   matMsg: '',
   matSubjectForm: false,
@@ -2222,7 +2264,7 @@ var state = {
     phase: 'login', email: '', uid: '', user: null,
     signingIn: false, busy: false, pushing: false, pendingPush: false, connecting: null,
     configKey: '', configDraft: '', configMsg: { text: '', kind: '' },
-    lastError: '', lastSyncAt: 0, docBytes: 0,
+    lastError: '', lastSyncAt: 0, docBytes: 0, cloudChunks: 0, chunkCountNeeded: 0, snapSeq: 0,
     mods: null, modsPromise: null, app: null, auth: null, db: null, docRef: null,
     unsubAuth: null, unsubDoc: null, appSeq: 0,
     initialResolved: false, conflict: null, dirty: false, localDirty: false,
@@ -4283,6 +4325,8 @@ function renderMatFeedback() {
     }
   }
   renderMatPdfChunkPanel();
+  renderMatAudioRow();
+  renderRecUi();
 }
 function renderMatPdfChunkPanel() {
   var el = $('matPdfChunkPanel');
@@ -4329,7 +4373,8 @@ function saveMatDraft() {
   ssSet('asn_s_draft', JSON.stringify({
     subject: state.matSubject, tag: state.matTag, title: state.matTitle, content: state.matContent,
     youtubeUrl: state.matYoutube, pdfName: state.matPdfName, pdfSize: state.matPdfSize,
-    images: (state.matImages || []).map(function (x) { return { name: x.name, mime: x.mime, size: x.size }; })
+    images: (state.matImages || []).map(function (x) { return { name: x.name, mime: x.mime, size: x.size }; }),
+    audio: state.matAudio ? { name: state.matAudio.name, mime: state.matAudio.mime, size: state.matAudio.size } : null
   }));
 }
 function syncMatDraft() {
@@ -4371,8 +4416,10 @@ function saveMaterial() {
   var imgNames = [];
   for (var mi = 0; mi < matImgs.length; mi++) imgNames.push(String(matImgs[mi].name || '사진'));
   var subject = String((subjEl && subjEl.value) || state.matSubject || getSubjects()[0] || '일반과목').trim() || '일반과목';
+  var matAudio = state.matAudio || null;
+  var audioName = matAudio ? String(matAudio.name || '녹음') : '';
   if (!title) { state.matErr = '제목을 입력해 주세요.'; state.matMsg = ''; renderMatFeedback(); return false; }
-  if (!content && !pdfName && !imgNames.length) { state.matErr = '내용을 붙여넣거나 사진·.txt / .md / .pdf 파일을 불러와 주세요.'; state.matMsg = ''; renderMatFeedback(); return false; }
+  if (!content && !pdfName && !imgNames.length && !audioName) { state.matErr = '내용을 붙여넣거나 사진·오디오·.txt / .md / .pdf 파일을 불러와 주세요.'; state.matMsg = ''; renderMatFeedback(); return false; }
   var rawText = content;
   if (!rawText && state.matPdfMode === 'chunks' && state.matPdfPages && state.matPdfPages.length) {
     var joinedPages = '';
@@ -4380,6 +4427,7 @@ function saveMaterial() {
     rawText = joinedPages.slice(0, PDF_TEXT_RAW_MAX);
   }
   if (!rawText) rawText = (imgNames.length ? '[첨부한 사진 ' + imgNames.length + '장] ' + imgNames.join(', ') : '');
+  if (!rawText && audioName) rawText = '[첨부한 오디오] ' + audioName;
   var id = newNoteId();
   var nowIso = new Date().toISOString();
   var note = { id: id, subject: subject, tag: tag, title: title, summary: '', points: [], formulas: [], mindmap: [], checks: [], raw: '', youtubeUrl: youtubeUrl, pdfName: pdfName, pdfSize: pdfSize, createdAt: nowIso, added: true };
@@ -4392,6 +4440,7 @@ function saveMaterial() {
   state.matTitle = ''; state.matContent = ''; state.matTag = ''; state.matYoutube = '';
   state.matPdfName = ''; state.matPdfSize = 0;
   state.matImages = [];
+  state.matAudio = null;
   _matPdfData = '';
   _matPdfFile = null;
   resetMatPdfChunkState();
@@ -4406,6 +4455,7 @@ function saveMaterial() {
   state.matMsg = '저장됐어요 — 노트 탭에서 「' + title + '」을 열면 원문 메모를 바로 볼 수 있어요.'
     + (pdfName ? ' PDF 파일명(' + pdfName + ')도 함께 저장했어요.' : '')
     + (imgNames.length ? ' 사진 ' + imgNames.length + '장의 파일명도 함께 저장했어요(사진 원본은 저장되지 않아요).' : '')
+    + (audioName ? ' 오디오 파일명(' + audioName + ')도 함께 저장했어요(오디오 원본은 저장되지 않아요).' : '')
     + (youtubeUrl ? ' 유튜브 링크도 함께 저장했어요.' : '');
   ssDel('asn_s_draft');
   renderMaterialsView();
@@ -4476,6 +4526,7 @@ function handleMaterialFile(file) {
   if (isImageAttachmentFile(file)) { addMaterialImage(file); return; }
   var isPdf = (file.type === 'application/pdf') || /\.pdf$/i.test(fname);
   if (isPdf) { handleMaterialPdfFile(file); return; }
+  if (isAudioAttachmentFile(file)) { handleMaterialAudioFile(file); return; }
   handleMaterialTextFile(file);
 }
 function handleMaterialPdfFile(file) {
@@ -4601,6 +4652,13 @@ var IMAGE_GEMINI_MIMES = ['image/png', 'image/jpeg', 'image/webp', 'image/heic',
 var IMAGE_EXT_RE = /\.(jpe?g|png|webp|gif|heic|heif|bmp|avif)$/i;
 var IMAGE_MIME_EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/heic': 'heic', 'image/heif': 'heif' };
 var CHAT_ATTACH_MAX = 5;
+/* 강의 녹음 · 오디오 파일 (Gemini 오디오 직독) — 원본 base64는 localStorage·Firestore·JSON 백업에 절대 넣지 않는다 */
+var AUDIO_MAX_BYTES = 15 * 1024 * 1024;
+var AUDIO_EXT_RE = /\.(m4a|mp3|wav|ogg|oga|opus|webm|aac|flac)$/i;
+var AUDIO_EXT_MIME = { 'm4a': 'audio/mp4', 'mp3': 'audio/mpeg', 'wav': 'audio/wav', 'ogg': 'audio/ogg', 'oga': 'audio/ogg', 'opus': 'audio/ogg', 'webm': 'audio/webm', 'aac': 'audio/aac', 'flac': 'audio/flac' };
+var REC_NOTE_TEXT = '폰 화면을 끄면 녹음이 끊길 수 있어요. 긴 수업은 기본 녹음기/클로바노트 파일 업로드를 권장해요.';
+var REC_MIME_CANDIDATES = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+var _recActive = null;
 
 function isImageAttachmentFile(file) {
   if (!file) return false;
@@ -4726,6 +4784,352 @@ function resizeImageToJpeg(img, cb) {
   if (!parsed || !parsed.data) { cb(null); return; }
   cb({ data: parsed.data, dataUrl: out, width: cw, height: ch });
 }
+/* ================= 강의 녹음 · 오디오 첨부 공용 도우미 (자료 · AI 채팅) ================= */
+function guessAudioMime(name, type) {
+  var t = String(type || '').toLowerCase().split(';')[0].trim();
+  if (t === 'audio/m4a' || t === 'audio/x-m4a' || t === 'audio/mp4' || t === 'audio/mp4a-latm') return 'audio/mp4';
+  if (t === 'audio/mp3' || t === 'audio/mpeg' || t === 'audio/mpg') return 'audio/mpeg';
+  if (t === 'audio/x-wav' || t === 'audio/wave' || t === 'audio/wav') return 'audio/wav';
+  if (t === 'audio/ogg' || t === 'audio/opus' || t === 'audio/vorbis') return 'audio/ogg';
+  if (t === 'audio/webm') return 'audio/webm';
+  if (t === 'audio/aac' || t === 'audio/x-aac' || t === 'audio/aacp') return 'audio/aac';
+  if (t === 'audio/flac' || t === 'audio/x-flac') return 'audio/flac';
+  if (t.indexOf('audio/') === 0) return t;
+  var n = String(name || '').toLowerCase();
+  var m = /\.([a-z0-9]+)$/.exec(n);
+  if (m && AUDIO_EXT_MIME[m[1]]) return AUDIO_EXT_MIME[m[1]];
+  return 'audio/webm';
+}
+function isAudioAttachmentFile(file) {
+  if (!file) return false;
+  var t = String(file.type || '').toLowerCase();
+  if (t.indexOf('audio/') === 0) return true;
+  return AUDIO_EXT_RE.test(String(file.name || ''));
+}
+function audioChipHtml(att, act, idx, label) {
+  att = att || {};
+  var sub = fmtBytes(att.size) || '';
+  if (att.durationText) sub += (sub ? ' · ' : '') + att.durationText;
+  if (att.recorded) sub += (sub ? ' · ' : '') + '방금 녹음';
+  if (att.restored) sub += (sub ? ' · ' : '') + '다시 선택 필요';
+  var player = att.preview
+    ? '<audio class="audio-chip-player" controls preload="metadata" src="' + esc(att.preview) + '"></audio>'
+    : '<span class="field-hint">미리보기를 쓰려면 다시 선택해 주세요.</span>';
+  return '<span class="audio-chip"><span class="audio-chip-head">'
+    + '<span class="audio-chip-name">🎙 ' + esc(att.name || '녹음') + '</span>'
+    + (sub ? '<span class="audio-chip-size">' + esc(sub) + '</span>' : '')
+    + '<button type="button" class="file-chip-x" data-act="' + esc(act) + '" data-arg="' + idx + '" aria-label="' + esc(label || '오디오 빼기') + '">×</button>'
+    + '</span>' + player + '</span>';
+}
+function fmtRecTime(sec) {
+  sec = Math.max(0, Math.floor(Number(sec) || 0));
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+function recErrText(err) {
+  var name = String((err && err.name) || '');
+  var msg = String((err && err.message) || (typeof err === 'string' ? err : '') || '');
+  var both = name + ' ' + msg;
+  if (/NotAllowedError|PermissionDeniedError|SecurityError|permission/i.test(both)) return '마이크 권한이 거부됐어요. 주소창의 마이크 아이콘에서 허용으로 바꾼 뒤 다시 눌러 주세요.';
+  if (/NotFoundError|DevicesNotFoundError/i.test(both)) return '마이크를 찾을 수 없어요. 마이크가 연결되어 있는지 확인해 주세요.';
+  if (/NotReadableError|TrackStartError/i.test(both)) return '마이크가 다른 앱에서 사용 중이에요. 다른 녹음 앱을 닫고 다시 시도해 주세요.';
+  if (/OverconstrainedError/i.test(name)) return '이 마이크로는 녹음할 수 없어요. 다른 마이크를 선택해 주세요.';
+  if (/no-stream/i.test(msg)) return '마이크 입력을 받지 못했어요. 다시 시도해 주세요.';
+  return '마이크 녹음을 시작하지 못했어요 (' + (name || msg || '알 수 없는 오류') + '). 오디오 파일을 대신 올려 주세요.';
+}
+function recNowName(mime) {
+  var d = new Date();
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  var ext = 'webm';
+  var bm = String(mime || '').toLowerCase();
+  if (bm.indexOf('audio/mp4') === 0) ext = 'm4a';
+  else if (bm.indexOf('audio/ogg') === 0) ext = 'ogg';
+  else if (bm.indexOf('audio/wav') === 0) ext = 'wav';
+  else if (bm.indexOf('audio/mpeg') === 0) ext = 'mp3';
+  return '녹음_' + d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + '_' + p2(d.getHours()) + p2(d.getMinutes()) + '.' + ext;
+}
+function recSupported() {
+  try {
+    if (typeof navigator === 'undefined' || !navigator || !navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') return false;
+    if (typeof MediaRecorder === 'undefined' || !MediaRecorder) return false;
+    return true;
+  } catch (e) { return false; }
+}
+function recPickMime() {
+  try {
+    if (typeof MediaRecorder !== 'undefined' && MediaRecorder && typeof MediaRecorder.isTypeSupported === 'function') {
+      for (var i = 0; i < REC_MIME_CANDIDATES.length; i++) if (MediaRecorder.isTypeSupported(REC_MIME_CANDIDATES[i])) return REC_MIME_CANDIDATES[i];
+    }
+  } catch (e) {}
+  return '';
+}
+function recStopStream(stream) {
+  try {
+    if (stream && typeof stream.getTracks === 'function') {
+      var ts = stream.getTracks() || [];
+      for (var i = 0; i < ts.length; i++) { try { ts[i].stop(); } catch (e) {} }
+    }
+  } catch (e2) {}
+}
+function recSetErr(target, msg) {
+  var st = state.rec || (state.rec = { active: false, target: '', elapsed: 0, stopping: false, pending: '', err: { mat: '', chat: '' } });
+  if (!st.err) st.err = { mat: '', chat: '' };
+  st.err[target === 'chat' ? 'chat' : 'mat'] = String(msg || '');
+}
+function renderRecUi() {
+  var st = state.rec || (state.rec = { active: false, target: '', elapsed: 0, stopping: false, pending: '', err: { mat: '', chat: '' } });
+  var errs = st.err || (st.err = { mat: '', chat: '' });
+  var tgts = ['mat', 'chat'];
+  for (var i = 0; i < tgts.length; i++) {
+    var tg = tgts[i];
+    var bar = $(tg + 'RecBar');
+    var btn = $(tg + 'RecBtn');
+    var errEl = $(tg + 'RecErr');
+    var onThis = !!st.active && st.target === tg;
+    var pendingThis = !st.active && !!(st.pending) && st.pending === tg;
+    if (btn) {
+      btn.textContent = onThis ? '■ 녹음 중지' : '🎙 녹음';
+      btn.setAttribute('aria-pressed', onThis ? 'true' : 'false');
+      if (btn.classList && typeof btn.classList.toggle === 'function') btn.classList.toggle('rec-on', onThis);
+    }
+    if (bar) {
+      if (onThis) {
+        bar.innerHTML = '<span class="rec-dot" aria-hidden="true"></span>'
+          + '<span class="rec-time mono">' + esc(fmtRecTime(st.elapsed)) + '</span>'
+          + '<button type="button" class="btn small danger rec-stop-btn" data-act="' + tg + '-rec-stop"' + (st.stopping ? ' disabled' : '') + '>■ 정지</button>'
+          + '<span class="rec-note">' + esc(REC_NOTE_TEXT) + '</span>';
+        bar.hidden = false;
+      } else if (pendingThis) {
+        bar.innerHTML = '<span class="rec-dot" aria-hidden="true"></span><span class="rec-pending">마이크 권한을 허용해 주세요…</span>';
+        bar.hidden = false;
+      } else {
+        bar.innerHTML = '';
+        bar.hidden = true;
+      }
+    }
+    if (errEl) {
+      var msg = String(errs[tg] || '');
+      errEl.textContent = msg;
+      errEl.hidden = !msg;
+    }
+  }
+}
+function recToggle(target) {
+  target = target === 'chat' ? 'chat' : 'mat';
+  var st = state.rec;
+  if (st && st.active) {
+    if (st.target === target) recStop();
+    else toast('이미 다른 화면에서 녹음 중이에요 — 먼저 ■ 정지로 멈춰 주세요');
+    return;
+  }
+  recStart(target);
+}
+function recStart(target) {
+  target = target === 'chat' ? 'chat' : 'mat';
+  var st = state.rec || (state.rec = { active: false, target: '', elapsed: 0, stopping: false, pending: '', err: { mat: '', chat: '' } });
+  if (st.active || st.pending) return;
+  recSetErr('mat', '');
+  recSetErr('chat', '');
+  if (typeof location !== 'undefined' && location && location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(String(location.hostname || ''))) {
+    recSetErr(target, '마이크 녹음은 HTTPS(보안 연결)에서만 쓸 수 있어요. https:// 주소로 열어 주세요.');
+    renderRecUi();
+    return;
+  }
+  if (!recSupported()) {
+    recSetErr(target, '이 브라우저에서는 마이크 녹음을 지원하지 않아요. 오디오 파일(.m4a·.mp3 등)을 대신 올려 주세요.');
+    renderRecUi();
+    toast('이 브라우저는 녹음을 지원하지 않아요');
+    return;
+  }
+  st.pending = target;
+  renderRecUi();
+  var p;
+  try { p = navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { p = Promise.reject(e); }
+  return Promise.resolve(p).then(function (stream) {
+    st.pending = '';
+    if (!stream) throw { name: 'NoStreamError', message: 'no-stream' };
+    var mime = recPickMime();
+    var mr;
+    try { mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); }
+    catch (e1) { try { mr = new MediaRecorder(stream); } catch (e2) { recStopStream(stream); throw e2; } }
+    var rec = { target: target, recorder: mr, stream: stream, chunks: [], timer: null, startedAt: Date.now(), mime: String(mr.mimeType || mime || 'audio/webm'), done: false };
+    _recActive = rec;
+    mr.ondataavailable = function (ev) { if (ev && ev.data) rec.chunks.push(ev.data); };
+    mr.onerror = function (ev) {
+      var em = (ev && ev.error && (ev.error.name || ev.error.message)) || 'recorder-error';
+      rec.failed = true;
+      recSetErr(target, '녹음 중 오류가 발생했어요 (' + em + '). 다시 시도해 주세요.');
+      if (rec.recorder && rec.recorder.state !== 'inactive') { try { rec.recorder.stop(); } catch (e3) { recFinalize(rec); } }
+      else recFinalize(rec);
+    };
+    mr.onstop = function () { recFinalize(rec); };
+    try { mr.start(); } catch (e4) {
+      recStopStream(stream); _recActive = null;
+      recSetErr(target, '녹음을 시작하지 못했어요. 다시 시도해 주세요.');
+      renderRecUi();
+      return;
+    }
+    st.active = true; st.target = target; st.elapsed = 0; st.stopping = false;
+    if (st.timer !== null && st.timer !== undefined) { try { clearInterval(st.timer); } catch (e5) {} }
+    st.timer = setInterval(recTick, 1000);
+    rec.timer = st.timer;
+    renderRecUi();
+    toast('녹음을 시작했어요');
+  }, function (err) {
+    st.pending = '';
+    recSetErr(target, recErrText(err));
+    renderRecUi();
+    toast('마이크를 쓸 수 없어요');
+  });
+}
+function recTick() {
+  var st = state.rec;
+  if (!st || !st.active) return;
+  st.elapsed = (Number(st.elapsed) || 0) + 1;
+  renderRecUi();
+}
+function recStop() {
+  var st = state.rec;
+  var rec = _recActive;
+  if (!st || !st.active) return;
+  if (!rec) { st.active = false; st.target = ''; renderRecUi(); return; }
+  st.stopping = true;
+  renderRecUi();
+  try {
+    if (rec.recorder && rec.recorder.state !== 'inactive' && typeof rec.recorder.stop === 'function') rec.recorder.stop();
+    else recFinalize(rec);
+  } catch (e) { recFinalize(rec); }
+}
+function recFinalize(rec) {
+  if (!rec || rec.done) return;
+  rec.done = true;
+  var st = state.rec;
+  if (st && st.timer !== null && st.timer !== undefined) { try { clearInterval(st.timer); } catch (e0) {} if (st) st.timer = null; }
+  var target = rec.target === 'chat' ? 'chat' : 'mat';
+  var elapsed = st ? (Number(st.elapsed) || 0) : 0;
+  try { recStopStream(rec.stream); } catch (e1) {}
+  rec.recorder = null; rec.stream = null;
+  if (_recActive === rec) _recActive = null;
+  if (st) { st.active = false; st.target = ''; st.stopping = false; st.elapsed = 0; st.pending = ''; }
+  if (rec.failed) { renderRecUi(); return; }
+  var chunks = rec.chunks || [];
+  var baseMime = String(rec.mime || 'audio/webm').split(';')[0].trim().toLowerCase() || 'audio/webm';
+  var blob = null;
+  try {
+    if (typeof Blob !== 'undefined' && chunks.length) blob = new Blob(chunks, { type: baseMime });
+  } catch (e2) { blob = null; }
+  if (!blob || !(Number(blob.size) > 0)) {
+    recSetErr(target, '녹음된 소리가 없어요. 마이크가 켜져 있는지 확인하고 잠시 더 녹음한 뒤 다시 시도해 주세요.');
+    renderRecUi();
+    return;
+  }
+  if (Number(blob.size) > AUDIO_MAX_BYTES) {
+    recSetErr(target, '녹음이 ' + fmtBytes(blob.size) + '로 15MB를 넘어 첨부하지 못했어요. 짧게 나눠 녹음하거나 클로바노트로 글을 뽑아 .txt로 붙여넣어 주세요.');
+    renderRecUi();
+    return;
+  }
+  if (typeof FileReader === 'undefined') {
+    recSetErr(target, '이 브라우저에서는 녹음 파일을 읽을 수 없어요. 오디오 파일을 대신 올려 주세요.');
+    renderRecUi();
+    return;
+  }
+  var reader;
+  try { reader = new FileReader(); } catch (e3) { reader = null; }
+  if (!reader) { recSetErr(target, '이 브라우저에서는 녹음 파일을 읽을 수 없어요.'); renderRecUi(); return; }
+  reader.onerror = function () {
+    recSetErr(target, '녹음 파일을 읽지 못했어요. 다시 시도해 주세요.');
+    renderRecUi();
+  };
+  reader.onload = function (ev) {
+    var res = '';
+    if (ev && ev.target && typeof ev.target.result === 'string') res = ev.target.result;
+    else if (typeof reader.result === 'string') res = reader.result;
+    var comma = res.indexOf(',');
+    var parsedMime = '';
+    if (comma >= 0) { var mm = /^data:([^;,]+)/i.exec(res.slice(0, comma)); if (mm) parsedMime = String(mm[1] || '').toLowerCase(); }
+    var b64 = comma >= 0 ? res.slice(comma + 1) : res;
+    if (!b64) { recSetErr(target, '녹음 파일을 읽지 못했어요. 다시 시도해 주세요.'); renderRecUi(); return; }
+    var mime = guessAudioMime('', parsedMime || baseMime);
+    var att = { kind: 'audio', name: recNowName(baseMime), mime: mime, size: Number(blob.size) || 0, data: b64, preview: res, durationText: fmtRecTime(elapsed), recorded: true, restored: false };
+    recSetErr('mat', ''); recSetErr('chat', '');
+    if (target === 'chat') {
+      if (!addChatAudioAttachment(att)) { renderRecUi(); return; }
+    } else {
+      setMatAudio(att);
+    }
+    renderRecUi();
+    toast('녹음을 첨부했어요 (' + fmtRecTime(elapsed) + ')');
+  };
+  try { reader.readAsDataURL(blob); } catch (e4) { recSetErr(target, '녹음 파일을 읽지 못했어요. 다시 시도해 주세요.'); renderRecUi(); }
+}
+
+/* ----- 자료 탭: 오디오 칩 · 녹음 결과 ----- */
+function renderMatAudioRow() {
+  var row = $('matAudioRow');
+  if (!row) return;
+  var a = state.matAudio;
+  if (a) {
+    row.innerHTML = audioChipHtml(a, 'mat-audio-clear', 0, '오디오 빼기');
+    row.hidden = false;
+  } else {
+    row.innerHTML = '';
+    row.hidden = true;
+  }
+}
+function setMatAudio(att) {
+  syncMatFieldsFromDom();
+  if (!att) { state.matAudio = null; renderMatFeedback(); return; }
+  state.matAudio = att;
+  state.matErr = '';
+  var t = $('matTitle');
+  var base = String(att.name || '').replace(/\.[^.]+$/, '').trim();
+  if (t && !String(t.value || '').trim() && base) { t.value = base; state.matTitle = base; }
+  saveMatDraft();
+  var extra = att.recorded ? ' · 방금 녹음' : '';
+  state.matMsg = '오디오를 첨부했어요 (' + att.name + (fmtBytes(att.size) ? ', ' + fmtBytes(att.size) : '') + (att.durationText ? ', ' + att.durationText : '') + extra + '). ✨ AI로 자동 정리하면 오디오 내용을 바로 듣고 정리해요.';
+  renderMatFeedback();
+  toast(att.recorded ? '녹음을 첨부했어요' : '오디오를 첨부했어요');
+}
+function clearMaterialAudio() {
+  syncMatFieldsFromDom();
+  state.matAudio = null;
+  var f = $('matFile'); if (f) { try { f.value = ''; } catch (e) {} }
+  saveMatDraft();
+  state.matMsg = '';
+  state.matErr = '';
+  renderMatFeedback();
+  toast('오디오를 뺐어요');
+}
+function handleMaterialAudioFile(file) {
+  var fname = String((file && file.name) || '오디오 파일');
+  var size = Number(file && file.size) || 0;
+  syncMatFieldsFromDom();
+  if (size > AUDIO_MAX_BYTES) {
+    state.matErr = '오디오 파일이 너무 커요 (' + fmtBytes(size) + '). 15MB 이하로 줄이거나 나눠서 올려 주세요. 긴 강의는 클로바노트 같은 녹음·받아쓰기 앱으로 텍스트로 변환해 붙여넣는 것도 좋아요.';
+    state.matMsg = '';
+    renderMatFeedback();
+    toast('오디오는 15MB까지 첨부할 수 있어요');
+    return;
+  }
+  if (typeof FileReader === 'undefined') { state.matErr = '이 브라우저에서는 오디오 파일을 읽을 수 없어요.'; state.matMsg = ''; renderMatFeedback(); return; }
+  try {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var res = '';
+      if (ev && ev.target && typeof ev.target.result === 'string') res = ev.target.result;
+      else if (typeof reader.result === 'string') res = reader.result;
+      var comma = res.indexOf(',');
+      var parsedMime = '';
+      if (comma >= 0) { var mm = /^data:([^;,]+)/i.exec(res.slice(0, comma)); if (mm) parsedMime = String(mm[1] || '').toLowerCase(); }
+      var b64 = comma >= 0 ? res.slice(comma + 1) : res;
+      if (!b64) { state.matErr = '오디오 파일을 읽지 못했어요. 다시 선택해 주세요.'; state.matMsg = ''; renderMatFeedback(); return; }
+      setMatAudio({ kind: 'audio', name: fname, mime: guessAudioMime(fname, parsedMime || (file && file.type)), size: size, data: b64, preview: res, durationText: '', recorded: false, restored: false });
+    };
+    reader.onerror = function () { state.matErr = '오디오 파일을 읽지 못했어요. 다시 선택해 주세요.'; state.matMsg = ''; renderMatFeedback(); };
+    reader.readAsDataURL(file);
+  } catch (e) { state.matErr = '오디오 파일을 읽지 못했어요. 다시 선택해 주세요.'; state.matMsg = ''; renderMatFeedback(); }
+}
+
 function askAI() {
   state.aiPanel = true;
   var latest = latestSaved();
@@ -5119,6 +5523,7 @@ function buildMaterialPrompt(info) {
     for (var imi = 0; imi < info.images.length; imi++) imgNames.push(String((info.images[imi] && info.images[imi].name) || ('사진 ' + (imi + 1))));
     lines.push('- 강의 사진 ' + info.images.length + '장(' + imgNames.join(', ') + ')을 첨부했어. 사진은 강의 슬라이드·칠판·교재를 찍은 것이야. 사진 속 글씨와 그림을 직접 읽고 정리해 줘.');
   }
+  if (info.audioData) lines.push('- 강의 녹음 오디오(' + (info.audioName || '녹음') + ')를 첨부했어. 녹음된 음성을 직접 듣고 내용을 빠짐없이 정리해 줘.');
   return lines.join('\n');
 }
 function buildMaterialBody(info) {
@@ -5131,6 +5536,7 @@ function buildMaterialBody(info) {
   for (var i = 0; i < imgs.length; i++) {
     if (imgs[i] && imgs[i].data) parts.push({ inlineData: { mimeType: imgs[i].mime || 'image/jpeg', data: imgs[i].data } });
   }
+  if (info.audioData) parts.push({ inlineData: { mimeType: info.audioMime || 'audio/webm', data: info.audioData } });
   return {
     contents: [{ role: 'user', parts: parts }],
     generationConfig: { responseMimeType: 'application/json', temperature: 0.3 }
@@ -5142,17 +5548,18 @@ function saveAiMaterialNote(obj, info) {
   var nowIso = new Date().toISOString();
   var title = info.title || res.title || '제목 없는 노트';
   var pdfSize = info.pdfName ? (Number(state.matPdfSize) || 0) : 0;
+  var rawText = info.content || ((info.audioName && !info.content) ? ('[첨부한 오디오] ' + info.audioName) : '');
   var note = {
     id: id, subject: info.subject, tag: info.tag, title: title,
     summary: res.summary, points: res.points, formulas: res.formulas, mindmap: res.mindmap,
-    checks: res.checks, raw: info.content || '', youtubeUrl: info.youtubeUrl || '',
+    checks: res.checks, raw: rawText, youtubeUrl: info.youtubeUrl || '',
     pdfName: info.pdfName || '', pdfSize: pdfSize, createdAt: nowIso, added: true
   };
   var notes = readJsonArray('asn_notes');
   notes.push(note);
   lsSet('asn_notes', JSON.stringify(notes));
-  lsSet('asn_raw_' + id, info.content || '');
-  var latest = { id: id, title: title, subject: info.subject, tag: info.tag, raw: info.content || '', youtubeUrl: info.youtubeUrl || '', pdfName: note.pdfName, pdfSize: pdfSize, savedAt: nowIso, chars: (info.content || '').length };
+  lsSet('asn_raw_' + id, rawText);
+  var latest = { id: id, title: title, subject: info.subject, tag: info.tag, raw: rawText, youtubeUrl: info.youtubeUrl || '', pdfName: note.pdfName, pdfSize: pdfSize, savedAt: nowIso, chars: rawText.length };
   lsSet('asn_raw_latest', JSON.stringify(latest));
   var cards = readJsonArray('asn_cards');
   for (var i = 0; i < res.cards.length; i++) {
@@ -5170,6 +5577,7 @@ function saveAiMaterialNote(obj, info) {
   _matPdfFile = null;
   resetMatPdfChunkState();
   state.matImages = [];
+  state.matAudio = null;
   state.aiPanel = false; state.aiSavedText = '';
   state.matSubject = info.subject;
   var clearIds = ['matTitle', 'matContent', 'matTag', 'matYoutube', 'matFile'];
@@ -5210,15 +5618,22 @@ function aiGenerateFromMaterial() {
   var imgList = [];
   for (var imi = 0; imi < matImgs.length; imi++) if (matImgs[imi] && matImgs[imi].data) imgList.push({ name: matImgs[imi].name, mime: matImgs[imi].mime, data: matImgs[imi].data });
   var missingImg = matImgs.length > 0 && !imgList.length;
-  if (!content && !pdfData && !imgList.length) {
+  var matAudio = state.matAudio || null;
+  var audioData = (matAudio && matAudio.data) ? String(matAudio.data) : '';
+  var audioMime = matAudio ? guessAudioMime(matAudio.name, matAudio.mime) : '';
+  var audioName = matAudio ? String(matAudio.name || '녹음') : '';
+  var missingAudio = !!(matAudio && !audioData);
+  if (!content && !pdfData && !imgList.length && !audioData) {
     if (pdfName && !pdfData) {
       state.matErr = '첨부한 PDF 내용을 찾을 수 없어요. 페이지를 새로 고쳤다면 PDF 파일을 다시 선택해 주세요.';
+    } else if (missingAudio) {
+      state.matErr = '첨부한 오디오 내용을 찾을 수 없어요. 페이지를 새로 고쳤다면 오디오를 다시 선택해 주세요.';
     } else if (missingImg) {
       state.matErr = '첨부한 사진 내용을 찾을 수 없어요. 페이지를 새로 고쳤다면 사진을 다시 선택해 주세요.';
     } else if (youtubeUrl) {
-      state.matErr = '유튜브 링크만으로는 정리할 수 없어요. 강의 원문·메모를 붙여넣거나 사진·PDF 파일을 함께 첨부해 주세요.';
+      state.matErr = '유튜브 링크만으로는 정리할 수 없어요. 강의 원문·메모를 붙여넣거나 사진·오디오·PDF 파일을 함께 첨부해 주세요.';
     } else {
-      state.matErr = '정리할 자료가 없어요. 내용을 붙여넣거나 사진·PDF 파일을 첨부해 주세요.';
+      state.matErr = '정리할 자료가 없어요. 내용을 붙여넣거나 사진·오디오·PDF 파일을 첨부해 주세요.';
     }
     state.matMsg = '';
     renderMatFeedback();
@@ -5229,7 +5644,7 @@ function aiGenerateFromMaterial() {
   state.matMsg = '';
   renderMatFeedback();
   var model = getModel();
-  var info = { subject: subject, tag: tag, title: title, content: content, youtubeUrl: youtubeUrl, pdfName: pdfName, pdfData: pdfData, images: imgList };
+  var info = { subject: subject, tag: tag, title: title, content: content, youtubeUrl: youtubeUrl, pdfName: pdfName, pdfData: pdfData, images: imgList, audioName: audioName, audioMime: audioMime, audioData: audioData };
   var body = buildMaterialBody(info);
   geminiGenerate(model, key, body).then(function (data) {
     if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
@@ -5586,8 +6001,9 @@ function addChatFile(file) {
   if (isImageAttachmentFile(file)) { addChatImageFile(file); return; }
   var isPdf = (file.type === 'application/pdf') || /\.pdf$/i.test(fname);
   var isText = /\.(txt|md|markdown)$/i.test(fname) || /^text\/(plain|markdown|x-markdown)$/i.test(String(file.type || ''));
+  if (isAudioAttachmentFile(file)) { addChatAudioFile(file); return; }
   if (!isPdf && !isText) {
-    ch.err = 'PDF · TXT · MD · 사진 파일만 첨부할 수 있어요.';
+    ch.err = 'PDF · TXT · MD · 오디오 · 사진 파일만 첨부할 수 있어요.';
     renderAiChat();
     return;
   }
@@ -5672,6 +6088,83 @@ function addChatImageFile(file, fromPaste, pasteSeq) {
     renderAiChat();
     toast(att.resized ? '사진을 첨부했어요 (자동 축소)' : '사진을 첨부했어요');
   }, nameOverride);
+}
+function chatAttachUsedBytes() {
+  var used = 0;
+  var list = (state.chat && state.chat.attachments) || [];
+  for (var i = 0; i < list.length; i++) used += Number(list[i] && list[i].size) || 0;
+  return used;
+}
+/* 녹음 결과를 채팅 첨부 목록에 넣는다 (성공하면 true) */
+function addChatAudioAttachment(att) {
+  var ch = state.chat;
+  if (!ch || !att || !att.data) { recSetErr('chat', '녹음 파일을 첨부하지 못했어요.'); return false; }
+  if (ch.busy) { recSetErr('chat', 'AI 답변을 기다리는 중이라 녹음을 첨부하지 못했어요. 답변이 끝난 뒤 다시 시도해 주세요.'); return false; }
+  if (ch.attachments.length >= CHAT_ATTACH_MAX) {
+    ch.err = '한 번에 최대 ' + CHAT_ATTACH_MAX + '개 파일까지 첨부할 수 있어요.';
+    recSetErr('chat', '첨부가 이미 ' + CHAT_ATTACH_MAX + '개라 녹음을 넣지 못했어요. 하나를 빼고 다시 시도해 주세요.');
+    renderAiChat();
+    return false;
+  }
+  var size = Number(att.size) || 0;
+  if (size > AUDIO_MAX_BYTES) {
+    recSetErr('chat', '녹음이 ' + fmtBytes(size) + '로 15MB를 넘어 첨부하지 못했어요.');
+    return false;
+  }
+  if (chatAttachUsedBytes() + size > IMAGE_MAX_BYTES) {
+    ch.err = '첨부 용량이 너무 커요 (총 ' + fmtBytes(chatAttachUsedBytes() + size) + '). 한 번에 합쳐서 최대 15MB까지 첨부할 수 있어요.';
+    recSetErr('chat', '첨부 용량이 15MB를 넘어 녹음을 넣지 못했어요. 다른 첨부를 빼고 다시 시도해 주세요.');
+    renderAiChat();
+    return false;
+  }
+  ch.attachments.push(att);
+  ch.err = '';
+  recSetErr('chat', '');
+  renderAiChat();
+  return true;
+}
+function addChatAudioFile(file) {
+  var ch = state.chat;
+  if (!ch || !file) return;
+  var fname = String(file.name || '오디오 파일');
+  var size = Number(file.size) || 0;
+  if (ch.attachments.length >= CHAT_ATTACH_MAX) {
+    ch.err = '한 번에 최대 ' + CHAT_ATTACH_MAX + '개 파일까지 첨부할 수 있어요.';
+    renderAiChat();
+    return;
+  }
+  if (size > AUDIO_MAX_BYTES) {
+    ch.err = '오디오 파일이 너무 커요 (' + fmtBytes(size) + '). 15MB 이하로 줄이거나 나눠서 올려 주세요. 긴 수업은 클로바노트로 글을 뽑아 .txt로 붙여넣어도 돼요.';
+    renderAiChat();
+    toast('오디오는 15MB까지 첨부할 수 있어요');
+    return;
+  }
+  var used = chatAttachUsedBytes();
+  if (used + size > IMAGE_MAX_BYTES) {
+    ch.err = '첨부 용량이 너무 커요 (총 ' + fmtBytes(used + size) + '). 한 번에 합쳐서 최대 15MB까지 첨부할 수 있어요.';
+    renderAiChat();
+    return;
+  }
+  if (typeof FileReader === 'undefined') { ch.err = '이 브라우저에서는 오디오를 읽을 수 없어요.'; renderAiChat(); return; }
+  try {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var res = '';
+      if (ev && ev.target && typeof ev.target.result === 'string') res = ev.target.result;
+      else if (typeof reader.result === 'string') res = reader.result;
+      var comma = res.indexOf(',');
+      var parsedMime = '';
+      if (comma >= 0) { var mm = /^data:([^;,]+)/i.exec(res.slice(0, comma)); if (mm) parsedMime = String(mm[1] || '').toLowerCase(); }
+      var b64 = comma >= 0 ? res.slice(comma + 1) : res;
+      if (!b64) { ch.err = '오디오 파일을 읽지 못했어요. 다시 선택해 주세요.'; renderAiChat(); return; }
+      ch.attachments.push({ kind: 'audio', name: fname, mime: guessAudioMime(fname, parsedMime || file.type), size: size, data: b64, preview: res, durationText: '' });
+      ch.err = '';
+      renderAiChat();
+      toast('오디오를 첨부했어요');
+    };
+    reader.onerror = function () { ch.err = '오디오 파일을 읽지 못했어요. 파일을 다시 선택해 주세요.'; renderAiChat(); };
+    reader.readAsDataURL(file);
+  } catch (err5) { ch.err = '오디오 파일을 읽지 못했어요. 파일을 다시 선택해 주세요.'; renderAiChat(); }
 }
 function chatClipboardImageFiles(ev) {
   var out = [];
@@ -5808,6 +6301,7 @@ function buildChatBody(attachments) {
         var ab = attachments[b];
         if (ab.kind === 'pdf') parts.push({ inlineData: { mimeType: 'application/pdf', data: ab.data } });
         else if (ab.kind === 'image' && ab.data) parts.push({ inlineData: { mimeType: ab.mime || 'image/jpeg', data: ab.data } });
+        else if (ab.kind === 'audio' && ab.data) parts.push({ inlineData: { mimeType: ab.mime || 'audio/webm', data: ab.data } });
       }
     } else {
       parts.push({ text: m.text });
@@ -5833,9 +6327,15 @@ function chatSend() {
   var atts = (ch.attachments || []).slice();
   if (!text && !atts.length) { ch.err = '질문을 입력해 주세요.'; renderAiChat(); return; }
   if (!text) {
-    var hasImageAtt = false;
-    for (var im0 = 0; im0 < atts.length; im0++) if (atts[im0].kind === 'image') { hasImageAtt = true; break; }
-    text = hasImageAtt ? '이 이미지를 분석해 설명해 줘.' : '첨부한 파일의 내용을 읽고 핵심을 정리해 줘.';
+    var hasImageAtt = false, hasAudioAtt = false;
+    for (var im0 = 0; im0 < atts.length; im0++) {
+      if (atts[im0].kind === 'image') hasImageAtt = true;
+      if (atts[im0].kind === 'audio') hasAudioAtt = true;
+    }
+    if (hasAudioAtt && !hasImageAtt) text = '이 오디오 내용을 정리해 설명해 줘.';
+    else if (hasImageAtt && !hasAudioAtt) text = '이 이미지를 분석해 설명해 줘.';
+    else if (hasAudioAtt && hasImageAtt) text = '첨부한 내용을 정리해 설명해 줘.';
+    else text = '첨부한 파일의 내용을 읽고 핵심을 정리해 줘.';
   }
   var key = getApiKey();
   if (!key) { ch.err = ''; renderAiChat(); return; }
@@ -5855,7 +6355,7 @@ function chatSend() {
   for (var im1 = 0; im1 < atts.length; im1++) {
     var at1 = atts[im1];
     if (at1.kind === 'image') attImageMeta.push(imageAttachmentMeta(at1));
-    if ((at1.kind === 'image' || at1.kind === 'pdf') && at1.data) {
+    if ((at1.kind === 'image' || at1.kind === 'pdf' || at1.kind === 'audio') && at1.data) {
       var mdId = msgId + '_' + mediaMeta.length;
       var rec = mediaRecFromAttachment(ch.currentId, mdId, at1);
       if (rec) {
@@ -5985,7 +6485,10 @@ function chatRichHtml(text) {
 function chatMsgHtml(m, idx) {
   var ch = state.chat;
   if (m.role === 'user') {
-    var files = (m.files && m.files.length) ? '<div class="chat-files">📎 첨부: ' + esc(m.files.join(', ')) + ((m.images && m.images.length) ? ' · 🖼 사진 ' + m.images.length + '장' : '') + '</div>' : '';
+    var audioCount = 0;
+    if (Array.isArray(m.media)) for (var qa = 0; qa < m.media.length; qa++) if (m.media[qa] && m.media[qa].kind === 'audio') audioCount++;
+    var extraKinds = ((m.images && m.images.length) ? ' · 🖼 사진 ' + m.images.length + '장' : '') + (audioCount ? ' · 🎙 오디오 ' + audioCount + '개' : '');
+    var files = (m.files && m.files.length) ? '<div class="chat-files">📎 첨부: ' + esc(m.files.join(', ')) + extraKinds + '</div>' : '';
     return '<div class="tutor-msg user"><div class="tutor-who">나</div><div class="tutor-body chat-msg-body">' + esc(m.text) + '</div>' + files + chatMediaHtml(m) + '</div>';
   }
   var h = '<div class="tutor-msg ai"><div class="tutor-who">AI</div><div class="tutor-body chat-msg-body chat-rich">' + chatRichHtml(m.text) + '</div>';
@@ -6076,6 +6579,10 @@ function renderAiChat() {
           ah += imageChipHtml(at, 'chat-attach-clear', a, '사진 빼기');
           continue;
         }
+        if (at.kind === 'audio') {
+          ah += audioChipHtml(at, 'chat-attach-clear', a, '오디오 빼기');
+          continue;
+        }
         ah += '<span class="file-chip"><span class="file-chip-name">' + (at.kind === 'pdf' ? 'PDF' : 'TEXT') + ' · ' + esc(at.name) + '</span>'
           + (fmtBytes(at.size) ? '<span class="file-chip-size">' + esc(fmtBytes(at.size)) + '</span>' : '')
           + '<button type="button" class="file-chip-x" data-act="chat-attach-clear" data-arg="' + a + '" aria-label="첨부 빼기">×</button></span>';
@@ -6089,6 +6596,7 @@ function renderAiChat() {
   if (send) { send.disabled = !!ch.busy; send.textContent = ch.busy ? '답변 생성 중…' : '보내기'; }
   var rn = $('chatRenameBtn'); if (rn) rn.disabled = !ch.currentId || !!ch.busy;
   var dl = $('chatDeleteBtn'); if (dl) dl.disabled = !ch.currentId || !!ch.busy;
+  renderRecUi();
   warmChatMedia();
 }
 
@@ -6834,7 +7342,9 @@ var FB_CONFIG_ALLOWED = ['apiKey', 'authDomain', 'projectId', 'appId', 'storageB
 var FB_SYNC_DEBOUNCE_MS = 1200;
 var FB_SYNC_SYNCED_MS = 20000;
 var FB_SYNC_SIZE_WARN = 900 * 1024;
-var FB_SYNC_SIZE_MAX = 1048576 - 4096;
+var FB_SYNC_CHUNK_BYTES = 400 * 1024;
+var FB_SYNC_CHUNK_MAX = 20;
+var FB_SYNC_CHUNK_COLL = 'sync_chunks';
 var FB_SYNC_RULES_TEXT = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{uid}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == uid;\n    }\n  }\n}";
 
 /* Gemini API 키를 함께 동기화할지 (기기별 설정 · localStorage.asn_sync_include_key, 값이 없으면 기본 ON) */
@@ -6916,6 +7426,107 @@ function fbSyncUtf8Bytes(s) {
     else n += 3;
   }
   return n;
+}
+/* ----- Firestore 1MB 한도 돌파: 400KB UTF-8 청크 분할 저장 (schema 3) -----
+   - 400KB 이하: 기존 schema 2 단일 문서 users/{uid}/app/state { schema: 2, updatedAt, deviceLabel, data }
+   - 400KB 초과: users/{uid}/sync_chunks/c_0..c_{n-1} (각 약 400KB) + 매니페스트 문서
+     users/{uid}/app/state { schema: 3, updatedAt, deviceLabel, chunked: true, chunkCount, totalBytes, dataHash }
+   - 읽기는 두 형식 모두 자동 호환(작은 데이터는 구버전 클라이언트도 그대로 읽음).
+   - 청크 수가 줄면 남는 꼬리 청크(c_{n}..)를 deleteDoc으로 정리한다.
+   - 보안 규칙 match /users/{uid}/{document=**} 하위 경로라 기존 규칙 그대로 동작. */
+function fbSyncChunkRef(fs, db, uid, i) { return fs.doc(db, 'users', uid, FB_SYNC_CHUNK_COLL, 'c_' + i); }
+function fbSyncIsChunkManifest(cloud) {
+  if (!cloud || typeof cloud !== 'object') return false;
+  if (cloud.chunked !== true && !(Number(cloud.schema) >= 3)) return false;
+  return !cloud.data;
+}
+function fbSyncSplitUtf8Chunks(str, maxBytes) {
+  str = String(str === null || str === undefined ? '' : str);
+  maxBytes = Number(maxBytes) > 0 ? Number(maxBytes) : FB_SYNC_CHUNK_BYTES;
+  var out = [];
+  var start = 0, bytes = 0, i = 0, n = str.length;
+  while (i < n) {
+    var c = str.charCodeAt(i);
+    var w;
+    if (c < 0x80) w = 1;
+    else if (c < 0x800) w = 2;
+    else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < n && str.charCodeAt(i + 1) >= 0xDC00 && str.charCodeAt(i + 1) <= 0xDFFF) w = 4;
+    else w = 3;
+    if (bytes + w > maxBytes && i > start) {
+      out.push(str.slice(start, i));
+      start = i;
+      bytes = 0;
+    }
+    bytes += w;
+    i += (w === 4) ? 2 : 1;
+  }
+  if (start < n || !out.length) out.push(str.slice(start));
+  return out;
+}
+function fbSyncChunkErrText(res) {
+  var e = String((res && res.error) || '');
+  if (e === 'missing-chunk' || e === 'bad-chunk' || e === 'chunk-order') return '클라우드의 분할 청크를 찾지 못했어요. 잠시 후 다시 시도해 주세요.';
+  if (e === 'hash-mismatch') return '클라우드의 분할 데이터가 서로 맞지 않아요(전송 중 변경됨). 잠시 후 다시 시도해 주세요.';
+  if (e === 'bad-chunk-count' || e === 'bad-json' || e === 'bad-cloud') return '클라우드의 분할 데이터 형식이 올바르지 않아 받지 않았어요.';
+  if (e === 'no-getdoc') return '이 브라우저에서는 분할 데이터를 읽을 수 없어요. 최신 Chrome·Edge·Safari·Firefox에서 열어 주세요.';
+  return '클라우드의 분할 데이터를 불러오지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+}
+/* 클라우드 문서(schema 2 단일 문서 또는 schema 3 청크 매니페스트)를 실제 data 객체로 풀어 준다 */
+function fbSyncFetchCloudData(cloud) {
+  if (!cloud || typeof cloud !== 'object') return Promise.resolve({ ok: false, error: 'bad-cloud' });
+  if (!fbSyncIsChunkManifest(cloud)) {
+    var d = (cloud.data && typeof cloud.data === 'object' && Object.prototype.toString.call(cloud.data) !== '[object Array]') ? cloud.data : null;
+    return Promise.resolve(d ? { ok: true, data: d } : { ok: false, error: 'bad-cloud' });
+  }
+  var S = state.fbSync;
+  var fs = S.mods && S.mods.fs;
+  if (!fs || typeof fs.getDoc !== 'function' || typeof fs.doc !== 'function') return Promise.resolve({ ok: false, error: 'no-getdoc' });
+  var n = Number(cloud.chunkCount) || 0;
+  if (!isFinite(n) || n < 1 || n > FB_SYNC_CHUNK_MAX || n !== Math.floor(n)) return Promise.resolve({ ok: false, error: 'bad-chunk-count' });
+  var ps = [];
+  for (var i = 0; i < n; i++) {
+    try { ps.push(Promise.resolve(fs.getDoc(fbSyncChunkRef(fs, S.db, S.uid, i)))); }
+    catch (e) { ps.push(Promise.reject(e)); }
+  }
+  return Promise.all(ps).then(function (snaps) {
+    var parts = [];
+    for (var k = 0; k < n; k++) {
+      var sn = snaps[k];
+      if (!fbSyncSnapExists(sn)) return { ok: false, error: 'missing-chunk' };
+      var cd = fbSyncSnapData(sn);
+      if (!cd || typeof cd.data !== 'string') return { ok: false, error: 'bad-chunk' };
+      if (cd.index !== undefined && Number(cd.index) !== k) return { ok: false, error: 'chunk-order' };
+      parts.push(cd.data);
+    }
+    var full = parts.join('');
+    if (cloud.dataHash && fbSyncHash(full) !== String(cloud.dataHash)) return { ok: false, error: 'hash-mismatch' };
+    var parsed = null;
+    try { parsed = JSON.parse(full); } catch (e2) { parsed = null; }
+    if (!parsed || typeof parsed !== 'object' || Object.prototype.toString.call(parsed) === '[object Array]') return { ok: false, error: 'bad-json' };
+    return { ok: true, data: parsed };
+  }).then(null, function (err) { return { ok: false, error: 'fetch-failed', err: err }; });
+}
+function fbSyncWriteChunks(fs, db, uid, chunks, updatedAt) {
+  var chain = Promise.resolve();
+  for (var i = 0; i < chunks.length; i++) {
+    (function (idx, piece) {
+      chain = chain.then(function () {
+        return fs.setDoc(fbSyncChunkRef(fs, db, uid, idx), { index: idx, count: chunks.length, data: piece, bytes: fbSyncUtf8Bytes(piece), updatedAt: updatedAt });
+      });
+    })(i, chunks[i]);
+  }
+  return chain;
+}
+function fbSyncDeleteTailChunks(fs, db, uid, fromIdx, oldCount) {
+  if (!fs || typeof fs.doc !== 'function' || typeof fs.deleteDoc !== 'function') return Promise.resolve(0);
+  var ps = [];
+  for (var i = fromIdx; i < oldCount; i++) {
+    try {
+      ps.push(Promise.resolve(fs.deleteDoc(fbSyncChunkRef(fs, db, uid, i))).then(function () { return true; }, function () { return false; }));
+    } catch (e) {}
+  }
+  if (!ps.length) return Promise.resolve(0);
+  return Promise.all(ps).then(function (rs) { var c = 0; for (var j = 0; j < rs.length; j++) if (rs[j]) c++; return c; });
 }
 function fbSyncDeviceLabel() {
   var ua = '';
@@ -7093,6 +7704,7 @@ function fbSyncTeardownFirebase(signOutOld) {
   S.hasMeta = false; S.localUpdatedAt = 0; S.localSigAtSync = '';
   S.pendingWriteAt = 0; S.lastWrittenAt = 0; S.pushing = false; S.pendingPush = false; S.busy = false;
   S.remoteKey = ''; S.keyClearPending = false;
+  S.cloudChunks = 0; S.chunkCountNeeded = 0; S.snapSeq = (S.snapSeq || 0) + 1;
 }
 
 function fbSyncEnsure() {
@@ -7298,6 +7910,7 @@ function fbSyncOnAuthUser(user) {
     fbSyncDetachSnapshot();
     S.user = null; S.uid = ''; S.email = '';
     S.initialResolved = false; S.conflict = null; S.dirty = false; S.localDirty = false;
+    S.snapSeq = (S.snapSeq || 0) + 1;
     if (S.uploadTimer !== null) { clearTimeout(S.uploadTimer); S.uploadTimer = null; }
     if (S.phase !== 'error') S.phase = fbSyncGetConfig() ? 'login' : 'unlinked';
     fbSyncRender();
@@ -7326,6 +7939,9 @@ function fbSyncAttachSnapshot() {
   S.pendingWriteAt = 0;
   S.remoteKey = '';
   S.keyClearPending = false;
+  S.cloudChunks = 0;
+  S.chunkCountNeeded = 0;
+  S.snapSeq = (S.snapSeq || 0) + 1;
   S.phase = 'live';
   fbSyncRender();
   var fs = S.mods.fs;
@@ -7358,9 +7974,15 @@ function fbSyncSnapData(snap) {
 }
 function fbSyncCloudValid(cloud) {
   if (!cloud || typeof cloud !== 'object') return false;
-  if (!cloud.data || typeof cloud.data !== 'object' || Object.prototype.toString.call(cloud.data) === '[object Array]') return false;
   var t = Number(cloud.updatedAt);
-  return isFinite(t) && t > 0;
+  if (!isFinite(t) || t <= 0) return false;
+  if (cloud.chunked === true || Number(cloud.schema) >= 3) {
+    if (cloud.data) return false;
+    var n = Number(cloud.chunkCount);
+    return isFinite(n) && n === Math.floor(n) && n >= 1 && n <= FB_SYNC_CHUNK_MAX;
+  }
+  if (!cloud.data || typeof cloud.data !== 'object' || Object.prototype.toString.call(cloud.data) === '[object Array]') return false;
+  return true;
 }
 function fbSyncCloudHasData(cloud) {
   if (!cloud || !cloud.data) return false;
@@ -7505,6 +8127,42 @@ function fbSyncHandleSnapshot(snap) {
   var cloud = fbSyncSnapExists(snap) ? fbSyncSnapData(snap) : null;
   var valid = fbSyncCloudValid(cloud);
   var t = valid ? (Number(cloud.updatedAt) || 0) : 0;
+  if (valid && fbSyncIsChunkManifest(cloud)) {
+    var n = Number(cloud.chunkCount) || 0;
+    /* 내가 방금 올린 매니페스트(에코)는 청크를 다시 읽지 않는다 */
+    if (S.initialResolved && (t === S.pendingWriteAt || t === S.lastWrittenAt)) {
+      if (t > S.localUpdatedAt) S.localUpdatedAt = t;
+      if (!S.pushing) S.cloudChunks = n;
+      return;
+    }
+    if (S.initialResolved && t <= S.localUpdatedAt) {
+      if (t < S.localUpdatedAt && S.dirty && S.uploadTimer === null && !S.pushing) fbSyncScheduleUpload();
+      return;
+    }
+    var seq = (S.snapSeq = (S.snapSeq || 0) + 1);
+    fbSyncFetchCloudData(cloud).then(function (res) {
+      if (state.fbSync !== S || !S.uid || S.snapSeq !== seq) return;
+      if (!res || !res.ok) {
+        S.lastError = fbSyncChunkErrText(res);
+        S.phase = 'error';
+        fbSyncRender();
+        return;
+      }
+      var resolved = { schema: Number(cloud.schema) || 3, updatedAt: t, deviceLabel: String(cloud.deviceLabel || ''), chunked: true, chunkCount: n, totalBytes: Number(cloud.totalBytes) || 0, dataHash: String(cloud.dataHash || ''), data: res.data };
+      fbSyncHandleCloud(resolved, true, t);
+    });
+    return;
+  }
+  fbSyncHandleCloud(cloud, valid, t);
+}
+function fbSyncHandleCloud(cloud, valid, t) {
+  var S = state.fbSync;
+  if (!S.uid) return;
+  /* 내 업로드가 진행 중일 때 도착한 메아리(echo)는 cloudChunks를 덮어쓰지 않는다 — 꼬리 청크 정리 기준을 지키기 위해 */
+  if (valid && cloud && !S.pushing) {
+    var cc = (cloud.chunkCount !== undefined) ? Number(cloud.chunkCount) : 0;
+    S.cloudChunks = (isFinite(cc) && cc > 0) ? Math.floor(cc) : 0;
+  }
   if (!S.initialResolved) {
     if (valid) S.remoteKey = fbSyncExtractKey(cloud.data);
     fbSyncResolveInitial(cloud, valid, t);
@@ -7561,7 +8219,7 @@ function fbSyncBuildPayload(updatedAt) {
 }
 function fbSyncMeasureBytes() {
   var data = fbSyncCollectData();
-  return fbSyncUtf8Bytes(JSON.stringify({ schema: 2, updatedAt: 0, deviceLabel: '', data: data }));
+  return fbSyncUtf8Bytes(JSON.stringify(data));
 }
 function fbSyncPushNow(opts) {
   opts = opts || {};
@@ -7578,11 +8236,15 @@ function fbSyncPushNow(opts) {
   fbSyncCarryCloudKey(data);
   var sig = fbSyncLocalSig();
   var updatedAt = Math.max(Date.now(), S.localUpdatedAt + 1);
-  var payload = { schema: 2, updatedAt: updatedAt, deviceLabel: fbSyncDeviceLabel(), data: data };
-  var bytes = fbSyncUtf8Bytes(JSON.stringify(payload));
+  var fullJson = JSON.stringify(data);
+  var bytes = fbSyncUtf8Bytes(fullJson);
   S.docBytes = bytes;
-  if (bytes > FB_SYNC_SIZE_MAX) {
-    S.lastError = '동기화 데이터가 ' + fmtBytes(bytes) + '로 Firestore 문서 한도(1 MB)를 넘어서 올리지 않았어요. 노트 원문·채팅 기록을 줄인 뒤 다시 시도해 주세요.';
+  var useChunks = bytes > FB_SYNC_CHUNK_BYTES;
+  var chunks = useChunks ? fbSyncSplitUtf8Chunks(fullJson, FB_SYNC_CHUNK_BYTES) : [];
+  var chunkCount = chunks.length;
+  S.chunkCountNeeded = chunkCount;
+  if (useChunks && chunkCount > FB_SYNC_CHUNK_MAX) {
+    S.lastError = '동기화 데이터가 ' + fmtBytes(bytes) + '로 너무 커요. 약 400KB씩 나눠 저장하는 청크가 ' + chunkCount + '개로 안전 상한 ' + FB_SYNC_CHUNK_MAX + '개(약 ' + fmtBytes(FB_SYNC_CHUNK_BYTES * FB_SYNC_CHUNK_MAX) + ')를 넘어 올리지 않았어요. 노트 원문·채팅 기록을 줄인 뒤 다시 시도해 주세요.';
     S.phase = 'error';
     fbSyncRender();
     return Promise.resolve(false);
@@ -7594,9 +8256,25 @@ function fbSyncPushNow(opts) {
   var fs = S.mods.fs;
   var docRef = S.docRef || fs.doc(S.db, 'users', S.uid, 'app', 'state');
   S.docRef = docRef;
+  var deviceLabel = fbSyncDeviceLabel();
+  var oldCloudChunks = Number(S.cloudChunks) || 0;
   var p;
-  try { p = fs.setDoc(docRef, payload); } catch (e) { p = Promise.reject(e); }
+  if (!useChunks) {
+    /* 400KB 이하: 기존 schema 2 단일 문서로 그대로 빠르게 쓰고 읽는다(구버전 클라이언트 호환) */
+    var payload = { schema: 2, updatedAt: updatedAt, deviceLabel: deviceLabel, data: data };
+    try { p = fs.setDoc(docRef, payload); } catch (e) { p = Promise.reject(e); }
+  } else {
+    /* 400KB 초과: 청크(c_0..c_{n-1})를 먼저 다 쓴 뒤 마지막에 매니페스트를 바꿔 무중단 전환 */
+    p = fbSyncWriteChunks(fs, S.db, S.uid, chunks, updatedAt).then(function () {
+      var manifest = { schema: 3, updatedAt: updatedAt, deviceLabel: deviceLabel, chunked: true, chunkCount: chunkCount, totalBytes: bytes, dataHash: fbSyncHash(fullJson) };
+      return fs.setDoc(docRef, manifest);
+    });
+  }
   return Promise.resolve(p).then(function () {
+    /* 청크 수가 줄거나(예: 3 → 2) 400KB 이하로 돌아갔을 때 남는 꼬리 청크(c_n..)를 정리 */
+    if (oldCloudChunks <= chunkCount) return null;
+    return fbSyncDeleteTailChunks(fs, S.db, S.uid, chunkCount, oldCloudChunks).then(function () { return null; }, function () { return null; });
+  }).then(function () {
     S.pushing = false;
     S.busy = false;
     S.localUpdatedAt = updatedAt;
@@ -7605,6 +8283,7 @@ function fbSyncPushNow(opts) {
     S.dirty = false;
     S.lastError = '';
     S.docBytes = bytes;
+    S.cloudChunks = chunkCount;
     S.remoteKey = fbSyncExtractKey(data);
     S.keyClearPending = false;
     fbSyncSaveMeta(S.uid, updatedAt, sig);
@@ -7648,32 +8327,44 @@ function fbSyncPullNow() {
   var p;
   try { p = fs.getDoc(docRef); } catch (e) { p = Promise.reject(e); }
   return Promise.resolve(p).then(function (snap) {
-    S.busy = false;
     if (!fbSyncSnapExists(snap)) {
+      S.busy = false;
       S.configMsg = { text: '클라우드에 저장된 데이터가 없어요. 지금 올리기(PC→클라우드)로 이 기기 내용을 먼저 올려 주세요.', kind: 'info' };
       fbSyncRender();
       return false;
     }
     var cloud = fbSyncSnapData(snap);
     if (!fbSyncCloudValid(cloud)) {
+      S.busy = false;
       S.configMsg = { text: '클라우드 데이터 형식이 올바르지 않아 받지 않았어요.', kind: 'err' };
       fbSyncRender();
       return false;
     }
-    if (S.uploadTimer !== null) { clearTimeout(S.uploadTimer); S.uploadTimer = null; }
-    S.conflict = null;
-    S.initialResolved = true;
-    S.dirty = false;
-    var t = Number(cloud.updatedAt) || 0;
-    fbSyncApplyRemote(cloud.data);
-    S.localUpdatedAt = Math.max(S.localUpdatedAt, t);
-    S.localSigAtSync = fbSyncLocalSig();
-    fbSyncSaveMeta(S.uid, S.localUpdatedAt, S.localSigAtSync);
-    S.lastError = '';
-    fbSyncMarkSynced();
-    fbSyncRender();
-    toast('클라우드에서 받았어요');
-    return true;
+    return fbSyncFetchCloudData(cloud).then(function (res) {
+      S.busy = false;
+      if (!res || !res.ok) {
+        S.lastError = fbSyncChunkErrText(res);
+        S.phase = 'error';
+        fbSyncRender();
+        return false;
+      }
+      if (S.uploadTimer !== null) { clearTimeout(S.uploadTimer); S.uploadTimer = null; }
+      S.conflict = null;
+      S.initialResolved = true;
+      S.dirty = false;
+      var cc = (cloud.chunkCount !== undefined) ? Number(cloud.chunkCount) : 0;
+      S.cloudChunks = (isFinite(cc) && cc > 0) ? Math.floor(cc) : 0;
+      var t = Number(cloud.updatedAt) || 0;
+      fbSyncApplyRemote(res.data);
+      S.localUpdatedAt = Math.max(S.localUpdatedAt, t);
+      S.localSigAtSync = fbSyncLocalSig();
+      fbSyncSaveMeta(S.uid, S.localUpdatedAt, S.localSigAtSync);
+      S.lastError = '';
+      fbSyncMarkSynced();
+      fbSyncRender();
+      toast('클라우드에서 받았어요');
+      return true;
+    });
   }, function (err) {
     S.busy = false;
     S.lastError = fbSyncErrText(err);
@@ -7898,12 +8589,17 @@ function fbSyncRender() {
   }
   var bytes = fbSyncMeasureBytes();
   S.docBytes = bytes;
+  var chunkN = bytes > FB_SYNC_CHUNK_BYTES ? Math.ceil(bytes / FB_SYNC_CHUNK_BYTES) : 0;
+  S.chunkCountNeeded = chunkN;
   var warn = $('syncSizeWarn');
   if (warn) {
     if (bytes >= FB_SYNC_SIZE_WARN) {
       warn.hidden = false;
-      warn.textContent = '⚠ 동기화 데이터가 약 ' + fmtBytes(bytes) + '로 Firestore 문서 한도(1 MB)에 가까워요.'
-        + (bytes > FB_SYNC_SIZE_MAX ? ' 한도를 넘어 지금은 클라우드에 올리지 않아요. 노트 원문·채팅 기록을 줄여 주세요.' : ' 노트 원문·채팅 기록이 많다면 오래된 대화를 정리해 주세요.');
+      if (chunkN > FB_SYNC_CHUNK_MAX) {
+        warn.textContent = '⚠ 동기화 데이터가 약 ' + fmtBytes(bytes) + '로 너무 커요. 약 400KB씩 청크 ' + chunkN + '개가 되어 안전 상한 ' + FB_SYNC_CHUNK_MAX + '개(약 ' + fmtBytes(FB_SYNC_CHUNK_BYTES * FB_SYNC_CHUNK_MAX) + ')를 넘으면 클라우드에 올리지 않아요. 노트 원문·채팅 기록을 줄여 주세요.';
+      } else {
+        warn.textContent = 'ℹ 동기화 데이터가 약 ' + fmtBytes(bytes) + '로 커서 Firestore 1MB 한도를 넘지 않게 약 400KB씩 ' + chunkN + '개 청크로 나눠 저장해요 (최대 ' + FB_SYNC_CHUNK_MAX + '청크 ≈ ' + fmtBytes(FB_SYNC_CHUNK_BYTES * FB_SYNC_CHUNK_MAX) + ').';
+      }
     } else { warn.hidden = true; warn.textContent = ''; }
   }
 }
@@ -8844,12 +9540,14 @@ function mediaUsage() {
 }
 function sanitizeChatMediaMeta(x) {
   x = (x && typeof x === 'object') ? x : {};
-  var kind = (x.kind === 'pdf') ? 'pdf' : 'image';
+  var kind = (x.kind === 'pdf') ? 'pdf' : (x.kind === 'audio' ? 'audio' : 'image');
+  var defName = kind === 'pdf' ? 'PDF 파일' : (kind === 'audio' ? '녹음' : '사진');
+  var defMime = kind === 'pdf' ? 'application/pdf' : (kind === 'audio' ? 'audio/webm' : 'image/jpeg');
   return {
     id: String(x.id || ''),
     kind: kind,
-    name: String(x.name || (kind === 'pdf' ? 'PDF 파일' : '사진')),
-    mimeType: String(x.mimeType || (kind === 'pdf' ? 'application/pdf' : 'image/jpeg')),
+    name: String(x.name || defName),
+    mimeType: String(x.mimeType || defMime),
     size: Number(x.size) || 0
   };
 }
@@ -8866,11 +9564,13 @@ function collectMsgMediaIds(msgs) {
 function newChatMsgId() { return 'm_' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
 function mediaRecFromAttachment(chatId, id, att) {
   if (!att || !att.data) return null;
-  var isPdf = att.kind === 'pdf';
+  var kind = (att.kind === 'pdf') ? 'pdf' : (att.kind === 'audio' ? 'audio' : 'image');
+  var defName = kind === 'pdf' ? 'PDF 파일' : (kind === 'audio' ? '녹음' : '사진');
+  var defMime = kind === 'pdf' ? 'application/pdf' : (kind === 'audio' ? 'audio/webm' : 'image/jpeg');
   return {
-    id: id, chatId: chatId || '', kind: isPdf ? 'pdf' : 'image',
-    name: String(att.name || (isPdf ? 'PDF 파일' : '사진')),
-    mimeType: String(att.mime || att.mimeType || (isPdf ? 'application/pdf' : 'image/jpeg')),
+    id: id, chatId: chatId || '', kind: kind,
+    name: String(att.name || defName),
+    mimeType: String(att.mime || att.mimeType || defMime),
     size: Number(att.size) || 0,
     data: String(att.data), createdAt: Date.now()
   };
@@ -8890,7 +9590,7 @@ function chatRerefPlan(msgs, currentAtts) {
   var used = 0;
   for (var a = 0; a < (currentAtts || []).length; a++) {
     var at = currentAtts[a];
-    if ((at.kind === 'pdf' || at.kind === 'image') && at.data) used += b64ByteLen(at.data);
+    if ((at.kind === 'pdf' || at.kind === 'image' || at.kind === 'audio') && at.data) used += b64ByteLen(at.data);
   }
   budget -= used;
   var plan = {};
@@ -8906,7 +9606,7 @@ function chatRerefPlan(msgs, currentAtts) {
       if (bytes > budget) continue;
       budget -= bytes;
       if (!plan[cands[c].index]) plan[cands[c].index] = [];
-      plan[cands[c].index].push({ mimeType: md._mime || md.mimeType || (md.kind === 'pdf' ? 'application/pdf' : 'image/jpeg'), data: data });
+      plan[cands[c].index].push({ mimeType: md._mime || md.mimeType || (md.kind === 'pdf' ? 'application/pdf' : (md.kind === 'audio' ? 'audio/webm' : 'image/jpeg')), data: data });
     }
   }
   return plan;
@@ -8978,6 +9678,10 @@ function chatMediaHtml(m) {
     var md = media[i] || {};
     if (md.kind === 'pdf') {
       h += '<button type="button" class="chat-media-pdf" data-act="chat-media-open" data-arg="' + esc(md.id) + '">📄 <span>PDF · ' + esc(md.name || 'PDF 파일') + '</span></button>';
+    } else if (md.kind === 'audio') {
+      h += md._data
+        ? '<span class="chat-media-audio"><audio class="chat-audio-player" controls preload="metadata" src="data:' + esc(md._mime || md.mimeType || 'audio/webm') + ';base64,' + esc(md._data) + '"></audio><span class="chat-media-audio-name">🎙 ' + esc(md.name || '녹음') + (fmtBytes(md.size) ? ' · ' + esc(fmtBytes(md.size)) : '') + '</span></span>'
+        : '<button type="button" class="chat-media-pdf" data-act="chat-media-open" data-arg="' + esc(md.id) + '">🎙 <span>오디오 · ' + esc(md.name || '녹음') + '</span></button>';
     } else {
       var img = md._data
         ? '<img class="chat-thumb-img" src="data:' + esc(md._mime || md.mimeType || 'image/jpeg') + ';base64,' + esc(md._data) + '" alt="">'
@@ -9029,6 +9733,13 @@ function renderChatMediaModal() {
     inner = '<div class="chat-media-modal" role="dialog" aria-modal="true" aria-label="PDF 첨부 정보">'
       + '<div class="chat-media-cap"><b>📄 PDF · ' + esc(mv.name || 'PDF 파일') + '</b>' + (fmtBytes(mv.size) ? ' · ' + esc(fmtBytes(mv.size)) : '') + '</div>'
       + '<p class="field-hint">PDF 미리보기는 브라우저에서 지원하지 않아요. 이 PDF는 다음 질문에 자동으로 다시 함께 전송돼요.</p>'
+      + '<button type="button" class="btn ghost" data-act="chat-media-close">닫기</button></div>';
+  } else if (mv.kind === 'audio') {
+    inner = '<div class="chat-media-modal" role="dialog" aria-modal="true" aria-label="오디오 첨부 정보">'
+      + '<div class="chat-media-cap"><b>🎙 오디오 · ' + esc(mv.name || '녹음') + '</b>' + (fmtBytes(mv.size) ? ' · ' + esc(fmtBytes(mv.size)) : '') + '</div>'
+      + (mv.data ? '<audio controls preload="metadata" src="data:' + esc(mv.mimeType || 'audio/webm') + ';base64,' + esc(mv.data) + '"></audio>'
+        : '<p class="field-hint">' + (mv.loading ? '오디오를 불러오고 있어요…' : '이 오디오는 로컬 캐시에서 지워졌거나 찾을 수 없어요.') + '</p>')
+      + '<p class="field-hint">이 오디오는 다음 질문에 자동으로 다시 함께 전송돼요(최근 2개 메시지).</p>'
       + '<button type="button" class="btn ghost" data-act="chat-media-close">닫기</button></div>';
   } else if (mv.data) {
     inner = '<div class="chat-media-modal" role="dialog" aria-modal="true" aria-label="사진 크게 보기">'
@@ -9126,6 +9837,9 @@ function handleAction(act, arg) {
       var cr = readChunkRange();
       aiGenerateFromChunks(cr.from, cr.to);
       break;
+    case 'mat-audio-clear': clearMaterialAudio(); break;
+    case 'mat-rec-toggle': recToggle('mat'); break;
+    case 'mat-rec-stop': recStop(); break;
     case 'mat-image-clear': removeMaterialImage(arg); break;
     case 'mat-subject-add-ask':
       state.matSubjectForm = !state.matSubjectForm;
@@ -9206,6 +9920,8 @@ function handleAction(act, arg) {
     case 'chat-note-toggle': chatNoteToggle(arg); break;
     case 'chat-note-clear': chatNoteClear(); break;
     case 'chat-attach-clear': chatAttachClear(arg); break;
+    case 'chat-rec-toggle': recToggle('chat'); break;
+    case 'chat-rec-stop': recStop(); break;
     case 'chat-send': chatSend(); break;
     case 'chat-copy': chatCopy(arg); break;
     case 'chat-save-note-ask': chatSaveNoteAsk(arg); break;
@@ -9391,6 +10107,10 @@ function init() {
       var dImg = draftImgs[di] || {};
       state.matImages.push({ kind: 'image', isImage: true, name: String(dImg.name || '사진'), mime: String(dImg.mime || 'image/jpeg'), size: Number(dImg.size) || 0, data: '', preview: '', width: 0, height: 0, resized: false, restored: true });
     }
+    var dAudio = draft.audio;
+    if (dAudio && typeof dAudio === 'object' && dAudio.name) {
+      state.matAudio = { kind: 'audio', name: String(dAudio.name || '녹음'), mime: String(dAudio.mime || 'audio/webm'), size: Number(dAudio.size) || 0, data: '', preview: '', durationText: '', recorded: false, restored: true };
+    }
   }
   var savedOpen = ssGet('asn_s_open');
   if (savedOpen && noteById(savedOpen)) { state.openNoteId = savedOpen; state.noteSub = 'summary'; }
@@ -9407,6 +10127,8 @@ function init() {
   setTab(state.tab);
   renderNotePrintPanel();
   renderMatPdfChunkPanel();
+  renderMatAudioRow();
+  renderRecUi();
   fbSyncInit();
 }
 

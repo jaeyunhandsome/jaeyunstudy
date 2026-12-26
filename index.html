@@ -765,6 +765,93 @@
     body.sidebar-collapsed #main { grid-column: 1; }
     body.sidebar-collapsed .sidebar-open-btn { display: inline-flex; margin-bottom: 14px; color: var(--text); }
   }
+
+  /* ---------- 마크다운 · 수식(LaTeX) 렌더링 (AI 답변 + 노트 요약/핵심/공식) ---------- */
+  .md-h { font-weight: 800; color: #e6dcff; line-height: 1.4; margin: 6px 0 2px; white-space: normal; }
+  .md-h1 { font-size: 16px; }
+  .md-h2 { font-size: 15px; }
+  .md-h3, .md-h4 { font-size: 14px; }
+  .md-list { margin: 4px 0; padding-left: 20px; display: flex; flex-direction: column; gap: 2px; white-space: normal; }
+  .md-list li { line-height: 1.6; }
+  .md-quote { margin: 4px 0; padding: 4px 10px; border-left: 3px solid var(--purple-line); background: rgba(167, 139, 250, .07); border-radius: 0 10px 10px 0; color: var(--quiet); white-space: normal; }
+  .md-hr { border: 0; height: 1px; background: var(--line); margin: 8px 0; }
+  .md-table-wrap { overflow-x: auto; max-width: 100%; margin: 6px 0; border: 1px solid var(--line); border-radius: 12px; -webkit-overflow-scrolling: touch; }
+  .md-table { border-collapse: collapse; width: 100%; min-width: 240px; font-size: 13px; line-height: 1.5; white-space: normal; }
+  .md-table th, .md-table td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .md-table th { background: var(--panel); color: var(--purple); font-weight: 700; }
+  .md-math { white-space: normal; }
+  .md-math-display { display: block; margin: 6px 0; }
+  .md-math-display .katex-display { margin: 4px 0; }
+  .md-math-raw { font-family: var(--mono); font-size: 12.5px; padding: 1px 5px; border-radius: 6px; background: rgba(167, 139, 250, .12); color: #cfc2ff; }
+  .md-math .katex { font-size: 1.04em; }
+  .formula-box .ftext .katex-display { margin: 4px 0; }
+
+  /* ---------- 긴 PDF 분할 정리 패널 ---------- */
+  .chunk-panel { background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .chunk-head { font-size: 13px; font-weight: 700; color: var(--purple); }
+  .chunk-meta { font-size: 12.5px; color: var(--quiet); line-height: 1.55; overflow-wrap: anywhere; }
+  .chunk-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chunk-chip { font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--quiet); font-family: var(--mono); }
+  .chunk-chip.done { color: var(--ok); border-color: var(--ok-line); background: var(--ok-soft); }
+  .chunk-range-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--quiet); }
+  .chunk-range-row .input { width: 72px; min-height: 40px; padding: 6px 8px; text-align: center; }
+  .chunk-range-row .btn { flex: 1 1 120px; }
+
+  /* ---------- AI 채팅: 이전 사진·PDF 썸네일 + 확대 모달 ---------- */
+  .chat-media-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chat-media-thumb { appearance: none; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); width: 56px; height: 56px; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .chat-media-thumb .chat-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .chat-media-ph { font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: var(--faint); }
+  .chat-media-pdf { appearance: none; display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--purple-line); background: var(--purple-soft); color: #cfc2ff; font-size: 12px; max-width: 100%; }
+  .chat-media-pdf span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chat-media-overlay { position: fixed; inset: 0; z-index: 90; background: rgba(4, 6, 10, .82); display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .chat-media-modal { max-width: 100%; max-height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .chat-media-modal img { display: block; max-width: 100%; max-height: 72vh; object-fit: contain; border-radius: 10px; background: #0c1017; }
+  .chat-media-cap { font-size: 12.5px; color: var(--quiet); overflow-wrap: anywhere; }
+
+  /* ---------- 노트 PDF / 인쇄 ---------- */
+  #printSheet { display: none; }
+  .note-print-panel { gap: 10px; }
+  .print-opt-row { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .print-opt { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 13.5px; color: var(--text); }
+  .print-opt input { width: 18px; height: 18px; accent-color: var(--purple); }
+  .detail-top-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+  @page { margin: 14mm 12mm; }
+  @media print {
+    html, body { background: #ffffff !important; color: #111111 !important; overflow: visible !important; }
+    body { font-size: 11pt; line-height: 1.55; }
+    #wrap, #aiSetOverlay, #toast, #chatMediaOverlay { display: none !important; }
+    #printSheet { display: block !important; color: #111111; background: #ffffff; }
+    #printSheet .print-sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 9.5pt; color: #444; border-bottom: 1px solid #999; padding-bottom: 2mm; }
+    #printSheet .ps-title { font-size: 19pt; font-weight: 800; margin: 2mm 0 1mm; line-height: 1.3; color: #111; }
+    #printSheet .ps-meta { font-size: 10pt; color: #333; margin-bottom: 3mm; }
+    #printSheet .ps-summary { font-size: 11pt; margin-bottom: 4mm; padding: 3mm; border: 1px solid #bbb; border-radius: 2mm; background: #f6f6f6; }
+    #printSheet .ps-sec { margin-top: 5mm; }
+    #printSheet .ps-sec h2 { font-size: 13pt; font-weight: 800; border-bottom: 1.5px solid #111; padding-bottom: 1mm; margin: 0 0 2mm; color: #111; }
+    #printSheet .ps-item { break-inside: avoid; }
+    #printSheet .ps-item, #printSheet .md-table, #printSheet .md-list, #printSheet .md-table td { color: #111; }
+    #printSheet .md-h { color: #111; }
+    #printSheet .md-quote { color: #333; border-left-color: #666; background: #f4f4f4; }
+    #printSheet .md-table-wrap { overflow: visible !important; border-color: #999; }
+    #printSheet .md-table th, #printSheet .md-table td { border-color: #999; }
+    #printSheet .md-table th { background: #e8e8e8; color: #111; }
+    #printSheet .md-math-raw { background: transparent; color: #111; }
+    #printSheet .ps-formula { border: 1px solid #999; border-radius: 2mm; padding: 2mm 3mm; margin: 2mm 0; break-inside: avoid; }
+    #printSheet .ps-flabel { font-size: 9.5pt; color: #444; }
+    #printSheet ul.ps-points { margin: 0; padding-left: 5mm; }
+    #printSheet ul.ps-points li { margin-bottom: 1.2mm; }
+    #printSheet .ps-check { margin-bottom: 1.4mm; }
+    #printSheet .ps-check .box { display: inline-block; width: 5mm; }
+    #printSheet ul.ps-mind { margin: 1mm 0 1mm 4mm; padding-left: 3mm; }
+    #printSheet .ps-card, #printSheet .ps-quiz { border: 1px solid #aaa; border-radius: 2mm; padding: 2mm 3mm; margin-bottom: 2mm; break-inside: avoid; }
+    #printSheet .ps-card .q, #printSheet .ps-quiz .q { font-weight: 700; }
+    #printSheet .ps-card .a { font-weight: 600; }
+    #printSheet .ps-card .ex, #printSheet .ps-quiz .ex { font-size: 10pt; color: #333; }
+    #printSheet .ps-quiz .ch { margin-left: 4mm; }
+    #printSheet .ps-quiz .ans { font-weight: 700; margin-top: 1mm; }
+    #printSheet pre.ps-raw { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 9.5pt; border: 1px solid #bbb; padding: 2mm; }
+    #printSheet .katex { color: #111; }
+  }
 </style>
 </head>
 <body>
@@ -832,8 +919,12 @@
       <div id="noteDetail" class="view" hidden>
         <div class="detail-top-row">
           <button type="button" class="btn ghost back-btn" data-act="note-back">← 목록으로</button>
-          <button type="button" class="btn small" id="noteEditBtn" data-act="note-edit-start">✎ 편집</button>
+          <div class="detail-top-tools">
+            <button type="button" class="btn small" id="notePrintBtn" data-act="note-print-open">🖨 PDF/인쇄</button>
+            <button type="button" class="btn small" id="noteEditBtn" data-act="note-edit-start">✎ 편집</button>
+          </div>
         </div>
+        <div id="notePrintPanel" class="card note-print-panel" hidden></div>
         <div id="noteEditPanel" class="card note-edit-panel" hidden></div>
         <article class="card detail-card" id="noteDetailCard">
           <div id="detailMeta" class="nc-meta"></div>
@@ -984,6 +1075,7 @@
         <p class="hint">사진은 최대 5장까지 여러 장 한 번에 고를 수 있어요. 긴 변 1600px·1.5MB가 넘는 사진은 보내기 전에 자동으로 줄여요.</p>
         <div id="matImageRow" class="img-chip-row" hidden></div>
         <div id="matPdfRow" class="file-chip-row" hidden></div>
+        <div id="matPdfChunkPanel" class="chunk-panel" hidden></div>
         <p id="matLoading" class="ai-loading" hidden>AI가 자료를 분석해 요약·퀴즈·카드를 만들고 있어요…</p>
         <p id="matError" class="form-err" hidden></p>
         <p id="matStatus" class="save-ok" hidden></p>
@@ -1114,6 +1206,13 @@
       </div>
       <div id="backupPreview" class="confirm-box" hidden></div>
       <div class="set-divider"></div>
+      <div class="set-item">
+        <div class="sec-head">로컬 사진·PDF 캐시</div>
+        <p id="mediaCacheState" class="field-hint">이 브라우저에만 저장되는 사진·PDF 원본 캐시예요. 클라우드 동기화와 JSON 백업에는 포함되지 않아요.</p>
+        <button type="button" class="btn wide" id="mediaCacheClearBtn" data-act="media-cache-clear-ask">로컬 사진·PDF 캐시 비우기</button>
+        <div id="mediaCacheConfirm" hidden></div>
+      </div>
+      <div class="set-divider"></div>
       <div id="dataResetProgress" hidden></div>
       <div id="dataResetAll" hidden>
         <div class="confirm-box">
@@ -1193,6 +1292,8 @@ service cloud.firestore {
   </div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="chatMediaOverlay" class="chat-media-overlay" hidden></div>
+<div id="printSheet" aria-hidden="true"></div>
 
 <script>
 /* =====================================================================
@@ -2063,6 +2164,19 @@ var state = {
   matYoutube: '',
   matPdfName: '',
   matPdfSize: 0,
+  matPdfMode: '',
+  matPdfPages: null,
+  matPdfChunks: null,
+  matPdfPageCount: 0,
+  matPdfLongPages: 0,
+  matPdfExtracting: false,
+  matChunkDone: {},
+  matChunkFrom: 1,
+  matChunkTo: 0,
+  aiProgress: '',
+  mediaClearAsk: false,
+  notePrintOpen: false,
+  notePrintOpts: { summary: true, mindmap: true, checks: true, cards: true, quiz: true, raw: false },
   matImages: [],
   matErr: '',
   matMsg: '',
@@ -2103,7 +2217,7 @@ var state = {
   resetProgressAsk: false,
   resetAllAsk: false,
   lastExport: null,
-  chat: { chats: [], currentId: null, msgs: [], noteIds: [], attachments: [], busy: false, err: '', renameOpen: false, deleteConfirm: false, saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {} },
+  chat: { chats: [], currentId: null, msgs: [], noteIds: [], attachments: [], busy: false, err: '', renameOpen: false, deleteConfirm: false, saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}, mediaView: null },
   fbSync: {
     phase: 'login', email: '', uid: '', user: null,
     signingIn: false, busy: false, pushing: false, pendingPush: false, connecting: null,
@@ -2333,6 +2447,7 @@ function openNote(id) {
   state.rawMsg = '';
   state.noteEditing = false;
   state.noteEdit = null;
+  state.notePrintOpen = false;
   state.noteAiStatus = { text: '', kind: '' };
   ssSet('asn_s_open', id);
   renderNotesView();
@@ -2342,15 +2457,22 @@ function renderNoteDetail() {
   if (!n) { state.openNoteId = null; state.noteEditing = false; state.noteEdit = null; renderNotesView(); return; }
   var editing = !!(state.noteEditing && state.noteEdit && state.noteEdit.id === n.id);
   show($('noteEditBtn'), !editing);
+  show($('notePrintBtn'), !editing);
   show($('noteEditPanel'), editing);
   show($('noteDetailCard'), !editing);
   show($('noteDetailActions'), !editing);
-  if (editing) { renderNoteEditor(); return; }
+  if (editing) { renderNotePrintPanel(); renderNoteEditor(); return; }
   var epEl = $('noteEditPanel'); if (epEl && epEl.innerHTML) epEl.innerHTML = '';
   var meta = $('detailMeta');
   if (meta) meta.innerHTML = '<span class="nc-sub">' + esc(n.subject) + '</span>' + (n.tag ? '<span class="nc-tag">' + esc(n.tag) + '</span>' : '');
   var t = $('detailTitle'); if (t) t.textContent = n.title;
-  var sm = $('detailSummary'); if (sm) { sm.textContent = n.summary || ''; sm.hidden = !n.summary; }
+  var sm = $('detailSummary');
+  if (sm) {
+    var sumText = n.summary || '';
+    sm.textContent = sumText;
+    sm.hidden = !sumText;
+    sm.innerHTML = sumText ? mdRichHtml(sumText) : '';
+  }
   var ch = checkStats(n);
   var subs = [
     { k: 'summary', label: '요약' },
@@ -2366,6 +2488,7 @@ function renderNoteDetail() {
   var sc = $('noteSubChips'); if (sc) sc.innerHTML = sh;
   renderNoteSubBody(n);
   renderNoteActionButtons(n);
+  renderNotePrintPanel();
 }
 function renderNoteSubBody(n) {
   var el = $('noteSubBody');
@@ -2382,14 +2505,14 @@ function summaryHtml(n) {
   var h = '';
   if (hasP) {
     h += '<div class="sec-head">핵심 포인트</div><ul class="points">';
-    for (var i = 0; i < n.points.length; i++) h += '<li>' + esc(n.points[i]) + '</li>';
+    for (var i = 0; i < n.points.length; i++) h += '<li>' + mdRichHtml(n.points[i]) + '</li>';
     h += '</ul>';
   }
   if (hasF) {
     h += '<div class="formula-box"><div class="fb-title">꼭 기억할 공식 · 정의</div>';
     for (var j = 0; j < n.formulas.length; j++) {
       var f = n.formulas[j];
-      h += '<div class="fitem">' + (f.label ? '<div class="flabel">' + esc(f.label) + '</div>' : '') + '<div class="ftext">' + esc(f.text) + '</div></div>';
+      h += '<div class="fitem">' + (f.label ? '<div class="flabel">' + mdRichHtml(f.label) + '</div>' : '') + '<div class="ftext">' + mdRichHtml(f.text) + '</div></div>';
     }
     h += '</div>';
   }
@@ -2433,7 +2556,7 @@ function checksHtml(n) {
   for (var i = 0; i < list.length; i++) {
     var on = lsGet('asn_chk_' + n.id + '_' + i) === '1';
     h += '<button type="button" class="chk-item' + (on ? ' on' : '') + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-act="toggle-check" data-arg="' + i + '">'
-      + '<span class="chk-box" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="chk-text">' + esc(list[i]) + '</span></button>';
+      + '<span class="chk-box" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="chk-text">' + mdRichHtml(list[i]) + '</span></button>';
   }
   return h + '</div>';
 }
@@ -4122,10 +4245,14 @@ function renderMatFeedback() {
   var panel = $('aiPanel');
   if (panel) panel.hidden = !state.aiPanel;
   var loading = $('matLoading');
-  if (loading) loading.hidden = !state.aiBusy;
+  if (loading) {
+    var busyNow = !!(state.aiBusy || state.matPdfExtracting);
+    loading.hidden = !busyNow;
+    if (busyNow) loading.textContent = state.aiProgress || 'AI가 자료를 분석해 요약·퀴즈·카드를 만들고 있어요…';
+  }
   var genBtn = $('aiGenBtn');
   if (genBtn) {
-    genBtn.disabled = !!state.aiBusy;
+    genBtn.disabled = !!(state.aiBusy || state.matPdfExtracting);
     genBtn.textContent = state.aiBusy ? 'AI가 분석 중…' : '✨ AI로 자동 정리';
   }
   var saved = $('aiSavedLine');
@@ -4155,6 +4282,48 @@ function renderMatFeedback() {
       imgRow.hidden = true;
     }
   }
+  renderMatPdfChunkPanel();
+}
+function renderMatPdfChunkPanel() {
+  var el = $('matPdfChunkPanel');
+  if (!el) return;
+  var busyNow = !!(state.aiBusy || state.matPdfExtracting);
+  if (state.matPdfMode === 'chunks' && state.matPdfChunks && state.matPdfChunks.length) {
+    var chunks = state.matPdfChunks;
+    var totalPages = Number(state.matPdfPageCount) || 0;
+    var totalChars = 0;
+    for (var i = 0; i < chunks.length; i++) totalChars += Number(chunks[i].chars) || 0;
+    var h = '<div class="chunk-head">긴 PDF 분할 정리</div>'
+      + '<p class="chunk-meta">' + esc(state.matPdfName || 'PDF') + ' · 총 ' + totalPages + '쪽 · 텍스트 ' + fmtNum(totalChars) + '자 · ' + chunks.length + '개 청크</p>'
+      + '<div class="chunk-list">';
+    for (var c = 0; c < chunks.length && c < 30; c++) {
+      var ch = chunks[c];
+      var done = !!(state.matChunkDone && state.matChunkDone[ch.fromPage + '-' + ch.toPage + ':' + fbSyncHash(ch.text)]);
+      h += '<span class="chunk-chip' + (done ? ' done' : '') + '">청크 ' + (c + 1) + ' · ' + ch.fromPage + '–' + ch.toPage + '쪽 · ' + fmtNum(ch.chars) + '자' + (done ? ' ✓' : '') + '</span>';
+    }
+    if (chunks.length > 30) h += '<span class="chunk-chip">… 외 ' + (chunks.length - 30) + '개</span>';
+    h += '</div>'
+      + '<div class="chunk-range-row"><label for="matChunkFrom">쪽 범위</label>'
+      + '<input id="matChunkFrom" class="input" type="number" min="1" max="' + totalPages + '" value="' + esc(String(state.matChunkFrom || 1)) + '">'
+      + '<span>~</span>'
+      + '<input id="matChunkTo" class="input" type="number" min="1" max="' + totalPages + '" value="' + esc(String(state.matChunkTo || totalPages)) + '">'
+      + '<button type="button" class="btn small" data-act="mat-chunk-range"' + (busyNow ? ' disabled' : '') + '>선택 쪽만 정리</button>'
+      + '<button type="button" class="btn small primary" data-act="mat-chunk-all"' + (busyNow ? ' disabled' : '') + '>전체 분할 정리</button></div>'
+      + '<p class="hint">청크별로 요약·핵심·공식·플래시카드·퀴즈를 뽑아 1개 노트로 합병해요. 중간에 실패하면 완료된 청크는 보관해 두고 이어서 다시 시도할 수 있어요.</p>';
+    el.innerHTML = h;
+    el.hidden = false;
+    return;
+  }
+  if (state.matPdfMode === 'inline' && state.matPdfLongPages >= PDF_LONG_PAGES) {
+    el.innerHTML = '<div class="chunk-head">긴 PDF 안내</div>'
+      + '<p class="chunk-meta">이 PDF는 ' + state.matPdfLongPages + '쪽으로 길어요. 한 번에 읽히면 뒤쪽 내용이 빠질 수 있어요.</p>'
+      + '<button type="button" class="btn small" data-act="mat-pdf-split"' + (busyNow ? ' disabled' : '') + '>텍스트를 추출해 분할 정리로 전환</button>'
+      + '<p class="hint">지금 그대로 ✨ AI로 자동 정리를 누르면 PDF 전체를 한 번에 읽혀요(스캔 PDF도 가능).</p>';
+    el.hidden = false;
+    return;
+  }
+  el.innerHTML = '';
+  el.hidden = true;
 }
 function saveMatDraft() {
   ssSet('asn_s_draft', JSON.stringify({
@@ -4204,7 +4373,13 @@ function saveMaterial() {
   var subject = String((subjEl && subjEl.value) || state.matSubject || getSubjects()[0] || '일반과목').trim() || '일반과목';
   if (!title) { state.matErr = '제목을 입력해 주세요.'; state.matMsg = ''; renderMatFeedback(); return false; }
   if (!content && !pdfName && !imgNames.length) { state.matErr = '내용을 붙여넣거나 사진·.txt / .md / .pdf 파일을 불러와 주세요.'; state.matMsg = ''; renderMatFeedback(); return false; }
-  var rawText = content || (imgNames.length ? '[첨부한 사진 ' + imgNames.length + '장] ' + imgNames.join(', ') : '');
+  var rawText = content;
+  if (!rawText && state.matPdfMode === 'chunks' && state.matPdfPages && state.matPdfPages.length) {
+    var joinedPages = '';
+    for (var pi = 0; pi < state.matPdfPages.length; pi++) joinedPages += (joinedPages ? '\n\n' : '') + '[PDF ' + (pi + 1) + '쪽]\n' + state.matPdfPages[pi];
+    rawText = joinedPages.slice(0, PDF_TEXT_RAW_MAX);
+  }
+  if (!rawText) rawText = (imgNames.length ? '[첨부한 사진 ' + imgNames.length + '장] ' + imgNames.join(', ') : '');
   var id = newNoteId();
   var nowIso = new Date().toISOString();
   var note = { id: id, subject: subject, tag: tag, title: title, summary: '', points: [], formulas: [], mindmap: [], checks: [], raw: '', youtubeUrl: youtubeUrl, pdfName: pdfName, pdfSize: pdfSize, createdAt: nowIso, added: true };
@@ -4218,6 +4393,8 @@ function saveMaterial() {
   state.matPdfName = ''; state.matPdfSize = 0;
   state.matImages = [];
   _matPdfData = '';
+  _matPdfFile = null;
+  resetMatPdfChunkState();
   state.matErr = ''; state.aiPanel = false; state.aiSavedText = '';
   state.matSubject = subject;
   if (titleEl) titleEl.value = '';
@@ -4255,9 +4432,11 @@ function applyMaterialFileText(name, text) {
 function applyMaterialPdf(name, size, b64) {
   syncMatFieldsFromDom();
   var clean = String(name || 'PDF 파일').replace(/\s+/g, ' ').trim() || 'PDF 파일';
+  resetMatPdfChunkState();
   state.matPdfName = clean;
   state.matPdfSize = Number(size) || 0;
   _matPdfData = String(b64 || '');
+  state.matPdfMode = _matPdfData ? 'inline' : '';
   state.matErr = '';
   var base = clean.replace(/\.pdf$/i, '').trim();
   var t = $('matTitle');
@@ -4276,6 +4455,8 @@ function clearMaterialPdf() {
   state.matPdfName = '';
   state.matPdfSize = 0;
   _matPdfData = '';
+  _matPdfFile = null;
+  resetMatPdfChunkState();
   var f = $('matFile'); if (f) { try { f.value = ''; } catch (e) {} }
   saveMatDraft();
   state.matMsg = '';
@@ -4300,12 +4481,11 @@ function handleMaterialFile(file) {
 function handleMaterialPdfFile(file) {
   var fname = String(file.name || '');
   var size = Number(file.size) || 0;
+  syncMatFieldsFromDom();
+  _matPdfFile = file || null;
   if (size > PDF_MAX_BYTES) {
-    syncMatFieldsFromDom();
-    state.matErr = 'PDF 파일이 너무 커요 (' + fmtBytes(size) + '). 최대 15MB까지 AI로 바로 읽을 수 있어요. 페이지를 나누거나 텍스트로 붙여넣어 주세요.';
-    state.matMsg = '';
-    renderMatFeedback();
-    toast('PDF는 15MB까지 첨부할 수 있어요');
+    /* 15MB 초과 PDF는 막지 않고 pdf.js로 페이지별 텍스트를 추출해 청크 분할 모드로 첨부한다. */
+    startLargePdfChunkExtract(file, fname || 'PDF 파일', size);
     return;
   }
   if (typeof FileReader === 'undefined') { applyMaterialPdf(fname || 'PDF 파일', size, ''); return; }
@@ -4318,6 +4498,7 @@ function handleMaterialPdfFile(file) {
       var comma = res.indexOf(',');
       var b64 = comma >= 0 ? res.slice(comma + 1) : res;
       applyMaterialPdf(fname || 'PDF 파일', size, b64);
+      inspectPdfPageCount(file);
     };
     reader.onerror = function () {
       state.matErr = 'PDF 파일을 읽지 못했어요. 파일을 다시 선택해 주세요.';
@@ -4986,6 +5167,8 @@ function saveAiMaterialNote(obj, info) {
   if (res.quizzes.length) lsSet('asn_quizzes', JSON.stringify(quizzes));
   state.matTitle = ''; state.matContent = ''; state.matTag = ''; state.matYoutube = '';
   state.matPdfName = ''; state.matPdfSize = 0; _matPdfData = '';
+  _matPdfFile = null;
+  resetMatPdfChunkState();
   state.matImages = [];
   state.aiPanel = false; state.aiSavedText = '';
   state.matSubject = info.subject;
@@ -5000,8 +5183,14 @@ function saveAiMaterialNote(obj, info) {
   return { noteId: id, cards: res.cards.length, quizzes: res.quizzes.length };
 }
 function aiGenerateFromMaterial() {
-  if (state.aiBusy) return;
+  if (state.aiBusy || state.matPdfExtracting) return;
   syncMatFieldsFromDom();
+  /* 15MB 초과·긴 PDF를 청크로 나눠 둔 상태면 청크별 정리 → 1개 노트 합병 경로로 */
+  if (state.matPdfMode === 'chunks' && state.matPdfChunks && state.matPdfChunks.length) {
+    var chunkRange = readChunkRange();
+    aiGenerateFromChunks(chunkRange.from, chunkRange.to);
+    return;
+  }
   var key = getApiKey();
   if (!key) {
     state.matErr = 'AI로 자동 정리하려면 먼저 ⚙ AI 설정에서 Gemini API 키를 저장해 주세요.';
@@ -5203,6 +5392,15 @@ function chatMsgForStorage(m) {
     out.images = [];
     for (var i = 0; i < m.images.length && i < IMAGE_MAX_COUNT; i++) out.images.push(sanitizeChatImageMeta(m.images[i]));
   }
+  /* 사진·PDF 원본은 IndexedDB(jaeyunstudy_media)에만 있고, 여기에는 위치 id·메타만 남긴다 */
+  if (Array.isArray(m.media) && m.media.length) {
+    var mm = [];
+    for (var q = 0; q < m.media.length && q < CHAT_ATTACH_MAX; q++) {
+      var sm = sanitizeChatMediaMeta(m.media[q]);
+      if (sm.id) mm.push(sm);
+    }
+    if (mm.length) out.media = mm;
+  }
   return out;
 }
 function loadChatMsgs(id) {
@@ -5215,11 +5413,19 @@ function loadChatMsgs(id) {
     if (Array.isArray(m.images)) {
       for (var j = 0; j < m.images.length && imgs.length < IMAGE_MAX_COUNT; j++) imgs.push(sanitizeChatImageMeta(m.images[j]));
     }
+    var medias = [];
+    if (Array.isArray(m.media)) {
+      for (var k = 0; k < m.media.length && medias.length < CHAT_ATTACH_MAX; k++) {
+        var sm = sanitizeChatMediaMeta(m.media[k]);
+        if (sm.id) medias.push(sm);
+      }
+    }
     out.push({
       role: m.role === 'assistant' ? 'assistant' : 'user',
       text: String(m.text || ''),
       files: Array.isArray(m.files) ? m.files.map(function (x) { return String(x); }) : [],
       images: imgs,
+      media: medias,
       at: String(m.at || '')
     });
   }
@@ -5232,8 +5438,9 @@ function initChat() {
   state.chat = {
     chats: chats, currentId: cur, msgs: msgs, noteIds: [], attachments: [],
     busy: false, err: '', renameOpen: false, deleteConfirm: false,
-    saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}
+    saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}, mediaView: null
   };
+  renderChatMediaModal();
 }
 function chatCurrent() {
   var ch = state.chat;
@@ -5275,6 +5482,8 @@ function chatNew() {
   ch.renameOpen = false;
   ch.deleteConfirm = false;
   ch.saveIdx = null;
+  ch.mediaView = null;
+  renderChatMediaModal();
   renderAiChat();
   var inp = $('chatInput'); if (inp && inp.focus) { try { inp.focus(); } catch (e) {} }
 }
@@ -5292,6 +5501,8 @@ function chatOpen(id) {
   ch.deleteConfirm = false;
   ch.saveIdx = null;
   ch.savedNote = {};
+  ch.mediaView = null;
+  renderChatMediaModal();
   renderAiChat();
 }
 function chatRenameAsk() {
@@ -5334,8 +5545,10 @@ function chatDeleteYes() {
   if (!ch || ch.busy) return;
   var id = ch.currentId;
   if (!id) return;
+  var mediaIds = collectMsgMediaIds(ch.msgs);
   ch.chats = ch.chats.filter(function (c) { return c.id !== id; });
   lsDel('asn_chat_msgs_' + id);
+  if (mediaIds.length) mediaDeleteMany(mediaIds);
   saveChatList();
   ch.currentId = ch.chats.length ? ch.chats[0].id : null;
   ch.msgs = ch.currentId ? loadChatMsgs(ch.currentId) : [];
@@ -5344,6 +5557,8 @@ function chatDeleteYes() {
   ch.attachments = [];
   ch.saveIdx = null;
   ch.savedNote = {};
+  ch.mediaView = null;
+  renderChatMediaModal();
   renderAiChat();
   toast('대화를 삭제했어요');
 }
@@ -5577,6 +5792,7 @@ function buildChatSystemText() {
 }
 function buildChatBody(attachments) {
   var msgs = state.chat.msgs;
+  var rerefPlan = chatRerefPlan(msgs, attachments);
   var contents = [];
   for (var i = 0; i < msgs.length; i++) {
     var m = msgs[i];
@@ -5595,6 +5811,11 @@ function buildChatBody(attachments) {
       }
     } else {
       parts.push({ text: m.text });
+      /* 이전에 보낸 사진·PDF를 로컬 캐시(IndexedDB)에서 다시 붙여 맥락 재참조 (최근 2개 메시지 · 15MB 안전 한도, 최신 첨부 우선) */
+      var re = rerefPlan[i];
+      if (re) {
+        for (var r = 0; r < re.length; r++) parts.push({ inlineData: { mimeType: re[r].mimeType, data: re[r].data } });
+      }
     }
     contents.push({ role: role, parts: parts });
   }
@@ -5628,8 +5849,25 @@ function chatSend() {
     createdNew = true;
   }
   var attImageMeta = [];
-  for (var im1 = 0; im1 < atts.length; im1++) if (atts[im1].kind === 'image') attImageMeta.push(imageAttachmentMeta(atts[im1]));
-  ch.msgs.push({ role: 'user', text: text, files: atts.map(function (a) { return a.name; }), images: attImageMeta, at: new Date().toISOString() });
+  var mediaMeta = [];
+  var mediaRecs = [];
+  var msgId = newChatMsgId();
+  for (var im1 = 0; im1 < atts.length; im1++) {
+    var at1 = atts[im1];
+    if (at1.kind === 'image') attImageMeta.push(imageAttachmentMeta(at1));
+    if ((at1.kind === 'image' || at1.kind === 'pdf') && at1.data) {
+      var mdId = msgId + '_' + mediaMeta.length;
+      var rec = mediaRecFromAttachment(ch.currentId, mdId, at1);
+      if (rec) {
+        mediaRecs.push(rec);
+        mediaMeta.push({ id: mdId, kind: rec.kind, name: rec.name, mimeType: rec.mimeType, size: rec.size });
+      }
+    }
+  }
+  var userMsg = { role: 'user', text: text, files: atts.map(function (a) { return a.name; }), images: attImageMeta, at: new Date().toISOString() };
+  if (mediaMeta.length) userMsg.media = mediaMeta;
+  ch.msgs.push(userMsg);
+  for (var mr = 0; mr < mediaRecs.length; mr++) { _mediaMem[mediaRecs[mr].id] = mediaRecs[mr]; mediaPut(mediaRecs[mr]); }
   ch.busy = true;
   ch.err = '';
   ch.saveIdx = null;
@@ -5637,38 +5875,44 @@ function chatSend() {
   if (inp) inp.value = '';
   persistChat();
   renderAiChat();
-  var body = buildChatBody(atts);
   var model = getModel();
   var chatId = ch.currentId;
-  geminiGenerate(model, key, body).then(function (data) {
-    if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
-    var txt = geminiText(data);
-    if (txt.error) throw new Error(txt.error);
-    ch.msgs.push({ role: 'assistant', text: String(txt.text).trim(), files: [], at: new Date().toISOString() });
-    ch.busy = false;
-    ch.attachments = [];
-    ch.err = '';
-    if (ch.currentId === chatId) { touchChat(chatId); persistChat(); }
-    renderAiChat();
-  }).then(null, function (err) {
-    ch.busy = false;
-    if (ch.currentId === chatId) {
-      if (ch.msgs.length && ch.msgs[ch.msgs.length - 1].role === 'user') ch.msgs.pop();
-      if (createdNew && !ch.msgs.length) {
-        ch.chats = ch.chats.filter(function (c) { return c.id !== chatId; });
-        lsDel('asn_chat_msgs_' + chatId);
-        ch.currentId = null;
-        saveChatList();
-      } else {
-        persistChat();
-        touchChat(chatId);
+  withChatRerefMedia(function () {
+    if (ch.currentId !== chatId) return;
+    var body = buildChatBody(atts);
+    geminiGenerate(model, key, body).then(function (data) {
+      if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
+      var txt = geminiText(data);
+      if (txt.error) throw new Error(txt.error);
+      ch.msgs.push({ role: 'assistant', text: String(txt.text).trim(), files: [], at: new Date().toISOString() });
+      ch.busy = false;
+      ch.attachments = [];
+      ch.err = '';
+      if (ch.currentId === chatId) { touchChat(chatId); persistChat(); }
+      renderAiChat();
+    }).then(null, function (err) {
+      ch.busy = false;
+      if (ch.currentId === chatId) {
+        var popped = null;
+        if (ch.msgs.length && ch.msgs[ch.msgs.length - 1].role === 'user') popped = ch.msgs.pop();
+        if (createdNew && !ch.msgs.length) {
+          ch.chats = ch.chats.filter(function (c) { return c.id !== chatId; });
+          lsDel('asn_chat_msgs_' + chatId);
+          ch.currentId = null;
+          saveChatList();
+        } else {
+          persistChat();
+          touchChat(chatId);
+        }
+        var poppedIds = collectMsgMediaIds(popped ? [popped] : []);
+        if (poppedIds.length) mediaDeleteMany(poppedIds);
+        var inp2 = $('chatInput');
+        if (inp2 && !String(inp2.value || '').trim()) inp2.value = text;
+        ch.attachments = atts;
       }
-      var inp2 = $('chatInput');
-      if (inp2 && !String(inp2.value || '').trim()) inp2.value = text;
-      ch.attachments = atts;
-    }
-    ch.err = 'AI 답변 실패: ' + aiErrMsg(err);
-    renderAiChat();
+      ch.err = 'AI 답변 실패: ' + aiErrMsg(err);
+      renderAiChat();
+    });
   });
 }
 function chatCopy(idx) {
@@ -5736,27 +5980,13 @@ function chatSaveNoteYes(idx) {
   toast('노트로 저장했어요 — 노트 탭에서 확인할 수 있어요');
 }
 function chatRichHtml(text) {
-  var raw = String(text === null || text === undefined ? '' : text);
-  var parts = raw.split('```');
-  var out = '';
-  for (var i = 0; i < parts.length; i++) {
-    if (i % 2 === 1) {
-      var block = parts[i].replace(/^[A-Za-z0-9_+\-]*\r?\n/, '');
-      out += '<pre class="chat-code"><code>' + esc(block) + '</code></pre>';
-    } else {
-      var seg = esc(parts[i]);
-      seg = seg.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
-      seg = seg.replace(/`([^`\n]+)`/g, '<code class="chat-inline">$1</code>');
-      out += seg;
-    }
-  }
-  return out;
+  return mdRichHtml(text);
 }
 function chatMsgHtml(m, idx) {
   var ch = state.chat;
   if (m.role === 'user') {
     var files = (m.files && m.files.length) ? '<div class="chat-files">📎 첨부: ' + esc(m.files.join(', ')) + ((m.images && m.images.length) ? ' · 🖼 사진 ' + m.images.length + '장' : '') + '</div>' : '';
-    return '<div class="tutor-msg user"><div class="tutor-who">나</div><div class="tutor-body chat-msg-body">' + esc(m.text) + '</div>' + files + '</div>';
+    return '<div class="tutor-msg user"><div class="tutor-who">나</div><div class="tutor-body chat-msg-body">' + esc(m.text) + '</div>' + files + chatMediaHtml(m) + '</div>';
   }
   var h = '<div class="tutor-msg ai"><div class="tutor-who">AI</div><div class="tutor-body chat-msg-body chat-rich">' + chatRichHtml(m.text) + '</div>';
   h += '<div class="chat-actions">'
@@ -5859,6 +6089,7 @@ function renderAiChat() {
   if (send) { send.disabled = !!ch.busy; send.textContent = ch.busy ? '답변 생성 중…' : '보내기'; }
   var rn = $('chatRenameBtn'); if (rn) rn.disabled = !ch.currentId || !!ch.busy;
   var dl = $('chatDeleteBtn'); if (dl) dl.disabled = !ch.currentId || !!ch.busy;
+  warmChatMedia();
 }
 
 /* ----- AI 설정 패널 ----- */
@@ -6405,6 +6636,8 @@ function afterDataRestore() {
   state.quizSubject = 'all'; state.quizNote = 'all';
   state.noteSubject = 'all';
   state.resetProgressAsk = false; state.resetAllAsk = false;
+  state.mediaClearAsk = false;
+  state.notePrintOpen = false;
   state.pendingBackup = null;
   state.aiFetchedModels = [];
   state.aiSetMsg = '';
@@ -6488,6 +6721,8 @@ function dataResetAllYes() {
     lsDel(k);
   }
   state.resetAllAsk = false;
+  state.mediaClearAsk = false;
+  mediaClearAll();
   state.dataMsg = { text: '전체 데이터를 초기화했어요.' + ((keep && getApiKey()) ? ' 저장된 Gemini API 키는 유지했어요.' : ''), kind: 'ok' };
   afterDataRestore();
   toast('전체 데이터를 초기화했어요');
@@ -6516,12 +6751,67 @@ function renderDataSection() {
     } else { rp.innerHTML = ''; rp.hidden = true; }
   }
   show($('dataResetAll'), !!state.resetAllAsk);
+  var mc = $('mediaCacheConfirm');
+  if (mc) {
+    if (state.mediaClearAsk) {
+      mc.innerHTML = '<div class="confirm-box"><p class="confirm-text">이 브라우저에 저장된 대화 사진·PDF 로컬 캐시를 비울까요? 이전 사진 미리보기와 다음 질문에서의 자동 재참조가 더 이상 되지 않아요. 대화 글은 그대로 남아요.</p>'
+        + '<div class="confirm-row"><button type="button" class="btn danger" data-act="media-cache-clear-yes">비우기</button>'
+        + '<button type="button" class="btn ghost" data-act="media-cache-clear-no">취소</button></div></div>';
+      mc.hidden = false;
+    } else { mc.innerHTML = ''; mc.hidden = true; }
+  }
+  refreshMediaCacheState();
   var dm = $('dataMsg');
   if (dm) {
     dm.hidden = !state.dataMsg.text;
     dm.textContent = state.dataMsg.text || '';
     dm.className = 'field-hint ' + (state.dataMsg.kind === 'err' ? 'ai-msg-bad' : (state.dataMsg.kind === 'ok' ? 'ai-msg-ok' : 'ai-msg-info'));
   }
+}
+function refreshMediaCacheState() {
+  var el = $('mediaCacheState');
+  if (!el) return;
+  if (!idbAvailable()) {
+    el.textContent = '이 브라우저에서는 로컬 사진·PDF 캐시(IndexedDB)를 쓸 수 없어요.';
+    return;
+  }
+  mediaUsage().then(function (u) {
+    var el2 = $('mediaCacheState');
+    if (!el2) return;
+    if (!u || !u.count) el2.textContent = '저장된 사진·PDF 캐시가 없어요. 대화에 사진·PDF를 보내면 이 브라우저에만 보관돼요.';
+    else el2.textContent = '사용량: 사진·PDF ' + u.count + '개 · ' + (fmtBytes(u.bytes) || '0 B') + ' (이 브라우저에만 저장 · 클라우드 동기화·백업 제외)';
+  });
+}
+function mediaCacheClearAsk() {
+  state.mediaClearAsk = true;
+  state.dataMsg = { text: '', kind: '' };
+  renderDataSection();
+}
+function mediaCacheClearNo() { state.mediaClearAsk = false; renderDataSection(); }
+function mediaCacheClearYes() {
+  state.mediaClearAsk = false;
+  mediaUsage().then(function (u) {
+    var before = (u && u.count) || 0;
+    return mediaClearAll().then(function () {
+      var ch = state.chat;
+      if (ch && ch.msgs) {
+        for (var i = 0; i < ch.msgs.length; i++) {
+          var media = ch.msgs[i] && ch.msgs[i].media;
+          if (!Array.isArray(media)) continue;
+          for (var q = 0; q < media.length; q++) { if (media[q]) { try { delete media[q]._data; delete media[q]._mime; delete media[q]._tried; } catch (e1) {} } }
+        }
+      }
+      if (ch) ch.mediaView = null;
+      renderChatMediaModal();
+      state.dataMsg = { text: '로컬 사진·PDF 캐시를 비웠어요' + (before ? ' (사진·PDF ' + before + '개)' : '') + '. 대화 글과 메타데이터는 그대로 남아 있어요.', kind: 'ok' };
+      renderDataSection();
+      if (state.tab === 'ai') renderAiChat();
+      toast('로컬 사진·PDF 캐시를 비웠어요');
+    });
+  }).then(null, function () {
+    state.dataMsg = { text: '로컬 사진·PDF 캐시를 비우지 못했어요.', kind: 'err' };
+    renderDataSection();
+  });
 }
 
 /* ================= ☁ Firebase 실시간 동기화 (기본 연결 내장 · Google 로그인 한 번) ================= */
@@ -7638,6 +7928,1123 @@ function fbSyncInit() {
   } catch (e) {}
 }
 
+/* =====================================================================
+   외부 라이브러리 지연 로드 (설정이 필요할 때만 동적 <script> 주입 · 실패해도 기존 동작 보존)
+   ===================================================================== */
+var PDFJS_JS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+var PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+var KATEX_JS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js';
+var KATEX_CSS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css';
+
+var _lazyScriptPromises = {};
+function loadExternalScript(url) {
+  if (!url) return Promise.reject(new Error('no url'));
+  if (_lazyScriptPromises[url]) return _lazyScriptPromises[url];
+  var p = new Promise(function (resolve, reject) {
+    var host = (typeof document !== 'undefined') ? document.head : null;
+    if (!host || typeof document.createElement !== 'function' || typeof host.appendChild !== 'function') {
+      reject(new Error('script host unavailable'));
+      return;
+    }
+    try {
+      var s = document.createElement('script');
+      s.src = url;
+      s.async = true;
+      var settled = false;
+      s.onload = function () { if (settled) return; settled = true; resolve(true); };
+      s.onerror = function () { if (settled) return; settled = true; delete _lazyScriptPromises[url]; reject(new Error('script load failed')); };
+      host.appendChild(s);
+    } catch (e) { reject(e); }
+  });
+  _lazyScriptPromises[url] = p;
+  return p;
+}
+
+/* =====================================================================
+   마크다운 + 수식(LaTeX) 렌더링 — HTML 이스케이프 우선, KaTeX 없으면 원문 텍스트
+   ===================================================================== */
+var _katexPromise = null;
+function katexLib() {
+  try { if (typeof window !== 'undefined' && window.katex && typeof window.katex.renderToString === 'function') return window.katex; } catch (e) {}
+  try { if (typeof katex !== 'undefined' && katex && typeof katex.renderToString === 'function') return katex; } catch (e2) {}
+  return null;
+}
+function ensureKatexLoaded() {
+  if (katexLib()) return Promise.resolve(true);
+  if (_katexPromise) return _katexPromise;
+  _katexPromise = new Promise(function (resolve) {
+    try {
+      if (typeof document !== 'undefined' && document.head && typeof document.createElement === 'function') {
+        var l = document.createElement('link');
+        l.rel = 'stylesheet';
+        l.href = KATEX_CSS_URL;
+        l.crossOrigin = 'anonymous';
+        document.head.appendChild(l);
+      }
+    } catch (e1) {}
+    loadExternalScript(KATEX_JS_URL).then(function () {
+      if (katexLib()) { resolve(true); onKatexReady(); }
+      else resolve(false);
+    }, function () { resolve(false); });
+  });
+  return _katexPromise;
+}
+function scheduleKatexLoad() {
+  if (katexLib() || _katexPromise) return;
+  ensureKatexLoaded();
+}
+function onKatexReady() {
+  try {
+    if (typeof state === 'undefined' || !state) return;
+    if (state.tab === 'notes' && state.openNoteId && !state.noteEditing) renderNoteDetail();
+    else if (state.tab === 'ai') renderAiChat();
+  } catch (e) {}
+}
+function renderMathSegment(tex, display) {
+  var src = String(tex === null || tex === undefined ? '' : tex).trim();
+  var lib = katexLib();
+  if (lib) {
+    try {
+      var html = lib.renderToString(src, { displayMode: !!display, throwOnError: false, strict: 'ignore', trust: false });
+      if (typeof html === 'string' && html) {
+        return '<span class="md-math' + (display ? ' md-math-display' : '') + '">' + html + '</span>';
+      }
+    } catch (e) {}
+  }
+  scheduleKatexLoad();
+  return '<span class="md-math md-math-raw' + (display ? ' md-math-display' : '') + '" data-tex="' + esc(src) + '">' + esc(src) + '</span>';
+}
+function splitMathSegments(text) {
+  var out = [], buf = '', i = 0, n = text.length;
+  function pushBuf() { if (buf) { out.push({ type: 'text', value: buf }); buf = ''; } }
+  while (i < n) {
+    var ch = text.charAt(i);
+    var nx = text.charAt(i + 1);
+    if (ch === '\\' && nx === '$') { buf += '$'; i += 2; continue; }
+    if (ch === '$' && nx === '$') {
+      var endD = text.indexOf('$$', i + 2);
+      if (endD > i + 2) { pushBuf(); out.push({ type: 'math', value: text.slice(i + 2, endD), display: true }); i = endD + 2; continue; }
+    }
+    if (ch === '\\' && nx === '[') {
+      var endB = text.indexOf('\\]', i + 2);
+      if (endB > i + 2) { pushBuf(); out.push({ type: 'math', value: text.slice(i + 2, endB), display: true }); i = endB + 2; continue; }
+    }
+    if (ch === '\\' && nx === '(') {
+      var endP = text.indexOf('\\)', i + 2);
+      if (endP > i + 2) { pushBuf(); out.push({ type: 'math', value: text.slice(i + 2, endP), display: false }); i = endP + 2; continue; }
+    }
+    if (ch === '$' && nx !== '$') {
+      var j = i + 1, found = -1;
+      while (j < n) {
+        var c2 = text.charAt(j);
+        if (c2 === '\\') { j += 2; continue; }
+        if (c2 === '$') { found = j; break; }
+        if (c2 === '\n') break;
+        j++;
+      }
+      if (found > i + 1) {
+        var inner = text.slice(i + 1, found);
+        if (inner && !/^\s/.test(inner) && !/\s$/.test(inner) && !/^\d+([.,]\d+)?$/.test(inner)) {
+          pushBuf(); out.push({ type: 'math', value: inner, display: false }); i = found + 1; continue;
+        }
+      }
+    }
+    buf += ch; i++;
+  }
+  pushBuf();
+  return out;
+}
+function mdInline(escaped) {
+  var s = String(escaped === null || escaped === undefined ? '' : escaped);
+  var codes = [];
+  s = s.replace(/`([^`\n]+)`/g, function (m, c) { codes.push(c); return '\u0001C' + (codes.length - 1) + '\u0001'; });
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/__([^_\n]+)__/g, '<strong>$1</strong>');
+  s = s.replace(/~~([^~\n]+)~~/g, '<del>$1</del>');
+  s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  s = s.replace(/\u0001C(\d+)\u0001/g, function (m, idx) { return '<code class="chat-inline">' + (codes[Number(idx)] || '') + '</code>'; });
+  return s;
+}
+function mdSplitTableRow(line) {
+  var s = String(line || '').trim();
+  if (s.charAt(0) === '|') s = s.slice(1);
+  if (s.length && s.charAt(s.length - 1) === '|') s = s.slice(0, -1);
+  return s.split('|').map(function (c) { return c.trim(); });
+}
+function mdIsTableSep(line) {
+  var s = String(line || '').trim();
+  if (s.indexOf('-') < 0 || s.indexOf('|') < 0) return false;
+  var cells = mdSplitTableRow(s);
+  if (cells.length < 2) return false;
+  for (var i = 0; i < cells.length; i++) if (!/^:?-{2,}:?$/.test(String(cells[i]).trim())) return false;
+  return true;
+}
+function mdIsTableRow(line) {
+  var s = String(line || '').trim();
+  if (!s || s.indexOf('|') < 0) return false;
+  if (mdIsTableSep(s)) return false;
+  return mdSplitTableRow(s).length >= 2;
+}
+function mdInlineRich(rawText) {
+  var segs = splitMathSegments(String(rawText === null || rawText === undefined ? '' : rawText));
+  var out = '';
+  for (var s = 0; s < segs.length; s++) {
+    if (segs[s].type === 'math') out += renderMathSegment(segs[s].value, segs[s].display);
+    else out += mdInline(esc(segs[s].value));
+  }
+  return out;
+}
+function mdTableHtml(header, rows) {
+  var cols = header.length;
+  var h = '<div class="md-table-wrap"><table class="md-table"><thead><tr>';
+  for (var i = 0; i < cols; i++) h += '<th>' + mdInlineRich(header[i]) + '</th>';
+  h += '</tr></thead><tbody>';
+  for (var r = 0; r < rows.length; r++) {
+    h += '<tr>';
+    for (var c = 0; c < cols; c++) h += '<td>' + mdInlineRich(rows[r][c] === undefined ? '' : rows[r][c]) + '</td>';
+    h += '</tr>';
+  }
+  return h + '</tbody></table></div>';
+}
+function mdTextChunkHtml(text) {
+  var lines = String(text === null || text === undefined ? '' : text).split('\n');
+  var out = '', i = 0;
+  while (i < lines.length) {
+    var line = lines[i];
+    if (mdIsTableRow(line) && i + 1 < lines.length && mdIsTableSep(lines[i + 1])) {
+      var header = mdSplitTableRow(line);
+      i += 2;
+      var rows = [];
+      while (i < lines.length && mdIsTableRow(lines[i])) { rows.push(mdSplitTableRow(lines[i])); i++; }
+      out += mdTableHtml(header, rows);
+      continue;
+    }
+    var hm = /^(#{1,4})\s+(.+?)\s*#*\s*$/.exec(line);
+    if (hm) { out += '<div class="md-h md-h' + hm[1].length + '">' + mdInlineRich(hm[2]) + '</div>'; i++; continue; }
+    if (/^\s*([-*_])\1{2,}\s*$/.test(line)) { out += '<hr class="md-hr">'; i++; continue; }
+    if (/^\s*>\s?/.test(line)) {
+      var q = [];
+      while (i < lines.length && /^\s*>\s?/.test(lines[i])) { q.push(lines[i].replace(/^\s*>\s?/, '')); i++; }
+      var qh = '';
+      for (var qi = 0; qi < q.length; qi++) qh += mdInlineRich(q[qi]) + (qi < q.length - 1 ? '\n' : '');
+      out += '<blockquote class="md-quote">' + qh + '</blockquote>';
+      continue;
+    }
+    if (/^\s*[-*+]\s+/.test(line)) {
+      var items = [];
+      while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) { items.push(lines[i].replace(/^\s*[-*+]\s+/, '')); i++; }
+      var uh = '<ul class="md-list">';
+      for (var ui = 0; ui < items.length; ui++) uh += '<li>' + mdInlineRich(items[ui]) + '</li>';
+      out += uh + '</ul>';
+      continue;
+    }
+    if (/^\s*\d+[.)]\s+/.test(line)) {
+      var oitems = [];
+      while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) { oitems.push(lines[i].replace(/^\s*\d+[.)]\s+/, '')); i++; }
+      var oh = '<ol class="md-list md-ol">';
+      for (var oi = 0; oi < oitems.length; oi++) oh += '<li>' + mdInlineRich(oitems[oi]) + '</li>';
+      out += oh + '</ol>';
+      continue;
+    }
+    if (!line.trim()) { out += '\n'; i++; continue; }
+    out += mdInlineRich(line) + '\n';
+    i++;
+  }
+  return out;
+}
+function mdRichHtml(text) {
+  var raw = String(text === null || text === undefined ? '' : text);
+  if (!raw) return '';
+  var blocks = raw.split('```');
+  var out = '';
+  for (var b = 0; b < blocks.length; b++) {
+    if (b % 2 === 1) {
+      var block = blocks[b].replace(/^[A-Za-z0-9_+\-]*\r?\n/, '');
+      out += '<pre class="chat-code"><code>' + esc(block) + '</code></pre>';
+    } else {
+      out += mdTextChunkHtml(blocks[b]);
+    }
+  }
+  return out;
+}
+
+/* =====================================================================
+   노트 🖨 PDF / 인쇄 내보내기 (화이트 배경 시험지 레이아웃)
+   ===================================================================== */
+function notePrintOptions() {
+  var o = state.notePrintOpts || {};
+  return { summary: o.summary !== false, mindmap: o.mindmap !== false, checks: o.checks !== false, cards: o.cards !== false, quiz: o.quiz !== false, raw: !!o.raw };
+}
+function renderNotePrintPanel() {
+  var el = $('notePrintPanel');
+  if (!el) return;
+  var n = noteById(state.openNoteId);
+  if (!n || !state.notePrintOpen || state.noteEditing) { el.hidden = true; el.innerHTML = ''; return; }
+  var opts = notePrintOptions();
+  function chk(key, label) {
+    return '<label class="print-opt"><input type="checkbox" data-print-opt="' + key + '"' + (opts[key] ? ' checked' : '') + '>' + label + '</label>';
+  }
+  el.innerHTML = '<div class="sec-head">🖨 PDF / 인쇄로 내보내기</div>'
+    + '<p class="hint">인쇄 대화상자에서 대상을 ‘PDF로 저장’으로 고르면 PDF 파일로 저장돼요. 화이트 배경·검정 글씨 시험지 레이아웃으로 인쇄되고 사이드바·버튼은 자동으로 빠져요.</p>'
+    + '<div class="print-opt-row">' + chk('summary', '요약·핵심·공식') + chk('mindmap', '마인드맵') + chk('checks', '암기 체크') + chk('cards', '카드') + chk('quiz', '퀴즈') + chk('raw', '원문 메모') + '</div>'
+    + '<div class="confirm-row"><button type="button" class="btn primary" id="notePrintGoBtn" data-act="note-print-go">🖨 인쇄 / PDF 저장</button>'
+    + '<button type="button" class="btn ghost" data-act="note-print-close">닫기</button></div>';
+  el.hidden = false;
+}
+function printMindmapHtml(nodes) {
+  var list = nodes || [];
+  var h = '<ul class="ps-mind">';
+  for (var i = 0; i < list.length; i++) {
+    var nd = list[i] || {};
+    h += '<li>' + mdRichHtml(nd.text || '');
+    if (nd.children && nd.children.length) h += printMindmapHtml(nd.children);
+    h += '</li>';
+  }
+  return h + '</ul>';
+}
+function notePrintDateText() {
+  var d = new Date();
+  function pad(x) { return (x < 10 ? '0' : '') + x; }
+  return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate());
+}
+function buildPrintSheetHtml(n, opts) {
+  opts = opts || {};
+  var h = '';
+  var meta = [n.subject || '', n.tag || ''].filter(function (x) { return !!x; }).join(' · ');
+  h += '<div class="print-sheet-head"><span>AI 스터디 노트</span><span>출력일 ' + esc(notePrintDateText()) + '</span></div>';
+  h += '<h1 class="ps-title">' + esc(n.title || '') + '</h1>';
+  if (meta) h += '<div class="ps-meta">' + esc(meta) + '</div>';
+  if (n.summary) h += '<div class="ps-summary">' + mdRichHtml(n.summary) + '</div>';
+  if (opts.summary !== false) {
+    if (n.points && n.points.length) {
+      h += '<section class="ps-sec"><h2>핵심 포인트</h2><ul class="ps-points">';
+      for (var i = 0; i < n.points.length; i++) h += '<li class="ps-item">' + mdRichHtml(n.points[i]) + '</li>';
+      h += '</ul></section>';
+    }
+    if (n.formulas && n.formulas.length) {
+      h += '<section class="ps-sec"><h2>꼭 기억할 공식 · 정의</h2>';
+      for (var j = 0; j < n.formulas.length; j++) {
+        var f = n.formulas[j] || {};
+        h += '<div class="ps-formula ps-item">' + (f.label ? '<div class="ps-flabel">' + mdRichHtml(f.label) + '</div>' : '') + '<div class="ps-ftext">' + mdRichHtml(f.text || '') + '</div></div>';
+      }
+      h += '</section>';
+    }
+  }
+  if (opts.mindmap !== false && n.mindmap && n.mindmap.length) {
+    h += '<section class="ps-sec"><h2>마인드맵</h2>' + printMindmapHtml(n.mindmap) + '</section>';
+  }
+  if (opts.checks !== false && n.checks && n.checks.length) {
+    h += '<section class="ps-sec"><h2>암기 체크</h2>';
+    for (var k = 0; k < n.checks.length; k++) {
+      var on = lsGet('asn_chk_' + n.id + '_' + k) === '1';
+      h += '<div class="ps-check ps-item"><span class="box">' + (on ? '☑' : '☐') + '</span>' + mdRichHtml(n.checks[k]) + '</div>';
+    }
+    h += '</section>';
+  }
+  if (opts.cards !== false) {
+    var cards = [];
+    var allCards = getAllCards();
+    for (var ci = 0; ci < allCards.length; ci++) if (allCards[ci].noteId === n.id) cards.push(allCards[ci]);
+    if (cards.length) {
+      h += '<section class="ps-sec"><h2>플래시카드 ' + cards.length + '장</h2>';
+      for (var cc = 0; cc < cards.length; cc++) {
+        h += '<div class="ps-card ps-item"><div class="q">Q. ' + mdRichHtml(cards[cc].q) + '</div><div class="a">A. ' + mdRichHtml(cards[cc].a) + '</div>'
+          + (cards[cc].ex ? '<div class="ex">' + mdRichHtml(cards[cc].ex) + '</div>' : '') + '</div>';
+      }
+      h += '</section>';
+    }
+  }
+  if (opts.quiz !== false) {
+    var qs = [];
+    var allQ = getAllQuizzes();
+    for (var qi = 0; qi < allQ.length; qi++) if (allQ[qi].noteId === n.id) qs.push(allQ[qi]);
+    if (qs.length) {
+      h += '<section class="ps-sec"><h2>퀴즈 ' + qs.length + '문항</h2>';
+      for (var qq = 0; qq < qs.length; qq++) {
+        var q = qs[qq];
+        h += '<div class="ps-quiz ps-item"><div class="q">' + (qq + 1) + '. ' + mdRichHtml(q.q) + '</div>';
+        if (q.type === 'mc' && q.choices && q.choices.length) {
+          h += '<div class="ch">';
+          for (var c = 0; c < q.choices.length; c++) h += '<div>' + (c === q.answer ? '● ' : '○ ') + mdRichHtml(q.choices[c]) + '</div>';
+          h += '</div>';
+        }
+        h += '<div class="ans">정답: ' + esc(answerText(q)) + '</div>';
+        if (q.explain) h += '<div class="ex">해설: ' + mdRichHtml(q.explain) + '</div>';
+        h += '</div>';
+      }
+      h += '</section>';
+    }
+  }
+  if (opts.raw) {
+    var raw = String(getRaw(n) || '');
+    if (raw) h += '<section class="ps-sec"><h2>원문 메모</h2><pre class="ps-raw">' + esc(raw) + '</pre></section>';
+  }
+  return h;
+}
+function openNotePrintPanel() {
+  if (!noteById(state.openNoteId)) return;
+  state.notePrintOpen = true;
+  renderNoteDetail();
+}
+function closeNotePrintPanel() {
+  state.notePrintOpen = false;
+  renderNoteDetail();
+}
+function notePrintSetOpt(key, checked) {
+  if (!key) return;
+  if (!state.notePrintOpts) state.notePrintOpts = {};
+  state.notePrintOpts[key] = !!checked;
+}
+function runNotePrint() {
+  var n = noteById(state.openNoteId);
+  if (!n) return;
+  var sheet = $('printSheet');
+  if (!sheet) return;
+  sheet.innerHTML = buildPrintSheetHtml(n, notePrintOptions());
+  sheet.hidden = false;
+  try {
+    if (typeof window !== 'undefined' && typeof window.print === 'function') { window.print(); return; }
+  } catch (e) {}
+  toast('인쇄 대화상자를 열 수 없어요 — 브라우저에서 Ctrl+P를 눌러 주세요');
+}
+
+/* =====================================================================
+   3번 — 큰 PDF(15MB 초과) · 긴 강의자료(pdf.js 지연 로드 → 텍스트 청크 분할 정리)
+   ===================================================================== */
+var PDF_LONG_PAGES = 15;
+var PDF_CHUNK_MAX_CHARS = 12000;
+var PDF_CHUNK_MAX_PAGES = 15;
+var PDF_MIN_TEXT_CHARS = 40;
+var PDF_TEXT_RAW_MAX = 60000;
+var PDF_SCAN_ERR_TEXT = '텍스트가 없는 스캔 PDF예요. 페이지 수를 줄이거나 사진으로 올려 주세요.';
+var _matPdfFile = null;
+var _pdfJsPromise = null;
+
+function fmtNum(n) {
+  var s = String(Math.round(Number(n) || 0));
+  var out = '';
+  while (s.length > 3) { out = ',' + s.slice(-3) + out; s = s.slice(0, -3); }
+  return s + out;
+}
+function pdfJsLib() {
+  try { if (typeof window !== 'undefined' && window.pdfjsLib && typeof window.pdfjsLib.getDocument === 'function') return window.pdfjsLib; } catch (e) {}
+  return null;
+}
+function ensurePdfJs() {
+  if (pdfJsLib()) return Promise.resolve(pdfJsLib());
+  if (_pdfJsPromise) return _pdfJsPromise;
+  _pdfJsPromise = loadExternalScript(PDFJS_JS_URL).then(function () {
+    var lib = pdfJsLib();
+    if (!lib) throw new Error('pdf.js를 불러오지 못했어요.');
+    try { if (lib.GlobalWorkerOptions) lib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL; } catch (e) {}
+    return lib;
+  }, function () {
+    _pdfJsPromise = null;
+    throw new Error('pdf.js를 불러오지 못했어요.');
+  });
+  return _pdfJsPromise;
+}
+function readFileArrayBuffer(file) {
+  if (file && typeof file.arrayBuffer === 'function') return file.arrayBuffer();
+  return new Promise(function (resolve, reject) {
+    try {
+      var fr = new FileReader();
+      fr.onload = function (e) { resolve(e && e.target ? e.target.result : fr.result); };
+      fr.onerror = function () { reject(new Error('파일을 읽지 못했어요.')); };
+      fr.readAsArrayBuffer(file);
+    } catch (e) { reject(e); }
+  });
+}
+function splitLongText(text, max) {
+  text = String(text === null || text === undefined ? '' : text);
+  max = max || PDF_CHUNK_MAX_CHARS;
+  if (text.length <= max) return text.trim() ? [text.trim()] : [];
+  var out = [];
+  var rest = text;
+  while (rest.length > max) {
+    var cut = rest.lastIndexOf('\n', max);
+    if (cut < Math.floor(max * 0.5)) cut = max;
+    var piece = rest.slice(0, cut).trim();
+    if (piece) out.push(piece);
+    rest = rest.slice(cut).replace(/^\n+/, '');
+  }
+  var tail = rest.trim();
+  if (tail) out.push(tail);
+  return out;
+}
+function chunkPdfPages(pages, maxChars, maxPages) {
+  maxChars = maxChars || PDF_CHUNK_MAX_CHARS;
+  maxPages = maxPages || PDF_CHUNK_MAX_PAGES;
+  var list = Array.isArray(pages) ? pages : [];
+  var chunks = [];
+  var cur = null;
+  function flush() { if (cur) { cur.chars = cur.text.length; chunks.push(cur); cur = null; } }
+  for (var i = 0; i < list.length; i++) {
+    var txt = String(list[i] === null || list[i] === undefined ? '' : list[i]).trim();
+    if (!txt) continue;
+    var pieces = splitLongText(txt, maxChars);
+    for (var p = 0; p < pieces.length; p++) {
+      var piece = pieces[p];
+      if (!cur) {
+        cur = { fromPage: i + 1, toPage: i + 1, text: piece, chars: 0 };
+      } else if (cur.text.length + piece.length + 2 > maxChars || (cur.toPage - cur.fromPage + 1) >= maxPages) {
+        flush();
+        cur = { fromPage: i + 1, toPage: i + 1, text: piece, chars: 0 };
+      } else {
+        cur.text += '\n\n' + piece;
+        cur.toPage = i + 1;
+      }
+    }
+  }
+  flush();
+  for (var c = 0; c < chunks.length; c++) chunks[c].index = c;
+  return chunks;
+}
+function extractPdfTextPages(doc) {
+  var total = Number(doc && doc.numPages) || 0;
+  var pages = [];
+  var chain = Promise.resolve();
+  for (var i = 1; i <= total; i++) {
+    (function (num) {
+      chain = chain.then(function () { return doc.getPage(num); }).then(function (page) {
+        return page.getTextContent();
+      }).then(function (tc) {
+        var items = (tc && tc.items) || [];
+        var s = '';
+        for (var k = 0; k < items.length; k++) {
+          var it = items[k];
+          if (!it) continue;
+          s += String(it.str === null || it.str === undefined ? '' : it.str);
+          if (it.hasEOL) s += '\n';
+        }
+        pages[num - 1] = s.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      });
+    })(i);
+  }
+  return chain.then(function () {
+    var out = [];
+    for (var q = 0; q < total; q++) out.push(pages[q] === undefined ? '' : pages[q]);
+    return { totalPages: total, pages: out };
+  });
+}
+function resetMatPdfChunkState() {
+  state.matPdfMode = '';
+  state.matPdfPages = null;
+  state.matPdfChunks = null;
+  state.matPdfPageCount = 0;
+  state.matPdfLongPages = 0;
+  state.matChunkDone = {};
+  state.matChunkFrom = 1;
+  state.matChunkTo = 0;
+  state.aiProgress = '';
+}
+function inspectPdfPageCount(file) {
+  if (!file || typeof file.arrayBuffer !== 'function') return;
+  readFileArrayBuffer(file).then(function (buf) {
+    return ensurePdfJs().then(function (lib) { return lib.getDocument({ data: buf }).promise; });
+  }).then(function (doc) {
+    var pages = Number(doc && doc.numPages) || 0;
+    if (state.matPdfMode !== 'inline' || !state.matPdfName) return;
+    if (pages >= PDF_LONG_PAGES) {
+      state.matPdfLongPages = pages;
+      state.matPdfPageCount = pages;
+      renderMatFeedback();
+    }
+  }, function () { /* pdf.js를 못 불러와도 기존 inline 경로는 그대로 동작 */ });
+}
+function startLargePdfChunkExtract(file, fname, size) {
+  if (state.matPdfExtracting) return;
+  resetMatPdfChunkState();
+  state.matPdfExtracting = true;
+  state.aiProgress = 'PDF 텍스트 추출 중…';
+  state.matErr = '';
+  state.matMsg = '';
+  state.matPdfName = '';
+  state.matPdfSize = 0;
+  _matPdfData = '';
+  renderMatFeedback();
+  readFileArrayBuffer(file).then(function (buf) {
+    return ensurePdfJs().then(function (lib) { return lib.getDocument({ data: buf }).promise; });
+  }).then(function (doc) {
+    return extractPdfTextPages(doc);
+  }).then(function (res) {
+    state.matPdfExtracting = false;
+    state.aiProgress = '';
+    var pages = (res && res.pages) || [];
+    var totalPages = (res && res.totalPages) || pages.length;
+    var chars = 0;
+    for (var i = 0; i < pages.length; i++) chars += String(pages[i] || '').replace(/\s/g, '').length;
+    if (chars < PDF_MIN_TEXT_CHARS) {
+      resetMatPdfChunkState();
+      state.matPdfName = '';
+      state.matPdfSize = 0;
+      _matPdfData = '';
+      _matPdfFile = null;
+      state.matErr = PDF_SCAN_ERR_TEXT;
+      state.matMsg = '';
+      renderMatFeedback();
+      toast('텍스트가 없는 스캔 PDF예요');
+      return;
+    }
+    var chunks = chunkPdfPages(pages);
+    state.matPdfName = String(fname || 'PDF 파일').replace(/\s+/g, ' ').trim() || 'PDF 파일';
+    state.matPdfSize = Number(size) || 0;
+    state.matPdfMode = 'chunks';
+    state.matPdfPages = pages;
+    state.matPdfPageCount = totalPages;
+    state.matPdfChunks = chunks;
+    state.matChunkFrom = 1;
+    state.matChunkTo = totalPages;
+    state.matChunkDone = {};
+    state.matErr = '';
+    var base = state.matPdfName.replace(/\.pdf$/i, '').trim();
+    var t = $('matTitle');
+    if (t && !String(t.value || '').trim() && base) { t.value = base; state.matTitle = base; }
+    saveMatDraft();
+    state.matMsg = '큰 PDF(' + (fmtBytes(size) || fmtNum(size) + ' B') + ', ' + totalPages + '쪽)를 텍스트로 추출해 ' + chunks.length + '개 청크로 나눴어요. ✨ AI로 자동 정리 또는 아래 ‘전체 분할 정리’를 누르세요.';
+    renderMatFeedback();
+    toast('큰 PDF를 ' + chunks.length + '개 청크로 나눴어요');
+  }, function () {
+    state.matPdfExtracting = false;
+    state.aiProgress = '';
+    var over = (Number(size) || 0) > PDF_MAX_BYTES;
+    state.matErr = over
+      ? 'PDF가 15MB를 넘어요 (' + (fmtBytes(size) || fmtNum(size) + ' B') + '). 이 브라우저에서 pdf.js를 불러오지 못해 나눠 읽을 수 없어요. 인터넷 연결을 확인하거나 페이지를 나누거나 사진으로 올려 주세요.'
+      : '이 브라우저에서 pdf.js를 불러오지 못해 PDF 텍스트를 추출할 수 없어요. 인터넷 연결을 확인해 주세요.';
+    state.matMsg = '';
+    state.matPdfName = '';
+    state.matPdfSize = 0;
+    renderMatFeedback();
+  });
+}
+function convertMaterialPdfToChunks() {
+  if (state.matPdfExtracting) return;
+  if (!state.matPdfName || !state.matPdfSize) { state.matErr = '먼저 PDF를 첨부해 주세요.'; renderMatFeedback(); return; }
+  if (!_matPdfFile || typeof _matPdfFile.arrayBuffer !== 'function') {
+    state.matErr = 'PDF 파일을 다시 선택해 주세요. (페이지 정보를 읽을 수 없어요)'; renderMatFeedback(); return;
+  }
+  var fname = state.matPdfName, fsize = state.matPdfSize, f = _matPdfFile;
+  _matPdfFile = f;
+  startLargePdfChunkExtract(f, fname, fsize);
+}
+function readChunkRange() {
+  var total = Number(state.matPdfPageCount) || 0;
+  var fEl = $('matChunkFrom'), tEl = $('matChunkTo');
+  var from = (fEl && String(fEl.value || '').trim() !== '') ? Number(fEl.value) : Number(state.matChunkFrom || 1);
+  var to = (tEl && String(tEl.value || '').trim() !== '') ? Number(tEl.value) : Number(state.matChunkTo || total);
+  if (!from || isNaN(from)) from = 1;
+  if (!to || isNaN(to)) to = total;
+  return { from: from, to: to };
+}
+function buildChunkBody(info, chunk, idx, total) {
+  var baseInfo = { subject: info.subject, tag: info.tag, title: info.title, content: '', youtubeUrl: info.youtubeUrl, pdfData: '', images: [] };
+  var lines = [];
+  lines.push(buildMaterialPrompt(baseInfo));
+  lines.push('- 이 PDF는 총 ' + (state.matPdfPageCount || '여러') + '쪽이고, ' + total + '개 청크 중 ' + (idx + 1) + '번째 청크(' + chunk.fromPage + '–' + chunk.toPage + '쪽)야. 이 청크 범위의 내용만 정리해 줘.');
+  lines.push('- 청크마다 노트를 따로 만들지 말고, 이 청크에서 뽑은 요약·핵심·공식·마인드맵·암기 체크·플래시카드·퀴즈를 JSON 하나로만 출력해 줘.');
+  if (idx > 0 && info.images && info.images.length) lines.push('- 사용자가 첨부한 사진 ' + info.images.length + '장은 첫 번째 청크에만 함께 보냈어.');
+  var text = lines.join('\n');
+  text += '\n\n--- 강의 원문 (PDF ' + chunk.fromPage + '–' + chunk.toPage + '쪽) 시작 ---\n' + chunk.text + '\n--- 강의 원문 끝 ---';
+  var parts = [{ text: text }];
+  if (idx === 0) {
+    var imgs = info.images || [];
+    for (var i = 0; i < imgs.length; i++) {
+      if (imgs[i] && imgs[i].data) parts.push({ inlineData: { mimeType: imgs[i].mime || 'image/jpeg', data: imgs[i].data } });
+    }
+  }
+  return {
+    contents: [{ role: 'user', parts: parts }],
+    generationConfig: { responseMimeType: 'application/json', temperature: 0.3 }
+  };
+}
+function mergeChunkNotes(list, info, chunks) {
+  var merged = { title: '', summary: '', keyPoints: [], formulas: [], mindmap: [], memoryChecks: [], flashcards: [], quizzes: [] };
+  var seen = {};
+  function uniq(arr, key, val, max) {
+    if (!val || seen[key] || arr.length >= max) return;
+    seen[key] = 1; arr.push(val);
+  }
+  var sumParts = [];
+  for (var i = 0; i < list.length; i++) {
+    var r = list[i] || {};
+    if (!merged.title && r.title) merged.title = r.title;
+    if (r.summary && !seen['s:' + r.summary]) { seen['s:' + r.summary] = 1; sumParts.push(r.summary); }
+    var ps = r.points || [];
+    for (var p = 0; p < ps.length; p++) uniq(merged.keyPoints, 'p:' + ps[p], ps[p], 10);
+    var fs = r.formulas || [];
+    for (var f = 0; f < fs.length; f++) uniq(merged.formulas, 'f:' + (fs[f].label || '') + '|' + (fs[f].text || ''), { label: fs[f].label || '', text: fs[f].text || '' }, 12);
+    if (r.mindmap && r.mindmap.length && merged.mindmap.length < 12) {
+      var kids = [];
+      for (var m = 0; m < r.mindmap.length && kids.length < 12; m++) kids.push({ text: r.mindmap[m].text, children: r.mindmap[m].children || [] });
+      var ch = (chunks && chunks[i]) ? chunks[i] : null;
+      var label = (i + 1) + '부' + (ch ? ' (' + ch.fromPage + '–' + ch.toPage + '쪽)' : '');
+      merged.mindmap.push({ text: label, children: kids });
+    }
+    var ck = r.checks || [];
+    for (var c = 0; c < ck.length; c++) uniq(merged.memoryChecks, 'c:' + ck[c], ck[c], 12);
+    var cd = r.cards || [];
+    for (var d = 0; d < cd.length; d++) uniq(merged.flashcards, 'k:' + cd[d].q, { q: cd[d].q, a: cd[d].a, ex: cd[d].ex || '' }, 30);
+    var qz = r.quizzes || [];
+    for (var q = 0; q < qz.length; q++) uniq(merged.quizzes, 'q:' + qz[q].q, qz[q], 20);
+  }
+  var summary = sumParts.join(' ');
+  if (summary.length > 500) summary = summary.slice(0, 499) + '…';
+  merged.summary = summary;
+  merged.title = info.title || merged.title || '';
+  return merged;
+}
+function aiGenerateFromChunks(fromPage, toPage) {
+  if (state.aiBusy || state.matPdfExtracting) return;
+  syncMatFieldsFromDom();
+  var key = getApiKey();
+  if (!key) {
+    state.matErr = 'AI로 자동 정리하려면 먼저 ⚙ AI 설정에서 Gemini API 키를 저장해 주세요.';
+    state.matMsg = '';
+    renderMatFeedback();
+    openAiSettings('자료를 AI로 정리하려면 먼저 Gemini API 키를 저장해 주세요.');
+    return;
+  }
+  if (state.matPdfMode !== 'chunks' || !state.matPdfChunks || !state.matPdfChunks.length) {
+    state.matErr = '분할 정리할 PDF 텍스트가 없어요. PDF를 다시 선택해 주세요.';
+    state.matMsg = '';
+    renderMatFeedback();
+    return;
+  }
+  var pages = state.matPdfPages || [];
+  var totalPages = Number(state.matPdfPageCount) || pages.length;
+  var rangeFrom = Number(fromPage) || 1;
+  var rangeTo = Number(toPage) || totalPages;
+  if (rangeFrom < 1) rangeFrom = 1;
+  if (rangeTo > totalPages) rangeTo = totalPages;
+  if (rangeFrom > rangeTo) { var tmp = rangeFrom; rangeFrom = rangeTo; rangeTo = tmp; }
+  state.matChunkFrom = rangeFrom;
+  state.matChunkTo = rangeTo;
+  var full = (rangeFrom === 1 && rangeTo === totalPages && rangeTo === totalPages);
+  var chunks;
+  if (full) {
+    chunks = [];
+    for (var c0 = 0; c0 < state.matPdfChunks.length; c0++) {
+      var sc = state.matPdfChunks[c0];
+      chunks.push({ index: c0, fromPage: sc.fromPage, toPage: sc.toPage, text: sc.text, chars: sc.chars });
+    }
+  } else {
+    chunks = chunkPdfPages(pages.slice(rangeFrom - 1, rangeTo));
+    for (var c1 = 0; c1 < chunks.length; c1++) { chunks[c1].fromPage += (rangeFrom - 1); chunks[c1].toPage += (rangeFrom - 1); }
+  }
+  if (!chunks.length) {
+    state.matErr = '선택한 쪽 범위에 정리할 텍스트가 없어요.';
+    state.matMsg = '';
+    renderMatFeedback();
+    return;
+  }
+  var content = String((($('matContent') && $('matContent').value) || state.matContent || '')).trim();
+  var youtubeUrl = String((($('matYoutube') && $('matYoutube').value) || state.matYoutube || '')).trim();
+  var title = String((($('matTitle') && $('matTitle').value) || state.matTitle || '')).trim();
+  var tag = String((($('matTag') && $('matTag').value) || state.matTag || '')).trim();
+  var subject = String((($('matSubject') && $('matSubject').value) || state.matSubject || getSubjects()[0] || '일반과목')).trim() || '일반과목';
+  var matImgs = state.matImages || [];
+  var imgList = [];
+  for (var imi = 0; imi < matImgs.length; imi++) if (matImgs[imi] && matImgs[imi].data) imgList.push({ name: matImgs[imi].name, mime: matImgs[imi].mime, data: matImgs[imi].data });
+  var pdfName = state.matPdfName || '';
+  var info = { subject: subject, tag: tag, title: title, content: content, youtubeUrl: youtubeUrl, pdfName: pdfName, pdfData: '', images: imgList };
+
+  state.aiBusy = true;
+  state.matErr = '';
+  state.matMsg = '';
+  var model = getModel();
+  var cached = state.matChunkDone || (state.matChunkDone = {});
+  var results = [];
+  var idx = 0;
+  var total = chunks.length;
+  function ckey(ch) { return ch.fromPage + '-' + ch.toPage + ':' + fbSyncHash(ch.text); }
+
+  function finishChunks() {
+    var merged = mergeChunkNotes(results, info, chunks);
+    var extraRaw = '';
+    if (content) extraRaw += content + '\n\n';
+    var joined = '';
+    for (var q = 0; q < chunks.length; q++) joined += (joined ? '\n\n' : '') + '[PDF ' + chunks[q].fromPage + '–' + chunks[q].toPage + '쪽]\n' + chunks[q].text;
+    if (joined) extraRaw += joined.slice(0, PDF_TEXT_RAW_MAX);
+    info.content = extraRaw;
+    state.aiBusy = false;
+    state.aiProgress = '';
+    state.matChunkDone = {};
+    var saved = saveAiMaterialNote(merged, info);
+    renderMatFeedback();
+    setTab('notes');
+    openNote(saved.noteId);
+    toast('노트·카드 ' + saved.cards + '장·퀴즈 ' + saved.quizzes + '문항 생성 완료! (청크 ' + total + '개 합병)');
+  }
+  function stepFailed(err, i, n, doneN) {
+    state.aiBusy = false;
+    state.aiProgress = '';
+    state.matErr = 'AI 정리에 실패했어요 (청크 ' + (i + 1) + '/' + n + '). ' + aiErrMsg(err)
+      + (doneN ? ' 완료된 청크 ' + doneN + '개의 결과는 보관 중이에요 — 다시 시도하면 이어서 정리해요.' : '');
+    state.matMsg = '';
+    renderMatFeedback();
+    toast(doneN ? '청크 ' + (i + 1) + '/' + n + '에서 실패 — 완료된 ' + doneN + '개는 보관 중' : 'AI 정리에 실패했어요');
+  }
+  function step() {
+    while (idx < total && cached[ckey(chunks[idx])]) {
+      results.push(cached[ckey(chunks[idx])]);
+      idx++;
+    }
+    if (idx >= total) { finishChunks(); return; }
+    var ch = chunks[idx];
+    state.aiProgress = '청크 ' + (idx + 1) + '/' + total + ' 정리 중… (' + ch.fromPage + '–' + ch.toPage + '쪽)';
+    renderMatFeedback();
+    var body = buildChunkBody(info, ch, idx, total);
+    geminiGenerate(model, key, body).then(function (data) {
+      if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
+      var txt = geminiText(data);
+      if (txt.error) throw new Error(txt.error);
+      var obj = extractJson(txt.text);
+      if (!obj) throw new Error('AI 응답을 JSON으로 해석하지 못했어요. 다시 시도해 주세요.');
+      var norm = normalizeAiNote(obj);
+      cached[ckey(ch)] = norm;
+      results.push(norm);
+      idx++;
+      step();
+    }).then(null, function (err) {
+      stepFailed(err, idx, total, results.length);
+    });
+  }
+  step();
+}
+
+/* =====================================================================
+   4번 — 대화 사진·PDF 로컬 캐시 (IndexedDB jaeyunstudy_media / blobs) + 이전 첨부 재참조
+   ===================================================================== */
+var MEDIA_DB_NAME = 'jaeyunstudy_media';
+var MEDIA_DB_STORE = 'blobs';
+var MEDIA_DB_VERSION = 1;
+var CHAT_REREF_TURNS = 2;
+var CHAT_INLINE_SAFE_BYTES = 15 * 1024 * 1024;
+var _mediaDbPromise = null;
+var _mediaMem = {};
+
+function idbAvailable() {
+  try { return typeof indexedDB !== 'undefined' && !!indexedDB && typeof indexedDB.open === 'function'; } catch (e) { return false; }
+}
+function idbOpen() {
+  if (!idbAvailable()) return Promise.reject(new Error('no-indexeddb'));
+  if (_mediaDbPromise) return _mediaDbPromise;
+  _mediaDbPromise = new Promise(function (resolve, reject) {
+    try {
+      var req = indexedDB.open(MEDIA_DB_NAME, MEDIA_DB_VERSION);
+      req.onupgradeneeded = function (ev) {
+        try {
+          var db = (ev && ev.target && ev.target.result) ? ev.target.result : req.result;
+          if (db && db.objectStoreNames && !db.objectStoreNames.contains(MEDIA_DB_STORE)) db.createObjectStore(MEDIA_DB_STORE);
+        } catch (e1) {}
+      };
+      req.onsuccess = function (ev) {
+        var db = (ev && ev.target && ev.target.result) ? ev.target.result : req.result;
+        resolve(db);
+      };
+      req.onerror = function () { _mediaDbPromise = null; reject((req && req.error) || new Error('idb open failed')); };
+      req.onblocked = function () { _mediaDbPromise = null; reject(new Error('idb blocked')); };
+    } catch (e) { _mediaDbPromise = null; reject(e); }
+  });
+  return _mediaDbPromise;
+}
+function b64ByteLen(b64) { return Math.floor(String(b64 || '').length * 3 / 4); }
+function mediaPut(rec) {
+  if (!rec || !rec.id) return Promise.resolve(false);
+  _mediaMem[rec.id] = rec;
+  if (!idbAvailable()) return Promise.resolve(false);
+  return idbOpen().then(function (db) {
+    return new Promise(function (resolve) {
+      try {
+        var tx = db.transaction(MEDIA_DB_STORE, 'readwrite');
+        var rq = tx.objectStore(MEDIA_DB_STORE).put(rec, rec.id);
+        rq.onsuccess = function () { resolve(true); };
+        rq.onerror = function () { resolve(false); };
+      } catch (e) { resolve(false); }
+    });
+  }).then(null, function () { return false; });
+}
+function mediaGet(id) {
+  if (!id) return Promise.resolve(null);
+  if (_mediaMem[id] && _mediaMem[id].data) return Promise.resolve(_mediaMem[id]);
+  if (!idbAvailable()) return Promise.resolve(null);
+  return idbOpen().then(function (db) {
+    return new Promise(function (resolve) {
+      try {
+        var tx = db.transaction(MEDIA_DB_STORE, 'readonly');
+        var rq = tx.objectStore(MEDIA_DB_STORE).get(id);
+        rq.onsuccess = function () {
+          var rec = rq.result || null;
+          if (rec && rec.data) _mediaMem[id] = rec;
+          resolve(rec);
+        };
+        rq.onerror = function () { resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+  }).then(null, function () { return null; });
+}
+function mediaDeleteMany(ids) {
+  if (!ids || !ids.length) return Promise.resolve(false);
+  for (var i = 0; i < ids.length; i++) { try { delete _mediaMem[ids[i]]; } catch (e0) {} }
+  if (!idbAvailable()) return Promise.resolve(false);
+  return idbOpen().then(function (db) {
+    return new Promise(function (resolve) {
+      try {
+        var tx = db.transaction(MEDIA_DB_STORE, 'readwrite');
+        var os = tx.objectStore(MEDIA_DB_STORE);
+        var left = ids.length;
+        function one() { left--; if (left <= 0) resolve(true); }
+        for (var j = 0; j < ids.length; j++) {
+          try {
+            var rq = os.delete(ids[j]);
+            if (rq) { rq.onsuccess = one; rq.onerror = one; } else one();
+          } catch (e1) { one(); }
+        }
+      } catch (e) { resolve(false); }
+    });
+  }).then(null, function () { return false; });
+}
+function mediaClearAll() {
+  _mediaMem = {};
+  if (!idbAvailable()) return Promise.resolve(true);
+  return idbOpen().then(function (db) {
+    return new Promise(function (resolve) {
+      try {
+        var tx = db.transaction(MEDIA_DB_STORE, 'readwrite');
+        var rq = tx.objectStore(MEDIA_DB_STORE).clear();
+        if (rq) { rq.onsuccess = function () { resolve(true); }; rq.onerror = function () { resolve(false); }; }
+        else resolve(true);
+      } catch (e) { resolve(false); }
+    });
+  }).then(null, function () { return false; });
+}
+function mediaUsage() {
+  if (!idbAvailable()) return Promise.resolve({ count: 0, bytes: 0 });
+  return idbOpen().then(function (db) {
+    return new Promise(function (resolve) {
+      try {
+        var tx = db.transaction(MEDIA_DB_STORE, 'readonly');
+        var os = tx.objectStore(MEDIA_DB_STORE);
+        if (typeof os.getAll !== 'function') { resolve({ count: 0, bytes: 0 }); return; }
+        var rq = os.getAll();
+        rq.onsuccess = function () {
+          var arr = rq.result || [];
+          var count = 0, bytes = 0;
+          for (var i = 0; i < arr.length; i++) {
+            var r = arr[i]; if (!r) continue;
+            count++;
+            bytes += b64ByteLen(r.data || '');
+          }
+          resolve({ count: count, bytes: bytes });
+        };
+        rq.onerror = function () { resolve({ count: 0, bytes: 0 }); };
+      } catch (e) { resolve({ count: 0, bytes: 0 }); }
+    });
+  }).then(null, function () { return { count: 0, bytes: 0 }; });
+}
+function sanitizeChatMediaMeta(x) {
+  x = (x && typeof x === 'object') ? x : {};
+  var kind = (x.kind === 'pdf') ? 'pdf' : 'image';
+  return {
+    id: String(x.id || ''),
+    kind: kind,
+    name: String(x.name || (kind === 'pdf' ? 'PDF 파일' : '사진')),
+    mimeType: String(x.mimeType || (kind === 'pdf' ? 'application/pdf' : 'image/jpeg')),
+    size: Number(x.size) || 0
+  };
+}
+function collectMsgMediaIds(msgs) {
+  var ids = [];
+  if (!Array.isArray(msgs)) return ids;
+  for (var i = 0; i < msgs.length; i++) {
+    var media = msgs[i] && msgs[i].media;
+    if (!Array.isArray(media)) continue;
+    for (var q = 0; q < media.length; q++) if (media[q] && media[q].id) ids.push(media[q].id);
+  }
+  return ids;
+}
+function newChatMsgId() { return 'm_' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+function mediaRecFromAttachment(chatId, id, att) {
+  if (!att || !att.data) return null;
+  var isPdf = att.kind === 'pdf';
+  return {
+    id: id, chatId: chatId || '', kind: isPdf ? 'pdf' : 'image',
+    name: String(att.name || (isPdf ? 'PDF 파일' : '사진')),
+    mimeType: String(att.mime || att.mimeType || (isPdf ? 'application/pdf' : 'image/jpeg')),
+    size: Number(att.size) || 0,
+    data: String(att.data), createdAt: Date.now()
+  };
+}
+function chatRerefCandidateMsgs(msgs) {
+  var out = [];
+  if (!Array.isArray(msgs)) return out;
+  for (var i = msgs.length - 2; i >= 0 && out.length < CHAT_REREF_TURNS; i--) {
+    var m = msgs[i];
+    if (!m || m.role !== 'user' || !Array.isArray(m.media) || !m.media.length) continue;
+    out.push({ index: i, msg: m });
+  }
+  return out;
+}
+function chatRerefPlan(msgs, currentAtts) {
+  var budget = CHAT_INLINE_SAFE_BYTES;
+  var used = 0;
+  for (var a = 0; a < (currentAtts || []).length; a++) {
+    var at = currentAtts[a];
+    if ((at.kind === 'pdf' || at.kind === 'image') && at.data) used += b64ByteLen(at.data);
+  }
+  budget -= used;
+  var plan = {};
+  var cands = chatRerefCandidateMsgs(msgs);
+  for (var c = 0; c < cands.length; c++) {
+    var media = cands[c].msg.media || [];
+    for (var q = 0; q < media.length; q++) {
+      var md = media[q];
+      if (!md || !md.id) continue;
+      var data = md._data || '';
+      if (!data) continue;
+      var bytes = b64ByteLen(data);
+      if (bytes > budget) continue;
+      budget -= bytes;
+      if (!plan[cands[c].index]) plan[cands[c].index] = [];
+      plan[cands[c].index].push({ mimeType: md._mime || md.mimeType || (md.kind === 'pdf' ? 'application/pdf' : 'image/jpeg'), data: data });
+    }
+  }
+  return plan;
+}
+function withChatRerefMedia(cb) {
+  var ch = state.chat;
+  var msgs = (ch && ch.msgs) || [];
+  var cands = chatRerefCandidateMsgs(msgs);
+  var pending = [];
+  for (var c = 0; c < cands.length; c++) {
+    var media = cands[c].msg.media || [];
+    for (var q = 0; q < media.length; q++) {
+      var md = media[q];
+      if (!md || !md.id || md._data) continue;
+      var mem = _mediaMem[md.id];
+      if (mem && mem.data) { md._data = mem.data; md._mime = mem.mimeType || md.mimeType; continue; }
+      pending.push(md);
+    }
+  }
+  if (!pending.length || !idbAvailable()) { cb(); return; }
+  var left = pending.length;
+  function doneOne() { left--; if (left <= 0) cb(); }
+  for (var p = 0; p < pending.length; p++) {
+    (function (md) {
+      mediaGet(md.id).then(function (rec) {
+        if (rec && rec.data) { md._data = rec.data; md._mime = rec.mimeType || md.mimeType; }
+        doneOne();
+      }, function () { doneOne(); });
+    })(pending[p]);
+  }
+}
+function warmChatMedia() {
+  var ch = state.chat;
+  if (!ch || !Array.isArray(ch.msgs)) return;
+  var todo = [], adopted = 0;
+  for (var i = 0; i < ch.msgs.length; i++) {
+    var media = ch.msgs[i] && ch.msgs[i].media;
+    if (!Array.isArray(media)) continue;
+    for (var q = 0; q < media.length; q++) {
+      var md = media[q];
+      if (!md || !md.id || md._data || md._tried) continue;
+      var mem = _mediaMem[md.id];
+      if (mem && mem.data) { md._data = mem.data; md._mime = mem.mimeType || md.mimeType; adopted++; continue; }
+      md._tried = true;
+      todo.push(md);
+    }
+  }
+  if (!todo.length) { if (adopted) { try { renderAiChat(); } catch (e0) {} } return; }
+  if (!idbAvailable()) return;
+  var left = todo.length, changed = adopted;
+  function finish() {
+    left--;
+    if (left <= 0 && changed) { try { renderAiChat(); } catch (e) {} }
+  }
+  for (var k = 0; k < todo.length; k++) {
+    (function (md) {
+      mediaGet(md.id).then(function (rec) {
+        if (rec && rec.data) { md._data = rec.data; md._mime = rec.mimeType || md.mimeType; changed++; }
+        finish();
+      }, function () { finish(); });
+    })(todo[k]);
+  }
+}
+function chatMediaHtml(m) {
+  var media = (m && Array.isArray(m.media)) ? m.media : [];
+  if (!media.length) return '';
+  var h = '<div class="chat-media-row">';
+  for (var i = 0; i < media.length; i++) {
+    var md = media[i] || {};
+    if (md.kind === 'pdf') {
+      h += '<button type="button" class="chat-media-pdf" data-act="chat-media-open" data-arg="' + esc(md.id) + '">📄 <span>PDF · ' + esc(md.name || 'PDF 파일') + '</span></button>';
+    } else {
+      var img = md._data
+        ? '<img class="chat-thumb-img" src="data:' + esc(md._mime || md.mimeType || 'image/jpeg') + ';base64,' + esc(md._data) + '" alt="">'
+        : '<span class="chat-media-ph">IMG</span>';
+      h += '<button type="button" class="chat-media-thumb" data-act="chat-media-open" data-arg="' + esc(md.id) + '" aria-label="사진 크게 보기: ' + esc(md.name || '사진') + '">' + img + '</button>';
+    }
+  }
+  return h + '</div>';
+}
+function openChatMedia(arg) {
+  var id = String(arg || '');
+  if (!id) return;
+  var ch = state.chat;
+  var found = null;
+  if (ch && Array.isArray(ch.msgs)) {
+    for (var i = 0; i < ch.msgs.length && !found; i++) {
+      var media = ch.msgs[i] && ch.msgs[i].media;
+      if (!Array.isArray(media)) continue;
+      for (var q = 0; q < media.length; q++) if (media[q] && media[q].id === id) { found = media[q]; break; }
+    }
+  }
+  if (!found) return;
+  ch.mediaView = { id: id, kind: found.kind || 'image', name: found.name || '', mimeType: found.mimeType || '', size: found.size || 0, data: found._data || '', loading: !found._data };
+  renderChatMediaModal();
+  if (!found._data && idbAvailable()) {
+    mediaGet(id).then(function (rec) {
+      var mv = state.chat && state.chat.mediaView;
+      if (!mv || mv.id !== id) return;
+      mv.loading = false;
+      if (rec && rec.data) { mv.data = rec.data; mv.mimeType = rec.mimeType || mv.mimeType; found._data = rec.data; found._mime = rec.mimeType || found.mimeType; }
+      renderChatMediaModal();
+    }, function () {
+      var mv2 = state.chat && state.chat.mediaView;
+      if (mv2 && mv2.id === id) { mv2.loading = false; renderChatMediaModal(); }
+    });
+  }
+}
+function closeChatMedia() {
+  if (state.chat) state.chat.mediaView = null;
+  renderChatMediaModal();
+}
+function renderChatMediaModal() {
+  var ov = $('chatMediaOverlay');
+  if (!ov) return;
+  var mv = state.chat && state.chat.mediaView;
+  if (!mv) { ov.hidden = true; ov.innerHTML = ''; return; }
+  var inner = '';
+  if (mv.kind === 'pdf') {
+    inner = '<div class="chat-media-modal" role="dialog" aria-modal="true" aria-label="PDF 첨부 정보">'
+      + '<div class="chat-media-cap"><b>📄 PDF · ' + esc(mv.name || 'PDF 파일') + '</b>' + (fmtBytes(mv.size) ? ' · ' + esc(fmtBytes(mv.size)) : '') + '</div>'
+      + '<p class="field-hint">PDF 미리보기는 브라우저에서 지원하지 않아요. 이 PDF는 다음 질문에 자동으로 다시 함께 전송돼요.</p>'
+      + '<button type="button" class="btn ghost" data-act="chat-media-close">닫기</button></div>';
+  } else if (mv.data) {
+    inner = '<div class="chat-media-modal" role="dialog" aria-modal="true" aria-label="사진 크게 보기">'
+      + '<img src="data:' + esc(mv.mimeType || 'image/jpeg') + ';base64,' + esc(mv.data) + '" alt="' + esc(mv.name || '사진') + '">'
+      + '<div class="chat-media-cap">' + esc(mv.name || '사진') + (fmtBytes(mv.size) ? ' · ' + esc(fmtBytes(mv.size)) : '') + '</div>'
+      + '<button type="button" class="btn ghost" data-act="chat-media-close">닫기</button></div>';
+  } else {
+    inner = '<div class="chat-media-modal" role="dialog" aria-modal="true" aria-label="사진">'
+      + '<div class="chat-media-cap">' + esc(mv.name || '사진') + '</div>'
+      + '<p class="field-hint">' + (mv.loading ? '사진을 불러오고 있어요…' : '이 사진은 로컬 캐시에서 지워졌거나 찾을 수 없어요.') + '</p>'
+      + '<button type="button" class="btn ghost" data-act="chat-media-close">닫기</button></div>';
+  }
+  ov.innerHTML = inner;
+  ov.hidden = false;
+}
+
 /* ================= 동작 처리 ================= */
 function handleAction(act, arg) {
   arg = (arg === null || arg === undefined) ? '' : String(arg);
@@ -7713,6 +9120,12 @@ function handleAction(act, arg) {
     case 'mat-ai-ask': askAI(); break;
     case 'mat-ai-generate': aiGenerateFromMaterial(); break;
     case 'mat-pdf-clear': clearMaterialPdf(); break;
+    case 'mat-pdf-split': convertMaterialPdfToChunks(); break;
+    case 'mat-chunk-all': aiGenerateFromChunks(1, Number(state.matPdfPageCount) || 0); break;
+    case 'mat-chunk-range':
+      var cr = readChunkRange();
+      aiGenerateFromChunks(cr.from, cr.to);
+      break;
     case 'mat-image-clear': removeMaterialImage(arg); break;
     case 'mat-subject-add-ask':
       state.matSubjectForm = !state.matSubjectForm;
@@ -7755,6 +9168,18 @@ function handleAction(act, arg) {
     case 'data-reset-all-ask': dataResetAllAsk(); break;
     case 'data-reset-all-yes': dataResetAllYes(); break;
     case 'data-reset-all-no': dataResetAllNo(); break;
+    case 'media-cache-clear-ask': mediaCacheClearAsk(); break;
+    case 'media-cache-clear-yes': mediaCacheClearYes(); break;
+    case 'media-cache-clear-no': mediaCacheClearNo(); break;
+
+    /* 노트 PDF / 인쇄 */
+    case 'note-print-open': openNotePrintPanel(); break;
+    case 'note-print-close': closeNotePrintPanel(); break;
+    case 'note-print-go': runNotePrint(); break;
+
+    /* AI 채팅: 이전 사진·PDF 썸네일 모달 */
+    case 'chat-media-open': openChatMedia(arg); break;
+    case 'chat-media-close': closeChatMedia(); break;
 
     /* ☁ 동기화 */
     case 'sync-config-save': fbSyncSaveConfig(); break;
@@ -7851,14 +9276,26 @@ function closestBy(node, attr) {
 function onDocClick(e) {
   if (!e) return;
   if (e.target && e.target.id === 'aiSetOverlay') { closeAiSettings(); return; }
+  if (e.target && e.target.id === 'chatMediaOverlay') { closeChatMedia(); return; }
   var el = closestBy(e.target, 'data-act');
   if (!el) return;
   handleAction(el.getAttribute('data-act'), el.getAttribute('data-arg') || '');
 }
+function onDocChange(e) {
+  var t = e && e.target;
+  if (!t || !t.getAttribute) return;
+  var key = t.getAttribute('data-print-opt');
+  if (!key) return;
+  notePrintSetOpt(key, t.checked);
+}
 function onDocKeydown(e) {
   if (!e) return;
   var key = e.key;
-  if (key === 'Escape' && state.aiSetOpen) { closeAiSettings(); return; }
+  if (key === 'Escape') {
+    if (state.aiSetOpen) { closeAiSettings(); return; }
+    if (state.chat && state.chat.mediaView) { closeChatMedia(); return; }
+    return;
+  }
   if (key !== 'Enter' && key !== ' ' && key !== 'Spacebar') return;
   var el = closestBy(e.target, 'data-act');
   if (!el) return;
@@ -7872,6 +9309,7 @@ function bindEvents() {
     document.addEventListener('click', onDocClick);
     document.addEventListener('keydown', onDocKeydown);
     document.addEventListener('paste', onDocPaste);
+    document.addEventListener('change', onDocChange);
   }
   var ns = $('noteSearch');
   if (ns) ns.addEventListener('input', function () {
@@ -7967,6 +9405,8 @@ function init() {
   migrateLegacyAiModel();
   renderAiSettings();
   setTab(state.tab);
+  renderNotePrintPanel();
+  renderMatPdfChunkPanel();
   fbSyncInit();
 }
 

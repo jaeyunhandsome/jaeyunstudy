@@ -8,7 +8,8 @@
 ## 기능
 
 - **노트**: 내장 노트 4개(일반화학1 몰·화학양론 / 원자 구조와 주기율, 일반생물학1 세포의 구조와 소기관, 의학개론 바이오의약 1학년 공부 로드맵)와 새 과목·노트 추가. 노트 상세는 요약 · 마인드맵 · 암기 체크 · 원문 메모 4개 서브탭으로 구성됩니다.
-- **AI 설정 (`⚙ AI 설정`)**: Google AI Studio에서 발급받은 무료 Gemini API 키를 브라우저 `localStorage`(`asn_gemini_key`)에만 저장합니다. 보기/숨기기, 키 삭제, 모델 선택(`gemini-2.5-flash` 기본 · `gemini-2.5-flash-lite` · `gemini-2.0-flash` · 직접 입력, `asn_gemini_model`), 실제 호출로 확인하는 `연결 테스트`(키 오류 400/401/403, 할당량 초과 429, 모델 없음 404, 네트워크 오류를 한국어로 안내)가 있습니다.
+- **AI 설정 (`⚙ AI 설정`)**: Google AI Studio에서 발급받은 무료 Gemini API 키를 브라우저 `localStorage`(`asn_gemini_key`)에만 저장합니다. 보기/숨기기, 키 삭제, 모델 선택(`gemini-3.5-flash-lite` 기본 · `gemini-3.8-flash` · `gemini-3.6-flash` · `gemini-3.1-flash-lite` · 직접 입력, `asn_gemini_model`), 실제 호출로 확인하는 `연결 테스트`(키 오류 400/401/403, 할당량 초과 429, 모델 없음 404, 네트워크 오류를 한국어로 안내)가 있습니다. 예전에 저장된 종료 모델(`gemini-2.5-flash`·`gemini-2.0-flash`·`gemini-2.0-flash-lite`)은 자동으로 `gemini-3.5-flash-lite`로 바꿔 줍니다.
+- **내 키로 모델 불러오기 (`⚙ AI 설정` 안)**: `GET https://generativelanguage.googleapis.com/v1beta/models`(`x-goog-api-key` 헤더)로 지금 키로 쓸 수 있는 모델 목록을 받아와, `generateContent`를 지원하고 TTS·이미지·Live·전사·임베딩 같은 전용 모델이 아닌 것만 골라 모델 선택 목록을 새로 채웁니다. 현재 선택한 모델이 목록에 없으면 추천 모델(flash-lite/flash 우선)로 자동 전환합니다. 모델을 찾지 못하는 404 오류가 나면 이 버튼으로 다른 모델을 선택하도록 안내합니다.
 - **카드**: 플래시카드 19장 뒤집기, 헷갈림/알고 있음 표시, 섞기.
 - **퀴즈**: 15문항(객관식·OX) 연습, 오답만 다시 풀기, 실전 타이머(시험 시작을 눌러야 시작), 제출 시 문항별 해설 리포트.
 - **자료**:

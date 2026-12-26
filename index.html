@@ -713,14 +713,17 @@
       <label class="field-label" for="aiModelSelect">모델</label>
       <div class="select-wrap">
         <select id="aiModelSelect" class="input select">
-          <option value="gemini-2.5-flash">gemini-2.5-flash (기본 · 추천)</option>
-          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (가볍고 빠름)</option>
-          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (기본 · 추천)</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash (최신 플래그십 Flash)</option>
+          <option value="gemini-3.6-flash">gemini-3.6-flash (안정 Flash)</option>
+          <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (가볍고 빠름)</option>
           <option value="__custom__">직접 입력</option>
         </select>
       </div>
-      <input id="aiModelCustom" class="input" type="text" placeholder="모델 이름 직접 입력 (예: gemini-2.5-pro)" autocomplete="off" spellcheck="false" maxlength="80" hidden>
+      <input id="aiModelCustom" class="input" type="text" placeholder="모델 이름 직접 입력 (예: gemini-3.8-flash)" autocomplete="off" spellcheck="false" maxlength="80" hidden>
       <p id="aiModelState" class="field-hint" hidden></p>
+      <button type="button" class="btn wide" id="aiModelLoadBtn" data-act="ai-model-load">내 키로 모델 불러오기</button>
+      <p id="aiModelLoadMsg" class="field-hint" hidden></p>
     </div>
     <div class="field">
       <button type="button" class="btn wide" id="aiTestBtn" data-act="ai-test">연결 테스트</button>
@@ -1470,6 +1473,9 @@ var state = {
   aiSetMsg: '',
   aiModelErr: '',
   aiCustomMode: false,
+  aiModelLoading: false,
+  aiModelLoadMsg: { text: '', kind: '' },
+  aiFetchedModels: [],
   aiBusy: false,
   aiQuizBusy: false,
   noteAiStatus: { text: '', kind: '' },
@@ -2734,9 +2740,18 @@ function askAI() {
 }
 
 /* ================= Gemini AI (BYOK — 키는 이 브라우저 localStorage에만) ================= */
-var GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
-var GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
-var GEMINI_DEFAULT_MODEL = 'gemini-2.5-flash';
+var GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
+var GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.1-flash-lite'];
+var GEMINI_MODEL_LABELS = {
+  'gemini-3.5-flash-lite': 'gemini-3.5-flash-lite (기본 · 추천)',
+  'gemini-3.8-flash': 'gemini-3.8-flash (최신 플래그십 Flash)',
+  'gemini-3.6-flash': 'gemini-3.6-flash (안정 Flash)',
+  'gemini-3.1-flash-lite': 'gemini-3.1-flash-lite (가볍고 빠름)'
+};
+var GEMINI_DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+var GEMINI_LEGACY_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
+var GEMINI_MODELS_PAGE_SIZE = 1000;
+var GEMINI_MODEL_EXCLUDE_RE = /tts|image|live|transcribe|embedding|aqa|nano-banana|veo|lyria|genie/i;
 var AI_KEY_STORE = 'asn_gemini_key';
 var AI_MODEL_STORE = 'asn_gemini_model';
 var PDF_MAX_BYTES = 15 * 1024 * 1024;
@@ -2749,10 +2764,58 @@ function getApiKey() {
 function getModel() {
   var m = lsGet(AI_MODEL_STORE);
   m = m ? String(m).trim() : '';
+  if (m && GEMINI_LEGACY_MODELS.indexOf(m) >= 0) {
+    lsSet(AI_MODEL_STORE, GEMINI_DEFAULT_MODEL);
+    return GEMINI_DEFAULT_MODEL;
+  }
   return m || GEMINI_DEFAULT_MODEL;
+}
+function migrateLegacyAiModel() {
+  var m = lsGet(AI_MODEL_STORE);
+  m = m ? String(m).trim() : '';
+  if (m && GEMINI_LEGACY_MODELS.indexOf(m) >= 0) {
+    lsSet(AI_MODEL_STORE, GEMINI_DEFAULT_MODEL);
+    return true;
+  }
+  return false;
 }
 function isValidModelName(m) {
   return /^[A-Za-z0-9][A-Za-z0-9._-]{1,79}$/.test(String(m || ''));
+}
+function aiPresetModels() {
+  return (state.aiFetchedModels && state.aiFetchedModels.length) ? state.aiFetchedModels : GEMINI_MODELS;
+}
+function isPresetModel(m) {
+  return aiPresetModels().indexOf(String(m || '')) >= 0;
+}
+function geminiModelOptionLabel(id) {
+  return GEMINI_MODEL_LABELS[id] || id;
+}
+function pickRecommendedModel(models) {
+  if (!models || !models.length) return '';
+  var i;
+  for (i = 0; i < GEMINI_MODELS.length; i++) {
+    if (models.indexOf(GEMINI_MODELS[i]) >= 0) return GEMINI_MODELS[i];
+  }
+  for (i = 0; i < models.length; i++) if (/flash-lite/i.test(models[i])) return models[i];
+  for (i = 0; i < models.length; i++) if (/flash/i.test(models[i])) return models[i];
+  return models[models.length - 1] || '';
+}
+function geminiFilterModels(list) {
+  var out = [];
+  if (!Array.isArray(list)) return out;
+  for (var i = 0; i < list.length; i++) {
+    var item = list[i];
+    if (!item || typeof item !== 'object') continue;
+    var name = String(item.name || '').trim();
+    if (name.indexOf('models/') === 0) name = name.slice(7);
+    if (!name || !isValidModelName(name)) continue;
+    if (GEMINI_MODEL_EXCLUDE_RE.test(name)) continue;
+    var methods = Array.isArray(item.supportedGenerationMethods) ? item.supportedGenerationMethods : [];
+    if (methods.indexOf('generateContent') < 0) continue;
+    if (out.indexOf(name) < 0) out.push(name);
+  }
+  return out;
 }
 function maskKey(k) {
   k = String(k || '');
@@ -2767,8 +2830,8 @@ function geminiErrorInfo(status, apiMessage) {
   var detail = apiMessage ? ' (' + String(apiMessage).slice(0, 140) + ')' : '';
   if (status === 400) return 'API 키가 올바르지 않거나 요청 형식이 잘못됐어요 (400). AI Studio에서 키를 다시 확인해 주세요.' + detail;
   if (status === 401 || status === 403) return 'API 키가 거부됐어요 (' + status + '). 키를 다시 확인하거나 새로 발급해 주세요.' + detail;
-  if (status === 404) return '선택한 모델을 찾을 수 없어요 (404). 모델 이름을 확인해 주세요.' + detail;
-  if (status === 429) return '무료 할당량을 초과했어요 (429). 잠시 후 다시 시도하거나 모델을 gemini-2.5-flash-lite로 바꿔 보세요.';
+  if (status === 404) return '선택한 모델을 찾을 수 없어요 (404). 모델 목록 새로고침(내 키로 모델 불러오기)을 눌러 다른 모델을 선택해 보세요.' + detail;
+  if (status === 429) return '무료 할당량을 초과했어요 (429). 잠시 후 다시 시도하거나 모델을 ' + GEMINI_DEFAULT_MODEL + '로 바꿔 보세요.';
   if (status >= 500) return 'Gemini 서버가 일시적으로 응답하지 않아요 (' + status + '). 잠시 후 다시 시도해 주세요.';
   return 'Gemini 요청에 실패했어요 (HTTP ' + status + ').' + detail;
 }
@@ -2784,7 +2847,7 @@ function geminiGenerate(model, apiKey, body) {
   if (typeof fetch !== 'function') {
     return Promise.reject(new Error('이 브라우저는 네트워크 요청(fetch)을 지원하지 않아요.'));
   }
-  var url = GEMINI_API_BASE + encodeURIComponent(model) + ':generateContent';
+  var url = GEMINI_API_BASE + '/' + encodeURIComponent(model) + ':generateContent';
   return fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
@@ -2802,6 +2865,38 @@ function geminiGenerate(model, apiKey, body) {
   }, function () {
     throw new Error('네트워크 오류: Gemini 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
   });
+}
+function geminiListModels(apiKey) {
+  if (typeof fetch !== 'function') {
+    return Promise.reject(new Error('이 브라우저는 네트워크 요청(fetch)을 지원하지 않아요.'));
+  }
+  var collected = [];
+  function fetchPage(pageToken, depth) {
+    var url = GEMINI_API_BASE + '?pageSize=' + GEMINI_MODELS_PAGE_SIZE + (pageToken ? '&pageToken=' + encodeURIComponent(pageToken) : '');
+    return fetch(url, {
+      method: 'GET',
+      headers: { 'x-goog-api-key': apiKey }
+    }).then(function (res) {
+      return readGeminiJson(res).then(function (data) {
+        if (res && res.ok) {
+          var models = data && Array.isArray(data.models) ? data.models : [];
+          for (var i = 0; i < models.length; i++) collected.push(models[i]);
+          var next = data && data.nextPageToken ? String(data.nextPageToken) : '';
+          if (next && depth < 4) return fetchPage(next, depth + 1);
+          return collected;
+        }
+        var status = (res && res.status) || 0;
+        var apiMsg = data && data.error && data.error.message ? data.error.message : '';
+        var err = new Error(geminiErrorInfo(status, apiMsg));
+        err.status = status;
+        err.apiMessage = apiMsg;
+        throw err;
+      });
+    }, function () {
+      throw new Error('네트워크 오류: Gemini 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
+    });
+  }
+  return fetchPage('', 0);
 }
 function geminiText(data) {
   if (!data || !data.candidates || !data.candidates.length) {
@@ -3288,16 +3383,30 @@ function renderNoteAiTutor() {
 }
 
 /* ----- AI 설정 패널 ----- */
+function renderAiModelSelect() {
+  var sel = $('aiModelSelect');
+  if (!sel) return;
+  if (!state.aiFetchedModels || !state.aiFetchedModels.length) return;
+  var html = '';
+  for (var i = 0; i < state.aiFetchedModels.length; i++) {
+    var id = state.aiFetchedModels[i];
+    html += '<option value="' + esc(id) + '">' + esc(geminiModelOptionLabel(id)) + '</option>';
+  }
+  html += '<option value="__custom__">직접 입력</option>';
+  if (sel.innerHTML !== html) sel.innerHTML = html;
+}
 function openAiSettings(msg) {
   state.aiSetOpen = true;
   state.aiSetMsg = msg || '';
   state.aiTestStatus = { text: '', kind: '' };
   state.aiModelErr = '';
+  state.aiModelLoadMsg = { text: '', kind: '' };
   var inp = $('aiKeyInput');
   if (inp) inp.value = getApiKey();
   var model = getModel();
-  var isPreset = GEMINI_MODELS.indexOf(model) >= 0;
+  var isPreset = isPresetModel(model);
   state.aiCustomMode = !isPreset;
+  renderAiModelSelect();
   var sel = $('aiModelSelect');
   if (sel) { try { sel.value = isPreset ? model : '__custom__'; } catch (e) {} }
   var cus = $('aiModelCustom');
@@ -3318,8 +3427,9 @@ function renderAiSettings() {
   if (inp) inp.type = state.aiKeyShow ? 'text' : 'password';
   var tog = $('aiKeyToggle');
   if (tog) { tog.textContent = state.aiKeyShow ? '숨기기' : '보기'; tog.setAttribute('aria-pressed', state.aiKeyShow ? 'true' : 'false'); }
+  renderAiModelSelect();
   var model = getModel();
-  var isPreset = GEMINI_MODELS.indexOf(model) >= 0;
+  var isPreset = isPresetModel(model);
   var showCustom = !!state.aiCustomMode || !isPreset;
   var sel = $('aiModelSelect');
   if (sel) { try { sel.value = showCustom ? '__custom__' : model; } catch (e) {} }
@@ -3342,6 +3452,14 @@ function renderAiSettings() {
   }
   var tb = $('aiTestBtn');
   if (tb) { tb.disabled = !!state.aiTestBusy; tb.textContent = state.aiTestBusy ? '연결 확인 중…' : '연결 테스트'; }
+  var lb = $('aiModelLoadBtn');
+  if (lb) { lb.disabled = !!state.aiModelLoading; lb.textContent = state.aiModelLoading ? '모델 불러오는 중…' : '내 키로 모델 불러오기'; }
+  var lm = $('aiModelLoadMsg');
+  if (lm) {
+    lm.hidden = !state.aiModelLoadMsg.text;
+    lm.textContent = state.aiModelLoadMsg.text || '';
+    lm.className = 'field-hint ' + (state.aiModelLoadMsg.kind === 'ok' ? 'ai-msg-ok' : (state.aiModelLoadMsg.kind === 'err' ? 'ai-msg-bad' : 'ai-msg-info'));
+  }
   var sm = $('aiSetMsg');
   if (sm) { sm.hidden = !state.aiSetMsg; sm.textContent = state.aiSetMsg || ''; sm.className = 'field-hint ai-msg-info'; }
 }
@@ -3357,6 +3475,8 @@ function saveAiKey() {
   lsSet(AI_KEY_STORE, k);
   state.aiSetMsg = '키를 저장했어요. 이 브라우저에만 보관되고 GitHub에는 올라가지 않아요.';
   state.aiTestStatus = { text: '', kind: '' };
+  state.aiModelLoadMsg = { text: '', kind: '' };
+  state.aiFetchedModels = [];
   if (inp) inp.value = k;
   renderAiSettings();
   refreshAiViews();
@@ -3368,6 +3488,8 @@ function deleteAiKey() {
   if (inp) inp.value = '';
   state.aiSetMsg = '저장된 키를 삭제했어요.';
   state.aiTestStatus = { text: '', kind: '' };
+  state.aiModelLoadMsg = { text: '', kind: '' };
+  state.aiFetchedModels = [];
   renderAiSettings();
   refreshAiViews();
   toast('저장된 API 키를 삭제했어요');
@@ -3382,13 +3504,13 @@ function onAiModelSelect() {
     if (cus) {
       cus.hidden = false;
       var cur = getModel();
-      cus.value = GEMINI_MODELS.indexOf(cur) >= 0 ? '' : cur;
+      cus.value = isPresetModel(cur) ? '' : cur;
       if (cus.focus) cus.focus();
     }
     renderAiSettings();
     return;
   }
-  if (GEMINI_MODELS.indexOf(v) >= 0) {
+  if (isPresetModel(v)) {
     lsSet(AI_MODEL_STORE, v);
     state.aiModelErr = '';
     state.aiCustomMode = false;
@@ -3405,12 +3527,57 @@ function onAiModelCustomInput() {
     state.aiModelErr = '모델 이름을 입력해 주세요.';
   } else if (!isValidModelName(v)) {
     state.aiModelErr = '모델 이름은 영문·숫자·점(.)·하이픈(-)만 쓸 수 있어요.';
+  } else if (GEMINI_LEGACY_MODELS.indexOf(v) >= 0) {
+    state.aiModelErr = '이 모델은 종료됐어요. ' + GEMINI_DEFAULT_MODEL + ' 같은 최신 모델을 선택해 주세요.';
   } else {
     state.aiModelErr = '';
     lsSet(AI_MODEL_STORE, v);
     refreshAiViews();
   }
   renderAiSettings();
+}
+function loadAiModels() {
+  if (state.aiModelLoading) return;
+  var inp = $('aiKeyInput');
+  var key = String((inp && inp.value) || '').trim() || getApiKey();
+  if (!key) {
+    state.aiModelLoadMsg = { text: '먼저 Gemini API 키를 입력하고 저장해 주세요.', kind: 'err' };
+    renderAiSettings();
+    return;
+  }
+  state.aiModelLoading = true;
+  state.aiModelLoadMsg = { text: '사용 가능한 모델 목록을 불러오고 있어요…', kind: '' };
+  state.aiSetMsg = '';
+  renderAiSettings();
+  geminiListModels(key).then(function (raw) {
+    state.aiModelLoading = false;
+    var ids = geminiFilterModels(raw);
+    if (!ids.length) {
+      state.aiFetchedModels = [];
+      state.aiModelLoadMsg = { text: '이 키로 쓸 수 있는 모델을 찾지 못했어요. 키를 확인하거나 직접 입력으로 모델 이름을 넣어 보세요.', kind: 'err' };
+      renderAiSettings();
+      return;
+    }
+    state.aiFetchedModels = ids;
+    var cur = getModel();
+    var msg = '사용 가능한 모델 ' + ids.length + '개를 불러왔어요.';
+    if (ids.indexOf(cur) < 0) {
+      var rec = pickRecommendedModel(ids);
+      if (rec) {
+        lsSet(AI_MODEL_STORE, rec);
+        state.aiCustomMode = false;
+        state.aiModelErr = '';
+        msg += ' 지금 모델이 목록에 없어 ' + rec + '(으)로 바꿨어요.';
+      }
+    }
+    state.aiModelLoadMsg = { text: msg, kind: 'ok' };
+    renderAiSettings();
+    refreshAiViews();
+  }).then(null, function (err) {
+    state.aiModelLoading = false;
+    state.aiModelLoadMsg = { text: '모델 목록을 불러오지 못했어요: ' + aiErrMsg(err), kind: 'err' };
+    renderAiSettings();
+  });
 }
 function testAiConnection() {
   if (state.aiTestBusy) return;
@@ -3533,6 +3700,7 @@ function handleAction(act, arg) {
     case 'ai-key-toggle': toggleAiKeyShow(); break;
     case 'ai-key-save': saveAiKey(); break;
     case 'ai-key-del': deleteAiKey(); break;
+    case 'ai-model-load': loadAiModels(); break;
     case 'ai-test': testAiConnection(); break;
     case 'note-ai-quiz': aiGenerateNoteQuizzes(); break;
     case 'tutor-send': tutorSend(); break;
@@ -3638,6 +3806,7 @@ function init() {
   var my = $('matYoutube'); if (my && state.matYoutube) my.value = state.matYoutube;
 
   bindEvents();
+  migrateLegacyAiModel();
   renderAiSettings();
   setTab(state.tab);
 }

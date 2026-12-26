@@ -2,7 +2,7 @@
 
 강의 원문·자료를 모아 과목별 노트로 정리하고, 플래시카드·퀴즈로 복습하며, AI에게 정리를 요청할 프롬프트를 클립보드로 복사할 수 있는 정적 웹앱입니다. 서버가 없어 모든 입력은 방문자의 브라우저 `localStorage`에만 저장됩니다.
 
-- 주소: https://jaeyunhandsome.github.io/ai-study-note/
+- 주소: https://jaeyunhandsome.github.io/jaeyunstudy/
 - 배포: GitHub Pages (`main` 브랜치, `.nojekyll` 포함)
 
 ## 기능

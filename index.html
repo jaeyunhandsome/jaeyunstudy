@@ -299,6 +299,26 @@
   .fc-hint { font-size: 11.5px; color: var(--faint); }
   .flash-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .flash-actions .btn { padding: 0 4px; font-size: 13px; }
+  /* SM-2 간격 반복 복습 — 4단계 평가 버튼(다시·어려움·보통·쉬움) + 다음 복습 간격 미리보기 (좁은 화면 가로 넘침 0) */
+  .srs-rate { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+  .srs-rate .srs-btn {
+    appearance: none; min-width: 0; min-height: 54px; padding: 5px 2px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    border-radius: 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text);
+    font-size: 13px; font-weight: 700; line-height: 1.25; text-align: center;
+    transition: transform 120ms ease-out, border-color 150ms ease-out, background 150ms ease-out;
+  }
+  .srs-rate .srs-btn:active { transform: scale(.97); }
+  .srs-btn .srs-label { display: block; max-width: 100%; overflow-wrap: anywhere; }
+  .srs-btn .srs-next { font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+  .srs-btn.again { border-color: var(--bad-line); background: var(--bad-soft); color: var(--bad); }
+  .srs-btn.hard { border-color: rgba(248, 113, 113, .28); color: #fbc4c4; }
+  .srs-btn.good { border-color: var(--purple-line); background: var(--purple-soft); color: #cfc2ff; }
+  .srs-btn.easy { border-color: var(--ok-line); background: var(--ok-soft); color: var(--ok); }
+  .srs-btn.again .srs-next { color: var(--bad); }
+  .srs-btn.good .srs-next { color: var(--purple); }
+  .srs-btn.easy .srs-next { color: var(--ok); }
+  .srs-done-title { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.4; text-wrap: balance; }
   .row-tools { display: flex; flex-wrap: wrap; gap: 8px; }
   .row-tools .btn { flex: 1 1 120px; }
 
@@ -434,6 +454,29 @@
     font-size: 12.5px; line-height: 1.6; color: var(--quiet);
     padding: 10px 14px; border-radius: 14px; background: var(--fill); border: 1px solid var(--line);
   }
+  /* 유튜브 링크 미리보기 카드(썸네일 + 제목) + 스크립트 빠른 붙여넣기 팁 */
+  .yt-preview { min-width: 0; max-width: 100%; }
+  .yt-card {
+    display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%;
+    padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--fill);
+  }
+  .yt-thumb {
+    flex: 0 0 112px; width: 112px; height: 63px; object-fit: cover; display: block;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--panel);
+  }
+  .yt-meta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .yt-title {
+    font-size: 13.5px; font-weight: 700; line-height: 1.4; color: var(--text); min-width: 0;
+    overflow-wrap: anywhere; overflow: hidden;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  .yt-sub { font-size: 11px; color: var(--quiet); min-width: 0; overflow-wrap: anywhere; }
+  .yt-tip { border: 1px solid var(--line); border-radius: 14px; background: var(--fill); padding: 0 12px; min-width: 0; }
+  .yt-tip-sum { cursor: pointer; list-style: none; min-height: 44px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .yt-tip-sum::-webkit-details-marker { display: none; }
+  .yt-tip-sum::before { content: '▸'; font-size: 12px; color: var(--purple); flex: 0 0 auto; }
+  .yt-tip[open] .yt-tip-sum::before { content: '▾'; }
+  .yt-tip-body { margin: 0 0 12px; font-size: 12.5px; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
 
   /* ---------- 자료 첨부 칩 · 원문 미디어 줄 ---------- */
   .file-chip-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -541,6 +584,12 @@
     .fc-q { font-size: 18px; }
     .fc-a { font-size: 19px; }
   }
+  @media (max-width: 359px) {
+    .srs-rate { gap: 4px; }
+    .srs-rate .srs-btn { font-size: 11.5px; padding: 5px 1px; min-height: 50px; }
+    .srs-btn .srs-next { font-size: 9.5px; }
+    .yt-thumb { flex-basis: 88px; width: 88px; height: 50px; }
+  }
   .prompt-btn.copied { background: var(--ok-soft); border-color: var(--ok-line); color: var(--ok); }
 
   /* ---------- AI 설정 · AI 생성 · AI 대화 ---------- */
@@ -581,6 +630,16 @@
   .ai-key-row .btn { flex: 0 0 auto; }
   .ai-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
   .ai-btn-row .btn { flex: 1 1 120px; }
+  /* 1분 무료 API 키 발급 3단계 안내 (접힘 details) */
+  .ai-key-guide { border: 1px solid var(--line); border-radius: 14px; background: var(--fill); padding: 0 12px; min-width: 0; }
+  .ai-key-guide-sum { cursor: pointer; list-style: none; min-height: 46px; display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--quiet); }
+  .ai-key-guide-sum::-webkit-details-marker { display: none; }
+  .ai-key-guide-sum::before { content: '▸'; font-size: 12px; color: var(--purple); flex: 0 0 auto; }
+  .ai-key-guide[open] .ai-key-guide-sum::before { content: '▾'; }
+  .ai-key-guide-steps { margin: 0 0 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.6; color: var(--text); min-width: 0; }
+  .ai-key-guide-steps li { overflow-wrap: anywhere; }
+  .ai-key-guide-steps b { color: #cfc2ff; }
+  .ai-key-guide-steps code { font-family: var(--mono); font-size: 12px; color: var(--purple); }
 
   /* AI 대화 말풍선 (AI 채팅 탭 공용) */
   .tutor-msgs { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -1021,6 +1080,7 @@
 
     <!-- ================= 카드 탭 ================= -->
     <section id="viewCards" class="view narrow" role="tabpanel" aria-label="플래시카드" hidden>
+      <div id="cardQueueChips" class="chiprow" aria-label="복습 범위"></div>
       <div id="cardSubjectChips" class="chiprow" aria-label="과목 필터"></div>
       <div id="cardNoteChips" class="chiprow" aria-label="노트 필터"></div>
       <div id="cardStatusChips" class="chiprow" aria-label="학습 상태 필터"></div>
@@ -1030,6 +1090,7 @@
       </div>
       <div id="flashWrap" class="flash-wrap">
         <div id="flashcard" class="flashcard front" role="button" tabindex="0" data-act="card-flip" aria-label="카드 뒤집기"></div>
+        <div id="srsRate" class="srs-rate" aria-label="복습 평가" hidden></div>
         <div class="flash-actions">
           <button type="button" class="btn" data-act="card-prev">← 이전</button>
           <button type="button" class="btn hard" data-act="card-hard">헷갈림</button>
@@ -1038,6 +1099,7 @@
         </div>
       </div>
       <div id="cardEmpty" class="empty" hidden></div>
+      <div id="cardDone" class="done-card srs-done" role="status" hidden></div>
       <div class="row-tools card-edit-tools">
         <button type="button" class="btn small" id="cardAddBtn" data-act="card-add-ask">+ 카드 추가</button>
         <button type="button" class="btn small" id="cardEditBtn" data-act="card-edit-start">✎ 수정</button>
@@ -1050,7 +1112,7 @@
         <button type="button" class="btn small ghost" data-act="card-reset-ask">기록 초기화</button>
       </div>
       <div id="cardResetConfirm" hidden></div>
-      <p class="hint">카드 자체를 탭하면 질문과 답이 뒤집혀요. 헷갈림·알고 있음을 누르면 상태를 저장하고 다음 카드로 넘어가요.</p>
+      <p class="hint">카드 자체를 탭하면 질문과 답이 뒤집혀요. 답을 본 뒤 다시·어려움·보통·쉬움으로 평가하면 SM-2 간격으로 다음 복습 날짜가 자동 예약되고, 헷갈림·알고 있음은 기존처럼 학습 상태를 저장하고 다음 카드로 넘어가요.</p>
     </section>
 
     <!-- ================= 퀴즈 탭 ================= -->
@@ -1100,6 +1162,11 @@
         <div class="field">
           <label class="field-label" for="matYoutube">유튜브 강의 링크 (선택)</label>
           <input id="matYoutube" class="input" type="url" inputmode="url" placeholder="youtu.be/... 또는 youtube.com/watch?v=..." autocomplete="off" maxlength="300">
+          <div id="matYtPreview" class="yt-preview" hidden aria-live="polite"></div>
+          <details class="yt-tip" id="ytTip">
+            <summary class="yt-tip-sum">💡 유튜브 스크립트, 한 번에 붙여넣기 팁</summary>
+            <p class="yt-tip-body">유튜브는 브라우저 보안상 자막을 자동 수집할 수 없어요. 영상 설명란 '...더보기 → 스크립트 표시'에서 복사해 위 본문에 붙여넣으면 훨씬 정확하게 정리돼요!</p>
+          </details>
         </div>
         <div class="file-row">
           <label class="btn file-btn" for="matFile">📷 사진 · 🎙 오디오 · .txt / .md / .pdf 불러오기</label>
@@ -1158,6 +1225,14 @@
       </div>
       <p class="field-hint">키는 이 브라우저의 localStorage에만 저장되고 GitHub나 외부 서버로 가지 않아요. 공용 PC에서는 사용 후 키를 삭제하세요.</p>
     </div>
+    <details class="ai-key-guide" id="aiKeyGuide">
+      <summary class="ai-key-guide-sum">키가 없나요? 1분 무료 발급 방법</summary>
+      <ol class="ai-key-guide-steps">
+        <li><b>Google AI Studio 열기</b> — <code>https://aistudio.google.com/apikey</code> (위의 「Google AI Studio에서 무료 API 키 발급 →」 버튼)</li>
+        <li><b>Google 로그인</b> → <b>API 키 만들기</b> 클릭</li>
+        <li>생성된 <code>AIza...</code> 키를 복사해 위 칸에 붙여넣기 → <b>저장</b></li>
+      </ol>
+    </details>
     <div class="field">
       <label class="field-label" for="aiModelSelect">모델</label>
       <div class="select-wrap">
@@ -2180,6 +2255,7 @@ var state = {
   cardSubject: 'all',
   cardNote: 'all',
   cardStatus: 'all',
+  cardQueue: 'all',
   cardDeck: [],
   cardIdx: 0,
   cardFlipped: false,
@@ -2311,6 +2387,7 @@ function sanitizeFilters() {
   if (state.cardSubject !== 'all' && subjects.indexOf(state.cardSubject) < 0) state.cardSubject = 'all';
   if (state.quizSubject !== 'all' && subjects.indexOf(state.quizSubject) < 0) state.quizSubject = 'all';
   if (state.cardNote !== 'all' && !noteById(state.cardNote)) state.cardNote = 'all';
+  if (state.cardQueue !== 'today') state.cardQueue = 'all';
   if (state.quizNote !== 'all' && !noteById(state.quizNote)) state.quizNote = 'all';
   if (state.openNoteId && !noteById(state.openNoteId)) state.openNoteId = null;
   if (state.deleteConfirmNoteId && !noteById(state.deleteConfirmNoteId)) state.deleteConfirmNoteId = null;
@@ -3162,6 +3239,127 @@ function openNoteQuiz(id) {
 }
 
 /* ================= 카드 탭 ================= */
+/* ---------- SM-2 간격 반복 복습 (localStorage.asn_srs_v1: cardId → { reps, interval, ease, dueAt, lastRatedAt }) ----------
+   - interval 단위는 일(day, 소수 허용: 1분 = 1/1440일). dueAt·lastRatedAt은 ms 타임스탬프.
+   - asn_* 키라서 Firestore 실시간 동기화·JSON 백업에 자동 포함되고, 동기화 제외 규칙에는 걸리지 않는다. */
+var SRS_STORE = 'asn_srs_v1';
+var SRS_DAY_MS = 86400000;
+var SRS_EASE_DEFAULT = 2.5;
+var SRS_EASE_MIN = 1.3;
+var SRS_AGAIN_MIN = 1;        /* 다시 → 1분 뒤 */
+var SRS_HARD_MIN = 10;        /* 새 카드의 어려움 → 10분 뒤 */
+var SRS_FIRST_GOOD_DAYS = 1;  /* 새 카드의 보통 → 1일 뒤 */
+var SRS_FIRST_EASY_DAYS = 4;  /* 새 카드의 쉬움 → 4일 뒤 */
+var SRS_SECOND_DAYS = 6;      /* 두 번째 성공 → 6일 뒤 (SM-2) */
+var SRS_RATINGS = [
+  { id: 'again', q: 1, label: '다시' },
+  { id: 'hard', q: 3, label: '어려움' },
+  { id: 'good', q: 4, label: '보통' },
+  { id: 'easy', q: 5, label: '쉬움' }
+];
+function srsCleanEntry(e) {
+  if (!e || typeof e !== 'object') return null;
+  var reps = Math.max(0, Math.floor(Number(e.reps) || 0));
+  var interval = Number(e.interval);
+  if (!(interval >= 0)) interval = 0;
+  var ease = Number(e.ease);
+  if (!(ease >= SRS_EASE_MIN)) ease = SRS_EASE_DEFAULT;
+  var dueAt = Number(e.dueAt) || 0;
+  var lastRatedAt = Number(e.lastRatedAt) || 0;
+  return { reps: reps, interval: interval, ease: ease, dueAt: dueAt, lastRatedAt: lastRatedAt };
+}
+function srsMap() {
+  var raw = parseJsonObj(lsGet(SRS_STORE));
+  var out = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (var k in raw) {
+    if (!hasOwnKey(raw, k)) continue;
+    var e = srsCleanEntry(raw[k]);
+    if (e) out[k] = e;
+  }
+  return out;
+}
+function srsSaveMap(map) { lsSet(SRS_STORE, JSON.stringify(map)); }
+function srsGet(id, map) {
+  var m = map || srsMap();
+  return hasOwnKey(m, id) ? m[id] : null;
+}
+/* 다음 복습 일정 계산 — 순수 함수. cur: null(신규 카드) 또는 { reps, interval, ease, ... }, rating: again|hard|good|easy */
+function srsNext(cur, rating, now) {
+  now = Number(now) || Date.now();
+  var prev = srsCleanEntry(cur) || { reps: 0, interval: 0, ease: SRS_EASE_DEFAULT, dueAt: 0, lastRatedAt: 0 };
+  var q = rating === 'again' ? 1 : (rating === 'hard' ? 3 : (rating === 'easy' ? 5 : 4));
+  /* SM-2 ease factor 갱신: EF' = EF + (0.1 - (5-q)·(0.08 + (5-q)·0.02)), 최소 1.3 */
+  var ease = prev.ease + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02));
+  if (!(ease >= SRS_EASE_MIN)) ease = SRS_EASE_MIN;
+  ease = Math.round(ease * 1000) / 1000;
+  var reps = prev.reps, interval = prev.interval;
+  if (rating === 'again') {
+    reps = 0;
+    interval = SRS_AGAIN_MIN / 1440;
+  } else if (rating === 'hard') {
+    reps = prev.reps + 1;
+    interval = prev.reps === 0 ? (SRS_HARD_MIN / 1440) : Math.max(prev.interval * 1.2, 1);
+  } else if (rating === 'easy') {
+    reps = prev.reps + 1;
+    if (prev.reps === 0) interval = SRS_FIRST_EASY_DAYS;
+    else interval = Math.max(Math.round((prev.interval || 1) * ease * 1.3), (prev.interval || 1) + 1);
+  } else {
+    reps = prev.reps + 1;
+    if (prev.reps === 0) interval = SRS_FIRST_GOOD_DAYS;
+    else if (prev.reps === 1) interval = SRS_SECOND_DAYS;
+    else interval = Math.max(Math.round(prev.interval * ease), prev.interval + 1);
+  }
+  return { reps: reps, interval: interval, ease: ease, dueAt: Math.round(now + interval * SRS_DAY_MS), lastRatedAt: now };
+}
+/* 다음 복습 간격 사람이 읽는 문자열: 1분 · 10분 · 1일 · 4일 · 6일 · 15일 … */
+function srsFmtInterval(days) {
+  days = Number(days) || 0;
+  if (days < 1) {
+    var min = Math.max(1, Math.round(days * 1440));
+    if (min >= 60) return Math.round(min / 60) + '시간';
+    return min + '분';
+  }
+  var d = Math.round(days);
+  if (d >= 365) return Math.round(d / 365 * 10) / 10 + '년';
+  if (d >= 60) return Math.round(d / 30) + '개월';
+  return d + '일';
+}
+/* 복습 대기 여부: 한 번도 평가한 적 없는 새 카드 또는 dueAt ≤ now */
+function srsIsDue(id, now, map) {
+  now = Number(now) || Date.now();
+  var e = srsGet(id, map);
+  if (!e) return true;
+  return Number(e.dueAt || 0) <= now;
+}
+function srsDueCount(ids, now, map) {
+  now = Number(now) || Date.now();
+  var m = map || srsMap();
+  var n = 0;
+  for (var i = 0; i < ids.length; i++) if (srsIsDue(ids[i], now, m)) n++;
+  return n;
+}
+function srsNextDueAt(ids, now) {
+  now = Number(now) || Date.now();
+  var map = srsMap();
+  var best = 0;
+  for (var i = 0; i < ids.length; i++) {
+    var e = srsGet(ids[i], map);
+    if (!e) continue;
+    var d = Number(e.dueAt) || 0;
+    if (d > now && (!best || d < best)) best = d;
+  }
+  return best;
+}
+function srsFmtDue(dueAt) {
+  dueAt = Number(dueAt) || 0;
+  if (!dueAt) return '';
+  var d = new Date(dueAt);
+  var hh = d.getHours(), mm = d.getMinutes();
+  var left = Math.max(0, Math.round((dueAt - Date.now()) / 60000));
+  var rel = left < 60 ? left + '분' : (left < 1440 ? Math.round(left / 60) + '시간' : Math.round(left / 1440) + '일');
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm + ' (' + rel + ' 뒤)';
+}
 function getCardScope() {
   var all = getAllCards();
   var out = [];
@@ -3183,8 +3381,15 @@ function cardMatchesStatus(id) {
 }
 function cardPoolIds() {
   var sc = getCardScope();
+  var todayOnly = state.cardQueue === 'today';
+  var now = Date.now();
+  var map = todayOnly ? srsMap() : null;
   var out = [];
-  for (var i = 0; i < sc.length; i++) if (cardMatchesStatus(sc[i].id)) out.push(sc[i].id);
+  for (var i = 0; i < sc.length; i++) {
+    if (!cardMatchesStatus(sc[i].id)) continue;
+    if (todayOnly && !srsIsDue(sc[i].id, now, map)) continue;
+    out.push(sc[i].id);
+  }
   return out;
 }
 function resetDeck() {
@@ -3247,8 +3452,19 @@ function renderCardsView() {
     + chipHtml('card-status', 'new', '미학습', null, state.cardStatus === 'new');
   var stEl = $('cardStatusChips'); if (stEl) stEl.innerHTML = stHtml;
 
-  // 진행률 (과목·노트 범위 기준)
+  // 복습 큐 칩 (전체 카드 / 오늘 복습) — 현재 과목·노트·상태 필터 범위 기준
   var scope = getCardScope();
+  var nowMs = Date.now();
+  var dueIds = [];
+  for (var dq = 0; dq < scope.length; dq++) if (cardMatchesStatus(scope[dq].id)) dueIds.push(scope[dq].id);
+  var todayDue = srsDueCount(dueIds, nowMs);
+  var quEl = $('cardQueueChips');
+  if (quEl) {
+    quEl.innerHTML = chipHtml('card-queue', 'all', '전체 카드', scope.length, state.cardQueue === 'all')
+      + chipHtml('card-queue', 'today', '오늘 복습', todayDue, state.cardQueue === 'today');
+  }
+
+  // 진행률 (과목·노트 범위 기준)
   var know = 0;
   for (var p = 0; p < scope.length; p++) if (lsGet('asn_card_' + scope[p].id) === 'know') know++;
   var pct = scope.length ? Math.round(know / scope.length * 100) : 0;
@@ -3260,16 +3476,30 @@ function renderCardsView() {
   if (state.cardIdx >= state.cardDeck.length) state.cardIdx = 0;
   if (state.cardIdx < 0) state.cardIdx = 0;
 
-  var fc = $('flashcard'), wrapEl = $('flashWrap'), emptyEl = $('cardEmpty');
+  var fc = $('flashcard'), wrapEl = $('flashWrap'), emptyEl = $('cardEmpty'), doneEl = $('cardDone'), rateEl = $('srsRate');
+  if (rateEl) { rateEl.hidden = true; rateEl.innerHTML = ''; }
   if (!state.cardDeck.length) {
-    show(wrapEl, false); show(emptyEl, true);
+    var todayDone = state.cardQueue === 'today';
+    show(wrapEl, false);
+    show(emptyEl, !todayDone);
+    if (doneEl) {
+      if (todayDone) {
+        var nextAt = srsNextDueAt(dueIds, nowMs);
+        doneEl.innerHTML = '<div class="srs-done-title">오늘 복습할 카드를 다 봤어요! 🎉</div>'
+          + '<div class="done-sub">' + (nextAt ? '다음 복습 예정: ' + esc(srsFmtDue(nextAt)) : '다음 복습은 새 카드를 추가하면 다시 나와요.') + '</div>'
+          + '<div class="confirm-row"><button type="button" class="btn primary" data-act="card-queue" data-arg="all">전체 카드 보기</button></div>';
+        doneEl.hidden = false;
+      } else { doneEl.innerHTML = ''; doneEl.hidden = true; }
+    }
     if (emptyEl) {
-      if (state.cardStatus === 'hard') emptyEl.textContent = '헷갈림으로 표시한 카드가 없어요. 카드를 풀면서 헷갈림을 눌러 표시해 보세요.';
+      if (todayDone) emptyEl.textContent = '';
+      else if (state.cardStatus === 'hard') emptyEl.textContent = '헷갈림으로 표시한 카드가 없어요. 카드를 풀면서 헷갈림을 눌러 표시해 보세요.';
       else if (state.cardStatus === 'new') emptyEl.textContent = '미학습 카드가 없어요. 이 범위는 다 학습했어요.';
       else emptyEl.textContent = '이 조건에 맞는 카드가 없어요. 자료 탭에서 강의 노트를 추가해 보세요.';
     }
   } else {
     show(wrapEl, true); show(emptyEl, false);
+    if (doneEl) { doneEl.innerHTML = ''; doneEl.hidden = true; }
     var card = cardById(state.cardDeck[state.cardIdx]);
     if (card && fc) {
       var note = noteById(card.noteId);
@@ -3294,12 +3524,27 @@ function renderCardsView() {
         fc.setAttribute('aria-label', '카드 답, 탭해서 질문 보기');
       }
     }
+    /* 카드를 뒤집은 뒤에만 SM-2 4단계 평가 버튼(다시·어려움·보통·쉬움) + 다음 복습 간격 미리보기 */
+    if (rateEl && state.cardFlipped && card && cardById(card.id)) {
+      var curSrs = srsGet(card.id);
+      var rh = '';
+      for (var ri = 0; ri < SRS_RATINGS.length; ri++) {
+        var rt = SRS_RATINGS[ri];
+        var nxt = srsNext(curSrs, rt.id, nowMs);
+        var iv = srsFmtInterval(nxt.interval);
+        rh += '<button type="button" class="srs-btn ' + rt.id + '" data-act="card-rate" data-arg="' + rt.id + '" aria-label="' + esc(rt.label + ' — 다음 복습 ' + iv + ' 뒤') + '">'
+          + '<span class="srs-label">' + esc(rt.label) + '</span>'
+          + '<span class="srs-next">' + esc(iv) + '</span></button>';
+      }
+      rateEl.innerHTML = rh;
+      rateEl.hidden = false;
+    }
   }
 
   var rc = $('cardResetConfirm');
   if (rc) {
     if (state.resetCardsConfirm) {
-      rc.innerHTML = '<div class="confirm-box"><p class="confirm-text">카드 학습 기록(알고 있음·헷갈림)을 모두 지울까요?</p>'
+      rc.innerHTML = '<div class="confirm-box"><p class="confirm-text">카드 학습 기록(알고 있음·헷갈림·복습 일정)을 모두 지울까요?</p>'
         + '<div class="confirm-row"><button type="button" class="btn danger" data-act="card-reset-yes">초기화</button>'
         + '<button type="button" class="btn ghost" data-act="card-reset-no">취소</button></div></div>';
       rc.hidden = false;
@@ -3333,6 +3578,30 @@ function markCard(kind) {
   renderCardsView();
   toast(kind === 'know' ? '알고 있음으로 저장했어요' : '헷갈림으로 저장했어요');
 }
+/* SM-2 4단계 평가: 다시(1분) / 어려움 / 보통 / 쉬움 → asn_srs_v1에 다음 복습 일정 저장 + 기존 학습 상태(asn_card_<id>)도 함께 갱신 */
+function rateCard(rating) {
+  if (rating !== 'again' && rating !== 'hard' && rating !== 'good' && rating !== 'easy') return;
+  var deck = state.cardDeck;
+  if (!deck.length) return;
+  var id = deck[state.cardIdx];
+  if (!id || !cardById(id)) return;
+  var now = Date.now();
+  var map = srsMap();
+  var next = srsNext(map[id] || null, rating, now);
+  map[id] = next;
+  srsSaveMap(map);
+  lsSet('asn_card_' + id, rating === 'again' ? 'hard' : 'know');
+  var prevLen = deck.length;
+  state.cardFlipped = false;
+  syncDeck();
+  var len = state.cardDeck.length;
+  if (!len) state.cardIdx = 0;
+  else if (len === prevLen) state.cardIdx = (state.cardIdx + 1) % len;
+  else if (state.cardIdx >= len) state.cardIdx = 0;
+  renderCardsView();
+  var label = rating === 'again' ? '다시로' : (rating === 'hard' ? '어려움으로' : (rating === 'good' ? '보통으로' : '쉬움으로'));
+  toast(label + ' 평가했어요 · 다음 복습 ' + srsFmtInterval(next.interval) + ' 뒤');
+}
 function shuffleDeck() {
   if (!state.cardDeck.length) return;
   state.cardDeck = shuffleCopy(state.cardDeck);
@@ -3350,6 +3619,7 @@ function resetCardRecords() {
     if (k === 'asn_card_edits' || k.indexOf('asn_card_del_') === 0) continue;
     lsDel(k);
   }
+  lsDel(SRS_STORE);
   state.resetCardsConfirm = false;
   state.cardShuffled = false;
   resetDeck();
@@ -4327,6 +4597,7 @@ function renderMatFeedback() {
   renderMatPdfChunkPanel();
   renderMatAudioRow();
   renderRecUi();
+  renderYoutubePreview();
 }
 function renderMatPdfChunkPanel() {
   var el = $('matPdfChunkPanel');
@@ -4386,6 +4657,7 @@ function syncMatDraft() {
   if (s && s.value) state.matSubject = String(s.value);
   saveMatDraft();
   if (state.matErr) { state.matErr = ''; renderMatFeedback(); }
+  renderYoutubePreview();
 }
 function syncMatFieldsFromDom() {
   var t = $('matTitle'), g = $('matTag'), c = $('matContent'), y = $('matYoutube');
@@ -4393,6 +4665,87 @@ function syncMatFieldsFromDom() {
   if (g) state.matTag = String(g.value || '');
   if (c) state.matContent = String(c.value || '');
   if (y) state.matYoutube = String(y.value || '');
+}
+/* ---------- 유튜브 링크 미리보기 (영상 ID 추출 → 썸네일 + oEmbed 제목) + 스크립트 붙여넣기 안내 ---------- */
+var YOUTUBE_THUMB_BASE = 'https://i.ytimg.com/vi/';
+var YOUTUBE_WATCH_BASE = 'https://www.youtube.com/watch?v=';
+var YOUTUBE_OEMBED_BASE = 'https://www.youtube.com/oembed?url=';
+var _ytOembedCache = {};
+var _ytOembedPending = '';
+var _ytRenderedId = '';
+/* youtube.com/watch?v= · youtu.be/ · /shorts/ · /embed/ · /live/ · m.youtube.com 등에서 11자 영상 ID 추출 (실패 시 '') */
+function youtubeVideoId(raw) {
+  var s = String(raw === null || raw === undefined ? '' : raw).trim();
+  if (!s) return '';
+  if (!/^https?:\/\//i.test(s)) s = 'https://' + s.replace(/^\/+/, '');
+  var hm = s.match(/^https?:\/\/([^/?#]+)/i);
+  if (!hm) return '';
+  var host = hm[1].toLowerCase().replace(/^www\./, '');
+  if (host !== 'youtube.com' && host !== 'm.youtube.com' && host !== 'music.youtube.com' && host !== 'youtube-nocookie.com' && host !== 'youtu.be') return '';
+  var rest = s.slice(hm[0].length);
+  if (host === 'youtu.be') {
+    var shortM = rest.match(/^\/([A-Za-z0-9_-]{11})(?:[?#/]|$)/);
+    return shortM ? shortM[1] : '';
+  }
+  var watchM = rest.match(/^\/watch\?(?:.*&)?v=([A-Za-z0-9_-]{11})(?:[&#/]|$)/i);
+  if (watchM) return watchM[1];
+  var pathM = rest.match(/^\/(?:shorts|embed|live|v)\/([A-Za-z0-9_-]{11})(?:[?#/]|$)/);
+  return pathM ? pathM[1] : '';
+}
+function youtubeThumbUrl(id) { return YOUTUBE_THUMB_BASE + encodeURIComponent(id) + '/hqdefault.jpg'; }
+function youtubeOembedUrl(id) { return YOUTUBE_OEMBED_BASE + encodeURIComponent(YOUTUBE_WATCH_BASE + id) + '&format=json'; }
+function fetchYoutubeTitle(id) {
+  if (!id || _ytOembedCache[id] || _ytOembedPending === id) return;
+  if (typeof fetch !== 'function') return;
+  _ytOembedPending = id;
+  var url = youtubeOembedUrl(id);
+  fetch(url, { method: 'GET' }).then(function (res) {
+    return readGeminiJson(res).then(function (data) { return { res: res, data: data }; });
+  }).then(function (r) {
+    if (_ytOembedPending === id) _ytOembedPending = '';
+    var ok = !!(r && r.res && r.res.ok);
+    var title = (r && r.data && typeof r.data.title === 'string') ? r.data.title.trim() : '';
+    if (!ok || !title) return;
+    _ytOembedCache[id] = title.slice(0, 120);
+    var inp = $('matYoutube');
+    var curId = youtubeVideoId(inp ? inp.value : state.matYoutube);
+    var t = $('ytPreviewTitle');
+    if (t && curId === id) t.textContent = _ytOembedCache[id];
+  }).then(null, function () {
+    if (_ytOembedPending === id) _ytOembedPending = '';
+  });
+}
+function renderYoutubePreview() {
+  var el = $('matYtPreview');
+  if (!el) return;
+  var inp = $('matYoutube');
+  var raw = inp ? String(inp.value || '') : String(state.matYoutube || '');
+  var id = youtubeVideoId(raw);
+  if (!id) {
+    if (!el.hidden || el.innerHTML) { el.hidden = true; el.innerHTML = ''; }
+    _ytRenderedId = '';
+    return;
+  }
+  if (id === _ytRenderedId && !el.hidden) return;
+  _ytRenderedId = id;
+  var title = _ytOembedCache[id] || '';
+  el.innerHTML = '<div class="yt-card">'
+    + '<img class="yt-thumb" src="' + esc(youtubeThumbUrl(id)) + '" alt="유튜브 썸네일" loading="lazy" referrerpolicy="no-referrer">'
+    + '<div class="yt-meta">'
+    + '<div class="yt-title" id="ytPreviewTitle">' + esc(title || '유튜브 영상') + '</div>'
+    + '<div class="yt-sub mono">youtu.be/' + esc(id) + '</div>'
+    + '</div></div>';
+  el.hidden = false;
+  /* 썸네일을 불러오지 못하면 미리보기 카드를 조용히 숨긴다 */
+  try {
+    var img = (el.querySelector ? el.querySelector('img') : null);
+    if (img) {
+      var hideBroken = function () { var e2 = $('matYtPreview'); if (e2) { e2.hidden = true; e2.innerHTML = ''; } _ytRenderedId = ''; };
+      if (typeof img.addEventListener === 'function') img.addEventListener('error', hideBroken);
+      img.onerror = hideBroken;
+    }
+  } catch (e) {}
+  if (!title) fetchYoutubeTitle(id);
 }
 function latestSaved() {
   var o = parseJsonObj(lsGet('asn_raw_latest'));
@@ -5151,6 +5504,9 @@ var GEMINI_DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 var GEMINI_LEGACY_MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
 var GEMINI_MODELS_PAGE_SIZE = 1000;
 var GEMINI_MODEL_EXCLUDE_RE = /tts|image|live|transcribe|embedding|aqa|nano-banana|veo|lyria|genie/i;
+/* 429 할당량 초과 시 자동으로 바꿔 시도하는 활성 무료 Stable 폴백 후보 (최대 2회 재시도) */
+var GEMINI_QUOTA_FALLBACKS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash'];
+var GEMINI_QUOTA_MAX_RETRY = 2;
 var AI_KEY_STORE = 'asn_gemini_key';
 var AI_MODEL_STORE = 'asn_gemini_model';
 var PDF_MAX_BYTES = 15 * 1024 * 1024;
@@ -5281,10 +5637,38 @@ function readGeminiJson(res) {
   }
   return Promise.resolve(null);
 }
-function geminiGenerate(model, apiKey, body) {
-  if (typeof fetch !== 'function') {
-    return Promise.reject(new Error('이 브라우저는 네트워크 요청(fetch)을 지원하지 않아요.'));
+function isGeminiQuotaError(err) {
+  if (!err) return false;
+  if (Number(err.status) === 429) return true;
+  var s = String(err.apiMessage || '') + ' ' + String(err.message || '');
+  return s.indexOf('RESOURCE_EXHAUSTED') >= 0;
+}
+function geminiQuotaFallbackModels(model) {
+  var out = [];
+  for (var i = 0; i < GEMINI_QUOTA_FALLBACKS.length && out.length < GEMINI_QUOTA_MAX_RETRY; i++) {
+    var m = GEMINI_QUOTA_FALLBACKS[i];
+    if (m === model || out.indexOf(m) >= 0) continue;
+    out.push(m);
   }
+  return out;
+}
+function geminiQuotaExhaustedMessage(tried) {
+  var msg = '무료 할당량을 초과했어요 (429).';
+  if (tried && tried.length) msg += ' 대체 모델(' + tried.join(', ') + ')까지 모두 할당량이 가득 차 자동 전환하지 못했어요. 1분 정도 뒤에 다시 시도해 주세요.';
+  msg += ' 잠시 후 다시 시도하거나 모델을 ' + GEMINI_DEFAULT_MODEL + '로 바꿔 보세요.';
+  return msg;
+}
+function notifyQuotaFallback(usedModel) {
+  var msg = '할당량 제한으로 ' + usedModel + '로 자동 전환해 응답했어요';
+  try { toast(msg); } catch (e) {}
+  /* 호출한 쪽이 직후에 성공 토스트를 띄워도 전환 안내가 묻히지 않게 잠시 뒤 한 번 더 보여 준다 */
+  try {
+    setTimeout(function () {
+      try { var t = $('toast'); if (!t || t.textContent !== msg) toast(msg); } catch (e2) {}
+    }, 1600);
+  } catch (e3) {}
+}
+function geminiGenerateOnce(model, apiKey, body) {
   var url = GEMINI_API_BASE + '/' + encodeURIComponent(model) + ':generateContent';
   return fetch(url, {
     method: 'POST',
@@ -5292,7 +5676,12 @@ function geminiGenerate(model, apiKey, body) {
     body: JSON.stringify(body)
   }).then(function (res) {
     return readGeminiJson(res).then(function (data) {
-      if (res && res.ok) return data;
+      if (res && res.ok) {
+        if (data && typeof data === 'object') {
+          try { Object.defineProperty(data, '_model', { value: model, enumerable: false, configurable: true, writable: true }); } catch (e1) {}
+        }
+        return data;
+      }
       var status = (res && res.status) || 0;
       var apiMsg = data && data.error && data.error.message ? data.error.message : '';
       var err = new Error(geminiErrorInfo(status, apiMsg));
@@ -5302,6 +5691,37 @@ function geminiGenerate(model, apiKey, body) {
     });
   }, function () {
     throw new Error('네트워크 오류: Gemini 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
+  });
+}
+/* Gemini 호출 — HTTP 429 / RESOURCE_EXHAUSTED면 폴백 모델로 자동 1~2회 재시도, 성공 시 토스트 안내, 전부 429면 재시도 안내 */
+function geminiGenerate(model, apiKey, body) {
+  if (typeof fetch !== 'function') {
+    return Promise.reject(new Error('이 브라우저는 네트워크 요청(fetch)을 지원하지 않아요.'));
+  }
+  return geminiGenerateOnce(model, apiKey, body).then(null, function (err) {
+    if (!isGeminiQuotaError(err)) throw err;
+    var candidates = geminiQuotaFallbackModels(model);
+    if (!candidates.length) throw err;
+    var tried = [];
+    function attempt(i) {
+      if (i >= candidates.length) {
+        var allErr = new Error(geminiQuotaExhaustedMessage(tried));
+        allErr.status = 429;
+        allErr.apiMessage = err.apiMessage || '';
+        allErr.quotaExhausted = true;
+        allErr.triedModels = [model].concat(tried);
+        throw allErr;
+      }
+      var m = candidates[i];
+      tried.push(m);
+      return geminiGenerateOnce(m, apiKey, body).then(function (data) {
+        notifyQuotaFallback(m);
+        return data;
+      }, function () {
+        return attempt(i + 1);
+      });
+    }
+    return attempt(0);
   });
 }
 function geminiListModels(apiKey) {
@@ -6826,7 +7246,8 @@ function testAiConnection() {
       state.aiTestStatus = { text: txt.error, kind: 'err' };
     } else {
       var reply = String(txt.text).trim().replace(/\s+/g, ' ').slice(0, 40);
-      state.aiTestStatus = { text: '연결 성공! 모델 ' + model + ' · 응답: ' + reply, kind: 'ok' };
+      var usedModel = (data && data._model) ? data._model : model;
+      state.aiTestStatus = { text: '연결 성공! 모델 ' + usedModel + ' · 응답: ' + reply, kind: 'ok' };
     }
     renderAiSettings();
   }).then(null, function (err) {
@@ -7197,6 +7618,7 @@ function dataResetProgressYes() {
     if (k.indexOf('asn_chk_') === 0 || k.indexOf('asn_qwrong_') === 0) { lsDel(k); continue; }
     if (k.indexOf('asn_card_') === 0 && k !== 'asn_card_edits' && k.indexOf('asn_card_del_') !== 0) lsDel(k);
   }
+  lsDel(SRS_STORE);
   state.resetProgressAsk = false;
   state.resetCardsConfirm = false;
   state.quizDone = false;
@@ -7252,7 +7674,7 @@ function renderDataSection() {
   var rp = $('dataResetProgress');
   if (rp) {
     if (state.resetProgressAsk) {
-      rp.innerHTML = '<div class="confirm-box"><p class="confirm-text">암기 체크·카드 학습 상태(알고 있음·헷갈림)·퀴즈 오답 기록을 모두 지울까요? 노트·카드·퀴즈 내용은 그대로 남아요.</p>'
+      rp.innerHTML = '<div class="confirm-box"><p class="confirm-text">암기 체크·카드 학습 상태(알고 있음·헷갈림)·복습 일정·퀴즈 오답 기록을 모두 지울까요? 노트·카드·퀴즈 내용은 그대로 남아요.</p>'
         + '<div class="confirm-row"><button type="button" class="btn danger" data-act="data-reset-progress-yes">초기화</button>'
         + '<button type="button" class="btn ghost" data-act="data-reset-progress-no">취소</button></div></div>';
       rp.hidden = false;
@@ -9788,6 +10210,8 @@ function handleAction(act, arg) {
     case 'card-subject': state.cardSubject = arg || 'all'; state.cardNote = 'all'; state.cardShuffled = false; resetDeck(); renderCardsView(); break;
     case 'card-note': state.cardNote = arg || 'all'; resetDeck(); renderCardsView(); break;
     case 'card-status': state.cardStatus = arg || 'all'; resetDeck(); renderCardsView(); break;
+    case 'card-queue': state.cardQueue = arg === 'today' ? 'today' : 'all'; resetDeck(); renderCardsView(); break;
+    case 'card-rate': rateCard(arg || ''); break;
     case 'card-flip': state.cardFlipped = !state.cardFlipped; renderCardsView(); break;
     case 'card-prev': stepCard(-1); break;
     case 'card-next': stepCard(1); break;
@@ -10081,6 +10505,18 @@ function bindEvents() {
   var cti = $('chatTitleInput');
   if (cti) cti.addEventListener('input', function () { /* 값은 저장 시 읽는다 */ });
 }
+/* 오프라인 PWA 서비스워커(sw.js) 조용한 등록 — HTTPS(또는 localhost)에서만, 실패해도 앱 동작에 영향 없음 */
+function registerServiceWorker() {
+  try {
+    if (typeof navigator === 'undefined' || !navigator || !('serviceWorker' in navigator)) return;
+    if (typeof location === 'undefined' || !location) return;
+    var proto = String(location.protocol || '');
+    var host = String(location.hostname || '');
+    if (proto !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') return;
+    var p = navigator.serviceWorker.register('./sw.js');
+    if (p && typeof p.then === 'function') p.then(null, function () {});
+  } catch (e) {}
+}
 function init() {
   // sessionStorage 복원 (localStorage에는 아무것도 쓰지 않는다)
   applyBrand();
@@ -10130,6 +10566,7 @@ function init() {
   renderMatAudioRow();
   renderRecUi();
   fbSyncInit();
+  registerServiceWorker();
 }
 
 if (typeof document !== 'undefined') {

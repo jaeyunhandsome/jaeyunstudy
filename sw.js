@@ -1,0 +1,119 @@
+/* AI 스터디 노트 — 오프라인 PWA 서비스워커 (jaeyunstudy)
+ * - 설치(install) 시 앱 셸(index.html · manifest.webmanifest · 아이콘)을 CACHE_NAME 캐시에 프리캐시
+ * - 네트워크 우선(network-first): 온라인이면 항상 최신 배포를 받아 배포 업데이트가 바로 반영되고,
+ *   오프라인이면 캐시에서 즉시 연다(내비게이션 요청은 캐시된 index.html로 폴백).
+ * - firebaseapp.com · firestore.googleapis.com · googleapis.com · gstatic.com · cdnjs · YouTube(oEmbed·썸네일) 같은
+ *   외부 API 요청은 절대 캐시하지 않고 그대로 통과시킨다(respondWith/캐시 저장 없음).
+ */
+var CACHE_NAME = 'jaeyunstudy-v1';
+
+var APP_SHELL = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon.svg',
+  './favicon-32.png',
+  './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+/* 절대 캐시하지 않는 외부 API 호스트 */
+var EXTERNAL_API_HOSTS = [
+  'firebaseapp.com',
+  'firestore.googleapis.com',
+  'googleapis.com',
+  'gstatic.com',
+  'accounts.google.com',
+  'google.com',
+  'ytimg.com',
+  'youtube.com',
+  'youtu.be',
+  'cdnjs.cloudflare.com'
+];
+
+function isExternalApiHost(host) {
+  host = String(host || '').toLowerCase();
+  for (var i = 0; i < EXTERNAL_API_HOSTS.length; i++) {
+    var h = EXTERNAL_API_HOSTS[i];
+    if (host === h || host.slice(-(h.length + 1)) === '.' + h) return true;
+  }
+  return false;
+}
+
+/* 서비스워커(사이트 루트의 sw.js) 기준 상대 경로 → 절대 URL */
+function scopeUrl(rel) {
+  var base = self.location.href.replace(/sw\.js(\?.*)?$/, '');
+  return new URL(rel, base).href;
+}
+
+/* 같은 출처 GET 응답만 캐시에 저장한다(외부 응답은 부르는 곳에서 이미 걸러짐) */
+function putInCache(cacheKey, res) {
+  try {
+    if (res && res.ok) {
+      var copy = res.clone();
+      caches.open(CACHE_NAME).then(function (cache) {
+        return cache.put(cacheKey, copy);
+      }).then(null, function () {});
+    }
+  } catch (e) {}
+}
+
+/* 네트워크 우선: 성공하면 최신 응답을 캐시에 갱신하고 그대로 반환, 실패(오프라인)하면 캐시 → fallbackKeys 순서로 폴백 */
+function networkFirst(req, cacheKey, fallbackKeys, fetchInit) {
+  return fetch(req, fetchInit).then(function (res) {
+    putInCache(cacheKey, res);
+    return res;
+  }, function () {
+    var keys = [cacheKey].concat(fallbackKeys || []);
+    function tryKey(i) {
+      if (i >= keys.length) return Promise.reject(new Error('offline'));
+      return caches.match(keys[i]).then(function (hit) {
+        return hit || tryKey(i + 1);
+      });
+    }
+    return tryKey(0);
+  });
+}
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(function (cache) {
+      return cache.addAll(APP_SHELL);
+    }).then(function () {
+      return self.skipWaiting();
+    })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) {
+        return caches.delete(k);
+      }));
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
+});
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  /* POST(Gemini generateContent 등)를 포함한 GET 외 요청은 캐시하지 않고 그대로 통과 */
+  if (!req || req.method !== 'GET') return;
+  var url;
+  try { url = new URL(req.url); } catch (e) { return; }
+  /* 외부 API(Firebase·Gemini·gstatic·cdnjs·YouTube)는 절대 캐시하지 않고 통과 */
+  if (url.origin !== self.location.origin) return;
+  if (isExternalApiHost(url.hostname)) return;
+
+  if (req.mode === 'navigate') {
+    /* HTML 문서: 네트워크 우선(no-cache 재검증으로 배포 직후 바로 새 버전), 오프라인이면 캐시된 index.html */
+    event.respondWith(networkFirst(req, scopeUrl('./index.html'), [scopeUrl('./')], { cache: 'no-cache' }));
+    return;
+  }
+  /* 같은 출처의 앱 셸(매니페스트·아이콘·파비콘)도 네트워크 우선 + 오프라인 캐시 폴백.
+     캐시 키는 URL 문자열로 통일(Vary: Accept-Encoding 차이 때문에 Request 객체 매칭이 빗나가지 않게) */
+  event.respondWith(networkFirst(req, url.href, [], undefined));
+});

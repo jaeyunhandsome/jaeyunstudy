@@ -301,7 +301,7 @@
   /* ---------- 퀴즈 탭 ---------- */
   .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
   .seg.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .seg.cols4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .seg.cols4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
   .seg-btn {
     appearance: none; border: 0; border-radius: 12px; background: transparent;
     color: var(--quiet); font-size: 13px; font-weight: 700; min-height: 44px; padding: 0 2px;
@@ -473,12 +473,15 @@
   @media (min-width: 1100px) {
     .note-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
   }
+  @media (max-width: 420px) {
+    .seg.cols4 .seg-btn { font-size: 11.5px; letter-spacing: -0.04em; }
+  }
   @media (max-width: 359px) {
     .brand h1 { font-size: 16px; }
     .head-meta { font-size: 10.5px; }
     .tab { font-size: 13px; }
     .seg-btn { font-size: 11.5px; letter-spacing: -0.03em; }
-    .seg.cols4 .seg-btn { font-size: 10.5px; letter-spacing: -0.045em; padding: 0; }
+    .seg.cols4 .seg-btn { font-size: 10px; letter-spacing: -0.05em; padding: 0; }
     .flashcard { padding: 18px 12px; min-height: 230px; }
     .fc-q { font-size: 18px; }
     .fc-a { font-size: 19px; }

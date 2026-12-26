@@ -565,6 +565,14 @@
   .sync-rules code { font-family: inherit; }
   .sync-warn { color: var(--bad); font-weight: 600; }
   .sync-conflict { gap: 10px; }
+  .sync-login-big { min-height: 56px; font-size: 17px; font-weight: 800; border-radius: 16px; letter-spacing: .01em; }
+  .sync-lead { margin-top: 2px; }
+  .sync-advanced { border: 1px solid var(--line); border-radius: 14px; background: var(--fill); padding: 0 12px; }
+  .sync-advanced-sum { cursor: pointer; list-style: none; min-height: 46px; display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--quiet); }
+  .sync-advanced-sum::-webkit-details-marker { display: none; }
+  .sync-advanced-sum::before { content: '▸'; font-size: 12px; color: var(--purple); }
+  .sync-advanced[open] .sync-advanced-sum::before { content: '▾'; }
+  .sync-advanced-body { display: flex; flex-direction: column; gap: 12px; padding: 4px 0 12px; min-width: 0; }
 
   /* ---------- 노트 편집 ---------- */
   .detail-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
@@ -1073,35 +1081,36 @@
       <p id="dataMsg" class="field-hint" hidden></p>
     </div>
     <div id="setSecSync" class="set-sec" hidden>
-      <p class="field-hint">Firebase Firestore와 Google 로그인으로 노트·카드·퀴즈·학습 기록을 여러 기기에서 <b>실시간 자동 동기화</b>해요. Firebase 설정을 저장하지 않으면 앱은 지금처럼 이 브라우저에만 저장돼요.</p>
-      <a class="ai-issue-link" href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase 콘솔 열기 →</a>
-      <div class="field">
-        <label class="field-label" for="syncConfigInput">Firebase 설정 붙여넣기</label>
-        <textarea id="syncConfigInput" class="input textarea sync-cfg" rows="5" placeholder="const firebaseConfig = { ... }" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-        <p class="field-hint">Firebase 콘솔 → 프로젝트 설정 → 내 앱 → 웹 앱의 설정 코드를 통째로 붙여넣으면 <b>apiKey · authDomain · projectId · appId</b>를 자동으로 골라 저장해요.</p>
-        <p id="syncConfigState" class="field-hint">저장된 Firebase 설정이 없어요.</p>
-        <div class="ai-btn-row">
-          <button type="button" class="btn primary" id="syncConfigSave" data-act="sync-config-save">설정 저장</button>
-          <button type="button" class="btn ghost" id="syncConfigReset" data-act="sync-config-reset">설정 초기화</button>
-        </div>
-        <p id="syncConfigMsg" class="field-hint" hidden></p>
+      <div class="sync-status-box">
+        <p id="syncStatusLabel" class="sync-status-label ai-msg-info">로그인 필요</p>
+        <p id="syncStatusSub" class="field-hint"></p>
       </div>
-      <hr class="set-divider">
-      <div class="field">
-        <div class="sec-head">계정 연결 · 동기화 상태</div>
-        <div class="sync-status-box">
-          <p id="syncStatusLabel" class="sync-status-label ai-msg-info">미연결</p>
-          <p id="syncStatusSub" class="field-hint"></p>
-        </div>
-        <div id="syncAuthBox" class="ai-btn-row"></div>
-        <div id="syncConflictBox" class="confirm-box sync-conflict" hidden></div>
-        <div id="syncActions" class="set-list"></div>
-        <p id="syncSizeWarn" class="field-hint sync-warn" hidden></p>
-      </div>
-      <div class="field">
-        <div class="sec-head">Firestore 보안 규칙 (권장)</div>
-        <p class="field-hint">로그인한 본인(uid)만 자기 데이터를 읽고 쓸 수 있게 막아요. Firebase 콘솔 → Firestore Database → 규칙에 붙여넣고 게시하세요.</p>
-        <pre id="syncRulesBlock" class="chat-code sync-rules"><code>rules_version = '2';
+      <div id="syncAuthBox" class="ai-btn-row"></div>
+      <p id="syncConfigMsg" class="field-hint" hidden></p>
+      <p class="field-hint sync-lead">같은 Google 계정으로 폰·PC에서 로그인하면 노트·카드·퀴즈·AI 대화가 실시간으로 동기화돼요. (Gemini API 키는 기기별로 안전하게 따로 유지됩니다.)</p>
+      <div id="syncConflictBox" class="confirm-box sync-conflict" hidden></div>
+      <div id="syncActions" class="set-list"></div>
+      <p id="syncSizeWarn" class="field-hint sync-warn" hidden></p>
+      <details class="sync-advanced" id="syncAdvanced">
+        <summary class="sync-advanced-sum">고급: 다른 Firebase 프로젝트로 바꾸기</summary>
+        <div class="sync-advanced-body">
+          <div class="field">
+            <label class="field-label" for="syncConfigInput">Firebase 설정 붙여넣기</label>
+            <textarea id="syncConfigInput" class="input textarea sync-cfg" rows="5" placeholder="const firebaseConfig = { ... }" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+            <p class="field-hint">Firebase 콘솔 → 프로젝트 설정 → 내 앱 → 웹 앱의 설정 코드를 통째로 붙여넣으면 <b>apiKey · authDomain · projectId · appId</b>를 자동으로 골라 저장해요.</p>
+            <p id="syncConfigState" class="field-hint">기본 연결: jaeyunstudy-df3d9 · jaeyunstudy-df3d9.firebaseapp.com</p>
+            <div class="ai-btn-row">
+              <button type="button" class="btn primary" id="syncConfigSave" data-act="sync-config-save">설정 저장</button>
+              <button type="button" class="btn ghost" id="syncConfigReset" data-act="sync-config-reset">설정 초기화</button>
+            </div>
+            <p class="field-hint">설정 초기화를 누르면 이 기기에 저장한 Firebase 설정을 지우고 기본 연결(jaeyunstudy-df3d9)로 돌아가요.</p>
+            <a class="ai-issue-link" href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">Firebase 콘솔 열기 →</a>
+          </div>
+          <hr class="set-divider">
+          <div class="field">
+            <div class="sec-head">Firestore 보안 규칙 (권장)</div>
+            <p class="field-hint">로그인한 본인(uid)만 자기 데이터를 읽고 쓸 수 있게 막아요. Firebase 콘솔 → Firestore Database → 규칙에 붙여넣고 게시하세요.</p>
+            <pre id="syncRulesBlock" class="chat-code sync-rules"><code>rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid}/{document=**} {
@@ -1109,15 +1118,16 @@ service cloud.firestore {
     }
   }
 }</code></pre>
-        <button type="button" class="btn wide" id="syncRulesCopy" data-act="sync-rules-copy">규칙 복사</button>
-      </div>
-      <div class="field">
-        <div class="sec-head">보안 · 설정 체크</div>
-        <p class="field-hint">· <b>Gemini API 키(asn_gemini_key)는 무조건 동기화에서 빼요.</b> 기기마다 따로 보관해요.</p>
-        <p class="field-hint">· Firebase 콘솔 → Authentication → Settings → <b>승인된 도메인(Authorized domains)</b>에 <span class="mono">jaeyunhandsome.github.io</span>를 추가해야 Google 로그인이 동작해요.</p>
-        <p class="field-hint">· Google 로그인을 처음 켤 때는 Firebase 콘솔 → Authentication → Sign-in method에서 <b>Google</b>을 사용 설정하세요.</p>
-        <p class="field-hint">· 이 기기 화면 설정(사이드바 접기)과 Firebase 설정 자체는 동기화하지 않아요.</p>
-      </div>
+            <button type="button" class="btn wide" id="syncRulesCopy" data-act="sync-rules-copy">규칙 복사</button>
+          </div>
+          <div class="field">
+            <div class="sec-head">보안 · 설정 체크</div>
+            <p class="field-hint">· <b>Gemini API 키(asn_gemini_key)는 무조건 동기화에서 빼요.</b> 기기마다 따로 보관해요.</p>
+            <p class="field-hint">· 다른 Firebase 프로젝트를 붙일 때는 Authentication → Settings → <b>승인된 도메인(Authorized domains)</b>에 <span class="mono">jaeyunhandsome.github.io</span>를 추가하고, Sign-in method에서 <b>Google</b>을 사용 설정하세요.</p>
+            <p class="field-hint">· 이 기기 화면 설정(사이드바 접기)과 Firebase 설정 자체는 동기화하지 않아요.</p>
+          </div>
+        </div>
+      </details>
     </div>
     <p id="aiSetMsg" class="field-hint" hidden></p>
   </div>
@@ -2034,7 +2044,7 @@ var state = {
   lastExport: null,
   chat: { chats: [], currentId: null, msgs: [], noteIds: [], attachments: [], busy: false, err: '', renameOpen: false, deleteConfirm: false, saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {} },
   fbSync: {
-    phase: 'unlinked', email: '', uid: '', user: null,
+    phase: 'login', email: '', uid: '', user: null,
     signingIn: false, busy: false, pushing: false, pendingPush: false, connecting: null,
     configKey: '', configDraft: '', configMsg: { text: '', kind: '' },
     lastError: '', lastSyncAt: 0, docBytes: 0,
@@ -6033,10 +6043,20 @@ function renderDataSection() {
   }
 }
 
-/* ================= ☁ Firebase 실시간 동기화 (BYO Firebase · 지연 로드) ================= */
+/* ================= ☁ Firebase 실시간 동기화 (기본 연결 내장 · Google 로그인 한 번) ================= */
 var FB_CONFIG_STORE = 'asn_fb_config';
 var SYNC_META_STORE = 'asn_sync_meta';
 var FB_SDK_BASE = 'https://www.gstatic.com/firebasejs/11.10.0/';
+/* 기본 내장 Firebase 웹 설정 — 공개 클라이언트 식별자이며 접근 제어는 Firestore 보안 규칙 request.auth.uid == uid가 담당한다. */
+var DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCyurowCQBwoIdlawjzymwrLABssOiKJwE",
+  authDomain: "jaeyunstudy-df3d9.firebaseapp.com",
+  projectId: "jaeyunstudy-df3d9",
+  storageBucket: "jaeyunstudy-df3d9.firebasestorage.app",
+  messagingSenderId: "9238635842",
+  appId: "1:9238635842:web:03064c5b696e635ce214db",
+  measurementId: "G-KFDG6JQW47"
+};
 var FB_CONFIG_REQUIRED = ['apiKey', 'authDomain', 'projectId', 'appId'];
 var FB_CONFIG_ALLOWED = ['apiKey', 'authDomain', 'projectId', 'appId', 'storageBucket', 'messagingSenderId', 'measurementId', 'databaseURL'];
 var FB_SYNC_DEBOUNCE_MS = 1200;
@@ -6159,7 +6179,8 @@ function fbSyncParseConfig(text) {
   for (var a = 0; a < FB_CONFIG_ALLOWED.length; a++) { var ak = FB_CONFIG_ALLOWED[a]; if (cfg[ak]) out[ak] = cfg[ak]; }
   return { ok: true, error: '', config: out, missing: [] };
 }
-function fbSyncGetConfig() {
+/* 이 기기에 저장된 사용자 지정 Firebase 설정 (localStorage.asn_fb_config · 없거나 잘못됐으면 null) */
+function fbSyncGetStoredConfig() {
   var raw = lsGet(FB_CONFIG_STORE);
   if (!raw) return null;
   var obj = parseJsonObj(raw);
@@ -6169,6 +6190,25 @@ function fbSyncGetConfig() {
     if (!obj[k] || typeof obj[k] !== 'string') return null;
   }
   return obj;
+}
+function fbSyncDefaultConfig() {
+  var out = {};
+  for (var i = 0; i < FB_CONFIG_ALLOWED.length; i++) {
+    var k = FB_CONFIG_ALLOWED[i];
+    if (DEFAULT_FIREBASE_CONFIG[k]) out[k] = String(DEFAULT_FIREBASE_CONFIG[k]);
+  }
+  return out;
+}
+function fbSyncIsDefaultConfig(cfg) {
+  if (!cfg) return false;
+  var d = fbSyncDefaultConfig();
+  return String(cfg.projectId) === String(d.projectId) && String(cfg.apiKey) === String(d.apiKey) && String(cfg.appId) === String(d.appId);
+}
+/* 기본 설정 반환(getFbConfig): 사용자 지정 설정(asn_fb_config)이 있으면 우선, 비어 있으면 DEFAULT_FIREBASE_CONFIG */
+function fbSyncGetConfig() {
+  var stored = fbSyncGetStoredConfig();
+  if (stored) return stored;
+  return fbSyncDefaultConfig();
 }
 
 /* ----- 기기별 동기화 메타 (마지막으로 맞춘 시각·내용 지문) ----- */
@@ -6258,7 +6298,7 @@ function fbSyncTeardownFirebase(signOutOld) {
 function fbSyncEnsure() {
   var S = state.fbSync;
   var cfg = fbSyncGetConfig();
-  if (!cfg) return Promise.reject(new Error('Firebase 설정이 없어요. 설정 코드를 붙여넣고 저장해 주세요.'));
+  if (!cfg) return Promise.reject(new Error('사용할 Firebase 설정이 없어요. 설정 코드를 붙여넣고 저장해 주세요.'));
   var cfgKey = JSON.stringify(cfg);
   if (S.app && S.auth && S.db && S.configKey === cfgKey) return Promise.resolve(S);
   return fbSyncLoadSdk().then(function (mods) {
@@ -6610,7 +6650,7 @@ function fbSyncPushNow(opts) {
   opts = opts || {};
   var S = state.fbSync;
   if (!S.uid || !S.auth || !S.db || !S.mods) {
-    S.configMsg = { text: '먼저 Firebase 설정을 저장하고 Google 로그인을 해 주세요.', kind: 'err' };
+    S.configMsg = { text: '먼저 Google 로그인을 해 주세요.', kind: 'err' };
     fbSyncRender();
     return Promise.resolve(false);
   }
@@ -6674,7 +6714,7 @@ function fbSyncManualPush() {
 function fbSyncPullNow() {
   var S = state.fbSync;
   if (!S.uid || !S.db || !S.mods) {
-    S.configMsg = { text: '먼저 Firebase 설정을 저장하고 Google 로그인을 해 주세요.', kind: 'err' };
+    S.configMsg = { text: '먼저 Google 로그인을 해 주세요.', kind: 'err' };
     fbSyncRender();
     return Promise.resolve(false);
   }
@@ -6800,15 +6840,17 @@ function fbSyncResetConfig() {
   lsDel(SYNC_META_STORE);
   S.configKey = '';
   S.configDraft = '';
-  S.configMsg = { text: '동기화 설정을 초기화했어요. 이 기기의 학습 데이터와 클라우드에 저장된 데이터는 그대로 남아 있어요.', kind: 'ok' };
-  S.phase = 'unlinked';
+  var def = fbSyncDefaultConfig();
+  S.configMsg = { text: '이 기기에 저장한 Firebase 설정을 지우고 기본 연결(' + def.projectId + ')로 돌아왔어요. 이 기기의 학습 데이터와 클라우드에 저장된 데이터는 그대로 남아 있어요.', kind: 'ok' };
+  S.phase = 'login';
   S.lastError = '';
   S.lastSyncAt = 0;
   S.conflict = null;
   var inp = $('syncConfigInput');
   if (inp) inp.value = '';
   fbSyncRender();
-  toast('동기화 설정을 초기화했어요');
+  toast('기본 연결(' + def.projectId + ')로 돌아왔어요');
+  fbSyncAutoConnect();
 }
 function fbSyncFallbackCopy(text) {
   try {
@@ -6858,7 +6900,9 @@ function fbSyncRender() {
   var cfg = fbSyncGetConfig();
   var cfgState = $('syncConfigState');
   if (cfgState) {
-    cfgState.textContent = cfg ? ('저장된 Firebase 프로젝트: ' + cfg.projectId + ' · ' + cfg.authDomain) : '저장된 Firebase 설정이 없어요.';
+    cfgState.textContent = cfg
+      ? ((fbSyncIsDefaultConfig(cfg) ? '기본 연결: ' : '저장된 Firebase 프로젝트: ') + cfg.projectId + ' · ' + cfg.authDomain)
+      : '사용할 Firebase 설정이 없어요.';
     cfgState.className = 'field-hint ' + (cfg ? 'ai-msg-ok' : 'ai-msg-info');
   }
   var inp = $('syncConfigInput');
@@ -6883,7 +6927,7 @@ function fbSyncRender() {
     sl.className = lcls;
   }
   var sub = '';
-  if (S.phase === 'unlinked') sub = 'Firebase 설정 코드를 붙여넣고 저장하면 Google 로그인 버튼이 열려요.';
+  if (S.phase === 'unlinked') sub = 'Firebase 설정이 없어 Google 동기화를 쓸 수 없어요. 고급에서 설정 코드를 붙여넣어 주세요.';
   else if (S.phase === 'login') sub = 'Google 로그인을 누르면 실시간 동기화가 시작돼요.' + (S.email ? ' · ' + S.email : '');
   else if (S.phase === 'live') sub = (S.email || '동기화 준비 완료');
   else if (S.phase === 'synced') sub = '실시간 동기화 중' + (S.email ? ' · ' + S.email : '');
@@ -6897,7 +6941,7 @@ function fbSyncRender() {
       ab.innerHTML = '<button type="button" class="btn wide" id="syncSignOutBtn" data-act="sync-sign-out"' + (S.busy ? ' disabled' : '') + '>로그아웃</button>';
     } else {
       var loginDis = (!cfg || S.signingIn) ? ' disabled' : '';
-      ab.innerHTML = '<button type="button" class="btn primary wide" id="syncSignInBtn" data-act="sync-sign-in"' + loginDis + '>' + (S.signingIn ? 'Google 로그인 중…' : 'Google 로그인') + '</button>';
+      ab.innerHTML = '<button type="button" class="btn primary wide sync-login-big" id="syncSignInBtn" data-act="sync-sign-in"' + loginDis + '>' + (S.signingIn ? 'Google 로그인 중…' : 'Google 로그인') + '</button>';
     }
   }
   var cb = $('syncConflictBox');
@@ -6916,9 +6960,13 @@ function fbSyncRender() {
   }
   var ac = $('syncActions');
   if (ac) {
-    var actDis = (!S.uid || S.busy || S.phase === 'conflict') ? ' disabled' : '';
-    ac.innerHTML = '<button type="button" class="btn wide" id="syncPushBtn" data-act="sync-push"' + actDis + '>지금 올리기(PC→클라우드)</button>'
-      + '<button type="button" class="btn wide" id="syncPullBtn" data-act="sync-pull"' + actDis + '>지금 받기(클라우드→기기)</button>';
+    if (!S.uid) {
+      ac.innerHTML = '';
+    } else {
+      var actDis = (S.busy || S.phase === 'conflict') ? ' disabled' : '';
+      ac.innerHTML = '<button type="button" class="btn wide" id="syncPushBtn" data-act="sync-push"' + actDis + '>지금 올리기(PC→클라우드)</button>'
+        + '<button type="button" class="btn wide" id="syncPullBtn" data-act="sync-pull"' + actDis + '>지금 받기(클라우드→기기)</button>';
+    }
   }
   var bytes = fbSyncMeasureBytes();
   S.docBytes = bytes;

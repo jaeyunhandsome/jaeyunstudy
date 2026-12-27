@@ -11454,6 +11454,17 @@ function onDocChange(e) {
   if (!key) return;
   notePrintSetOpt(key, t.checked);
 }
+function isTabControl(t) {
+  if (!t) return false;
+  try {
+    if (t.getAttribute) {
+      var role = t.getAttribute('role');
+      if (role === 'tab') return true;
+    }
+  } catch (e) {}
+  var id = t.id ? String(t.id) : '';
+  return id.indexOf('tab') === 0 && id.length > 3 && id.charAt(3) === id.charAt(3).toUpperCase();
+}
 function isTypingTarget(t) {
   if (!t) return false;
   var tag = String(t.tagName || '').toUpperCase();
@@ -11487,7 +11498,7 @@ function handleShortcutKey(e) {
     if (state.cardForm || state.cardDeleteConfirm) return;
     if (!state.cardDeck || !state.cardDeck.length) return;
     if (key === ' ' || key === 'Spacebar' || key === 'Space') {
-      if (onControl) return;
+      if (onControl && !isTabControl(t)) return;
       if (e.preventDefault) e.preventDefault();
       state.cardFlipped = !state.cardFlipped;
       renderCardsView();
@@ -11536,7 +11547,7 @@ function handleShortcutKey(e) {
       return;
     }
     if (key === 'Enter') {
-      if (onControl) return;
+      if (onControl && !isTabControl(t)) return;
       if (state.quizAnswered) {
         if (e.preventDefault) e.preventDefault();
         nextQuiz();

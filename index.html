@@ -960,6 +960,17 @@
   .drawer-btn, .drawer-dim { display: none; }
   /* 설정에서 사이드바 접기/펴기를 끄면 접기·열기 버튼 숨김(사이드바 고정) */
   body.sidebar-collapse-off .sidebar-toggle { display: none !important; }
+  /* 설정 톱니바퀴 — JaeyunWorkout과 동일: 배경 투명, 아이콘만, 활성 시 보라 */
+  .settings-gear {
+    appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0; flex: 0 0 auto;
+    border: 0; border-radius: 50%; background: transparent; color: var(--quiet);
+    cursor: pointer; transition: background .15s, color .15s;
+  }
+  .settings-gear svg { display: block; }
+  .settings-gear:hover { color: var(--text); background: var(--purple-soft); }
+  .settings-gear:active { color: var(--purple); background: var(--purple-soft); }
+  .settings-gear.on { color: var(--purple); background: transparent; }
 
   /* ---------- PC (≥900px): 왼쪽 사이드바 내비게이션 ----------
      DOM은 그대로 두고(같은 버튼 엘리먼트) CSS Grid/Flex만으로
@@ -1015,9 +1026,7 @@
       width: 3px; height: 18px; border-radius: 2px; background: var(--purple);
     }
     .top #aiSetBtn {
-      order: 4; margin-top: auto;
-      width: 100%; min-height: 42px; justify-content: flex-start;
-      padding: 0 12px; border-radius: 10px; font-size: 13.5px;
+      order: 4; margin-top: auto; align-self: flex-end;
     }
     /* 사이드바 닫기(제목 옆 ◧) · 열기(접힌 상태 본문 좌측 상단 ☰) */
     .sidebar-toggle {
@@ -1393,7 +1402,6 @@
     .brand h1 { font-size: 17px; }
     .brand-sub, .head-meta { display: none; }
     .brand-tools { flex-wrap: nowrap; margin-left: auto; }
-    .ai-set-btn { min-height: 44px; padding: 0 12px; white-space: nowrap; }
     /* 모바일 사이드바 서랍 (JaeyunAI 방식): 햄버거로 왼쪽 오버레이 서랍 열기 */
     .drawer-btn {
       display: inline-flex; align-items: center; justify-content: center;
@@ -1432,6 +1440,21 @@
       padding: 0 14px; border-radius: 12px; text-align: left; width: 100%;
     }
     .tab.on { color: var(--purple); background: var(--purple-soft); }
+    /* 사이드바 설정 OFF: 모바일 서랍 끄고 기존 상단 탭바로 복귀 */
+    body.sidebar-collapse-off .drawer-btn { display: none; }
+    body.sidebar-collapse-off .drawer-dim { display: none; }
+    body.sidebar-collapse-off .tabbar {
+      position: static; height: auto; width: 100%;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+      margin-top: 8px; padding: 4px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      transform: none; visibility: visible; overflow: visible; box-shadow: none;
+    }
+    body.sidebar-collapse-off .tabbar::before { content: none; }
+    body.sidebar-collapse-off .tab {
+      font-size: 14px; min-height: 44px; height: auto;
+      justify-content: center; padding: 0 4px; border-radius: 12px; text-align: center;
+    }
     button, .chip, .choice, .note-card, .flashcard { touch-action: manipulation; }
 
     /* 입력칸 포커스 시 iOS 자동 확대 방지 (16px 미만이면 확대됨) */
@@ -1519,7 +1542,7 @@
       </div>
       <div class="brand-tools">
         <span id="headMeta" class="head-meta mono">노트 4 · 카드 19 · 퀴즈 15</span>
-        <button type="button" id="aiSetBtn" class="btn small ai-set-btn" data-act="ai-settings-open" aria-haspopup="dialog">⚙ 설정</button>
+        <button type="button" id="aiSetBtn" class="settings-gear" data-act="ai-settings-open" aria-haspopup="dialog" aria-label="설정 열기" title="설정" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       </div>
       <button type="button" id="sidebarCloseBtn" class="sidebar-toggle sidebar-close-btn" data-act="sidebar-toggle" aria-label="사이드바 닫기" title="사이드바 닫기">◧</button>
     </div>
@@ -2163,7 +2186,7 @@
         <div class="set-item">
           <div class="sec-head">왼쪽 사이드바</div>
           <label class="set-check-row" for="setSidebarCollapseToggle"><input type="checkbox" id="setSidebarCollapseToggle" data-act="sidebar-collapse-setting-toggle" checked> 사이드바 접기/펴기 사용</label>
-          <p class="field-hint">PC(넓은 화면)에서 왼쪽 사이드바를 접고 펼 수 있어요. 끄면 접기 버튼이 사라지고 사이드바가 고정돼요. 모바일에서는 원래대로 상단 탭을 써요.</p>
+          <p class="field-hint">PC에서는 왼쪽 사이드바를 접고 펼 수 있고, 모바일에서는 햄버거 서랍을 써요. 끄면 PC는 사이드바가 고정되고 모바일은 상단 탭바로 돌아가요.</p>
         </div>
         <div class="set-item">
           <div class="sec-head">기본 샘플 노트</div>
@@ -4164,12 +4187,14 @@ function onSidebarCollapseSettingToggle() {
   var on = el ? !!el.checked : !state.sidebarCollapseEnabled;
   state.sidebarCollapseEnabled = on;
   lsSet('asn_sidebar_collapse_enabled', on ? '1' : '0');
+  if (!on) setDrawerOpen(false);
   applySidebarState();
-  toast(on ? '사이드바 접기/펴기를 켰어요' : '사이드바를 고정했어요 — 접기 버튼이 사라져요');
+  toast(on ? '사이드바 접기/펴기를 켰어요' : '사이드바를 고정했어요 — 모바일은 상단 탭바로 돌아가요');
 }
 
 /* ---------- 모바일 사이드바 서랍 ---------- */
 function setDrawerOpen(open) {
+  if (open && !state.sidebarCollapseEnabled) open = false;
   try { document.body.classList.toggle('drawer-open', !!open); } catch (e) {}
   var btn = $('drawerBtn');
   if (btn) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기'); }
@@ -10925,6 +10950,8 @@ function closeAiSettings() {
 function renderAiSettings() {
   var ov = $('aiSetOverlay');
   if (ov) ov.hidden = !state.aiSetOpen;
+  var gear = $('aiSetBtn');
+  if (gear) { gear.classList.toggle('on', !!state.aiSetOpen); gear.setAttribute('aria-pressed', state.aiSetOpen ? 'true' : 'false'); }
   var saved = getApiKey();
   var ks = $('aiKeyState');
   if (ks) ks.textContent = saved ? '저장된 키: ' + maskKey(saved) : '저장된 키가 없어요.';

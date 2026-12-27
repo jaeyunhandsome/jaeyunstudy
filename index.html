@@ -681,6 +681,60 @@
   .sp-chk { cursor: default; }
   .share-preview-actions .btn { flex: 1 1 120px; }
 
+  /* ---------- 6단계: 인용 알약 · 자동 참고 칩 · 편집 제안 카드 · 원본 나란히 보기 · 화면 켜짐 유지 ---------- */
+  .cite-pill { appearance: none; display: inline-flex; align-items: center; margin: 0 2px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--purple-line); background: var(--purple-soft); color: #cfc2ff; font-family: var(--mono); font-size: 11.5px; font-weight: 700; line-height: 1.5; cursor: pointer; vertical-align: baseline; max-width: 100%; }
+  .cite-pill:hover { background: var(--purple); color: var(--on-purple); }
+  .ctx-row { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; margin-top: 2px; max-width: 100%; min-width: 0; }
+  .ctx-chip { appearance: none; display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--fill); color: var(--quiet); font-size: 11.5px; font-weight: 600; max-width: 100%; text-align: left; }
+  .ctx-chip.open { border-color: var(--purple-line); color: #cfc2ff; background: var(--purple-soft); }
+  .ctx-detail { display: flex; flex-wrap: wrap; gap: 4px 6px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 11.5px; color: var(--quiet); max-width: 100%; min-width: 0; }
+  .ctx-title { padding: 1px 7px; border-radius: 999px; background: var(--fill); border: 1px solid var(--line); color: var(--text); overflow-wrap: anywhere; max-width: 100%; }
+  .ctx-more { color: var(--purple); font-weight: 600; }
+  .act-card { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--purple-line); border-radius: 14px; background: var(--card); min-width: 0; max-width: 100%; }
+  .act-card.done { border-color: var(--ok-line); }
+  .act-card.cancelled, .act-card.invalid { border-color: var(--line); }
+  .act-card.invalid .act-badge { border-color: var(--bad-line); color: var(--bad); background: var(--bad-soft); }
+  .act-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+  .act-title { font-size: 13px; font-weight: 800; color: #e6dcff; }
+  .act-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--quiet); background: var(--fill); }
+  .act-card.pending .act-badge, .act-card.partial .act-badge { border-color: var(--purple-line); color: var(--purple); background: var(--purple-soft); }
+  .act-card.done .act-badge { border-color: var(--ok-line); color: var(--ok); background: var(--ok-soft); }
+  .act-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; line-height: 1.5; color: var(--text); }
+  .act-item { overflow-wrap: anywhere; }
+  .act-item.done { color: var(--quiet); }
+  .act-tag { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; margin-left: 4px; white-space: nowrap; }
+  .act-tag.ok { color: var(--ok); background: var(--ok-soft); border: 1px solid var(--ok-line); }
+  .act-tag.warn { color: var(--bad); background: var(--bad-soft); border: 1px solid var(--bad-line); }
+  .act-raw { font-size: 12px; color: var(--quiet); min-width: 0; }
+  .act-raw summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; }
+  .act-json { margin: 4px 0 0; padding: 8px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-family: var(--mono); font-size: 11px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow-y: auto; }
+  .act-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .act-actions .btn { flex: 1 1 100px; }
+  .act-note { margin: 0; font-size: 11.5px; color: var(--quiet); line-height: 1.5; overflow-wrap: anywhere; }
+  .rec-wake-pill { font-size: 11px; font-weight: 700; color: var(--ok); background: var(--ok-soft); border: 1px solid var(--ok-line); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+  .rec-wake-pill.muted { color: var(--quiet); background: var(--fill); border-color: var(--line); }
+  #noteSourceBtn { display: none; }
+  .cite-backdrop { position: fixed; inset: 0; z-index: 94; background: rgba(4, 6, 10, .78); }
+  #noteSourcePanel.cite-modal { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 95; width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 32px); overflow-y: auto; background: var(--card); border: 1px solid var(--purple-line); border-radius: 18px; padding: 14px; box-shadow: 0 18px 50px rgba(0, 0, 0, .6); }
+  .note-source-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .note-source-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-content: space-between; min-width: 0; }
+  .note-source-title { font-size: 13px; font-weight: 800; color: #e6dcff; min-width: 0; overflow-wrap: anywhere; }
+  .note-source-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .note-source-page { font-family: var(--mono); font-size: 12px; color: var(--quiet); }
+  .note-source-canvas-wrap { border: 1px solid var(--line); border-radius: 12px; background: #0c1017; padding: 6px; min-width: 0; }
+  #noteSourceCanvas { display: block; width: 100%; height: auto; border-radius: 8px; }
+  #noteSourceAudio { width: 100%; max-width: 100%; }
+  .note-source-hint { margin: 0; font-size: 12px; color: var(--quiet); line-height: 1.55; overflow-wrap: anywhere; }
+  @media (min-width: 1100px) {
+    #noteSourceBtn { display: inline-flex; }
+    #noteDetail.source-open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 14px; align-items: start; }
+    #noteDetail.source-open .detail-top-row { grid-column: 1 / -1; }
+    #noteDetail.source-open #notePrintPanel, #noteDetail.source-open #noteEditPanel { grid-column: 1 / -1; }
+    #noteDetail.source-open #noteDetailCard { grid-column: 1; }
+    #noteDetail.source-open #noteDetailActions { grid-column: 1; }
+    #noteDetail.source-open #noteSourcePanel { grid-column: 2; grid-row: 2 / span 3; position: sticky; top: 12px; }
+  }
+
   @media (min-width: 760px) {
     .wrap { padding-left: 26px; padding-right: 26px; }
     .top { margin-left: -26px; margin-right: -26px; padding-left: 26px; padding-right: 26px; }
@@ -1136,6 +1190,7 @@
             <button type="button" class="btn small" id="noteShareBtn" data-act="note-share-open">공유</button>
             <button type="button" class="btn small" id="notePrintBtn" data-act="note-print-open">🖨 PDF/인쇄</button>
             <button type="button" class="btn small" id="noteEditBtn" data-act="note-edit-start">✎ 편집</button>
+            <button type="button" class="btn small" id="noteSourceBtn" data-act="note-source-toggle" hidden>원본 나란히 보기</button>
           </div>
         </div>
         <div id="notePrintPanel" class="card note-print-panel" hidden></div>
@@ -1152,6 +1207,7 @@
           <button type="button" class="btn prompt-btn wide" data-copy="AI 스터디 노트에서 방금 열어 본 노트 기준으로 추가 퀴즈 5문제랑 헷갈리는 개념 해설을 업데이트해 줘.">추가 문제·해설 프롬프트 클립보드 복사</button>
           <div id="noteDeleteArea" class="action-col"></div>
         </div>
+        <div id="noteSourcePanel" class="card note-source-panel" hidden></div>
       </div>
     </section>
 
@@ -1414,6 +1470,14 @@
       </div>
       <p id="aiSysPromptMsg" class="field-hint" hidden></p>
     </div>
+    <div class="set-divider"></div>
+    <div class="set-item">
+      <div class="sec-head">자동 참고 · 직접 편집</div>
+      <label class="set-check-row" for="aiAutoCtxToggle"><input type="checkbox" id="aiAutoCtxToggle" data-act="ai-auto-ctx-toggle" checked> 자동으로 노트·자료 참고하기</label>
+      <p class="field-hint">AI 채팅이 질문과 관련된 내 노트·카드·퀴즈·시험 D-day를 색인에서 찾아 알아서 참고해요. 끄면 직접 고른 참고 노트만 보내요.</p>
+      <label class="set-check-row" for="aiAutoApplyToggle"><input type="checkbox" id="aiAutoApplyToggle" data-act="ai-auto-apply-toggle"> 추가·수정 제안 자동 적용</label>
+      <p class="field-hint">AI가 제안한 노트·카드·퀴즈 변경을 미리보기 없이 바로 적용해요. 삭제는 켜져 있어도 항상 직접 눌러야 하고 30일 휴지통으로 가요.</p>
+    </div>
     </div>
     <div id="setSecStudy" class="set-sec" hidden>
       <p class="field-hint">앱 이름·기본 시작 탭·실전 퀴즈 기본 시간을 바꿔요. 바꾼 값은 이 브라우저에만 저장돼요.</p>
@@ -1570,6 +1634,7 @@ service cloud.firestore {
     <p id="aiSetMsg" class="field-hint" hidden></p>
   </div>
 </div>
+<div id="citeBackdrop" class="cite-backdrop" data-act="note-source-close" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="shareOverlay" class="ai-overlay" hidden>
   <div class="ai-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
@@ -2255,6 +2320,9 @@ function normalizeNote(raw, idx) {
     youtubeUrl: String(raw.youtubeUrl || raw.youtube || ''),
     pdfName: String(raw.pdfName || ''),
     pdfSize: Number(raw.pdfSize) || 0,
+    pdfMediaId: String(raw.pdfMediaId || ''),
+    audioMediaId: String(raw.audioMediaId || ''),
+    audioName: String(raw.audioName || ''),
     added: true
   };
 }
@@ -2873,6 +2941,18 @@ var state = {
   matImages: [],
   matAudio: null,
   rec: { active: false, target: '', elapsed: 0, stopping: false, pending: '', err: { mat: '', chat: '' } },
+  recWake: '',
+  noteSourceOpen: false,
+  noteSourceNoteId: '',
+  noteSourceKind: '',
+  noteSourceRec: null,
+  noteSourcePage: 1,
+  noteSourceTotal: 0,
+  noteSourceTime: 0,
+  noteSourceErr: '',
+  noteSourceAvail: null,
+  noteSourceTriedId: '',
+  chatCtxOpen: null,
   matErr: '',
   matMsg: '',
   matSubjectForm: false,
@@ -2937,7 +3017,7 @@ var state = {
   sharePreviewMsg: { text: '', kind: '' },
   lastCsvExport: null,
   lastNoteExport: null,
-  chat: { chats: [], currentId: null, msgs: [], noteIds: [], attachments: [], busy: false, err: '', renameOpen: false, deleteConfirm: false, saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}, mediaView: null, streaming: false, streamText: '', abort: null, abortable: false, stopRequested: false, autoScroll: true },
+  chat: { chats: [], currentId: null, msgs: [], noteIds: [], attachments: [], busy: false, err: '', renameOpen: false, deleteConfirm: false, saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}, mediaView: null, streaming: false, streamText: '', abort: null, abortable: false, stopRequested: false, autoScroll: true, ctxInfo: null, ctxOpen: null },
   fbSync: {
     phase: 'login', email: '', uid: '', user: null,
     signingIn: false, busy: false, pushing: false, pendingPush: false, connecting: null,
@@ -3171,6 +3251,9 @@ function openNote(id) {
   state.noteEdit = null;
   state.notePrintOpen = false;
   state.noteAiStatus = { text: '', kind: '' };
+  closeNoteSource(false);
+  state.noteSourceAvail = null;
+  state.noteSourceTriedId = '';
   ssSet('asn_s_open', id);
   renderNotesView();
 }
@@ -3184,7 +3267,7 @@ function renderNoteDetail() {
   show($('noteEditPanel'), editing);
   show($('noteDetailCard'), !editing);
   show($('noteDetailActions'), !editing);
-  if (editing) { renderNotePrintPanel(); renderNoteEditor(); return; }
+  if (editing) { renderNotePrintPanel(); noteSourceRefresh(null); renderNoteEditor(); return; }
   var epEl = $('noteEditPanel'); if (epEl && epEl.innerHTML) epEl.innerHTML = '';
   var meta = $('detailMeta');
   if (meta) meta.innerHTML = '<span class="nc-sub">' + esc(n.subject) + '</span>' + (n.tag ? '<span class="nc-tag">' + esc(n.tag) + '</span>' : '');
@@ -3212,6 +3295,7 @@ function renderNoteDetail() {
   renderNoteSubBody(n);
   renderNoteActionButtons(n);
   renderNotePrintPanel();
+  noteSourceRefresh(n);
 }
 function renderNoteSubBody(n) {
   var el = $('noteSubBody');
@@ -5983,7 +6067,9 @@ function renderRecUi() {
         bar.innerHTML = '<span class="rec-dot" aria-hidden="true"></span>'
           + '<span class="rec-time mono">' + esc(fmtRecTime(st.elapsed)) + '</span>'
           + '<button type="button" class="btn small danger rec-stop-btn" data-act="' + tg + '-rec-stop"' + (st.stopping ? ' disabled' : '') + '>■ 정지</button>'
-          + '<span class="rec-note">' + esc(REC_NOTE_TEXT) + '</span>';
+          + '<span class="rec-note">' + esc(REC_NOTE_TEXT) + '</span>'
+          + (state.recWake === 'on' ? '<span class="rec-wake-pill" id="recWakePill">화면 켜짐 유지 중</span>' : '')
+          + (state.recWake === 'denied' ? '<span class="rec-wake-pill muted" id="recWakePill">화면 켜짐 유지 불가</span>' : '');
         bar.hidden = false;
       } else if (pendingThis) {
         bar.innerHTML = '<span class="rec-dot" aria-hidden="true"></span><span class="rec-pending">마이크 권한을 허용해 주세요…</span>';
@@ -6059,6 +6145,8 @@ function recStart(target) {
     if (st.timer !== null && st.timer !== undefined) { try { clearInterval(st.timer); } catch (e5) {} }
     st.timer = setInterval(recTick, 1000);
     rec.timer = st.timer;
+    state.recWake = '';
+    acquireWakeLock();
     renderRecUi();
     toast('녹음을 시작했어요');
   }, function (err) {
@@ -6097,6 +6185,7 @@ function recFinalize(rec) {
   rec.recorder = null; rec.stream = null;
   if (_recActive === rec) _recActive = null;
   if (st) { st.active = false; st.target = ''; st.stopping = false; st.elapsed = 0; st.pending = ''; }
+  releaseWakeLock();
   if (rec.failed) { renderRecUi(); return; }
   var chunks = rec.chunks || [];
   var baseMime = String(rec.mime || 'audio/webm').split(';')[0].trim().toLowerCase() || 'audio/webm';
@@ -6888,6 +6977,7 @@ function buildMaterialPrompt(info) {
   lines.push('- 공식이나 정의가 자료에 없으면 formulas는 빈 배열 []로 둬.');
   lines.push('- 자료에 없는 내용은 지어내지 말고, 자료에 있는 내용만으로 만들어 줘.');
   lines.push('- 결과의 모든 텍스트는 한국어로 써 줘.');
+  if (info.pdfData || info.audioData) lines.push('- PDF·오디오 내용을 인용할 때는 인용한 문장 끝에 [p.쪽번호] 또는 [MM:SS] 형식의 출처 표시를 붙여 줘(예: [p.3], [12:30]). 확실한 쪽·시각만 적어 줘.');
   if (info.subject) lines.push('- 과목: ' + info.subject + (info.tag ? ' / ' + info.tag : ''));
   if (info.title) lines.push('- 학생이 적은 제목: ' + info.title);
   if (info.youtubeUrl) lines.push('- 참고용 유튜브 강의 링크(직접 열 수는 없으니 강의 원문 텍스트를 근거로 정리): ' + info.youtubeUrl);
@@ -6923,11 +7013,24 @@ function saveAiMaterialNote(obj, info) {
   var title = info.title || res.title || '제목 없는 노트';
   var pdfSize = info.pdfName ? (Number(state.matPdfSize) || 0) : 0;
   var rawText = info.content || ((info.audioName && !info.content) ? ('[첨부한 오디오] ' + info.audioName) : '');
+  /* 6단계 #3: 인용 [p.N]/[MM:SS] 이동용 원본 PDF·오디오를 IndexedDB(jaeyunstudy_media)에 캐시하고 노트에 미디어 id를 남긴다 */
+  var pdfMediaId = '';
+  var audioMediaId = '';
+  if (info.pdfData) {
+    pdfMediaId = 'pdf_' + id;
+    mediaPut({ id: pdfMediaId, kind: 'pdf', chatId: '', name: info.pdfName || 'PDF 파일', mimeType: 'application/pdf', size: pdfSize, data: String(info.pdfData), createdAt: Date.now() });
+  }
+  if (info.audioData) {
+    audioMediaId = 'aud_' + id;
+    var audit = state.matAudio || {};
+    mediaPut({ id: audioMediaId, kind: 'audio', chatId: '', name: info.audioName || '녹음', mimeType: info.audioMime || 'audio/webm', size: Number(audit.size) || 0, data: String(info.audioData), createdAt: Date.now() });
+  }
   var note = {
     id: id, subject: info.subject, tag: info.tag, title: title,
     summary: res.summary, points: res.points, formulas: res.formulas, mindmap: res.mindmap,
     checks: res.checks, raw: rawText, youtubeUrl: info.youtubeUrl || '',
-    pdfName: info.pdfName || '', pdfSize: pdfSize, createdAt: nowIso, added: true
+    pdfName: info.pdfName || '', pdfSize: pdfSize, pdfMediaId: pdfMediaId, audioMediaId: audioMediaId, audioName: (info.audioData ? String(info.audioName || '') : ''),
+    createdAt: nowIso, added: true
   };
   var notes = readJsonArray('asn_notes');
   notes.push(note);
@@ -7263,6 +7366,23 @@ function chatMsgForStorage(m) {
     }
     if (mm.length) out.media = mm;
   }
+  /* 6단계: 자동 참고 정보(ctx) · jaeyun-actions 편집 제안(act, 상태 포함) 저장 */
+  if (m.ctx && typeof m.ctx === 'object') {
+    var cnotes = [];
+    if (Array.isArray(m.ctx.notes)) for (var cn = 0; cn < m.ctx.notes.length && cnotes.length < 12; cn++) cnotes.push(String(m.ctx.notes[cn]).slice(0, 100));
+    var ccards = Math.max(0, Math.min(99, Number(m.ctx.cards) || 0));
+    var cquizzes = Math.max(0, Math.min(99, Number(m.ctx.quizzes) || 0));
+    if (cnotes.length || ccards || cquizzes) out.ctx = { notes: cnotes, cards: ccards, quizzes: cquizzes };
+  }
+  if (m.act && typeof m.act === 'object' && (Array.isArray(m.act.items) || m.act.raw)) {
+    var aitems = [];
+    if (Array.isArray(m.act.items)) for (var aa = 0; aa < m.act.items.length && aitems.length < AI_ACTION_MAX_ACTIONS; aa++) aitems.push(m.act.items[aa]);
+    var ast = String(m.act.status || 'pending');
+    if (['pending', 'partial', 'applied', 'cancelled', 'invalid'].indexOf(ast) < 0) ast = 'pending';
+    var aout = { status: ast, items: aitems, raw: String(m.act.raw || '').slice(0, 4000) };
+    if (m.act.autoApplied) aout.autoApplied = true;
+    out.act = aout;
+  }
   return out;
 }
 function loadChatMsgs(id) {
@@ -7282,14 +7402,19 @@ function loadChatMsgs(id) {
         if (sm.id) medias.push(sm);
       }
     }
-    out.push({
+    var loadedMsg = {
       role: m.role === 'assistant' ? 'assistant' : 'user',
       text: String(m.text || ''),
       files: Array.isArray(m.files) ? m.files.map(function (x) { return String(x); }) : [],
       images: imgs,
       media: medias,
       at: String(m.at || '')
-    });
+    };
+    var lctx = sanitizeCtxInfo(m.ctx);
+    if (lctx) loadedMsg.ctx = lctx;
+    var lact = sanitizeActInfo(m.act);
+    if (lact) loadedMsg.act = lact;
+    out.push(loadedMsg);
   }
   return out;
 }
@@ -7301,7 +7426,8 @@ function initChat() {
     chats: chats, currentId: cur, msgs: msgs, noteIds: [], attachments: [],
     busy: false, err: '', renameOpen: false, deleteConfirm: false,
     saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}, mediaView: null,
-    streaming: false, streamText: '', abort: null, abortable: false, stopRequested: false, autoScroll: true
+    streaming: false, streamText: '', abort: null, abortable: false, stopRequested: false, autoScroll: true,
+    ctxInfo: null, ctxOpen: null
   };
   renderChatMediaModal();
 }
@@ -7729,6 +7855,25 @@ function buildChatSystemText() {
       lines.push(noteContextText(notes[j], 6000));
     }
   }
+  lines.push('');
+  lines.push(AI_ACTION_GUIDE);
+  var question = '';
+  var allMsgs = (state.chat && state.chat.msgs) || [];
+  for (var mi = allMsgs.length - 1; mi >= 0; mi--) {
+    if (allMsgs[mi] && allMsgs[mi].role === 'user') { question = String(allMsgs[mi].text || ''); break; }
+  }
+  var ctxInfo = null;
+  if (getAutoCtx()) {
+    var auto = buildAutoContext(question, ids, Date.now());
+    lines.push('');
+    lines.push(auto.text);
+    ctxInfo = { notes: auto.noteTitles, cards: auto.cards, quizzes: auto.quizzes };
+  } else if (notes.length) {
+    var titles = [];
+    for (var t = 0; t < notes.length; t++) titles.push(notes[t].subject + ' · ' + notes[t].title);
+    ctxInfo = { notes: titles, cards: 0, quizzes: 0 };
+  }
+  if (state.chat) state.chat.ctxInfo = ctxInfo;
   return lines.join('\n');
 }
 function buildChatBody(attachments) {
@@ -7864,7 +8009,13 @@ function chatSend() {
         return;
       }
       if (!answer) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
-      ch.msgs.push({ role: 'assistant', text: answer, files: [], at: new Date().toISOString() });
+      var finalMsg = { role: 'assistant', text: answer, files: [], at: new Date().toISOString() };
+      var ctxInfo = ch.ctxInfo;
+      if (ctxInfo) finalMsg.ctx = { notes: ctxInfo.notes || [], cards: ctxInfo.cards || 0, quizzes: ctxInfo.quizzes || 0 };
+      var actParsed = parseChatActions(answer);
+      if (actParsed.hasBlock) finalMsg.act = { status: actParsed.items.length ? 'pending' : 'invalid', items: actParsed.items, raw: actParsed.raw };
+      ch.ctxInfo = null;
+      ch.msgs.push(finalMsg);
       ch.busy = false;
       ch.streaming = false;
       ch.streamText = '';
@@ -7873,6 +8024,19 @@ function chatSend() {
       ch.stopRequested = false;
       ch.attachments = [];
       ch.err = '';
+      if (finalMsg.act && finalMsg.act.items.length && getAutoApply()) {
+        var autoN = 0, delN = 0;
+        for (var ai2 = 0; ai2 < finalMsg.act.items.length; ai2++) {
+          var actItem = finalMsg.act.items[ai2];
+          if (chatActionIsDestructive(actItem)) { delN++; continue; }
+          if (applyChatAction(actItem)) autoN++;
+        }
+        if (autoN) finalMsg.act.autoApplied = true;
+        finalMsg.act.status = delN ? 'partial' : 'applied';
+        if (autoN || delN) refreshAfterAiActions();
+        if (autoN) toast(delN ? ('변경 ' + autoN + '건을 자동 적용했어요 — 삭제 ' + delN + '건은 직접 확인해 주세요') : ('변경 ' + autoN + '건을 자동 적용했어요'));
+        else if (delN) toast('삭제 ' + delN + '건은 직접 확인 후 적용해 주세요');
+      }
       if (ch.currentId === chatId) { touchChat(chatId); persistChat(); }
       renderAiChat();
     }).then(null, function (err) {
@@ -7973,7 +8137,7 @@ function chatCopy(idx) {
   var ch = state.chat;
   var m = ch && ch.msgs[Number(idx)];
   if (!m || m.role !== 'assistant') return;
-  var text = String(m.text || '');
+  var text = chatVisibleText(m.text);
   var done = function (ok) { toast(ok ? '답변을 복사했어요' : '복사하지 못했어요 — 길게 눌러 직접 복사해 주세요'); };
   try {
     if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
@@ -7999,7 +8163,7 @@ function chatSaveNoteAsk(idx) {
   var m = ch && ch.msgs[Number(idx)];
   if (!m || m.role !== 'assistant') return;
   ch.saveIdx = Number(idx);
-  ch.saveTitle = chatAnswerTitle(m.text);
+  ch.saveTitle = chatAnswerTitle(chatVisibleText(m.text));
   var subj = '';
   for (var i = 0; i < ch.noteIds.length; i++) { var n = noteById(ch.noteIds[i]); if (n) { subj = n.subject; break; } }
   if (!subj) { var subs = getSubjects(); subj = subs[0] || '기타'; }
@@ -8014,7 +8178,7 @@ function chatSaveNoteYes(idx) {
   var tEl = $('chatSaveTitle');
   var sEl = $('chatSaveSubject');
   var title = String((tEl && tEl.value) || '').trim();
-  if (!title) title = ch.saveTitle || chatAnswerTitle(m.text);
+  if (!title) title = ch.saveTitle || chatAnswerTitle(chatVisibleText(m.text));
   var subject = String((sEl && sEl.value) || '').trim();
   if (!subject) subject = ch.saveSubject || (getSubjects()[0] || '기타');
   title = title.slice(0, 80);
@@ -8024,7 +8188,7 @@ function chatSaveNoteYes(idx) {
   var notes = readJsonArray('asn_notes');
   notes.push({ id: id, subject: subject, tag: 'AI 채팅', title: title, summary: '', points: [], formulas: [], mindmap: [], checks: [], raw: '', youtubeUrl: '', pdfName: '', pdfSize: 0, createdAt: nowIso, added: true });
   lsSet('asn_notes', JSON.stringify(notes));
-  lsSet('asn_raw_' + id, String(m.text || ''));
+  lsSet('asn_raw_' + id, String(chatVisibleText(m.text) || ''));
   ch.saveIdx = null;
   ch.savedNote = ch.savedNote || {};
   ch.savedNote[Number(idx)] = id;
@@ -8045,7 +8209,9 @@ function chatMsgHtml(m, idx) {
     var files = (m.files && m.files.length) ? '<div class="chat-files">📎 첨부: ' + esc(m.files.join(', ')) + extraKinds + '</div>' : '';
     return '<div class="tutor-msg user"><div class="tutor-who">나</div><div class="tutor-body chat-msg-body">' + esc(m.text) + '</div>' + files + chatMediaHtml(m) + '</div>';
   }
-  var h = '<div class="tutor-msg ai"><div class="tutor-who">AI</div><div class="tutor-body chat-msg-body chat-rich">' + chatRichHtml(m.text) + '</div>';
+  var h = '<div class="tutor-msg ai"><div class="tutor-who">AI</div><div class="tutor-body chat-msg-body chat-rich">' + chatRichHtml(chatVisibleText(m.text)) + '</div>';
+  h += chatCtxHtml(m, idx);
+  if (m.act) h += chatActionCardHtml(m.act, idx);
   h += '<div class="chat-actions">'
     + '<button type="button" class="btn small" data-act="chat-copy" data-arg="' + idx + '">복사</button>'
     + '<button type="button" class="btn small" data-act="chat-save-note-ask" data-arg="' + idx + '">노트로 저장</button>'
@@ -8502,6 +8668,8 @@ function renderSettingsSections() {
 
   var sp = $('aiSystemPrompt');
   if (sp && document.activeElement !== sp) sp.value = lsGet(AI_SYSTEM_PROMPT_STORE) || '';
+  var actChk = $('aiAutoCtxToggle'); if (actChk) actChk.checked = getAutoCtx();
+  var aapChk = $('aiAutoApplyToggle'); if (aapChk) aapChk.checked = getAutoApply();
   var spm = $('aiSysPromptMsg');
   if (spm) {
     spm.hidden = !state.aiSysMsg.text;
@@ -10340,6 +10508,9 @@ function mdInline(escaped) {
   s = s.replace(/__([^_\n]+)__/g, '<strong>$1</strong>');
   s = s.replace(/~~([^~\n]+)~~/g, '<del>$1</del>');
   s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+  /* 6단계 #3: 출처 인용 [p.N] · [MM:SS] → 탭 가능한 알약 (숫자만 받아 안전) */
+  s = s.replace(/\[p\.(\d{1,4})\]/g, function (m, n) { return '<button type="button" class="cite-pill" data-act="cite-open" data-arg="p:' + n + '" aria-label="PDF ' + n + '쪽 보기">p.' + n + '</button>'; });
+  s = s.replace(/\[(\d{1,3}):([0-5]\d)\]/g, function (m, mm, ss) { var sec = Number(mm) * 60 + Number(ss); var lab = (mm.length < 2 ? '0' + mm : mm) + ':' + ss; return '<button type="button" class="cite-pill" data-act="cite-open" data-arg="t:' + sec + '" aria-label="' + lab + ' 재생">' + lab + '</button>'; });
   s = s.replace(/\u0001C(\d+)\u0001/g, function (m, idx) { return '<code class="chat-inline">' + (codes[Number(idx)] || '') + '</code>'; });
   return s;
 }
@@ -10818,6 +10989,7 @@ function buildChunkBody(info, chunk, idx, total) {
   var baseInfo = { subject: info.subject, tag: info.tag, title: info.title, content: '', youtubeUrl: info.youtubeUrl, pdfData: '', images: [] };
   var lines = [];
   lines.push(buildMaterialPrompt(baseInfo));
+  lines.push('- 인용할 때는 이 청크 범위(' + chunk.fromPage + '–' + chunk.toPage + '쪽) 안의 쪽 번호를 [p.쪽번호] 형식으로 문장 끝에 붙여 줘.');
   lines.push('- 이 PDF는 총 ' + (state.matPdfPageCount || '여러') + '쪽이고, ' + total + '개 청크 중 ' + (idx + 1) + '번째 청크(' + chunk.fromPage + '–' + chunk.toPage + '쪽)야. 이 청크 범위의 내용만 정리해 줘.');
   lines.push('- 청크마다 노트를 따로 만들지 말고, 이 청크에서 뽑은 요약·핵심·공식·마인드맵·암기 체크·플래시카드·퀴즈를 JSON 하나로만 출력해 줘.');
   if (idx > 0 && info.images && info.images.length) lines.push('- 사용자가 첨부한 사진 ' + info.images.length + '장은 첫 번째 청크에만 함께 보냈어.');
@@ -12764,6 +12936,1244 @@ function shareHandleLocationHash() {
   return true;
 }
 
+/* =====================================================================
+   6단계 — (1) 항상 켜진 지식 색인 · 스마트 자동 RAG (asn_ai_auto_ctx, 기본 ON)
+            (2) AI 직접 편집 — jaeyun-actions 제안 파싱/검증 · 미리보기 카드 · 적용/취소 · 자동 적용(삭제 제외)
+            (3) 출처 인용 알약 [p.N] / [MM:SS] · 노트 원본 나란히 보기(PC ≥1100px)
+            (4) 녹음 중 화면 켜짐 유지(Wake Lock) · beforeunload 경고
+   ===================================================================== */
+var AI_AUTO_CTX_STORE = 'asn_ai_auto_ctx';
+var AI_AUTO_APPLY_STORE = 'asn_ai_auto_apply';
+var AUTO_CTX_INDEX_MAX = 6000;
+var AUTO_CTX_DETAIL_MAX = 8000;
+var AUTO_CTX_TOP_NOTES = 3;
+var AUTO_CTX_TOP_ITEMS = 8;
+var AUTO_CTX_SUMMARY_MAX = 80;
+var AI_ACTION_TYPES = ['update_note', 'append_note', 'create_note', 'add_cards', 'add_quizzes', 'add_subject', 'add_exam', 'delete_note', 'delete_card', 'delete_quiz'];
+var AI_ACTION_MAX_ACTIONS = 20;
+var AI_ACTION_MAX_CARDS = 30;
+var AI_ACTION_MAX_QUIZZES = 20;
+var AI_ACTION_MAX_LIST = 20;
+var AI_ACTION_MAX_FORMULAS = 12;
+var AI_ACTION_DESTRUCTIVE_RE = /^delete_/;
+var AI_ACTION_GUIDE = [
+  '[사이트 직접 편집 제안 — jaeyun-actions]',
+  '사용자가 이 학습장의 노트·카드·퀴즈·과목·시험을 추가·수정·삭제해 달라고 할 때만, 답변 끝에 아래처럼 jaeyun-actions 코드펜스를 하나 넣어 JSON 배열로 제안해도 돼. 그냥 질문에 답만 할 때는 코드펜스를 쓰지 마.',
+  '```jaeyun-actions',
+  '[',
+  '  { "type": "update_note", "id": "노트 id", "patch": { "summary": "새 요약", "bullets": ["핵심 포인트"], "formulas": [{ "label": "이름", "expr": "식", "note": "메모" }], "checklist": ["암기 체크"], "title": "새 제목", "subject": "새 과목" } },',
+  '  { "type": "append_note", "id": "노트 id", "bullets": ["추가할 핵심"], "formulas": [], "checklist": [] },',
+  '  { "type": "create_note", "subject": "과목", "title": "제목", "summary": "요약", "bullets": [], "formulas": [], "checklist": [] },',
+  '  { "type": "add_cards", "noteId": "노트 id", "cards": [{ "q": "질문 또는 {{빈칸}}", "a": "정답", "ex": "해설" }] },',
+  '  { "type": "add_quizzes", "noteId": "노트 id", "quizzes": [{ "q": "문제", "options": ["보기1", "보기2", "보기3", "보기4"], "answer": 0, "ex": "해설" }] },',
+  '  { "type": "add_subject", "name": "과목 이름" },',
+  '  { "type": "add_exam", "title": "시험 이름", "date": "YYYY-MM-DD", "subject": "과목" },',
+  '  { "type": "delete_note", "id": "노트 id" },',
+  '  { "type": "delete_card", "id": "카드 id" },',
+  '  { "type": "delete_quiz", "id": "문제 id" }',
+  ']',
+  '```',
+  '규칙: id·noteId는 위 색인에 있는 실제 id만 써. 한 번에 최대 20개 항목, 카드 30장·퀴즈 20문항까지. 삭제는 사용자가 분명히 요청할 때만 넣어. patch에는 바꿀 필드만 넣어. 코드펜스 안에는 주석 없는 유효한 JSON만 써. 바꿀 내용이 없으면 코드펜스를 아예 쓰지 마.'
+].join('\n');
+
+/* ----- 6단계 설정 토글 ----- */
+function getAutoCtx() { return lsGet(AI_AUTO_CTX_STORE) !== '0'; }
+function getAutoApply() { return lsGet(AI_AUTO_APPLY_STORE) === '1'; }
+function onAiAutoCtxToggle() {
+  var el = $('aiAutoCtxToggle');
+  var on = el ? !!el.checked : !getAutoCtx();
+  lsSet(AI_AUTO_CTX_STORE, on ? '1' : '0');
+  toast(on ? 'AI가 질문과 관련된 노트·자료를 자동으로 참고해요' : '자동 참고를 껐어요 — 직접 고른 참고 노트만 보내요');
+  renderAiSettings();
+}
+function onAiAutoApplyToggle() {
+  var el = $('aiAutoApplyToggle');
+  var on = el ? !!el.checked : !getAutoApply();
+  lsSet(AI_AUTO_APPLY_STORE, on ? '1' : '0');
+  toast(on ? '추가·수정 제안은 자동 적용해요 — 삭제는 직접 확인해요' : '추가·수정 제안은 미리보기 후 적용해요');
+  renderAiSettings();
+}
+
+/* ----- (1) 항상 켜진 지식 색인 + 스마트 자동 RAG ----- */
+function buildKnowledgeIndex(now) {
+  now = (now === undefined || now === null) ? Date.now() : Number(now);
+  var notes = getNotes();
+  var cards = getAllCards();
+  var quizzes = getAllQuizzes();
+  var subjects = getSubjects();
+  var exams = examsLoad();
+  var log = studyLogLoad(now);
+  var today = studyTodayEntry(log, now);
+  var streak = studyStreak(log, now);
+  var cardByNote = {}, quizByNote = {};
+  var i;
+  for (i = 0; i < cards.length; i++) cardByNote[cards[i].noteId] = (cardByNote[cards[i].noteId] || 0) + 1;
+  for (i = 0; i < quizzes.length; i++) quizByNote[quizzes[i].noteId] = (quizByNote[quizzes[i].noteId] || 0) + 1;
+  var lines = [];
+  lines.push('[내 학습장 지식 색인]');
+  lines.push('오늘: ' + studyDayKey(now) + ' (' + STUDY_WEEKDAYS[new Date(now).getDay()] + ')');
+  lines.push('과목: ' + (subjects.length ? subjects.join(', ') : '(없음)'));
+  lines.push('노트 ' + notes.length + '개:');
+  var used = lines.join('\n').length;
+  for (i = 0; i < notes.length; i++) {
+    var n = notes[i];
+    var sum = String(n.summary || '').replace(/\s+/g, ' ').trim();
+    if (sum.length > AUTO_CTX_SUMMARY_MAX) sum = sum.slice(0, AUTO_CTX_SUMMARY_MAX - 1) + '…';
+    var row = '- [' + n.id + '] ' + n.subject + ' · ' + n.title + (sum ? ' — ' + sum : '') + ' (카드 ' + (cardByNote[n.id] || 0) + ' · 퀴즈 ' + (quizByNote[n.id] || 0) + ')';
+    if (used + row.length + 1 > AUTO_CTX_INDEX_MAX) { lines.push('- … 나머지 노트 ' + (notes.length - i) + '개 생략'); break; }
+    lines.push(row);
+    used += row.length + 1;
+  }
+  if (exams.length) {
+    lines.push('시험 D-day:');
+    for (i = 0; i < exams.length && i < 12; i++) {
+      var ex = exams[i];
+      var erow = '- ' + examDdayLabel(ex.date, now) + ' ' + ex.title + ' (' + ex.date + (ex.subject ? ', ' + ex.subject : '') + ')';
+      if (used + erow.length + 1 > AUTO_CTX_INDEX_MAX) break;
+      lines.push(erow);
+      used += erow.length + 1;
+    }
+  } else {
+    lines.push('시험 D-day: (등록된 시험 없음)');
+  }
+  lines.push('오늘 학습: 카드 ' + today.cards + '장 · 퀴즈 ' + today.quizTotal + '문항' + (today.quizTotal ? ' (정답 ' + today.quizCorrect + ')' : '') + ' · 연속 학습 ' + streak.current + '일');
+  return lines.join('\n');
+}
+var AUTO_CTX_STOP_TOKENS = {
+  '뭐야': 1, '뭐지': 1, '뭐임': 1, '뭔지': 1, '알려줘': 1, '알려': 1, '설명해': 1, '설명': 1, '해줘': 1, '대해': 1, '대해서': 1,
+  '그리고': 1, '그러면': 1, '이거': 1, '그거': 1, '저거': 1, '있어': 1, '없어': 1, '하는': 1, '되는': 1, '하면': 1, '에서': 1, '으로': 1,
+  '에게': 1, '어떤': 1, '어떻게': 1, '정리해': 1, '요약해': 1, '질문': 1, '문제': 1, '다시': 1, '아까': 1, '위해': 1, '통해': 1, '때문': 1,
+  '같은': 1, '많은': 1, '정말': 1, '너무': 1, '아주': 1, '매우': 1, '좀': 1, '해도': 1, '할까': 1, '할래': 1, '줘봐': 1
+};
+var AUTO_CTX_STOP_BIGRAMS = {
+  '하는': 1, '되는': 1, '해서': 1, '에서': 1, '으로': 1, '하면': 1, '했다': 1, '한다': 1, '했을': 1, '이는': 1, '그것': 1, '이런': 1,
+  '저런': 1, '어떻': 1, '어떤': 1, '무엇': 1, '뭐가': 1, '때문': 1, '대한': 1, '대해': 1, '통해': 1, '위해': 1, '대하': 1, '관한': 1,
+  '관해': 1, '있는': 1, '있어': 1, '없는': 1, '없어': 1, '같은': 1, '같아': 1, '많은': 1, '매우': 1, '아주': 1, '정말': 1, '너무': 1,
+  '그리': 1, '그래': 1, '하지만': 1, '그런': 1, '이거': 1, '그거': 1, '저거': 1, '이것': 1, '저것': 1, '어느': 1, '무슨': 1, '얼마': 1,
+  '하고': 1, '이고': 1, '이며': 1, '에는': 1, '에도': 1, '와는': 1, '과는': 1, '부터': 1, '까지': 1, '보다': 1, '처럼': 1, '같이': 1,
+  '다시': 1, '아까': 1, '지금': 1, '오늘': 1, '내일': 1, '어제': 1, '저는': 1, '제가': 1, '내가': 1, '우리': 1, '나를': 1, '한번': 1
+};
+/* 질문에서 한국어 2글자 이상 토큰·2글자 n-gram + 영어/숫자 소문자 토큰 추출 */
+function autoCtxTokens(text) {
+  var s = String(text === null || text === undefined ? '' : text).toLowerCase();
+  var out = [], seen = {};
+  function add(tk, w) { if (!tk || seen[tk]) return; seen[tk] = 1; out.push({ t: tk, w: w }); }
+  var re = /[가-힣]{2,}|[a-z0-9]{2,}/g;
+  var m, guard = 0;
+  while ((m = re.exec(s)) && guard < 200) {
+    guard++;
+    var tok = m[0];
+    var c0 = tok.charCodeAt(0);
+    if (c0 >= 0xAC00 && c0 <= 0xD7A3) {
+      if (AUTO_CTX_STOP_TOKENS[tok]) continue;
+      if (tok.length > 2) {
+        for (var i = 0; i + 2 <= tok.length; i++) {
+          var bg = tok.slice(i, i + 2);
+          if (!AUTO_CTX_STOP_BIGRAMS[bg]) add(bg, 1);
+        }
+        add(tok, 2);
+      } else {
+        add(tok, 2);
+      }
+    } else if (tok.length >= 2) {
+      add(tok, 2);
+    }
+  }
+  return out;
+}
+function autoCtxHits(tokens, hay) {
+  var score = 0, hits = 0;
+  if (!hay) return { score: 0, hits: 0 };
+  for (var i = 0; i < tokens.length; i++) {
+    if (hay.indexOf(tokens[i].t) >= 0) { score += tokens[i].w; hits++; }
+  }
+  return { score: score, hits: hits };
+}
+/* 질문 키워드로 노트 top 3 + 카드·퀴즈 top 8을 찾아 안전 한도(≈8,000자) 안의 상세 블록 생성. 수동 선택 노트는 제외(별도 전체 주입) */
+function buildAutoContext(question, manualIds, now) {
+  now = (now === undefined || now === null) ? Date.now() : Number(now);
+  var indexText = buildKnowledgeIndex(now);
+  manualIds = Array.isArray(manualIds) ? manualIds : [];
+  var manualSet = {};
+  var i;
+  for (i = 0; i < manualIds.length; i++) manualSet[manualIds[i]] = 1;
+  var tokens = autoCtxTokens(question);
+  var notes = getNotes();
+  var cards = getAllCards();
+  var quizzes = getAllQuizzes();
+  var noteHits = [];
+  if (tokens.length) {
+    for (i = 0; i < notes.length; i++) {
+      var n = notes[i];
+      var titleHay = (n.subject + ' ' + n.title + ' ' + (n.tag || '')).toLowerCase();
+      var bodyHay = noteHaystack(n);
+      var th = autoCtxHits(tokens, titleHay);
+      var bh = autoCtxHits(tokens, bodyHay);
+      if (!bh.hits) continue;
+      noteHits.push({ id: n.id, score: th.score * 3 + bh.score, hits: bh.hits });
+    }
+    noteHits.sort(function (a, b) { return b.score - a.score; });
+  }
+  var topNotes = [];
+  for (i = 0; i < noteHits.length && topNotes.length < AUTO_CTX_TOP_NOTES; i++) {
+    if (manualSet[noteHits[i].id]) continue;
+    var nn = noteById(noteHits[i].id);
+    if (nn) topNotes.push(nn);
+  }
+  var itemHits = [];
+  if (tokens.length) {
+    for (i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var chay = (c.q + ' ' + c.a + ' ' + (c.ex || '')).toLowerCase();
+      var ch = autoCtxHits(tokens, chay);
+      if (!ch.hits) continue;
+      itemHits.push({ kind: 'card', id: c.id, noteId: c.noteId, score: ch.score * 2, hits: ch.hits, order: itemHits.length });
+    }
+    for (i = 0; i < quizzes.length; i++) {
+      var q = quizzes[i];
+      var qhay = (q.q + ' ' + (q.choices || []).join(' ') + ' ' + (q.explain || '')).toLowerCase();
+      var qh = autoCtxHits(tokens, qhay);
+      if (!qh.hits) continue;
+      itemHits.push({ kind: 'quiz', id: q.id, noteId: q.noteId, score: qh.score * 2, hits: qh.hits, order: itemHits.length });
+    }
+    itemHits.sort(function (a, b) { if (b.score !== a.score) return b.score - a.score; return a.order - b.order; });
+  }
+  var topItems = itemHits.slice(0, AUTO_CTX_TOP_ITEMS);
+
+  var detail = [];
+  detail.push('[자동 검색된 관련 자료 — 사용자의 질문과 관련해 위 색인에서 찾은 내용이야]');
+  var budget = AUTO_CTX_DETAIL_MAX - detail[0].length - 1;
+  if (!topNotes.length && !topItems.length) {
+    detail.push('- 질문과 바로 맞는 노트·카드·퀴즈가 없어 위 색인만 참고해. 질문에 맞는 일반 지식으로 답하되, 모르는 건 모른다고 해.');
+  }
+  var addedNoteTitles = [];
+  for (i = 0; i < topNotes.length; i++) {
+    var tn = topNotes[i];
+    var block = '\n--- 관련 노트 ' + (i + 1) + ' (id=' + tn.id + ') ---\n' + noteContextText(tn, 1200);
+    if (block.length > budget) block = block.slice(0, Math.max(0, budget - 1)) + '…';
+    if (block.length > 40) {
+      detail.push(block);
+      budget -= block.length + 1;
+      addedNoteTitles.push(tn.subject + ' · ' + tn.title);
+    }
+    if (budget <= 200) break;
+  }
+  var cardCount = 0, quizCount = 0;
+  if (topItems.length && budget > 120) {
+    detail.push('\n--- 관련 카드·퀴즈 ---');
+    budget -= 22;
+    for (i = 0; i < topItems.length; i++) {
+      var it = topItems[i];
+      var line = '';
+      if (it.kind === 'card') {
+        var cd = cardById(it.id);
+        if (!cd) continue;
+        line = '- [카드 · ' + it.id + '] ' + cd.q + ' → ' + cd.a + (cd.ex ? ' (' + cd.ex + ')' : '');
+      } else {
+        var qq = quizById(it.id);
+        if (!qq) continue;
+        line = '- [퀴즈 · ' + it.id + '] ' + qq.q + ' [정답: ' + answerText(qq) + ']' + (qq.explain ? ' (' + qq.explain + ')' : '');
+      }
+      line = line.replace(/\s+/g, ' ').trim();
+      if (line.length > 300) line = line.slice(0, 299) + '…';
+      if (line.length + 1 > budget) break;
+      detail.push(line);
+      budget -= line.length + 1;
+      if (it.kind === 'card') cardCount++; else quizCount++;
+    }
+  }
+  var manualTitles = [];
+  for (i = 0; i < manualIds.length; i++) {
+    var mn = noteById(manualIds[i]);
+    if (mn) manualTitles.push(mn.subject + ' · ' + mn.title);
+  }
+  var noteTitles = manualTitles.concat(addedNoteTitles);
+  return {
+    indexText: indexText,
+    detailText: detail.join('\n'),
+    text: '[자동 참고 — 아래 색인과 검색 결과는 이 질문에 대한 참고 자료야. 관련 있으면 우선 근거로 쓰고, 없으면 일반 지식으로 답해. 사용자의 학습장에 없는 내용을 지어내지 마.]\n' + indexText + '\n\n' + detail.join('\n'),
+    noteTitles: noteTitles,
+    noteCount: noteTitles.length,
+    cards: cardCount,
+    quizzes: quizCount,
+    cardCount: cardCount + quizCount
+  };
+}
+
+/* ----- (2) AI 직접 편집 — jaeyun-actions 블록 추출/파싱/검증 ----- */
+function extractActionFences(text) {
+  var raw = String(text === null || text === undefined ? '' : text);
+  var blocks = [], clean = '', pos = 0;
+  var openRe = /```[ \t]*jaeyun-actions[ \t]*\r?\n?/gi;
+  var guard = 0;
+  while (guard++ < 20) {
+    openRe.lastIndex = pos;
+    var m = openRe.exec(raw);
+    if (!m) break;
+    clean += raw.slice(pos, m.index);
+    var start = m.index + m[0].length;
+    var closeIdx = raw.indexOf('```', start);
+    var body, endPos;
+    if (closeIdx < 0) { body = raw.slice(start); endPos = raw.length; }
+    else { body = raw.slice(start, closeIdx); endPos = closeIdx + 3; }
+    blocks.push(body.trim());
+    pos = endPos;
+  }
+  if (!blocks.length) return { clean: raw, blocks: [] };
+  clean += raw.slice(pos);
+  clean = clean.replace(/\n{3,}/g, '\n\n').replace(/[ \t]+\n/g, '\n').trim();
+  return { clean: clean, blocks: blocks };
+}
+function stripActionFence(text) {
+  var ex = extractActionFences(text);
+  return ex.blocks.length ? ex.clean : String(text === null || text === undefined ? '' : text);
+}
+function chatVisibleText(text) { return stripActionFence(text); }
+function parseActionsJson(body) {
+  var s = String(body || '').trim();
+  if (!s) return null;
+  try {
+    var a = JSON.parse(s);
+    if (Array.isArray(a)) return a;
+    if (a && typeof a === 'object') return Array.isArray(a.actions) ? a.actions : [a];
+    return null;
+  } catch (e) {}
+  var i = s.indexOf('['), j = s.lastIndexOf(']');
+  if (i >= 0 && j > i) {
+    try { var b = JSON.parse(s.slice(i, j + 1)); if (Array.isArray(b)) return b; } catch (e2) {}
+  }
+  var i2 = s.indexOf('{'), j2 = s.lastIndexOf('}');
+  if (i2 >= 0 && j2 > i2) {
+    try {
+      var c = JSON.parse(s.slice(i2, j2 + 1));
+      if (c && typeof c === 'object') return Array.isArray(c.actions) ? c.actions : [c];
+    } catch (e3) {}
+  }
+  return null;
+}
+function aiActStr(v, max) { return String(v === null || v === undefined ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max || 200); }
+function aiActStrList(v, maxItems, maxLen) {
+  var out = [];
+  if (!Array.isArray(v)) return out;
+  for (var i = 0; i < v.length && out.length < (maxItems || AI_ACTION_MAX_LIST); i++) {
+    var s = aiActStr(v[i], maxLen || 400);
+    if (s) out.push(s);
+  }
+  return out;
+}
+function aiActFormulas(v) {
+  var out = [];
+  if (!Array.isArray(v)) return out;
+  for (var i = 0; i < v.length && out.length < AI_ACTION_MAX_FORMULAS; i++) {
+    var f = v[i];
+    if (!f) continue;
+    if (typeof f === 'string') { var t = aiActStr(f, 300); if (t) out.push({ label: '', text: t }); continue; }
+    if (typeof f !== 'object') continue;
+    var label = aiActStr(f.label || f.name, 60);
+    var expr = aiActStr(f.expr !== undefined ? f.expr : (f.text !== undefined ? f.text : f.value), 300);
+    var note = aiActStr(f.note, 200);
+    var text = (expr + (note ? ' — ' + note : '')).trim();
+    if (!text && note) text = note;
+    if (text) out.push({ label: label, text: text });
+  }
+  return out;
+}
+function aiActHasAnyKey(o) {
+  if (!o || typeof o !== 'object') return false;
+  for (var k in o) if (hasOwnKey(o, k)) return true;
+  return false;
+}
+/* raw 액션 하나를 엄격 검증해 정규화된 액션 객체로 (실패 시 null). loose=true면 존재 여부 검사 없이 구조만 검증(저장분 복원용) */
+function validateChatAction(raw, loose) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  var type = String(raw.type || '').trim();
+  if (AI_ACTION_TYPES.indexOf(type) < 0) return null;
+  var id = String(raw.id || raw.noteId || '').trim();
+  if (type === 'update_note' || type === 'append_note') {
+    if (!id) return null;
+    var n = null;
+    if (!loose) { n = noteById(id); if (!n) return null; }
+    var label = loose ? aiActStr(raw.label, 120) : aiActStr(n.subject + ' · ' + n.title, 120);
+    if (type === 'update_note') {
+      var p = (raw.patch && typeof raw.patch === 'object' && !Array.isArray(raw.patch)) ? raw.patch : null;
+      if (!p) return null;
+      var patch = {};
+      if (p.summary !== undefined) patch.summary = aiActStr(p.summary, 500);
+      if (p.title !== undefined) { var tt = aiActStr(p.title, 80); if (tt) patch.title = tt; }
+      if (p.subject !== undefined) { var ss = aiActStr(p.subject, 24); if (ss) patch.subject = ss; }
+      if (p.bullets !== undefined || p.points !== undefined) patch.points = aiActStrList(p.bullets !== undefined ? p.bullets : p.points, AI_ACTION_MAX_LIST, 400);
+      if (p.formulas !== undefined) patch.formulas = aiActFormulas(p.formulas);
+      if (p.checklist !== undefined || p.checks !== undefined) patch.checks = aiActStrList(p.checklist !== undefined ? p.checklist : p.checks, AI_ACTION_MAX_LIST, 400);
+      if (!aiActHasAnyKey(patch)) return null;
+      return { type: 'update_note', id: id, label: label, patch: patch };
+    }
+    var points = aiActStrList(raw.bullets !== undefined ? raw.bullets : raw.points, AI_ACTION_MAX_LIST, 400);
+    var formulas = aiActFormulas(raw.formulas);
+    var checks = aiActStrList(raw.checklist !== undefined ? raw.checklist : raw.checks, AI_ACTION_MAX_LIST, 400);
+    if (!points.length && !formulas.length && !checks.length) return null;
+    return { type: 'append_note', id: id, label: label, points: points, formulas: formulas, checks: checks };
+  }
+  if (type === 'create_note') {
+    var title = aiActStr(raw.title, 80);
+    if (!title) return null;
+    var subject = aiActStr(raw.subject, 24) || (getSubjects()[0] || '기타');
+    return {
+      type: 'create_note', subject: subject, title: title, summary: aiActStr(raw.summary, 500),
+      points: aiActStrList(raw.bullets !== undefined ? raw.bullets : raw.points, AI_ACTION_MAX_LIST, 400),
+      formulas: aiActFormulas(raw.formulas),
+      checks: aiActStrList(raw.checklist !== undefined ? raw.checklist : raw.checks, AI_ACTION_MAX_LIST, 400)
+    };
+  }
+  if (type === 'add_cards' || type === 'add_quizzes') {
+    var note = null;
+    if (!loose) {
+      var nid = String(raw.noteId || raw.note || '').trim();
+      note = nid ? noteById(nid) : null;
+      if (!note && raw.subject) {
+        var subj = aiActStr(raw.subject, 24);
+        var allN = getNotes();
+        for (var i = 0; i < allN.length; i++) if (allN[i].subject === subj) { note = allN[i]; break; }
+      }
+      if (!note && raw.title) {
+        var want = aiActStr(raw.title, 80);
+        var allN2 = getNotes();
+        for (var i2 = 0; i2 < allN2.length; i2++) if (allN2[i2].title === want) { note = allN2[i2]; break; }
+      }
+      if (!note) return null;
+    }
+    var noteId = note ? note.id : String(raw.noteId || raw.note || '').trim();
+    if (!noteId) return null;
+    var lab = loose ? aiActStr(raw.label, 120) : aiActStr(note.subject + ' · ' + note.title, 120);
+    if (type === 'add_cards') {
+      var cards = normalizeCardList(raw.cards, AI_ACTION_MAX_CARDS);
+      if (!cards.length) return null;
+      return { type: 'add_cards', noteId: noteId, label: lab, cards: cards };
+    }
+    var rawQuizzes = Array.isArray(raw.quizzes) ? raw.quizzes : [];
+    var mappedQuizzes = [];
+    for (var qi = 0; qi < rawQuizzes.length && qi < AI_ACTION_MAX_QUIZZES; qi++) {
+      var rq = rawQuizzes[qi];
+      if (!rq || typeof rq !== 'object') continue;
+      var mq = {};
+      for (var mk in rq) if (hasOwnKey(rq, mk)) mq[mk] = rq[mk];
+      if (mq.explain === undefined) mq.explain = mq.ex !== undefined ? mq.ex : (mq.explanation !== undefined ? mq.explanation : (mq.desc !== undefined ? mq.desc : ''));
+      if (mq.question !== undefined && mq.q === undefined) mq.q = mq.question;
+      if (mq.options !== undefined && mq.choices === undefined) mq.choices = mq.options;
+      mappedQuizzes.push(mq);
+    }
+    var quizzes = normalizeQuizList(mappedQuizzes, AI_ACTION_MAX_QUIZZES);
+    if (!quizzes.length) return null;
+    return { type: 'add_quizzes', noteId: noteId, label: lab, quizzes: quizzes };
+  }
+  if (type === 'add_subject') {
+    var name = aiActStr(raw.name, 24).replace(/\s+/g, ' ');
+    if (!name) return null;
+    if (!loose && getSubjects().indexOf(name) >= 0) return null;
+    return { type: 'add_subject', name: name };
+  }
+  if (type === 'add_exam') {
+    var et = aiActStr(raw.title, EXAM_TITLE_MAX);
+    var ed = String(raw.date || '').trim();
+    if (!et || !isValidYmd(ed)) return null;
+    return { type: 'add_exam', title: et, date: ed, subject: aiActStr(raw.subject, EXAM_SUBJECT_MAX) };
+  }
+  if (type === 'delete_note') {
+    if (!id) return null;
+    if (loose) return { type: type, id: id, label: aiActStr(raw.label, 120) };
+    var dn = noteById(id);
+    if (!dn) return null;
+    return { type: type, id: id, label: aiActStr(dn.subject + ' · ' + dn.title, 120) };
+  }
+  if (type === 'delete_card') {
+    if (!id) return null;
+    if (loose) return { type: type, id: id, label: aiActStr(raw.label, 120) };
+    var dc = cardById(id);
+    if (!dc) return null;
+    return { type: type, id: id, label: aiActStr(trashShortTitle(dc.q, 60), 120) };
+  }
+  if (type === 'delete_quiz') {
+    if (!id) return null;
+    if (loose) return { type: type, id: id, label: aiActStr(raw.label, 120) };
+    var dq = quizById(id);
+    if (!dq) return null;
+    return { type: type, id: id, label: aiActStr(trashShortTitle(dq.q, 60), 120) };
+  }
+  return null;
+}
+function parseChatActions(text) {
+  var ex = extractActionFences(text);
+  var items = [], invalid = 0;
+  var rawAll = ex.blocks.join('\n').slice(0, 4000);
+  for (var b = 0; b < ex.blocks.length; b++) {
+    var parsed = parseActionsJson(ex.blocks[b]);
+    if (!parsed) { invalid++; continue; }
+    for (var i = 0; i < parsed.length; i++) {
+      var item = validateChatAction(parsed[i], false);
+      if (!item) { invalid++; continue; }
+      if (items.length >= AI_ACTION_MAX_ACTIONS) { invalid++; continue; }
+      items.push(item);
+    }
+  }
+  return { clean: ex.clean, items: items, invalid: invalid, hasBlock: ex.blocks.length > 0, raw: rawAll };
+}
+function chatActionIsDestructive(a) { return !!a && AI_ACTION_DESTRUCTIVE_RE.test(String(a.type || '')); }
+function chatActionFieldsLabel(p) {
+  var parts = [];
+  if (!p) return '';
+  if (p.summary !== undefined) parts.push('요약');
+  if (p.points !== undefined) parts.push('핵심 포인트 ' + (p.points || []).length + '개');
+  if (p.formulas !== undefined) parts.push('공식 ' + (p.formulas || []).length + '개');
+  if (p.checks !== undefined) parts.push('암기 체크 ' + (p.checks || []).length + '개');
+  if (p.title !== undefined) parts.push('제목');
+  if (p.subject !== undefined) parts.push('과목');
+  return parts.join(' · ');
+}
+function chatActionAppendLabel(a) {
+  var parts = [];
+  if (a.points && a.points.length) parts.push('핵심 포인트 ' + a.points.length + '개');
+  if (a.formulas && a.formulas.length) parts.push('공식 ' + a.formulas.length + '개');
+  if (a.checks && a.checks.length) parts.push('암기 체크 ' + a.checks.length + '개');
+  return parts.join(' · ');
+}
+function describeChatAction(a) {
+  if (!a || typeof a !== 'object') return '';
+  var lab = String(a.label || a.id || a.noteId || '');
+  if (a.type === 'update_note') return '✏️ ' + lab + ' ' + chatActionFieldsLabel(a.patch) + ' 수정';
+  if (a.type === 'append_note') return '➕ ' + lab + '에 ' + chatActionAppendLabel(a) + ' 추가';
+  if (a.type === 'create_note') return '🆕 새 노트: ' + (a.subject || '기타') + ' · ' + (a.title || '');
+  if (a.type === 'add_cards') {
+    var cs = a.cards || [], cloze = 0;
+    for (var i = 0; i < cs.length; i++) if (hasCloze(cs[i].q)) cloze++;
+    var what = (cs.length && cloze === cs.length) ? ('빈칸 카드 ' + cs.length + '장') : (cloze ? ('카드 ' + cs.length + '장(빈칸 ' + cloze + '장)') : ('카드 ' + cs.length + '장'));
+    return '➕ ' + what + ' 추가 · ' + lab;
+  }
+  if (a.type === 'add_quizzes') return '➕ 퀴즈 ' + ((a.quizzes || []).length) + '문항 추가 · ' + lab;
+  if (a.type === 'add_subject') return '📁 과목 추가: ' + a.name;
+  if (a.type === 'add_exam') return '📅 시험 추가: ' + a.title + ' (' + a.date + (a.subject ? ' · ' + a.subject : '') + ') → ' + examDdayLabel(a.date);
+  if (a.type === 'delete_note') return '🗑️ 노트 삭제 → 휴지통: ' + lab;
+  if (a.type === 'delete_card') return '🗑️ 카드 삭제 → 휴지통: ' + lab;
+  if (a.type === 'delete_quiz') return '🗑️ 문제 삭제 → 휴지통: ' + lab;
+  return '• ' + String(a.type || '');
+}
+
+/* ----- (2) 액션 적용 ----- */
+function aiActionsApplyNotePatch(id, patch) {
+  var n = noteById(id);
+  if (!n || !patch) return false;
+  var builtin = false;
+  for (var i = 0; i < BUILTIN_NOTES.length; i++) if (BUILTIN_NOTES[i].id === id) { builtin = true; break; }
+  if (builtin) {
+    var em = noteEditsMap();
+    var cur = em[id] || {};
+    var next = {};
+    for (var k in cur) if (hasOwnKey(cur, k)) next[k] = cur[k];
+    if (patch.summary !== undefined) next.summary = patch.summary;
+    if (patch.title !== undefined) next.title = patch.title;
+    if (patch.subject !== undefined) next.subject = patch.subject;
+    if (patch.points !== undefined) next.points = patch.points.slice(0, 40);
+    if (patch.formulas !== undefined) next.formulas = patch.formulas.slice(0, 20);
+    if (patch.checks !== undefined) next.checks = patch.checks.slice(0, 40);
+    em[id] = next;
+    lsSet('asn_note_edits', JSON.stringify(em));
+  } else {
+    var notes = readJsonArray('asn_notes');
+    var changed = false;
+    for (var j = 0; j < notes.length; j++) {
+      if (!notes[j] || String(notes[j].id || '') !== id) continue;
+      if (patch.summary !== undefined) notes[j].summary = patch.summary;
+      if (patch.title !== undefined) notes[j].title = patch.title;
+      if (patch.subject !== undefined) notes[j].subject = patch.subject;
+      if (patch.points !== undefined) notes[j].points = patch.points.slice(0, 40);
+      if (patch.formulas !== undefined) notes[j].formulas = patch.formulas.slice(0, 20);
+      if (patch.checks !== undefined) notes[j].checks = patch.checks.slice(0, 40);
+      changed = true;
+      break;
+    }
+    if (!changed) return false;
+    lsSet('asn_notes', JSON.stringify(notes));
+  }
+  invalidateNoteCaches();
+  return true;
+}
+function aiActionsAppendNote(a) {
+  var n = noteById(a.id);
+  if (!n) return false;
+  var points = (n.points || []).slice();
+  var formulas = (n.formulas || []).map(function (f) { return { label: f.label || '', text: f.text || '' }; });
+  var checks = (n.checks || []).slice();
+  var i;
+  for (i = 0; i < (a.points || []).length; i++) points.push(a.points[i]);
+  for (i = 0; i < (a.formulas || []).length; i++) formulas.push({ label: a.formulas[i].label || '', text: a.formulas[i].text || '' });
+  for (i = 0; i < (a.checks || []).length; i++) checks.push(a.checks[i]);
+  return aiActionsApplyNotePatch(a.id, { points: points, formulas: formulas, checks: checks });
+}
+function aiActionsCreateNote(a) {
+  var id = newNoteId();
+  var nowIso = new Date().toISOString();
+  var notes = readJsonArray('asn_notes');
+  notes.push({
+    id: id, subject: a.subject || (getSubjects()[0] || '기타'), tag: 'AI 편집', title: a.title,
+    summary: a.summary || '', points: a.points || [], formulas: a.formulas || [], mindmap: [], checks: a.checks || [],
+    raw: '', youtubeUrl: '', pdfName: '', pdfSize: 0, createdAt: nowIso, added: true
+  });
+  lsSet('asn_notes', JSON.stringify(notes));
+  invalidateNoteCaches();
+  return true;
+}
+function aiActionsAddCards(a) {
+  var note = noteById(a.noteId);
+  if (!note || !a.cards || !a.cards.length) return false;
+  var store = readJsonArray('asn_cards');
+  var stamp = Date.now().toString(36);
+  for (var i = 0; i < a.cards.length && i < AI_ACTION_MAX_CARDS; i++) {
+    var c = a.cards[i];
+    var id = 'ac_' + a.noteId + '_' + stamp + '_' + i;
+    var guard = 0;
+    while (cardById(id) && guard < 20) { id += 'b'; guard++; }
+    store.push({ id: id, noteId: a.noteId, q: c.q, a: c.a, ex: c.ex || '' });
+  }
+  lsSet('asn_cards', JSON.stringify(store));
+  invalidateNoteCaches();
+  return true;
+}
+function aiActionsAddQuizzes(a) {
+  var note = noteById(a.noteId);
+  if (!note || !a.quizzes || !a.quizzes.length) return false;
+  var store = readJsonArray('asn_quizzes');
+  var stamp = Date.now().toString(36);
+  for (var i = 0; i < a.quizzes.length && i < AI_ACTION_MAX_QUIZZES; i++) {
+    var q = a.quizzes[i];
+    var id = 'aq_' + a.noteId + '_' + stamp + '_' + i;
+    var guard = 0;
+    while (quizById(id) && guard < 20) { id += 'b'; guard++; }
+    store.push({ id: id, noteId: a.noteId, type: q.type, q: q.q, choices: q.choices || [], answer: q.answer, explain: q.explain || '' });
+  }
+  lsSet('asn_quizzes', JSON.stringify(store));
+  invalidateNoteCaches();
+  return true;
+}
+function aiActionsAddSubject(a) {
+  var subjects = getSubjects();
+  if (!a.name || subjects.indexOf(a.name) >= 0) return false;
+  var added = readJsonArray('asn_subjects');
+  added.push({ id: newId('sub'), name: a.name });
+  lsSet('asn_subjects', JSON.stringify(added));
+  return true;
+}
+function aiActionsAddExam(a) {
+  if (!a.title || !isValidYmd(a.date)) return false;
+  var list = examsLoad();
+  list.push({ id: newId('exam'), title: a.title, subject: a.subject || '', date: a.date });
+  examsSave(list);
+  return true;
+}
+function aiActionsDeleteNote(a) {
+  if (!noteById(a.id)) return false;
+  var prev = state.openNoteId;
+  deleteNote(a.id);
+  if (prev && prev !== a.id && noteById(prev)) { state.openNoteId = prev; ssSet('asn_s_open', prev); }
+  return true;
+}
+function aiActionsDeleteCard(a) {
+  if (!cardById(a.id)) return false;
+  cardDeleteYes(a.id);
+  return true;
+}
+function aiActionsDeleteQuiz(a) {
+  if (!quizById(a.id)) return false;
+  quizDeleteYes(a.id);
+  return true;
+}
+function applyChatAction(a) {
+  if (!a || typeof a !== 'object') return false;
+  switch (a.type) {
+    case 'update_note': return aiActionsApplyNotePatch(a.id, a.patch || {});
+    case 'append_note': return aiActionsAppendNote(a);
+    case 'create_note': return aiActionsCreateNote(a);
+    case 'add_cards': return aiActionsAddCards(a);
+    case 'add_quizzes': return aiActionsAddQuizzes(a);
+    case 'add_subject': return aiActionsAddSubject(a);
+    case 'add_exam': return aiActionsAddExam(a);
+    case 'delete_note': return aiActionsDeleteNote(a);
+    case 'delete_card': return aiActionsDeleteCard(a);
+    case 'delete_quiz': return aiActionsDeleteQuiz(a);
+  }
+  return false;
+}
+function refreshAfterAiActions() {
+  invalidateNoteCaches();
+  sanitizeFilters();
+  resetDeck();
+  if (state.quizMode === 'practice' || state.quizMode === 'wrong') rebuildQuizPool();
+  else if (state.quizMode === 'exam' && state.exam && !state.exam.active) state.exam = freshExam(state.exam.count);
+  renderHeadMeta();
+  renderStudyStrip();
+  renderCurrentTab();
+  if (state.aiSetOpen) renderAiSettings();
+}
+function chatActionBadge(st, act) {
+  if (st === 'applied') return '적용됨';
+  if (st === 'cancelled') return (act && act.autoApplied) ? '삭제 취소됨 · 자동 적용분 유지' : '취소됨';
+  if (st === 'partial') return '일부 자동 적용됨';
+  if (st === 'invalid') return '해석 실패';
+  return '적용 대기';
+}
+function chatActionCardHtml(act, idx) {
+  if (!act || typeof act !== 'object') return '';
+  var items = Array.isArray(act.items) ? act.items : [];
+  var st = String(act.status || 'pending');
+  if (!items.length && st !== 'invalid' && !act.raw) return '';
+  var cls = st === 'applied' ? 'done' : (st === 'cancelled' ? 'cancelled' : (st === 'partial' ? 'partial' : (st === 'invalid' ? 'invalid' : 'pending')));
+  var h = '<div class="act-card ' + cls + '" id="chatActCard">';
+  h += '<div class="act-head"><span class="act-title">🧩 편집 제안</span><span class="act-badge">' + esc(chatActionBadge(st, act)) + '</span></div>';
+  if (st === 'invalid') {
+    h += '<p class="act-note">제안 형식이 올바르지 않아 적용하지 않았어요. 다시 요청해 주세요.</p>';
+  } else if (items.length) {
+    h += '<ul class="act-list">';
+    var hasDel = false;
+    for (var i = 0; i < items.length; i++) {
+      var a = items[i];
+      var isDel = chatActionIsDestructive(a);
+      if (isDel) hasDel = true;
+      var autoDone = (st === 'applied') || (st === 'partial' && !isDel);
+      var tag = '';
+      if (st === 'partial' && autoDone) tag = ' <span class="act-tag ok">자동 적용됨</span>';
+      if (st === 'partial' && isDel) tag = ' <span class="act-tag warn">직접 확인 필요</span>';
+      if (st === 'cancelled' && act.autoApplied && !isDel) tag = ' <span class="act-tag ok">자동 적용됨</span>';
+      h += '<li class="act-item' + (autoDone ? ' done' : '') + '">' + esc(describeChatAction(a)) + tag + '</li>';
+    }
+    h += '</ul>';
+  }
+  if (act.raw) h += '<details class="act-raw"><summary>원본 JSON 보기</summary><pre class="act-json">' + esc(String(act.raw)) + '</pre></details>';
+  if (st === 'pending' || st === 'partial') {
+    var applyLabel = st === 'partial' ? '삭제 적용' : '적용';
+    h += '<div class="act-actions"><button type="button" class="btn small primary" data-act="chat-act-apply" data-arg="' + idx + '">' + applyLabel + '</button>'
+      + '<button type="button" class="btn small ghost" data-act="chat-act-cancel" data-arg="' + idx + '">취소</button></div>';
+    if (st === 'pending') h += '<p class="act-note">아직 적용되지 않았어요. ‘적용’을 누르면 노트·카드·퀴즈에 반영돼요.' + (hasDel ? ' 삭제는 30일 휴지통으로 가고 되돌리기 바에서 되돌릴 수 있어요.' : '') + '</p>';
+    else h += '<p class="act-note">추가·수정은 자동 적용됐어요. 삭제 항목은 ‘삭제 적용’을 눌러야 지워지고 30일 휴지통으로 가요.</p>';
+  }
+  h += '</div>';
+  return h;
+}
+function applyChatActions(arg) {
+  var ch = state.chat;
+  var idx = Number(arg);
+  var m = ch && ch.msgs && ch.msgs[idx];
+  if (!m || m.role !== 'assistant' || !m.act || !Array.isArray(m.act.items) || !m.act.items.length) return;
+  var st = String(m.act.status || 'pending');
+  if (st !== 'pending' && st !== 'partial') return;
+  var applied = 0;
+  for (var i = 0; i < m.act.items.length; i++) {
+    var a = m.act.items[i];
+    if (st === 'partial' && !chatActionIsDestructive(a)) continue;
+    if (applyChatAction(a)) applied++;
+  }
+  m.act.status = 'applied';
+  persistChat();
+  refreshAfterAiActions();
+  if (state.tab === 'ai') renderAiChat();
+  toast(applied ? ('변경 ' + applied + '건을 적용했어요') : '적용할 변경이 없었어요');
+}
+function cancelChatActions(arg) {
+  var ch = state.chat;
+  var idx = Number(arg);
+  var m = ch && ch.msgs && ch.msgs[idx];
+  if (!m || m.role !== 'assistant' || !m.act) return;
+  var st = String(m.act.status || 'pending');
+  if (st !== 'pending' && st !== 'partial') return;
+  m.act.status = 'cancelled';
+  persistChat();
+  renderAiChat();
+  toast('편집 제안을 취소했어요');
+}
+function chatCtxToggle(arg) {
+  var ch = state.chat;
+  if (!ch) return;
+  ch.ctxOpen = (String(ch.ctxOpen) === String(arg)) ? null : Number(arg);
+  renderAiChat();
+}
+function chatCtxHtml(m, idx) {
+  var ctx = m && m.ctx;
+  if (!ctx || typeof ctx !== 'object') return '';
+  var notes = Array.isArray(ctx.notes) ? ctx.notes : [];
+  var cards = Number(ctx.cards) || 0, quizzes = Number(ctx.quizzes) || 0;
+  var total = cards + quizzes;
+  if (!notes.length && !total) return '';
+  var open = !!(state.chat && String(state.chat.ctxOpen) === String(idx));
+  var h = '<div class="ctx-row"><button type="button" class="ctx-chip' + (open ? ' open' : '') + '" data-act="chat-ctx-toggle" data-arg="' + idx + '" aria-expanded="' + (open ? 'true' : 'false') + '">📚 참고됨: 노트 ' + notes.length + '개 · 카드 ' + total + '개</button>';
+  if (open) {
+    h += '<div class="ctx-detail" id="chatCtxDetail">';
+    for (var i = 0; i < notes.length; i++) h += '<span class="ctx-title">' + esc(notes[i]) + '</span>';
+    if (!notes.length) h += '<span class="ctx-title">참고한 노트 없음</span>';
+    if (total) h += '<span class="ctx-more">카드 ' + cards + '장 · 퀴즈 ' + quizzes + '문항</span>';
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function sanitizeCtxInfo(c) {
+  if (!c || typeof c !== 'object') return null;
+  var notes = [];
+  if (Array.isArray(c.notes)) {
+    for (var i = 0; i < c.notes.length && notes.length < 12; i++) {
+      var t = String(c.notes[i] === null || c.notes[i] === undefined ? '' : c.notes[i]).slice(0, 100);
+      if (t) notes.push(t);
+    }
+  }
+  var cards = Math.max(0, Math.min(99, Number(c.cards) || 0));
+  var quizzes = Math.max(0, Math.min(99, Number(c.quizzes) || 0));
+  if (!notes.length && !cards && !quizzes) return null;
+  return { notes: notes, cards: cards, quizzes: quizzes };
+}
+function sanitizeActInfo(a) {
+  if (!a || typeof a !== 'object') return null;
+  var status = String(a.status || 'pending');
+  if (['pending', 'partial', 'applied', 'cancelled', 'invalid'].indexOf(status) < 0) status = 'pending';
+  var items = [];
+  if (Array.isArray(a.items)) {
+    for (var i = 0; i < a.items.length && items.length < AI_ACTION_MAX_ACTIONS; i++) {
+      var it = validateChatAction(a.items[i], true);
+      if (it) items.push(it);
+    }
+  }
+  var raw = String(a.raw || '').slice(0, 4000);
+  if (!items.length && !raw) return null;
+  var out = { status: status, items: items, raw: raw };
+  if (a.autoApplied) out.autoApplied = true;
+  return out;
+}
+
+/* ----- (3) 출처 인용 [p.N] / [MM:SS] · 노트 원본 나란히 보기 ----- */
+function mediaListAll() {
+  if (!idbAvailable()) return Promise.resolve([]);
+  return idbOpen().then(function (db) {
+    return new Promise(function (resolve) {
+      try {
+        var tx = db.transaction(MEDIA_DB_STORE, 'readonly');
+        var os = tx.objectStore(MEDIA_DB_STORE);
+        if (typeof os.getAll !== 'function') { resolve([]); return; }
+        var rq = os.getAll();
+        rq.onsuccess = function () { resolve(rq.result || []); };
+        rq.onerror = function () { resolve([]); };
+      } catch (e) { resolve([]); }
+    });
+  }).then(null, function () { return []; });
+}
+function noteSourceFindFromMem(n) {
+  if (!n) return null;
+  if (n.pdfMediaId && _mediaMem[n.pdfMediaId] && _mediaMem[n.pdfMediaId].data) return { kind: 'pdf', rec: _mediaMem[n.pdfMediaId] };
+  if (n.audioMediaId && _mediaMem[n.audioMediaId] && _mediaMem[n.audioMediaId].data) return { kind: 'audio', rec: _mediaMem[n.audioMediaId] };
+  if (n.pdfName || n.pdfMediaId) {
+    for (var id in _mediaMem) {
+      if (!hasOwnKey(_mediaMem, id)) continue;
+      var r = _mediaMem[id];
+      if (!r || !r.data) continue;
+      if (r.kind === 'pdf' && ((n.pdfMediaId && r.id === n.pdfMediaId) || (n.pdfName && r.name === n.pdfName))) return { kind: 'pdf', rec: r };
+    }
+  }
+  if (n.audioMediaId || n.audioName) {
+    for (var id2 in _mediaMem) {
+      if (!hasOwnKey(_mediaMem, id2)) continue;
+      var r2 = _mediaMem[id2];
+      if (!r2 || !r2.data) continue;
+      if (r2.kind === 'audio' && ((n.audioMediaId && r2.id === n.audioMediaId) || (n.audioName && r2.name === n.audioName))) return { kind: 'audio', rec: r2 };
+    }
+  }
+  return null;
+}
+function noteSourceLookup(n) {
+  if (!n) return Promise.resolve(null);
+  var mem = noteSourceFindFromMem(n);
+  if (mem) return Promise.resolve(mem);
+  var wants = [];
+  if (n.pdfMediaId) wants.push({ id: n.pdfMediaId, kind: 'pdf' });
+  if (n.audioMediaId) wants.push({ id: n.audioMediaId, kind: 'audio' });
+  if (!wants.length) {
+    if (!(n.pdfName || n.audioName)) return Promise.resolve(null);
+    return mediaListAll().then(function (all) {
+      for (var i = 0; i < all.length; i++) {
+        var r = all[i];
+        if (!r || !r.data) continue;
+        if (r.kind === 'pdf' && n.pdfName && r.name === n.pdfName) { _mediaMem[r.id] = r; return { kind: 'pdf', rec: r }; }
+        if (r.kind === 'audio' && n.audioName && r.name === n.audioName) { _mediaMem[r.id] = r; return { kind: 'audio', rec: r }; }
+      }
+      return null;
+    });
+  }
+  var chain = Promise.resolve(null);
+  for (var w = 0; w < wants.length; w++) {
+    (function (want) {
+      chain = chain.then(function (found) {
+        if (found) return found;
+        return mediaGet(want.id).then(function (rec) { return (rec && rec.data) ? { kind: want.kind, rec: rec } : null; });
+      });
+    })(wants[w]);
+  }
+  return chain;
+}
+function noteSourceAvailFor(n) {
+  if (!n) return null;
+  if (state.noteSourceAvail && state.noteSourceAvail.noteId === n.id && state.noteSourceAvail.rec) return state.noteSourceAvail;
+  var mem = noteSourceFindFromMem(n);
+  if (mem) { state.noteSourceAvail = { noteId: n.id, kind: mem.kind, rec: mem.rec }; return state.noteSourceAvail; }
+  return null;
+}
+function noteSourceRefresh(n) {
+  var btn = $('noteSourceBtn');
+  var av = noteSourceAvailFor(n);
+  if (btn) btn.hidden = !av;
+  if (state.noteSourceOpen && (!av || state.noteSourceNoteId !== (n ? n.id : ''))) {
+    state.noteSourceOpen = false; state.noteSourceRec = null; state.noteSourceKind = '';
+  }
+  renderNoteSourcePanel();
+  if (!av && n && (n.pdfMediaId || n.audioMediaId || n.pdfName || n.audioName) && idbAvailable() && state.noteSourceTriedId !== n.id) {
+    state.noteSourceTriedId = n.id;
+    noteSourceLookup(n).then(function (found) {
+      if (!found) return;
+      state.noteSourceTriedId = '';
+      state.noteSourceAvail = { noteId: n.id, kind: found.kind, rec: found.rec };
+      if (state.openNoteId === n.id && state.tab === 'notes') { var b = $('noteSourceBtn'); if (b) b.hidden = false; }
+    });
+  }
+}
+function toggleNoteSource() {
+  var n = noteById(state.openNoteId);
+  var av = noteSourceAvailFor(n);
+  if (!av) { toast('이 노트에는 이 기기에 저장된 PDF·오디오 원본이 없어요'); return; }
+  if (state.noteSourceOpen) { closeNoteSource(true); return; }
+  state.noteSourceOpen = true;
+  state.noteSourceNoteId = n.id;
+  state.noteSourceKind = av.kind;
+  state.noteSourceRec = av.rec;
+  state.noteSourcePage = 1;
+  state.noteSourceTotal = 0;
+  state.noteSourceTime = 0;
+  state.noteSourceErr = '';
+  renderNoteSourcePanel();
+  if (av.kind === 'pdf') renderNoteSourcePdf(1);
+}
+function closeNoteSource(rerender) {
+  state.noteSourceOpen = false;
+  state.noteSourceRec = null;
+  state.noteSourceKind = '';
+  state.noteSourcePage = 1;
+  state.noteSourceTotal = 0;
+  state.noteSourceErr = '';
+  if (rerender !== false) renderNoteSourcePanel();
+}
+function noteSourcePageStep(delta) {
+  if (!state.noteSourceOpen || state.noteSourceKind !== 'pdf') return;
+  noteSourceGoPage((Number(state.noteSourcePage) || 1) + (Number(delta) || 0));
+}
+function noteSourceGoPage(p) {
+  if (!state.noteSourceOpen || state.noteSourceKind !== 'pdf') return;
+  var total = Number(state.noteSourceTotal) || 0;
+  var n = Math.max(1, Math.floor(Number(p) || 1));
+  if (total && n > total) n = total;
+  state.noteSourcePage = n;
+  renderNoteSourcePanel();
+  renderNoteSourcePdf(n);
+}
+function updateNoteSourcePager() {
+  var lab = $('noteSourcePageLabel');
+  if (lab) lab.textContent = state.noteSourcePage + (state.noteSourceTotal ? ' / ' + state.noteSourceTotal : '');
+  var prev = $('noteSourcePrev'), next = $('noteSourceNext');
+  if (prev) prev.disabled = state.noteSourcePage <= 1;
+  if (next) next.disabled = !state.noteSourceTotal || state.noteSourcePage >= state.noteSourceTotal;
+}
+function noteSourceMount(modal) {
+  var panel = $('noteSourcePanel');
+  var detail = $('noteDetail');
+  if (!panel) return;
+  if (modal) {
+    if (panel.parentNode !== document.body && document.body && typeof document.body.appendChild === 'function') { try { document.body.appendChild(panel); } catch (e0) {} }
+    if (panel.classList) panel.classList.add('cite-modal');
+  } else {
+    if (detail && panel.parentNode !== detail && typeof detail.appendChild === 'function') { try { detail.appendChild(panel); } catch (e1) {} }
+    if (panel.classList) panel.classList.remove('cite-modal');
+  }
+}
+function renderNoteSourcePanel() {
+  var panel = $('noteSourcePanel');
+  var detail = $('noteDetail');
+  var open = !!(state.noteSourceOpen && state.noteSourceRec);
+  var modal = !!(open && state.tab !== 'notes');
+  noteSourceMount(modal);
+  if (detail && detail.classList) detail.classList.toggle('source-open', open && !modal);
+  var backdrop = $('citeBackdrop');
+  if (backdrop) backdrop.hidden = !modal;
+  var btn = $('noteSourceBtn');
+  if (btn) btn.textContent = open ? '원본 접기' : '원본 나란히 보기';
+  if (!panel) return;
+  if (!open) { panel.hidden = true; panel.innerHTML = ''; return; }
+  var rec = state.noteSourceRec;
+  if (state.noteSourceKind === 'pdf') {
+    var total = Number(state.noteSourceTotal) || 0;
+    var page = Math.max(1, Number(state.noteSourcePage) || 1);
+    panel.innerHTML = '<div class="note-source-head"><span class="note-source-title">📄 ' + esc(rec.name || 'PDF') + '</span>'
+      + '<div class="note-source-tools">'
+      + '<button type="button" class="btn small" id="noteSourcePrev" data-act="note-source-prev"' + (page <= 1 ? ' disabled' : '') + '>← 이전 쪽</button>'
+      + '<span class="note-source-page" id="noteSourcePageLabel">' + page + (total ? ' / ' + total : '') + '</span>'
+      + '<button type="button" class="btn small" id="noteSourceNext" data-act="note-source-next"' + (total && page >= total ? ' disabled' : '') + '>다음 쪽 →</button>'
+      + '<button type="button" class="btn small ghost" data-act="note-source-close">접기</button></div></div>'
+      + '<div class="note-source-canvas-wrap"><canvas id="noteSourceCanvas" aria-label="PDF ' + page + '쪽 미리보기"></canvas></div>'
+      + '<p class="note-source-hint" id="noteSourceHint">' + (state.noteSourceErr ? esc(state.noteSourceErr) : '인용 [p.N]을 누르면 그 쪽으로 이동해요.') + '</p>';
+  } else {
+    panel.innerHTML = '<div class="note-source-head"><span class="note-source-title">🎙 ' + esc(rec.name || '녹음') + '</span>'
+      + '<div class="note-source-tools"><button type="button" class="btn small ghost" data-act="note-source-close">접기</button></div></div>'
+      + '<audio id="noteSourceAudio" controls preload="metadata" src="data:' + esc(rec.mimeType || 'audio/webm') + ';base64,' + esc(rec.data) + '"></audio>'
+      + '<p class="note-source-hint" id="noteSourceHint">인용 [MM:SS]를 누르면 그 시각으로 이동해 재생해요.</p>';
+  }
+  panel.hidden = false;
+}
+function b64ToUint8(b64) {
+  var s = String(b64 || '').replace(/^data:[^,]*,/, '');
+  try {
+    if (typeof atob === 'function') {
+      var bin = atob(s);
+      var out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+  } catch (e) {}
+  return new Uint8Array(0);
+}
+var _noteSourcePdfDoc = null;
+var _noteSourcePdfDocId = '';
+function renderNoteSourcePdf(page) {
+  var rec = state.noteSourceRec;
+  if (!rec || state.noteSourceKind !== 'pdf') return;
+  state.noteSourceErr = '';
+  var lib = pdfJsLib();
+  if (!lib) {
+    ensurePdfJs().then(function () { renderNoteSourcePdf(page); }, function () {
+      state.noteSourceErr = 'PDF 미리보기를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';
+      renderNoteSourcePanel();
+    });
+    return;
+  }
+  var canvas = $('noteSourceCanvas');
+  if (!canvas) return;
+  var loadDoc = (_noteSourcePdfDoc && _noteSourcePdfDocId === rec.id)
+    ? Promise.resolve(_noteSourcePdfDoc)
+    : lib.getDocument({ data: b64ToUint8(rec.data) }).promise.then(function (doc) { _noteSourcePdfDoc = doc; _noteSourcePdfDocId = rec.id; return doc; });
+  loadDoc.then(function (doc) {
+    if (!state.noteSourceOpen || !state.noteSourceRec || state.noteSourceRec.id !== rec.id) return;
+    var total = Number(doc.numPages) || 0;
+    state.noteSourceTotal = total;
+    var p = Math.max(1, Math.min(Number(page) || 1, total || 1));
+    state.noteSourcePage = p;
+    return doc.getPage(p).then(function (pg) {
+      if (!state.noteSourceOpen || state.noteSourcePage !== p) return;
+      var base = pg.getViewport({ scale: 1 });
+      var wrap = canvas.parentNode || {};
+      var avail = 0;
+      try { if (wrap && typeof wrap.getBoundingClientRect === 'function') avail = (wrap.getBoundingClientRect().width || 0) - 16; } catch (e) {}
+      if (!(avail > 0)) avail = base.width || 600;
+      var scale = Math.max(0.3, Math.min(2.2, avail / (base.width || 600)));
+      var vp = pg.getViewport({ scale: scale });
+      var ratio = 1;
+      try { if (typeof window !== 'undefined' && window && window.devicePixelRatio) ratio = Math.min(2, Number(window.devicePixelRatio) || 1); } catch (e2) {}
+      canvas.width = Math.floor(vp.width * ratio);
+      canvas.height = Math.floor(vp.height * ratio);
+      var ctx = (typeof canvas.getContext === 'function') ? canvas.getContext('2d') : null;
+      if (!ctx) return undefined;
+      if (typeof ctx.setTransform === 'function') ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      var rr = pg.render({ canvasContext: ctx, viewport: vp });
+      return (rr && rr.promise) ? rr.promise : undefined;
+    }).then(function () {
+      if (!state.noteSourceOpen || state.noteSourcePage !== p) return;
+      updateNoteSourcePager();
+    });
+  }).then(null, function () {
+    state.noteSourceErr = '이 PDF를 미리보지 못했어요. PDF 파일이 손상되었거나 브라우저가 막았을 수 있어요.';
+    renderNoteSourcePanel();
+  });
+}
+function noteSourceSeekAudio(sec) {
+  var a = $('noteSourceAudio');
+  if (!a) return false;
+  try {
+    if (typeof a.readyState === 'number' && a.readyState === 0 && typeof a.load === 'function') a.load();
+    a.currentTime = Math.max(0, Number(sec) || 0);
+    if (typeof a.play === 'function') {
+      var p = a.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+    }
+    state.noteSourceTime = Number(sec) || 0;
+    return true;
+  } catch (e) { return false; }
+}
+function chatMediaRecByKind(kind) {
+  var ch = state.chat;
+  var msgs = (ch && Array.isArray(ch.msgs)) ? ch.msgs : [];
+  for (var i = msgs.length - 1; i >= 0; i--) {
+    var media = msgs[i] && msgs[i].media;
+    if (!Array.isArray(media)) continue;
+    for (var q = 0; q < media.length; q++) {
+      var md = media[q];
+      if (md && md.kind === kind && md._data) {
+        return { id: String(md.id || ('chat_' + kind)), kind: kind, name: String(md.name || (kind === 'pdf' ? 'PDF 파일' : '녹음')), mimeType: md._mime || md.mimeType || (kind === 'pdf' ? 'application/pdf' : 'audio/webm'), data: md._data };
+      }
+    }
+  }
+  for (var id in _mediaMem) {
+    if (!hasOwnKey(_mediaMem, id)) continue;
+    var r = _mediaMem[id];
+    if (r && r.data && r.kind === kind) return r;
+  }
+  return null;
+}
+function noteSourceResolveKind(kind) {
+  if (state.tab === 'notes' && state.openNoteId) {
+    var n = noteById(state.openNoteId);
+    var av = noteSourceAvailFor(n);
+    if (av && av.kind === kind) return av.rec;
+  }
+  return chatMediaRecByKind(kind);
+}
+function seekAnyAudioElement(sec) {
+  try {
+    if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return false;
+    var list = document.querySelectorAll('audio');
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      if (!a || !a.src) continue;
+      try {
+        a.currentTime = Math.max(0, Number(sec) || 0);
+        if (typeof a.play === 'function') {
+          var p = a.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        }
+        return true;
+      } catch (e1) {}
+    }
+  } catch (e2) {}
+  return false;
+}
+function scrollNoteSourceIntoView() {
+  var p = $('noteSourcePanel');
+  if (p && typeof p.scrollIntoView === 'function') {
+    try { p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+  }
+}
+function citeOpen(arg) {
+  var s = String(arg || '');
+  var mP = /^p:(\d+)$/.exec(s);
+  var mT = /^t:(\d+)$/.exec(s);
+  if (!mP && !mT) return;
+  if (mP) {
+    var page = Math.max(1, Number(mP[1]) || 1);
+    var rec = noteSourceResolveKind('pdf');
+    if (!rec) { toast('이 기기에 저장된 PDF 원본이 없어 쪽으로 이동할 수 없어요 — 자료 탭에서 PDF를 첨부해 다시 정리하면 쪽 이동을 쓸 수 있어요'); return; }
+    state.noteSourceOpen = true;
+    state.noteSourceKind = 'pdf';
+    state.noteSourceRec = rec;
+    state.noteSourceNoteId = (state.tab === 'notes' && state.openNoteId) ? state.openNoteId : '';
+    state.noteSourcePage = page;
+    state.noteSourceTotal = 0;
+    state.noteSourceErr = '';
+    renderNoteSourcePanel();
+    renderNoteSourcePdf(page);
+    updateNoteSourcePager();
+    scrollNoteSourceIntoView();
+    return;
+  }
+  if (mT) {
+    var sec = Number(mT[1]) || 0;
+    var arec = noteSourceResolveKind('audio');
+    if (arec) {
+      state.noteSourceOpen = true;
+      state.noteSourceKind = 'audio';
+      state.noteSourceRec = arec;
+      state.noteSourceNoteId = (state.tab === 'notes' && state.openNoteId) ? state.openNoteId : '';
+      renderNoteSourcePanel();
+      noteSourceSeekAudio(sec);
+      scrollNoteSourceIntoView();
+      return;
+    }
+    if (seekAnyAudioElement(sec)) return;
+    toast('재생할 오디오를 찾지 못했어요 — 오디오를 첨부한 대화나 노트에서 다시 눌러 주세요');
+  }
+}
+
+/* ----- (4) 녹음 중 화면 켜짐 유지(Wake Lock) · beforeunload 경고 ----- */
+var _wakeLock = null;
+var _wakeLockPending = false;
+var REC_UNLOAD_MSG = '녹음 중이에요. 페이지를 닫으면 녹음이 저장되지 않아요.';
+function wakeLockSupported() {
+  try {
+    return typeof navigator !== 'undefined' && !!navigator && !!navigator.wakeLock && typeof navigator.wakeLock.request === 'function';
+  } catch (e) { return false; }
+}
+function acquireWakeLock() {
+  if (!wakeLockSupported()) { state.recWake = 'unsupported'; renderRecUi(); return; }
+  if (_wakeLock || _wakeLockPending) { renderRecUi(); return; }
+  _wakeLockPending = true;
+  state.recWake = 'pending';
+  renderRecUi();
+  try {
+    var p = navigator.wakeLock.request('screen');
+    if (p && typeof p.then === 'function') {
+      p.then(function (lock) {
+        _wakeLockPending = false;
+        _wakeLock = lock || { released: false };
+        if (!(state.rec && state.rec.active)) { releaseWakeLock(); return; }
+        state.recWake = 'on';
+        try {
+          if (lock && typeof lock.addEventListener === 'function') {
+            lock.addEventListener('release', function () {
+              if (_wakeLock !== lock) return;
+              _wakeLock = null;
+              if (state.rec && state.rec.active) state.recWake = 'released'; else state.recWake = '';
+              renderRecUi();
+            });
+          }
+        } catch (e1) {}
+        renderRecUi();
+      }, function () {
+        _wakeLockPending = false;
+        state.recWake = 'denied';
+        renderRecUi();
+      });
+    } else {
+      _wakeLockPending = false;
+      state.recWake = 'denied';
+      renderRecUi();
+    }
+  } catch (e2) {
+    _wakeLockPending = false;
+    state.recWake = 'denied';
+    renderRecUi();
+  }
+}
+function releaseWakeLock() {
+  _wakeLockPending = false;
+  var l = _wakeLock;
+  _wakeLock = null;
+  state.recWake = '';
+  if (l && typeof l.release === 'function') {
+    try {
+      var p = l.release();
+      if (p && typeof p.then === 'function') p.then(null, function () {});
+    } catch (e) {}
+  }
+}
+function onVisibilityChangeForWake() {
+  try {
+    if (typeof document === 'undefined' || document.visibilityState !== 'visible') return;
+    if (state.rec && state.rec.active && !_wakeLock && !_wakeLockPending) acquireWakeLock();
+  } catch (e) {}
+}
+function onBeforeUnloadGuard(e) {
+  if (!(state.rec && state.rec.active)) return undefined;
+  if (e) {
+    try { e.preventDefault(); } catch (e1) {}
+    try { e.returnValue = REC_UNLOAD_MSG; } catch (e2) {}
+  }
+  return REC_UNLOAD_MSG;
+}
+
+
 /* ================= 동작 처리 ================= */
 function handleAction(act, arg) {
   arg = (arg === null || arg === undefined) ? '' : String(arg);
@@ -12977,6 +14387,18 @@ function handleAction(act, arg) {
     case 'chat-save-note-yes': chatSaveNoteYes(arg); break;
     case 'chat-save-note-no': chatSaveNoteCancel(); break;
 
+    /* 6단계: 자동 참고 · AI 직접 편집 · 인용 · 원본 보기 */
+    case 'ai-auto-ctx-toggle': onAiAutoCtxToggle(); break;
+    case 'ai-auto-apply-toggle': onAiAutoApplyToggle(); break;
+    case 'chat-ctx-toggle': chatCtxToggle(arg); break;
+    case 'chat-act-apply': applyChatActions(arg); break;
+    case 'chat-act-cancel': cancelChatActions(arg); break;
+    case 'cite-open': citeOpen(arg); break;
+    case 'note-source-toggle': toggleNoteSource(); break;
+    case 'note-source-close': closeNoteSource(true); break;
+    case 'note-source-prev': noteSourcePageStep(-1); break;
+    case 'note-source-next': noteSourcePageStep(1); break;
+
     /* 노트 편집 */
     case 'note-edit-start': noteEditStart(arg); break;
     case 'note-edit-cancel': noteEditCancel(); break;
@@ -13167,6 +14589,7 @@ function onDocKeydown(e) {
     if (state.shareOpen) { closeNoteShare(); return; }
     if (state.aiSetOpen) { closeAiSettings(); return; }
     if (state.chat && state.chat.mediaView) { closeChatMedia(); return; }
+    if (state.noteSourceOpen && state.tab !== 'notes') { closeNoteSource(true); return; }
     return;
   }
   if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
@@ -13190,10 +14613,12 @@ function bindEvents() {
     document.addEventListener('paste', onDocPaste);
     document.addEventListener('change', onDocChange);
     document.addEventListener('input', onDocInput);
+    document.addEventListener('visibilitychange', onVisibilityChangeForWake);
   }
   if (typeof window !== 'undefined' && window && typeof window.addEventListener === 'function') {
     window.addEventListener('scroll', onWindowScrollForChat, { passive: true });
     window.addEventListener('hashchange', function () { shareHandleLocationHash(); });
+    window.addEventListener('beforeunload', onBeforeUnloadGuard);
   }
   var ns = $('noteSearch');
   if (ns) ns.addEventListener('input', function () {

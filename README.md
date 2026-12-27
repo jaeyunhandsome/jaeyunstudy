@@ -36,6 +36,7 @@
   - **마크다운 + LaTeX 수식 렌더링**: AI 답변에서 `$...$`, `$$...$$`, `\(...\)`, `\[...\]` 수식을 KaTeX로 렌더링하고 표(`| a | b |`), 코드 블록, 굵게/기울임/목록/인용을 다크 테마로 표시합니다. HTML은 먼저 이스케이프하고, KaTeX를 불러오지 못하거나 오프라인일 때는 원문 텍스트를 안전하게 그대로 보여 줍니다.
   - **⚡ AI 응답 스트리밍(4단계 #1)**: Gemini REST SSE(`:streamGenerateContent?alt=sse`)로 답변 토큰을 AI 말풍선에 실시간으로 흘려 보여 줍니다(`chatStreamBubble` · `● 응답 작성 중 · N자`). 생성 중에는 **`■ 중지`** 버튼(`AbortController`)이 나타나 멈출 수 있고, 이미 받은 부분 텍스트는 답변으로 저장됩니다(받은 글이 없으면 질문만 남고 입력은 복원하지 않음). 청크 도착 전 `429`/`503`(또는 `RESOURCE_EXHAUSTED`)이면 폴백 모델로 스트리밍 재시도, 스트림 엔드포인트가 실패하거나 SSE가 아닌 응답이면 기존 `generateContent`(429 폴백 포함)로 조용히 폴백합니다. 스트리밍 중에는 말풍선이 화면 아래로 28px 넘게 내려갈 때만 부드럽게 따라 내려가고, 사용자가 위로 스크롤하면(120px 이상 벗어남) 자동 스크롤을 멈췄다가 맨 아래로 돌아오면 재개합니다.
   - 안전한 렌더링(`esc()` + `pre-wrap` + 마크다운/수식 렌더러), 답변마다 `복사` · `노트로 저장`(제목/과목 인라인 선택 → `asn_notes`에 저장), `답변 생성 중…` 로딩, 실패 시 입력·첨부 복원, 키 미설정 시 `설정 → AI 설정 열기` 안내.
+  - **🤖 자동 참고 + AI 직접 편집(6단계)**: `자동으로 노트·자료 참고하기`(기본 켜짐)가 질문과 관련된 노트·카드·퀴즈를 색인에서 찾아 참고하고 **`📚 참고됨: 노트 N개 · 카드 M개`** 칩으로 알려 줍니다. AI가 `jaeyun-actions` 블록으로 제안한 노트·카드·퀴즈 추가·수정·삭제는 **변경 미리보기 카드**의 `적용`/`취소`로 확정하며, 삭제는 30일 휴지통으로 갑니다 — 아래 6단계 섹션 참고.
 - **과목 관리**: 과목 필터 줄의 `⚙ 과목 관리`에서 과목 이름 변경 · 삭제(노트는 ‘기타’로 이동) · 순서 이동(↑↓) · 추가. 내장 과목도 이름 변경/삭제 가능(`asn_subject_edits`, `asn_subject_order`).
 - **카드**: 플래시카드 19장 뒤집기, 헷갈림/알고 있음 표시, 섞기. `+ 카드 추가`(과목/노트 선택, 질문/정답/해설), 현재 카드 `✎ 수정`/`삭제`(2단계 확인, 삭제 시 휴지통으로 이동). 내장 카드 수정은 `asn_card_edits`, 삭제는 `asn_card_del_<id>`.
   - **빈칸(cloze) 카드(4단계 #4)**: 카드 질문(q)에 `{{정답}}` 또는 `{{정답::힌트}}`를 쓰면 자동으로 빈칸 카드가 됩니다(기존 카드는 그대로 일반 카드). 앞면(`fc-q-cloze`)에서는 정답을 HTML에도 넣지 않고 힌트가 있으면 힌트, 없으면 `___` 빈칸 알약(`cloze-blank`)으로 보여 주고 `빈칸` 배지가 붙습니다. 카드를 뒤집으면 문장 안 정답이 보라색 인라인 강조(`cloze-answer`)로 드러나고 아래에 정답(`a`)·한 줄 해설(`ex`)이 이어집니다. 빈칸 정답·힌트·해설은 모두 `esc()`로 이스케이프해 XSS 안전합니다. 카드 편집기의 **`+ 빈칸 예시`** 버튼은 선택한 문구를 `{{...}}`로 감싸고, 선택이 없으면 예시 문장(빈 질문) 또는 `{{정답::힌트}}` 템플릿을 넣습니다. SM-2(`asn_srs_v1`) 4단계 평가는 빈칸 카드에도 그대로 적용됩니다.
@@ -137,9 +138,39 @@ service cloud.firestore {
   3. **`공유 HTML 저장`**: 스크립트·외부 연결·API 키가 없는 다크 미니멀 **읽기 전용 HTML 한 파일**(모든 사용자 내용은 `esc()`로 이스케이프).
 - 누군가 `#share=…` 링크로 사이트를 열면 `shareHandleLocationHash()`가 토큰을 풀어 **공유된 노트 미리보기** 모달을 띄웁니다. `내 노트에 추가`는 공유 노트의 사본을 `asn_notes`에 저장(없는 과목이면 `asn_subjects`에 추가)하고 그 노트를 열어 주며, `닫기`는 해시를 지웁니다. 잘못되었거나 잘린 링크는 토스트로 안내합니다.
 
+## 🤖 AI 직접 편집 · 자동 참고(RAG) · 출처 인용 · 화면 켜짐 유지 (6단계)
+
+### 자동으로 노트·자료 참고하기 (`asn_ai_auto_ctx`, 기본 ON)
+- `⚙ 설정 → AI 설정 → 자동 참고 · 직접 편집`의 **`자동으로 노트·자료 참고하기`** 체크박스(기본 켜짐, 끄면 `localStorage.asn_ai_auto_ctx = '0'`). 켜져 있으면 AI 채팅이 메시지를 보낼 때마다 사용자 말풍선은 건드리지 않고 `systemInstruction` 끝에 두 블록을 자동으로 붙입니다.
+  - **지식 색인(`buildKnowledgeIndex`, ≈6,000자 캡)**: 오늘 날짜, 전체 과목, 모든 노트의 `[id] 과목 · 제목 — 요약(≤80자) (카드 N · 퀴즈 M)`, 시험 D-day(`D-N 제목 (날짜, 과목)`), 오늘 학습 통계(카드·퀴즈·연속 학습).
+  - **스마트 자동 검색(`buildAutoContext`, ≈8,000자 캡)**: 질문에서 한국어 2글자 이상 토큰 + 2글자 n-gram(불용어 제외)과 영문 소문자 토큰을 뽑아 모든 노트·카드·퀴즈와 겹침 점수를 계산합니다(제목·과목·태그 일치 가중치 ×3). 상위 **노트 3개**(요약·핵심·공식·암기 체크·원문 1,200자 발췌)와 **카드·퀴즈 8개**(질문→정답)를 안전 한도 안에서 주입합니다.
+  - **수동 참고 노트 우선**: `참고 노트`에서 직접 고른 노트는 기존처럼 `noteContextText(…, 6000)` 전체가 우선 주입되고, 자동 검색 노트에서 제외됩니다.
+- AI 답변 아래에 **`📚 참고됨: 노트 N개 · 카드 M개`** 칩이 붙고, 누르면(`chat-ctx-toggle`) 실제로 주입된 노트 제목과 `카드 N장 · 퀴즈 M문항`이 펼쳐집니다. 이 정보(`ctx`)는 `asn_chat_msgs_<id>`에 함께 저장돼 새로고침 후에도 그대로 보입니다.
+- 두 토글은 `asn_ai_auto_ctx` · `asn_ai_auto_apply` 키로 저장되고(바꾼 적 없으면 아무것도 쓰지 않음), `asn_*` 키라서 Firestore 동기화·JSON 백업에 자동 포함됩니다.
+
+### AI 직접 편집 — `jaeyun-actions` 제안 · 미리보기 카드
+- AI 채팅의 시스템 프롬프트가 학습장을 직접 고칠 때만 답변 끝에 ```` ```jaeyun-actions ```` 코드펜스로 JSON 배열을 제안하도록 안내합니다: `update_note` · `append_note` · `create_note` · `add_cards` · `add_quizzes` · `add_subject` · `add_exam` · `delete_note` · `delete_card` · `delete_quiz`.
+- **파싱·검증**: 스트리밍이 끝난 뒤 `parseChatActions`가 블록을 뽑아 화면 글에서 숨기고(원문은 접힌 `원본 JSON 보기` `<details>`에만 보관), `validateChatAction`이 허용 타입 · 실제 존재하는 id · 문자열 길이(제목 80·요약 500·핵심 400 등) · 배치 상한(액션 20개 · 카드 30장 · 퀴즈 20문항 · 핵심/체크 20개 · 공식 12개)을 검사합니다. 형식이 깨진 블록은 `해석 실패` 카드로만 보여 주고 아무것도 적용하지 않습니다. 모든 미리보기 HTML은 `esc()`로 이스케이프합니다(XSS 안전).
+- **변경 미리보기 카드**: AI 메시지 안에 `🧩 편집 제안` 카드가 붙고 `✏️ 일반화학1 · 몰(mol)과 화학양론 요약 수정`, `➕ 빈칸 카드 3장 추가 · …`, `🧩 새 노트: …`, `🗑️ 노트 삭제 → 휴지통: …`처럼 사람이 읽는 요약과 **`적용`** · **`취소`** 버튼을 보여 줍니다. 상태(`적용 대기` → `적용됨` / `취소됨`)는 메시지의 `act`로 `asn_chat_msgs_<id>`에 저장돼 새로고침 후에도 다시 적용되지 않습니다.
+- **적용**: `적용`을 누르면 내장 노트는 `asn_note_edits` 오버레이에, 추가 노트는 `asn_notes`에 반영하고 카드(`asn_cards`)·퀴즈(`asn_quizzes`)·과목(`asn_subjects`)·시험(`asn_exams_v1`)을 갱신한 뒤 노트/카드/퀴즈/통계/시험 화면을 즉시 새로고침하고 `변경 N건을 적용했어요` 토스트를 띄웁니다. **`delete_*` 삭제는 Phase 4의 30일 휴지통(`asn_trash_v1`) + 하단 되돌리기 바를 그대로 거칩니다.**
+- **`추가·수정 제안 자동 적용` (`asn_ai_auto_apply`, 기본 OFF)**: 켜면 응답이 끝나자마자 추가·수정(`update_note`·`append_note`·`create_note`·`add_cards`·`add_quizzes`·`add_subject`·`add_exam`)을 자동 적용합니다. **삭제(`delete_*`)는 켜져 있어도 절대 자동 적용하지 않고**, 카드가 `일부 자동 적용됨` 상태로 남아 `삭제 적용`을 직접 눌러야 휴지통으로 들어갑니다.
+
+### 출처 인용 `[p.N]` / `[MM:SS]` · 원본 나란히 보기
+- 자료 탭의 AI 자동 정리 프롬프트는 PDF·오디오처럼 쪽·시각을 알 수 있는 자료일 때 문장 끝에 `[p.N]` 또는 `[MM:SS]` 출처를 붙이도록 안내합니다(긴 PDF 청크 프롬프트에는 `[p.쪽번호]` 형식 + 청크 쪽 범위 안내).
+- 노트 요약·핵심·공식·암기 체크와 AI 채팅 답변의 마크다운에서 `[p.3]` · `[12:30]`은 보라색 인라인 알약(`.cite-pill`, `data-act="cite-open"`, 숫자만 허용)으로 렌더링됩니다(인라인 코드 안은 제외, HTML은 먼저 이스케이프).
+- **`[p.N]` 클릭**: 이 기기의 IndexedDB `jaeyunstudy_media`에 캐시된 PDF(자료 탭에서 PDF로 만든 노트의 `pdfMediaId` · 채팅에 첨부한 PDF · 같은 이름의 PDF)를 찾아 pdf.js 캔버스 미리보기를 그 쪽으로 이동합니다. 캐시가 없으면 `이 기기에 저장된 PDF 원본이 없어 쪽으로 이동할 수 없어요…` 토스트로 안내합니다. 노트 탭 밖(AI 채팅 답변 등)에서 누르면 같은 뷰어가 화면 가운데 모달(`#noteSourcePanel.cite-modal` + `#citeBackdrop`, Escape·바깥 클릭으로 닫기)로 열립니다.
+- **`[MM:SS]` 클릭**: 노트·채팅의 캐시된 오디오를 그 시각으로 이동해 재생하거나, 화면에 있는 `<audio>` 플레이어를 그 시각으로 이동해 재생합니다.
+- **`원본 나란히 보기`** (노트 상세 상단, PC ≥1100px에서만 표시): 캐시된 PDF·오디오가 있는 노트에서 버튼을 누르면 `#noteDetail`이 2단 그리드(`.source-open`)로 바뀌어 왼쪽 노트 · 오른쪽 PDF 캔버스(`noteSourceCanvas`, `← 이전 쪽` / `N / 전체` / `다음 쪽 →`) 또는 `<audio controls>` 플레이어를 나란히 보여 줍니다. 모바일에서는 노트 아래에 이어 붙습니다. `overflow-x: auto`는 기존 `.md-table-wrap` 하나뿐이라 가로 넘침은 0입니다.
+- 자료 탭에서 PDF·오디오를 AI로 정리해 노트를 만들면(`saveAiMaterialNote`) 원본은 `jaeyunstudy_media`에 `pdf_<noteId>` / `aud_<noteId>`로 캐시되고 노트에는 `pdfMediaId` · `audioMediaId` · `audioName`만 남습니다(localStorage·백업에 base64 없음).
+
+### 녹음 중 화면 켜짐 유지 (Wake Lock) · beforeunload 경고
+- `🎙 녹음`(자료 탭·AI 채팅)이 `MediaRecorder.start()`에 성공하면 `navigator.wakeLock.request('screen')`을 요청합니다(기능 감지 + `try/catch`). 획득하면 녹음 바에 **`화면 켜짐 유지 중`** 알약(`.rec-wake-pill`)이 표시되고, 거부·미지원이면 각각 `화면 켜짐 유지 불가` / 조용한 폴백으로 녹음 자체는 그대로 동작합니다.
+- 탭이 다시 보이면(`visibilitychange`) 락이 없을 때 자동으로 다시 요청하고, `■ 정지`·오류·정리(`recFinalize`) 때 `release()`로 깨끗하게 해제합니다.
+- 녹음 중에 탭을 닫거나 새로고침하면 `beforeunload` 핸들러(`onBeforeUnloadGuard`)가 경고를 띄워 수업 녹음을 실수로 잃지 않게 막습니다.
+
 ## 📴 오프라인 PWA (서비스워커 `sw.js`)
 
-- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v3'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리). 5단계 배포에서 `jaeyunstudy-v2` → `jaeyunstudy-v3`로 올렸습니다.
+- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v4'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리). 5단계 배포에서 `jaeyunstudy-v2` → `jaeyunstudy-v3`로, 6단계 배포에서 `jaeyunstudy-v3` → `jaeyunstudy-v4`로 올렸습니다.
 - **네트워크 우선(network-first)**: 온라인이면 HTML을 네트워크에서 먼저 가져와(`cache: 'no-cache'` 재검증) 배포 업데이트가 바로 반영되고, 성공한 응답으로 캐시를 갱신합니다. 오프라인(또는 네트워크 실패)이면 캐시된 `index.html`로 즉시 열립니다.
 - **외부 API는 절대 캐시하지 않음**: `firebaseapp.com`, `firestore.googleapis.com`, `googleapis.com`, `gstatic.com`, `cdnjs.cloudflare.com`, `youtube.com`, `ytimg.com` 등 다른 출처(`url.origin !== self.location.origin`)와 `EXTERNAL_API_HOSTS`, 그리고 GET이 아닌 요청(POST `generateContent`·`streamGenerateContent?alt=sse` 등, 4단계 AI 스트리밍 포함)은 `respondWith` 없이 그대로 통과시켜 절대 캐시하지 않습니다.
 - `index.html`은 `'serviceWorker' in navigator` 이고 `https:` 또는 `localhost`/`127.0.0.1`일 때만 `./sw.js`를 조용히 등록하며, 등록 실패는 삼켜져 앱 동작에 영향이 없습니다.
@@ -148,7 +179,7 @@ service cloud.firestore {
 
 - `index.html` 하나로 동작하며 외부 스크립트·스타일·이미지 리소스를 정적으로 불러오지 않습니다. (같은 폴더의 파비콘·홈 화면 아이콘·`manifest.webmanifest`만 불러오고, 오프라인용 `sw.js`를 HTTPS/localhost에서 조용히 등록합니다. ☁ 동기화는 기본 내장 Firebase 설정으로 시작할 때 Firebase JS SDK v11 모듈 CDN을 동적 `import()`로 불러오고, 큰 PDF 텍스트 추출이 필요할 때만 pdf.js(3.11.174), 수식이 있는 내용을 그릴 때만 KaTeX(0.16.11)를 cdnjs에서 동적 `<script>`/`<link>`로 불러옵니다. 둘 다 실패해도 기존 15MB 이하 `inlineData` 직독과 원문 텍스트 표시로 그대로 동작합니다.)
 - 유튜브 링크를 넣으면 썸네일(`i.ytimg.com`)과 제목(`www.youtube.com/oembed`)만 읽어 미리보기 카드에 보여 줍니다(로딩 실패 시 조용히 생김).
-- 테스트: `python3 tools/test_jaeyunstudy_gemini.py` · `v2` · `sync` · `images` · `phase1` · `phase2` · `phase3`(3단계: SM-2·PWA·유튜브 미리보기·429 폴백·키 발급 가이드) · `phase4`(4단계: SSE 스트리밍·중지·폴백, 휴지통·되돌리기, 빈칸(cloze) 카드, PC 단축키) · `phase5`(5단계: 학습 현황·연속·D-day, Anki CSV 내보내기/가져오기, 노트 공유 링크·Markdown·HTML).
+- 테스트: `python3 tools/test_jaeyunstudy_gemini.py` · `v2` · `sync` · `images` · `phase1` · `phase2` · `phase3`(3단계: SM-2·PWA·유튜브 미리보기·429 폴백·키 발급 가이드) · `phase4`(4단계: SSE 스트리밍·중지·폴백, 휴지통·되돌리기, 빈칸(cloze) 카드, PC 단축키) · `phase5`(5단계: 학습 현황·연속·D-day, Anki CSV 내보내기/가져오기, 노트 공유 링크·Markdown·HTML) · `phase6`(6단계: 자동 참고(RAG)·지식 색인, AI 직접 편집 `jaeyun-actions` 미리보기/자동 적용/휴지통 삭제, `[p.N]`/`[MM:SS]` 인용·원본 나란히 보기, 녹음 Wake Lock·beforeunload).
 - 입력한 노트·자료·퀴즈 기록과 Gemini API 키는 브라우저의 `localStorage`에 저장됩니다. Gemini API 키는 `☁ 동기화`의 `Gemini API 키도 같이 동기화` 스위치(기본 켜짐)가 켜져 있고 Google 로그인 상태일 때만 본인 계정(uid)의 Firestore 문서로 동기화되고, 스위치를 끄면 기기마다 따로 보관됩니다. 기존에 저장해 둔 `asn_*` 값은 그대로 호환됩니다.
 - AI 기능을 사용할 때만 브라우저가 사용자의 키로 Google Gemini API(`generativelanguage.googleapis.com`)에 직접 요청합니다. 키는 저장소 코드·GitHub·별도 서버·백업 파일에 저장되지 않습니다. 공용 PC에서는 사용 후 `로그아웃`(스위치가 켜져 있으면 이 기기의 키가 자동 삭제)하거나 `키 삭제`를 눌러 주세요. (코드에 내장된 `AIza...` 값 하나는 Firebase 웹 공개 클라이언트 식별자 `DEFAULT_FIREBASE_CONFIG.apiKey`이며 Gemini API 키가 아닙니다. Gemini API 키 하드코딩은 0건입니다.)
 - 첫 방문 시에는 개인 기록 없이 깨끗한 기본 상태로 시작합니다.
@@ -158,7 +189,7 @@ service cloud.firestore {
 ```text
 .
 ├── index.html            # AI 스터디 노트 (단일 HTML 웹앱)
-├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v3 · network-first · 외부 API·스트리밍 POST 통과)
+├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v4 · network-first · 외부 API·스트리밍 POST 통과)
 ├── manifest.webmanifest  # 홈 화면 설치용 웹 앱 매니페스트 (이름·테마 #090c10·아이콘)
 ├── icon.svg              # 앱 아이콘 원본 (플랫 단색 #090c10 + 보라 펼친 책, 그라데이션·글로우 없음, 512×512)
 ├── favicon-32.png        # 탭 파비콘 (32×32)

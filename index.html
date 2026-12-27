@@ -1130,6 +1130,157 @@
     #printSheet pre.ps-raw { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 9.5pt; border: 1px solid #bbb; padding: 2mm; }
     #printSheet .katex { color: #111; }
   }
+
+  /* ---------- ⏱ 오른쪽 스터디 패널 (뽀모도로 · 집중 기록 · 백색소음 · 내 오디오 · 플리) ---------- */
+  .study-panel-btn {
+    position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
+    z-index: 66; appearance: none; border: 1px solid var(--purple-line);
+    background: var(--panel); color: var(--purple); border-radius: 14px;
+    height: 44px; padding: 0 14px; font-size: 13.5px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    white-space: nowrap; min-width: 0; overflow: hidden;
+  }
+  .study-panel-btn:hover { background: var(--purple-soft); }
+  body.study-panel-open .study-panel-btn { background: var(--purple); color: var(--on-purple); border-color: var(--purple); }
+  .study-backdrop { display: none; position: fixed; inset: 0; z-index: 68; background: rgba(4, 6, 10, .72); }
+  body.study-panel-open .study-backdrop { display: block; }
+  .side-study {
+    display: none; flex-direction: column; min-width: 0;
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 69;
+    width: min(330px, 92vw); max-width: 100vw;
+    background: var(--card); border-left: 1px solid var(--line);
+    padding: calc(10px + env(safe-area-inset-top)) 12px calc(62px + env(safe-area-inset-bottom));
+  }
+  body.study-panel-open .side-study { display: flex; }
+  .sdp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding: 0 2px 8px; border-bottom: 1px solid var(--line); min-width: 0; }
+  .sdp-title { font-size: 15px; font-weight: 800; color: var(--purple); white-space: nowrap; }
+  .sdp-mini { font-size: 11.5px; color: var(--quiet); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sdp-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 10px; padding: 10px 2px 6px; }
+  .sdp-card { background: var(--fill); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .sdp-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .sdp-card-title { font-size: 13.5px; font-weight: 800; color: var(--purple); white-space: nowrap; }
+  .sdp-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .sdp-grow { flex: 1 1 auto; min-width: 0; }
+  .sdp-modes { background: var(--card); border-radius: 12px; }
+  .sdp-modes .seg-btn { min-height: 40px; font-size: 11.5px; padding: 0 2px; letter-spacing: -0.04em; }
+  .sdp-time { font-size: 34px; font-weight: 800; line-height: 1.1; text-align: center; color: var(--text); letter-spacing: -0.02em; }
+  .sdp-sub { font-size: 12px; color: var(--quiet); text-align: center; min-width: 0; overflow-wrap: anywhere; }
+  .sdp-field-label { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .sdp-select { min-height: 40px; padding: 6px 10px; font-size: 13.5px; border-radius: 12px; }
+  .sdp-num { width: 100%; min-height: 38px; padding: 6px 8px; font-size: 13px; border-radius: 10px; text-align: center; }
+  .sdp-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sdp-form-grid label { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 11.5px; color: var(--quiet); font-weight: 700; }
+  .sdp-details { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 0 10px; min-width: 0; }
+  .sdp-sum { cursor: pointer; list-style: none; min-height: 42px; display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .sdp-sum::-webkit-details-marker { display: none; }
+  .sdp-sum::before { content: '▸'; font-size: 11px; color: var(--purple); flex: 0 0 auto; }
+  .sdp-details[open] .sdp-sum::before { content: '▾'; }
+  .sdp-details > *:not(summary) { margin: 0 0 10px; }
+  .sdp-hint { margin: 0; font-size: 11.5px; line-height: 1.5; overflow-wrap: anywhere; color: var(--quiet); }
+  .sdp-msg-ok { color: var(--ok); }
+  .sdp-msg-err { color: var(--bad); }
+  .sdp-msg-info { color: var(--purple); }
+  .sdp-goal-row { display: flex; align-items: baseline; gap: 6px; min-width: 0; flex-wrap: wrap; }
+  .sdp-today { font-size: 22px; font-weight: 800; color: var(--text); }
+  .sdp-goal-txt { font-size: 12px; color: var(--quiet); }
+  .sdp-bar-track { height: 8px; border-radius: 999px; background: var(--card); overflow: hidden; border: 1px solid var(--line); }
+  .sdp-bar-fill { height: 100%; width: 0%; background: var(--purple); border-radius: 999px; }
+  .sdp-sub-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: var(--text); min-width: 0; }
+  .sdp-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; height: 112px; align-items: stretch; }
+  .pw-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; min-width: 0; height: 100%; }
+  .pw-val { font-size: 10.5px; color: var(--quiet); min-height: 13px; }
+  .pw-track { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; min-height: 0; }
+  .pw-bar { width: 100%; max-width: 22px; border-radius: 5px 5px 2px 2px; background: var(--purple); opacity: .5; min-height: 4px; }
+  .pw-col.today .pw-bar { opacity: 1; }
+  .pw-bar.empty { background: var(--line); opacity: 1; }
+  .pw-lab { font-size: 10.5px; color: var(--quiet); }
+  .pw-col.today .pw-lab { color: var(--text); font-weight: 700; }
+  .sdp-heat { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; width: 100%; max-width: 260px; }
+  .sdp-heat .heat-cell { display: block; aspect-ratio: 1 / 1; border-radius: 5px; background: var(--card); }
+  .sdp-heat .heat-cell.level-1 { background: rgba(167, 139, 250, .22); }
+  .sdp-heat .heat-cell.level-2 { background: rgba(167, 139, 250, .42); }
+  .sdp-heat .heat-cell.level-3 { background: rgba(167, 139, 250, .68); }
+  .sdp-heat .heat-cell.level-4 { background: var(--purple); }
+  .sdp-heat .heat-cell.today { outline: 2px solid var(--purple); outline-offset: 1px; }
+  .sdp-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sdp-presets .chip { min-height: 36px; padding: 2px 10px; font-size: 12px; }
+  .sdp-noise-list { display: flex; flex-direction: column; gap: 6px; }
+  .sdp-noise-ch { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 2px 6px 2px 10px; min-width: 0; }
+  .sdp-noise-head { display: flex; align-items: center; gap: 6px; min-height: 40px; min-width: 0; }
+  .sdp-noise-label { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--quiet); }
+  .sdp-noise-ch.on .sdp-noise-label { color: var(--text); }
+  .sdp-noise-val { font-size: 11.5px; color: var(--quiet); flex: 0 0 auto; }
+  .sdp-noise-ch.on .sdp-noise-val { color: var(--text); }
+  .sdp-range { display: block; width: 100%; height: 30px; margin: 0; accent-color: var(--purple); background: transparent; }
+  .sdp-noise-ch .sdp-range { height: 22px; }
+  .sdp-range-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .sdp-inline-form { display: flex; gap: 6px; align-items: center; min-width: 0; }
+  .sdp-input { flex: 1 1 auto; min-width: 0; min-height: 40px; padding: 8px 10px; font-size: 13px; border-radius: 12px; }
+  .sdp-inline-form .btn { flex: 0 0 auto; min-height: 40px; padding: 0 10px; font-size: 12.5px; }
+  .sdp-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px 6px 10px; min-width: 0; }
+  .sdp-switch-text { font-size: 12.5px; font-weight: 600; color: var(--text); min-width: 0; }
+  .sdp-custom-presets { display: flex; flex-direction: column; gap: 6px; }
+  .ncp-row { display: flex; align-items: center; gap: 6px; background: var(--fill); border: 1px solid var(--line); border-radius: 10px; padding: 4px 6px 4px 10px; min-width: 0; }
+  .ncp-name { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ncp-btn { appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 8px; min-height: 34px; padding: 0 8px; font-size: 12px; font-weight: 700; flex: 0 0 auto; }
+  .ncp-btn.danger { color: var(--bad); border-color: var(--bad-line); }
+  .sdp-audio { width: 100%; max-width: 100%; height: 34px; }
+  .sdp-tracks { display: flex; flex-direction: column; gap: 6px; }
+  .nt-row { display: flex; flex-direction: column; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; min-width: 0; }
+  .nt-row.on { border-color: var(--purple-line); background: var(--purple-soft); }
+  .nt-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .nt-name { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nt-meta { font-size: 11px; color: var(--quiet); flex: 0 0 auto; }
+  .nt-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nt-actions .btn { min-height: 36px; padding: 0 10px; font-size: 12px; }
+  .pl-now { display: flex; flex-direction: column; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px; min-width: 0; }
+  .pl-now-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+  .pl-now-title { font-size: 12.5px; font-weight: 800; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+  .pl-embed { width: 100%; min-width: 0; border-radius: 10px; overflow: hidden; background: #000; }
+  .pl-embed.yt { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+  .pl-embed.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .pl-embed.spotify iframe { width: 100%; height: 152px; border: 0; display: block; }
+  .pl-embed.spotify.big iframe { height: 352px; }
+  .pl-queue { display: flex; flex-direction: column; gap: 6px; }
+  .pl-item { display: flex; align-items: center; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 6px; min-width: 0; }
+  .pl-item.now { border-color: var(--purple-line); background: var(--purple-soft); }
+  .pl-pick { appearance: none; border: 0; background: transparent; color: var(--text); text-align: left; flex: 1 1 auto; min-width: 0; min-height: 40px; display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 2px; }
+  .pl-ttl { font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pl-kind { font-size: 10.5px; color: var(--quiet); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pl-mini { appearance: none; border: 1px solid var(--line); background: var(--fill); color: var(--quiet); border-radius: 8px; width: 30px; height: 36px; flex: 0 0 auto; font-size: 12px; padding: 0; }
+  .pl-mini:disabled { opacity: .35; cursor: default; }
+  .pl-mini.danger { color: var(--bad); }
+  .pl-controls .btn { min-height: 40px; padding: 0 10px; font-size: 12.5px; }
+  @media print {
+    #studyPanelBtn, #studyBackdrop { display: none !important; }
+  }
+  @media (min-width: 1100px) {
+    .study-panel-btn {
+      left: auto; right: 12px; bottom: auto; top: 12px;
+      width: auto; height: 36px; border-radius: 10px; padding: 0 12px; font-size: 12.5px;
+      justify-content: center;
+    }
+    .study-backdrop { display: none !important; }
+    #main { padding-top: 60px; }
+    .side-study {
+      position: sticky; top: 0; right: auto; bottom: auto;
+      grid-column: 3; align-self: start;
+      width: 300px; height: 100vh;
+      padding: 14px 12px 18px;
+      border-left: 1px solid var(--line);
+    }
+    .sdp-head { padding-right: 92px; }
+    body.study-panel-open .wrap { grid-template-columns: 210px minmax(0, 1fr) 300px; }
+    body.study-panel-open .top { grid-column: 1; }
+    body.study-panel-open #main { grid-column: 2; }
+    body.sidebar-collapsed.study-panel-open .wrap { grid-template-columns: minmax(0, 1fr) 300px; }
+    body.sidebar-collapsed.study-panel-open #main { grid-column: 1; }
+    body.sidebar-collapsed.study-panel-open .side-study { grid-column: 2; }
+  }
+  @media (min-width: 1100px) and (max-width: 1279px) {
+    body.study-panel-open #main { padding-left: 18px; padding-right: 18px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1431,7 +1582,200 @@
       <p class="note-line">🎙 녹음은 이 브라우저에서 마이크 권한을 허용하면 바로 쓸 수 있어요. 폰 화면을 끄면 녹음이 끊길 수 있어요. 긴 수업은 기본 녹음기/클로바노트 파일 업로드를 권장해요.</p>
     </section>
   </main>
+
+  <!-- ================= ⏱ 오른쪽 스터디 패널 (뽀모도로 · 집중 기록 · 백색소음 · 내 오디오 · 플리) ================= -->
+  <aside id="sideStudyPanel" class="side-study" aria-label="⏱ 스터디 패널" aria-hidden="true">
+    <div class="sdp-head">
+      <span class="sdp-title">⏱ 스터디</span>
+      <span id="sdpHeadMeta" class="sdp-mini">뽀모도로 · 소음 · 플리</span>
+    </div>
+    <div class="sdp-scroll">
+      <!-- 뽀모도로 타이머 -->
+      <section class="sdp-card" aria-label="뽀모도로 타이머">
+        <div class="sdp-card-head">
+          <span class="sdp-card-title">🍅 뽀모도로</span>
+          <span id="pomoState" class="sdp-mini">대기</span>
+        </div>
+        <div class="seg cols3 sdp-modes" role="tablist" aria-label="타이머 모드">
+          <button type="button" class="seg-btn on" id="pomoModeFocus" data-act="pomo-mode" data-arg="focus" role="tab" aria-selected="true">집중 50분</button>
+          <button type="button" class="seg-btn" id="pomoModeBreak" data-act="pomo-mode" data-arg="break" role="tab" aria-selected="false">휴식 10분</button>
+          <button type="button" class="seg-btn" id="pomoModeLong" data-act="pomo-mode" data-arg="long" role="tab" aria-selected="false">긴 휴식 30분</button>
+        </div>
+        <div id="pomoTime" class="sdp-time mono" role="timer">50:00</div>
+        <div class="sdp-sub"><span id="pomoModeLabel">집중</span> · <span id="pomoSubjectLabel">기타</span></div>
+        <div class="sdp-row">
+          <button type="button" class="btn primary sdp-grow" id="pomoToggleBtn" data-act="pomo-toggle" aria-pressed="false">시작</button>
+          <button type="button" class="btn ghost" id="pomoResetBtn" data-act="pomo-reset">초기화</button>
+          <button type="button" class="btn ghost" id="pomoDoneBtn" data-act="pomo-done" title="지금 끝내고 기록">완료</button>
+        </div>
+        <label class="sdp-field-label" for="pomoSubject">과목 연동</label>
+        <div class="select-wrap"><select id="pomoSubject" class="input select sdp-select" aria-label="집중 과목"></select></div>
+        <details class="sdp-details" id="pomoSettingsBox">
+          <summary class="sdp-sum">타이머 설정 (50 / 10 / 30 · 목표 120분)</summary>
+          <div class="sdp-form-grid">
+            <label>집중(분)<input id="pomoFocusMin" class="input sdp-num" type="number" min="1" max="120" inputmode="numeric" value="50"></label>
+            <label>휴식(분)<input id="pomoRestMin" class="input sdp-num" type="number" min="1" max="60" inputmode="numeric" value="10"></label>
+            <label>긴 휴식(분)<input id="pomoLongMin" class="input sdp-num" type="number" min="1" max="60" inputmode="numeric" value="30"></label>
+            <label>긴 휴식 간격(세션)<input id="pomoIntervalMin" class="input sdp-num" type="number" min="2" max="10" inputmode="numeric" value="10"></label>
+            <label>하루 목표(분)<input id="pomoGoalMin" class="input sdp-num" type="number" min="30" max="600" inputmode="numeric" value="120"></label>
+          </div>
+          <button type="button" class="btn wide" id="pomoSettingsSaveBtn" data-act="pomo-settings-save">설정 저장</button>
+        </details>
+      </section>
+
+      <!-- 집중 기록 -->
+      <section class="sdp-card" aria-label="집중 기록">
+        <div class="sdp-card-head">
+          <span class="sdp-card-title">📊 집중 기록</span>
+          <span id="pomoGoalPct" class="sdp-mini mono">0%</span>
+        </div>
+        <div class="sdp-goal-row">
+          <span id="pomoTodayMin" class="sdp-today mono">0분</span>
+          <span id="pomoGoalText" class="sdp-goal-txt">/ 120분 · 세션 0</span>
+        </div>
+        <div class="sdp-bar-track"><div id="pomoGoalFill" class="sdp-bar-fill"></div></div>
+        <div class="sdp-sub-head"><span>이번 주 집중</span><span id="pomoWeekTotal" class="sdp-mini">기록 없음</span></div>
+        <div id="pomoWeekChart" class="sdp-week" role="img" aria-label="이번 주 집중 막대 차트"></div>
+        <div class="sdp-sub-head"><span>최근 4주 잔디</span><span id="pomoHeatTotal" class="sdp-mini"></span></div>
+        <div id="pomoHeatmap" class="sdp-heat" role="img" aria-label="최근 4주 집중 기록"></div>
+        <p id="pomoHeatStats" class="sdp-hint">최근 4주 기록이 없어요. 집중 세션을 마치면 여기에 쌓입니다.</p>
+      </section>
+
+      <!-- 백색소음 믹서 -->
+      <section class="sdp-card" aria-label="백색소음 믹서">
+        <div class="sdp-card-head">
+          <span class="sdp-card-title">🎧 백색소음</span>
+          <span id="noiseStatus" class="sdp-mini">꺼짐</span>
+        </div>
+        <div class="sdp-row">
+          <button type="button" class="btn primary sdp-grow" id="noisePlayBtn" data-act="noise-toggle" aria-pressed="false">▶ 재생</button>
+        </div>
+        <div class="chiprow sdp-presets" id="noisePresetRow" role="group" aria-label="내장 프리셋">
+          <button type="button" class="chip noise-preset" id="noisePresetRainy" data-act="noise-preset" data-arg="rainy">🌧 비 오는 날</button>
+          <button type="button" class="chip noise-preset" id="noisePresetFire" data-act="noise-preset" data-arg="fire">🔥 모닥불</button>
+          <button type="button" class="chip noise-preset" id="noisePresetDeep" data-act="noise-preset" data-arg="deep">🌙 깊은 집중</button>
+        </div>
+        <div id="noiseList" class="sdp-noise-list">
+          <div class="sdp-noise-ch" id="noiseRow_rain">
+            <div class="sdp-noise-head">
+              <span class="sdp-noise-label"><span aria-hidden="true">🌧</span> 빗소리</span>
+              <span class="sdp-noise-val" id="noiseVal_rain">70%</span>
+              <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_rain" data-act="noise-ch-toggle" data-arg="rain" aria-label="빗소리 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
+            </div>
+            <input type="range" class="sdp-range" id="noiseRange_rain" min="0" max="100" step="1" value="70" aria-label="빗소리 볼륨">
+          </div>
+          <div class="sdp-noise-ch" id="noiseRow_fire">
+            <div class="sdp-noise-head">
+              <span class="sdp-noise-label"><span aria-hidden="true">🔥</span> 모닥불</span>
+              <span class="sdp-noise-val" id="noiseVal_fire">70%</span>
+              <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_fire" data-act="noise-ch-toggle" data-arg="fire" aria-label="모닥불 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
+            </div>
+            <input type="range" class="sdp-range" id="noiseRange_fire" min="0" max="100" step="1" value="70" aria-label="모닥불 볼륨">
+          </div>
+          <div class="sdp-noise-ch" id="noiseRow_cafe">
+            <div class="sdp-noise-head">
+              <span class="sdp-noise-label"><span aria-hidden="true">☕</span> 카페·백색소음</span>
+              <span class="sdp-noise-val" id="noiseVal_cafe">65%</span>
+              <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_cafe" data-act="noise-ch-toggle" data-arg="cafe" aria-label="카페·백색소음 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
+            </div>
+            <input type="range" class="sdp-range" id="noiseRange_cafe" min="0" max="100" step="1" value="65" aria-label="카페·백색소음 볼륨">
+          </div>
+          <div class="sdp-noise-ch" id="noiseRow_waves">
+            <div class="sdp-noise-head">
+              <span class="sdp-noise-label"><span aria-hidden="true">🌊</span> 파도·바람</span>
+              <span class="sdp-noise-val" id="noiseVal_waves">70%</span>
+              <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_waves" data-act="noise-ch-toggle" data-arg="waves" aria-label="파도·바람 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
+            </div>
+            <input type="range" class="sdp-range" id="noiseRange_waves" min="0" max="100" step="1" value="70" aria-label="파도·바람 볼륨">
+          </div>
+          <div class="sdp-noise-ch" id="noiseRow_brown">
+            <div class="sdp-noise-head">
+              <span class="sdp-noise-label"><span aria-hidden="true">🌙</span> 깊은 집중 (브라운)</span>
+              <span class="sdp-noise-val" id="noiseVal_brown">65%</span>
+              <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_brown" data-act="noise-ch-toggle" data-arg="brown" aria-label="깊은 집중 브라운 노이즈 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
+            </div>
+            <input type="range" class="sdp-range" id="noiseRange_brown" min="0" max="100" step="1" value="65" aria-label="깊은 집중 볼륨">
+          </div>
+        </div>
+        <details class="sdp-details" id="noiseTuneBox">
+          <summary class="sdp-sum">음색 · 마스터 · 나만의 프리셋</summary>
+          <div class="sdp-range-label"><span>마스터 볼륨</span><span id="noiseMasterVal" class="mono">90%</span></div>
+          <input type="range" class="sdp-range" id="noiseMaster" min="0" max="100" step="1" value="90" aria-label="마스터 볼륨">
+          <div class="sdp-range-label"><span>톤 (어둡게 ↔ 밝게)</span><span id="noiseToneVal" class="mono">50</span></div>
+          <input type="range" class="sdp-range" id="noiseTone" min="0" max="100" step="1" value="50" aria-label="톤 필터 밝기">
+          <div class="sdp-inline-form">
+            <input id="noisePresetName" class="input sdp-input" type="text" maxlength="24" placeholder="프리셋 이름 (예: 비 오는 도서관)" autocomplete="off">
+            <button type="button" class="btn small" id="noisePresetSaveBtn" data-act="noise-preset-save">저장</button>
+          </div>
+          <p class="sdp-hint">지금 켠 채널·볼륨·마스터·톤을 나만의 프리셋으로 저장해요. 내장 프리셋 3개는 그대로 둬요.</p>
+          <div id="noiseCustomPresets" class="sdp-custom-presets"></div>
+        </details>
+        <p id="noiseMsg" class="sdp-hint" hidden></p>
+        <div class="sdp-switch-row">
+          <span class="sdp-switch-text">타이머와 함께 켜기·끄기</span>
+          <button type="button" class="switch" id="noiseSyncBtn" role="switch" aria-checked="false" aria-label="타이머와 함께 켜기·끄기" data-act="noise-sync-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
+        </div>
+        <p id="noiseNote" class="sdp-hint">외부 오디오 파일 없이 기기에서 바로 합성해 재생해요. 고른 채널·볼륨은 자동으로 저장돼요.</p>
+      </section>
+
+      <!-- 내 오디오 (커스텀 파일 반복 재생) -->
+      <section class="sdp-card" aria-label="내 오디오 반복 재생">
+        <div class="sdp-card-head">
+          <span class="sdp-card-title">📁 내 오디오</span>
+          <span id="noiseTrackStatus" class="sdp-mini">0개</span>
+        </div>
+        <div class="file-row">
+          <label class="btn small file-btn" for="noiseTrackFile">+ 오디오 파일 추가</label>
+          <input id="noiseTrackFile" class="file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg">
+        </div>
+        <p class="sdp-hint">mp3·wav·m4a·ogg (파일당 20MB까지). 파일 본체는 이 기기의 IndexedDB에만 저장되고, 목록 정보만 백업·동기화돼요.</p>
+        <p id="noiseTrackMsg" class="sdp-hint" hidden></p>
+        <div id="noiseTracks" class="sdp-tracks"></div>
+        <div class="sdp-switch-row">
+          <span class="sdp-switch-text">반복 재생</span>
+          <button type="button" class="switch on" id="noiseTrackLoopBtn" role="switch" aria-checked="true" aria-label="내 오디오 반복 재생" data-act="track-loop-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
+        </div>
+        <div class="sdp-range-label"><span>내 오디오 볼륨</span><span id="noiseTrackVolVal" class="mono">80%</span></div>
+        <input type="range" class="sdp-range" id="noiseTrackVol" min="0" max="100" step="1" value="80" aria-label="내 오디오 볼륨">
+        <audio id="noiseTrackAudio" class="sdp-audio" preload="none"></audio>
+      </section>
+
+      <!-- 🎵 플리 (Playlist Queue) -->
+      <section class="sdp-card" aria-label="플리 대기열">
+        <div class="sdp-card-head">
+          <span class="sdp-card-title">🎵 플리</span>
+          <span id="plStatus" class="sdp-mini">대기열 비어 있음</span>
+        </div>
+        <div class="sdp-inline-form">
+          <input id="plUrl" class="input sdp-input" type="url" placeholder="YouTube · YouTube Music · Spotify 링크" autocomplete="off" inputmode="url">
+        </div>
+        <div class="sdp-inline-form">
+          <input id="plTitle" class="input sdp-input" type="text" maxlength="80" placeholder="제목 (선택)" autocomplete="off">
+          <button type="button" class="btn small primary" id="plAddBtn" data-act="pl-add">+ 추가</button>
+        </div>
+        <p id="plMsg" class="sdp-hint" hidden></p>
+        <div id="plNow" class="pl-now" hidden>
+          <div class="pl-now-head">
+            <span id="plNowTitle" class="pl-now-title"></span>
+            <button type="button" class="pl-mini" id="plBigBtn" data-act="pl-embed-big" aria-label="임베드 크게·작게" title="크게·작게" hidden>⤢</button>
+          </div>
+          <div id="plEmbed" class="pl-embed"></div>
+          <audio id="plLocalAudio" class="sdp-audio" preload="none" controls></audio>
+          <p id="plSpotifyNote" class="sdp-hint" hidden>Spotify는 브라우저 로그인 시 전곡, 비로그인 시 30초 미리듣기로 재생돼요.</p>
+        </div>
+        <div class="sdp-row pl-controls">
+          <button type="button" class="btn small" id="plPrevBtn" data-act="pl-prev">⏮ 이전</button>
+          <button type="button" class="btn small primary sdp-grow" id="plNextBtn" data-act="pl-next">다음 ⏭</button>
+          <button type="button" class="switch" id="plLoopBtn" role="switch" aria-checked="false" aria-label="플리 반복" title="플리 반복" data-act="pl-loop-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
+        </div>
+        <div id="plQueue" class="pl-queue" role="list"></div>
+        <p class="sdp-hint">YouTube·YouTube Music·Spotify 공식 임베드만 사용해요. 음원 추출·다운로드는 하지 않아요.</p>
+      </section>
+    </div>
+  </aside>
 </div>
+<button type="button" id="studyPanelBtn" class="study-panel-btn" data-act="study-panel-toggle" aria-controls="sideStudyPanel" aria-expanded="false" title="⏱ 스터디 패널 열기·닫기">⏱ 스터디</button>
+<div id="studyBackdrop" class="study-backdrop" data-act="study-panel-close" aria-hidden="true"></div>
 <div id="aiSetOverlay" class="ai-overlay" hidden>
   <div class="ai-sheet" role="dialog" aria-modal="true" aria-labelledby="aiSetTitle">
     <div class="ai-sheet-head">
@@ -9809,7 +10153,7 @@ function cancelBackup() {
 }
 function mergeBackupData(data) {
   var arrayKeys = ['asn_notes', 'asn_cards', 'asn_quizzes', 'asn_subjects', 'asn_chats', 'asn_trash_v1', 'asn_exams_v1'];
-  var objKeys = ['asn_note_edits', 'asn_card_edits', 'asn_quiz_edits', 'asn_subject_edits', 'asn_study_log_v1'];
+  var objKeys = ['asn_note_edits', 'asn_card_edits', 'asn_quiz_edits', 'asn_subject_edits', 'asn_study_log_v1', 'asn_pomo_settings_v1', 'asn_pomo_log_v1', 'asn_playlist_v1'];
   for (var k in data) {
     if (!hasOwnKey(data, k)) continue;
     if (k === AI_KEY_STORE) {
@@ -9902,6 +10246,7 @@ function afterDataRestore() {
   rebuildQuizPool();
   applyBrand();
   renderAiSettings();
+  spAfterDataRestore();
   var aiKeyInp = $('aiKeyInput');
   if (aiKeyInp) aiKeyInp.value = getApiKey();
   var orKeyInp = $('orKeyInput');
@@ -10124,6 +10469,7 @@ function fbSyncIsKey(k) {
   if (k === OR_KEY_STORE) return includeKeyEnabled();
   if (k === FB_CONFIG_STORE || k === SYNC_META_STORE || k === SYNC_INCLUDE_KEY_STORE) return false;
   if (k === 'asn_sidebar_collapsed') return false;
+  if (k === 'asn_study_panel_open') return false;
   return true;
 }
 function fbSyncCollectData() {
@@ -15246,6 +15592,1889 @@ function onBeforeUnloadGuard(e) {
 }
 
 
+
+/* =====================================================================
+   ⏱ 오른쪽 스터디 패널 — 뽀모도로 · 집중 기록 · 백색소음(커스텀) · 내 오디오 · 🎵 플리
+   - localStorage (asn_* → JSON 백업·Firebase 동기화에 자동 포함, API 키 없음)
+       asn_study_panel_open : '1' | '0'  데스크톱 오른쪽 패널 열림 상태(기기 설정, 동기화 제외)
+       asn_pomo_settings_v1 : { focus, rest, longBreak, longInterval, goal, subject,
+                                noiseOn:{id:bool}, noiseVol:{id:0..100}, noisePreset,
+                                master, tone, syncTimer,
+                                customPresets:[{id,name,on,vol,master,tone}],
+                                customTracks:[{id,name,size,mime,addedAt}], trackVol, trackLoop }
+       asn_pomo_log_v1      : { "YYYY-MM-DD": { minutes, sessions, subjects:{과목:분} } }
+       asn_playlist_v1      : { items:[{id,kind,url,embedUrl,title,platform,trackId}], currentId, loop }
+   - IndexedDB (이 기기 전용 · 백업/동기화 제외): asn_study_audio / tracks { id, name, mime, size, data }
+   - 소리 재생은 모두 사용자 클릭 안에서만 시작한다(자동 재생·자동 시작 금지).
+   ===================================================================== */
+var SP_SETTINGS_STORE = 'asn_pomo_settings_v1';
+var SP_LOG_STORE = 'asn_pomo_log_v1';
+var SP_PLAYLIST_STORE = 'asn_playlist_v1';
+var SP_OPEN_STORE = 'asn_study_panel_open';
+var SP_LOG_RETENTION_DAYS = 365;
+var SP_DEFAULTS = { focus: 50, rest: 10, longBreak: 30, longInterval: 10, goal: 120 };
+var SP_WD_MON = ['월', '화', '수', '목', '금', '토', '일'];
+var SP_NOISE_CHANNELS = [
+  { id: 'rain',  name: '빗소리',            emoji: '🌧', base: 0.85, defVol: 70 },
+  { id: 'fire',  name: '모닥불',            emoji: '🔥', base: 0.60, defVol: 70 },
+  { id: 'cafe',  name: '카페·백색소음',     emoji: '☕', base: 0.42, defVol: 65 },
+  { id: 'waves', name: '파도·바람',         emoji: '🌊', base: 0.80, defVol: 70 },
+  { id: 'brown', name: '깊은 집중 (브라운)', emoji: '🌙', base: 0.55, defVol: 65 }
+];
+var SP_NOISE_PRESETS = {
+  rainy: { rain: 80, cafe: 30 },
+  fire:  { fire: 85, cafe: 25, brown: 20 },
+  deep:  { brown: 70, cafe: 25 }
+};
+var SP_CUSTOM_PRESET_MAX = 12;
+var SP_TRACK_MAX_BYTES = 20 * 1024 * 1024;
+var SP_TRACK_MAX_COUNT = 12;
+var SP_PL_MAX = 60;
+var SP_AUDIO_DB = 'asn_study_audio';
+var SP_AUDIO_STORE = 'tracks';
+var SP_SPOTIFY_NOTE = 'Spotify는 브라우저 로그인 시 전곡, 비로그인 시 30초 미리듣기로 재생돼요.';
+var SP_PL_TRACK_TYPES = ['track', 'album', 'playlist', 'episode'];
+var SP_TRACK_MEM = {};
+
+/* ---------- 공통 도우미 ---------- */
+function spClampInt(value, min, max, fallback) {
+  var n = Math.round(Number(value));
+  if (!isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+function spPad2(n) { return (n < 10 ? '0' : '') + n; }
+function spFmtTime(sec) {
+  var s = Math.max(0, Math.floor(Number(sec) || 0));
+  var m = Math.floor(s / 60);
+  return spPad2(m) + ':' + spPad2(s % 60);
+}
+function spCleanLabel(s, max) {
+  return String(s === null || s === undefined ? '' : s).replace(/\s+/g, ' ').trim().slice(0, max || 40);
+}
+function spCleanSubject(s) {
+  var v = String(s === null || s === undefined ? '' : s).replace(/<[^>]*>/g, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24);
+  return v || '기타';
+}
+function spFmtDuration(minutes) {
+  var v = Math.max(0, Math.round(Number(minutes) || 0));
+  var h = Math.floor(v / 60), m = v % 60;
+  return h > 0 ? (h + '시간 ' + m + '분') : (m + '분');
+}
+function spDayKey(ms) { return studyDayKey(ms === undefined ? Date.now() : ms); }
+function spToday(now) { var d = new Date(now === undefined ? Date.now() : now); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function spFmtDate(d) { return d.getFullYear() + '-' + spPad2(d.getMonth() + 1) + '-' + spPad2(d.getDate()); }
+function spAddDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+function spMondayOf(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); var dow = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dow); return x; }
+function spShowMsg(el, text, kind) {
+  if (!el) return;
+  el.textContent = text || '';
+  el.hidden = !text;
+  el.className = 'sdp-hint' + (kind ? ' sdp-msg-' + kind : '');
+}
+
+/* =====================================================================
+   설정 · 기록 (asn_pomo_settings_v1 · asn_pomo_log_v1)
+   ===================================================================== */
+function spNoiseMeta(id) {
+  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) if (SP_NOISE_CHANNELS[i].id === id) return SP_NOISE_CHANNELS[i];
+  return null;
+}
+function spCleanChannels(src, fallbackOn, fallbackVol) {
+  var on = {}, vol = {};
+  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) {
+    var ch = SP_NOISE_CHANNELS[i], id = ch.id;
+    var o = (src && src.on && typeof src.on === 'object') ? src.on[id] : undefined;
+    var v = (src && src.vol && typeof src.vol === 'object') ? src.vol[id] : undefined;
+    on[id] = (o === undefined ? !!fallbackOn : !!o);
+    vol[id] = spClampInt(v === undefined ? (fallbackVol ? fallbackVol[id] : ch.defVol) : v, 0, 100, ch.defVol);
+  }
+  return { on: on, vol: vol };
+}
+function spSettingsDefaults() {
+  var ch = spCleanChannels(null, false, null);
+  return {
+    focus: SP_DEFAULTS.focus, rest: SP_DEFAULTS.rest, longBreak: SP_DEFAULTS.longBreak,
+    longInterval: SP_DEFAULTS.longInterval, goal: SP_DEFAULTS.goal, subject: '기타',
+    noiseOn: ch.on, noiseVol: ch.vol, noisePreset: '', master: 90, tone: 50, syncTimer: false,
+    customPresets: [], customTracks: [], trackVol: 80, trackLoop: true
+  };
+}
+function spNormalizeSettings(raw) {
+  var d = spSettingsDefaults();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return d;
+  d.focus = spClampInt(raw.focus, 1, 120, SP_DEFAULTS.focus);
+  d.rest = spClampInt(raw.rest, 1, 60, SP_DEFAULTS.rest);
+  d.longBreak = spClampInt(raw.longBreak, 1, 60, SP_DEFAULTS.longBreak);
+  d.longInterval = spClampInt(raw.longInterval, 2, 10, SP_DEFAULTS.longInterval);
+  d.goal = spClampInt(raw.goal, 30, 600, SP_DEFAULTS.goal);
+  d.subject = spCleanSubject(raw.subject);
+  var ch = spCleanChannels({ on: raw.noiseOn, vol: raw.noiseVol }, false, null);
+  d.noiseOn = ch.on; d.noiseVol = ch.vol;
+  d.noisePreset = (raw.noisePreset && hasOwnKey(SP_NOISE_PRESETS, String(raw.noisePreset))) ? String(raw.noisePreset) : '';
+  d.master = spClampInt(raw.master, 0, 100, 90);
+  d.tone = spClampInt(raw.tone, 0, 100, 50);
+  d.syncTimer = !!raw.syncTimer;
+  d.trackVol = spClampInt(raw.trackVol, 0, 100, 80);
+  d.trackLoop = raw.trackLoop === undefined ? true : !!raw.trackLoop;
+  d.customPresets = [];
+  if (Array.isArray(raw.customPresets)) {
+    for (var i = 0; i < raw.customPresets.length && d.customPresets.length < SP_CUSTOM_PRESET_MAX; i++) {
+      var p = raw.customPresets[i];
+      if (!p || typeof p !== 'object') continue;
+      var name = spCleanLabel(p.name, 24);
+      if (!name) continue;
+      var pc = spCleanChannels(p, false, d.noiseVol);
+      d.customPresets.push({
+        id: String(p.id || ('np_' + i)), name: name, on: pc.on, vol: pc.vol,
+        master: spClampInt(p.master, 0, 100, d.master), tone: spClampInt(p.tone, 0, 100, d.tone)
+      });
+    }
+  }
+  d.customTracks = [];
+  if (Array.isArray(raw.customTracks)) {
+    for (var j = 0; j < raw.customTracks.length && d.customTracks.length < SP_TRACK_MAX_COUNT; j++) {
+      var t = raw.customTracks[j];
+      if (!t || typeof t !== 'object') continue;
+      var tname = spCleanLabel(t.name, 80);
+      if (!tname) continue;
+      d.customTracks.push({
+        id: String(t.id || ('tr_' + j)), name: tname, mime: String(t.mime || ''),
+        size: Math.max(0, Math.round(Number(t.size) || 0)), addedAt: Number(t.addedAt) || 0
+      });
+    }
+  }
+  return d;
+}
+function spLoadSettings() {
+  var raw = parseJsonObj(lsGet(SP_SETTINGS_STORE));
+  return spNormalizeSettings(raw);
+}
+function spSaveSettings() {
+  lsSet(SP_SETTINGS_STORE, JSON.stringify(state.spSettings));
+}
+function spLogLoad(now) {
+  var raw = parseJsonObj(lsGet(SP_LOG_STORE));
+  var out = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  var today = Math.round(studyDayNum(spDayKey(now === undefined ? Date.now() : now)));
+  var cutoff = today - SP_LOG_RETENTION_DAYS;
+  for (var k in raw) {
+    if (!hasOwnKey(raw, k)) continue;
+    var dn = studyDayNum(k);
+    if (isNaN(dn) || dn < cutoff) continue;
+    var e = raw[k];
+    if (!e || typeof e !== 'object') continue;
+    var subs = {};
+    if (e.subjects && typeof e.subjects === 'object' && !Array.isArray(e.subjects)) {
+      for (var sk in e.subjects) {
+        if (!hasOwnKey(e.subjects, sk)) continue;
+        var m = Math.max(0, Math.round(Number(e.subjects[sk]) || 0));
+        if (m > 0) subs[String(sk)] = m;
+      }
+    }
+    out[k] = {
+      minutes: Math.max(0, Math.round(Number(e.minutes) || 0)),
+      sessions: Math.max(0, Math.round(Number(e.sessions) || 0)),
+      subjects: subs
+    };
+  }
+  return out;
+}
+function spLogSave(log, now) {
+  var clean = {};
+  var today = Math.round(studyDayNum(spDayKey(now === undefined ? Date.now() : now)));
+  var cutoff = today - SP_LOG_RETENTION_DAYS;
+  for (var k in log) {
+    if (!hasOwnKey(log, k)) continue;
+    var dn = studyDayNum(k);
+    if (isNaN(dn) || dn < cutoff) continue;
+    var e = log[k];
+    if (!e || typeof e !== 'object') continue;
+    clean[k] = {
+      minutes: Math.max(0, Math.round(Number(e.minutes) || 0)),
+      sessions: Math.max(0, Math.round(Number(e.sessions) || 0)),
+      subjects: e.subjects && typeof e.subjects === 'object' ? e.subjects : {}
+    };
+  }
+  lsSet(SP_LOG_STORE, JSON.stringify(clean));
+  return clean;
+}
+function spLogAdd(minutes, subject, now) {
+  var ms = (now === undefined ? Date.now() : now);
+  minutes = Math.max(1, Math.round(Number(minutes) || 0));
+  var log = spLogLoad(ms);
+  var key = spDayKey(ms);
+  var e = log[key] || { minutes: 0, sessions: 0, subjects: {} };
+  e.minutes += minutes;
+  e.sessions += 1;
+  var subj = spCleanSubject(subject);
+  e.subjects[subj] = (e.subjects[subj] || 0) + minutes;
+  log[key] = e;
+  spLogSave(log, ms);
+  return e;
+}
+
+/* =====================================================================
+   패널 열림 상태 · 뽀모도로 타이머
+   ===================================================================== */
+var spPanelOpen = false;
+var spPomo = { mode: 'focus', remaining: SP_DEFAULTS.focus * 60, running: false, endsAt: 0, ticker: null };
+
+function spIsWide() {
+  try {
+    if (typeof window !== 'undefined' && window) {
+      if (typeof window.matchMedia === 'function') {
+        var mq = window.matchMedia('(min-width: 1100px)');
+        if (mq && mq.matches) return true;
+      }
+      if (typeof window.innerWidth === 'number' && window.innerWidth > 0) return window.innerWidth >= 1100;
+    }
+  } catch (e) {}
+  return false;
+}
+function spInitialOpen() {
+  var raw = lsGet(SP_OPEN_STORE);
+  if (raw === '1') return true;
+  if (raw === '0') return false;
+  return spIsWide();
+}
+function spUpdateToggleBtn() {
+  var b = $('studyPanelBtn');
+  if (!b) return;
+  var txt = spPanelOpen ? '⏱ 닫기' : '⏱ 스터디';
+  if (spPomo.running) txt = '⏱ ' + spFmtTime(spPomo.remaining);
+  b.textContent = txt;
+  b.setAttribute('aria-expanded', spPanelOpen ? 'true' : 'false');
+}
+function spApplyPanelState() {
+  try { if (document.body && document.body.classList) document.body.classList.toggle('study-panel-open', !!spPanelOpen); } catch (e) {}
+  var p = $('sideStudyPanel');
+  if (p) p.setAttribute('aria-hidden', spPanelOpen ? 'false' : 'true');
+  spUpdateToggleBtn();
+}
+function spTogglePanel(force) {
+  var next = (force === undefined || force === null) ? !spPanelOpen : !!force;
+  if (next === spPanelOpen) { spApplyPanelState(); return; }
+  spPanelOpen = next;
+  lsSet(SP_OPEN_STORE, spPanelOpen ? '1' : '0');
+  spApplyPanelState();
+  if (spPanelOpen) spRenderSideStudy();
+}
+function spClosePanel() {
+  if (!spPanelOpen) return;
+  spPanelOpen = false;
+  lsSet(SP_OPEN_STORE, '0');
+  spApplyPanelState();
+}
+function spStopPomoTick() {
+  if (spPomo.ticker) { try { clearInterval(spPomo.ticker); } catch (e) {} spPomo.ticker = null; }
+}
+function spModeSec(mode) {
+  var s = state.spSettings;
+  if (mode === 'long') return s.longBreak * 60;
+  if (mode === 'break') return s.rest * 60;
+  return s.focus * 60;
+}
+function spModeLabel(mode) {
+  if (mode === 'long') return '긴 휴식';
+  if (mode === 'break') return '휴식';
+  return '집중';
+}
+function spSetDocTitle() {
+  try {
+    if (spPomo.running) document.title = '⏱ ' + spFmtTime(spPomo.remaining) + ' · ' + getAppTitle();
+    else document.title = getAppTitle();
+  } catch (e) {}
+}
+function spPomoPaint() {
+  var s = state.spSettings;
+  var timeEl = $('pomoTime'); if (timeEl) timeEl.textContent = spFmtTime(spPomo.remaining);
+  var mLab = $('pomoModeLabel'); if (mLab) mLab.textContent = spModeLabel(spPomo.mode);
+  var sLab = $('pomoSubjectLabel'); if (sLab) sLab.textContent = (spPomo.mode === 'focus' ? spCleanSubject(s.subject) : '—');
+  var total = spModeSec(spPomo.mode);
+  var stEl = $('pomoState');
+  if (stEl) stEl.textContent = spPomo.running ? '진행 중' : ((spPomo.remaining < total && spPomo.remaining > 0) ? '일시정지' : '대기');
+  var btn = $('pomoToggleBtn');
+  if (btn) {
+    btn.textContent = spPomo.running ? '일시정지' : ((spPomo.remaining < total && spPomo.remaining > 0) ? '계속' : '시작');
+    btn.setAttribute('aria-pressed', spPomo.running ? 'true' : 'false');
+  }
+  var mf = $('pomoModeFocus'), mb = $('pomoModeBreak'), ml = $('pomoModeLong');
+  if (mf) { mf.textContent = '집중 ' + s.focus + '분'; mf.classList.toggle('on', spPomo.mode === 'focus'); mf.setAttribute('aria-selected', spPomo.mode === 'focus' ? 'true' : 'false'); }
+  if (mb) { mb.textContent = '휴식 ' + s.rest + '분'; mb.classList.toggle('on', spPomo.mode === 'break'); mb.setAttribute('aria-selected', spPomo.mode === 'break' ? 'true' : 'false'); }
+  if (ml) { ml.textContent = '긴 휴식 ' + s.longBreak + '분'; ml.classList.toggle('on', spPomo.mode === 'long'); ml.setAttribute('aria-selected', spPomo.mode === 'long' ? 'true' : 'false'); }
+  spUpdateToggleBtn();
+  spSetDocTitle();
+}
+function spPlayChime() {
+  try {
+    var Ctor = (typeof window !== 'undefined' && window) ? (window.AudioContext || window.webkitAudioContext) : null;
+    if (!Ctor) return;
+    var ctx = new Ctor();
+    var now = ctx.currentTime;
+    var notes = [523.25, 659.25, 783.99];
+    for (var i = 0; i < notes.length; i++) {
+      var osc = ctx.createOscillator();
+      var g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = notes[i];
+      var t = now + i * 0.14;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.36);
+    }
+    setTimeout(function () { try { if (ctx.close) ctx.close(); } catch (e) {} }, 1200);
+  } catch (e) {}
+}
+function spPomoStart() {
+  if (spPomo.running) return;
+  if (spPomo.remaining <= 0) spPomo.remaining = spModeSec(spPomo.mode);
+  spPomo.running = true;
+  spPomo.endsAt = Date.now() + spPomo.remaining * 1000;
+  spStopPomoTick();
+  spPomo.ticker = setInterval(spPomoTick, 250);
+  spPomoPaint();
+  spNoiseOnTimerStart();
+}
+function spPomoPause() {
+  if (!spPomo.running) return;
+  spPomo.running = false;
+  spStopPomoTick();
+  spPomo.remaining = Math.max(0, Math.ceil((spPomo.endsAt - Date.now()) / 1000));
+  spPomoPaint();
+  spNoiseOnTimerStop();
+}
+function spPomoTick() {
+  if (!spPomo.running) return;
+  var left = Math.max(0, Math.ceil((spPomo.endsAt - Date.now()) / 1000));
+  if (left !== spPomo.remaining) { spPomo.remaining = left; spPomoPaint(); }
+  if (left <= 0) spPomoFinish(false);
+}
+function spPomoSetMode(next) {
+  if (next !== 'focus' && next !== 'break' && next !== 'long') return;
+  var wasRunning = spPomo.running;
+  spStopPomoTick();
+  if (wasRunning) spNoiseOnTimerStop();
+  spPomo.mode = next;
+  spPomo.running = false;
+  spPomo.endsAt = 0;
+  spPomo.remaining = spModeSec(next);
+  spPomoPaint();
+  spRenderPomoStats();
+}
+function spPomoReset() {
+  var wasRunning = spPomo.running;
+  spStopPomoTick();
+  if (wasRunning) spNoiseOnTimerStop();
+  spPomo.running = false;
+  spPomo.endsAt = 0;
+  spPomo.remaining = spModeSec(spPomo.mode);
+  spPomoPaint();
+  toast('타이머를 초기화했어요');
+}
+function spPomoFinish(manual) {
+  var wasMode = spPomo.mode;
+  var total = spModeSec(wasMode) || 1;
+  var elapsed = Math.max(0, total - spPomo.remaining);
+  if (manual) {
+    if (wasMode === 'focus') {
+      if (spPomo.remaining >= total && !spPomo.running) { toast('먼저 시작을 눌러 주세요'); return; }
+      if (elapsed < 30) { toast('조금 더 집중한 뒤 완료해 주세요'); return; }
+    } else if (elapsed < 5) {
+      toast('휴식은 조금만 쉬어도 괜찮아요');
+      return;
+    }
+  }
+  spStopPomoTick();
+  spPomo.running = false;
+  spPomo.endsAt = 0;
+  spNoiseOnTimerStop();
+  if (wasMode === 'focus') {
+    var mins = manual ? Math.max(1, Math.round(elapsed / 60)) : Math.max(1, Math.round(total / 60));
+    var subj = spCleanSubject(state.spSettings.subject);
+    var e = spLogAdd(mins, subj);
+    var isLong = e.sessions % state.spSettings.longInterval === 0;
+    var nextMode = isLong ? 'long' : 'break';
+    var nextMins = isLong ? state.spSettings.longBreak : state.spSettings.rest;
+    spPomo.mode = nextMode;
+    spPomo.remaining = spModeSec(nextMode);
+    spPomoPaint();
+    spRenderPomoStats();
+    spPlayChime();
+    toast('집중 완료 · ' + subj + ' ' + mins + '분 기록 · ' + (isLong ? '긴 휴식' : '휴식') + ' ' + nextMins + '분');
+  } else {
+    spPomo.mode = 'focus';
+    spPomo.remaining = spModeSec('focus');
+    spPomoPaint();
+    spRenderPomoStats();
+    spPlayChime();
+    toast(manual ? '휴식 완료 · 집중 모드로 돌아왔어요' : '휴식 완료 · 다시 집중해볼까요');
+  }
+}
+function spSavePomoSettings() {
+  var s = state.spSettings;
+  var f = $('pomoFocusMin'), r = $('pomoRestMin'), l = $('pomoLongMin'), iv = $('pomoIntervalMin'), g = $('pomoGoalMin');
+  s.focus = spClampInt(f ? f.value : s.focus, 1, 120, s.focus);
+  s.rest = spClampInt(r ? r.value : s.rest, 1, 60, s.rest);
+  s.longBreak = spClampInt(l ? l.value : s.longBreak, 1, 60, s.longBreak);
+  s.longInterval = spClampInt(iv ? iv.value : s.longInterval, 2, 10, s.longInterval);
+  s.goal = spClampInt(g ? g.value : s.goal, 30, 600, s.goal);
+  spSaveSettings();
+  if (!spPomo.running) spPomo.remaining = spModeSec(spPomo.mode);
+  spSyncPomoForm();
+  spPomoPaint();
+  spRenderPomoStats();
+  toast('타이머 설정을 저장했어요');
+}
+function spSyncPomoForm() {
+  var s = state.spSettings;
+  var f = $('pomoFocusMin'); if (f) f.value = String(s.focus);
+  var r = $('pomoRestMin'); if (r) r.value = String(s.rest);
+  var l = $('pomoLongMin'); if (l) l.value = String(s.longBreak);
+  var iv = $('pomoIntervalMin'); if (iv) iv.value = String(s.longInterval);
+  var g = $('pomoGoalMin'); if (g) g.value = String(s.goal);
+  var sum = $('pomoSettingsBox');
+  if (sum) {
+    var sm = sum.querySelector ? sum.querySelector('summary') : null;
+    if (sm) sm.textContent = '타이머 설정 (' + s.focus + ' / ' + s.rest + ' / ' + s.longBreak + ' · 목표 ' + s.goal + '분)';
+  }
+}
+
+/* ---------- 집중 기록 렌더 (오늘 목표 진행바 · 이번 주 막대 · 최근 4주 잔디) ---------- */
+function spRenderPomoStats(now) {
+  var ms = now === undefined ? Date.now() : now;
+  var s = state.spSettings;
+  var log = spLogLoad(ms);
+  var today = spToday(ms);
+  var todayKey = spFmtDate(today);
+  var e = log[todayKey] || { minutes: 0, sessions: 0, subjects: {} };
+  var pct = s.goal > 0 ? Math.min(100, Math.round((e.minutes / s.goal) * 100)) : 0;
+  var tm = $('pomoTodayMin'); if (tm) tm.textContent = e.minutes + '분';
+  var gt = $('pomoGoalText'); if (gt) gt.textContent = '/ ' + s.goal + '분 · 세션 ' + e.sessions;
+  var gp = $('pomoGoalPct'); if (gp) gp.textContent = pct + '%';
+  var gf = $('pomoGoalFill'); if (gf) gf.style.width = pct + '%';
+  var start = spMondayOf(today);
+  var days = [], max = 0, total = 0;
+  for (var i = 0; i < 7; i++) {
+    var d = spAddDays(start, i);
+    var key = spFmtDate(d);
+    var m = (log[key] && log[key].minutes) || 0;
+    days.push({ d: d, key: key, minutes: m });
+    if (m > max) max = m;
+    total += m;
+  }
+  var scale = Math.max(max, 60);
+  var wch = $('pomoWeekChart');
+  if (wch) {
+    var h = '';
+    for (var j = 0; j < 7; j++) {
+      var day = days[j];
+      var barH = day.minutes > 0 ? Math.max(6, Math.round((day.minutes / scale) * 100)) + '%' : '4px';
+      h += '<div class="pw-col' + (day.key === todayKey ? ' today' : '') + '" title="' + esc((day.d.getMonth() + 1) + '월 ' + day.d.getDate() + '일 · ' + day.minutes + '분') + '">'
+        + '<span class="pw-val">' + day.minutes + '</span>'
+        + '<div class="pw-track"><div class="pw-bar' + (day.minutes > 0 ? '' : ' empty') + '" style="height:' + barH + '"></div></div>'
+        + '<span class="pw-lab">' + SP_WD_MON[j] + '</span></div>';
+    }
+    wch.innerHTML = h;
+    wch.setAttribute('aria-label', '이번 주 집중 총 ' + total + '분');
+  }
+  var wt = $('pomoWeekTotal'); if (wt) wt.textContent = total > 0 ? '총 ' + total + '분' : '기록 없음';
+  var hdays = [], htotal = 0, active = 0, best = 0;
+  for (var k = 27; k >= 0; k--) {
+    var hd = spAddDays(today, -k);
+    var hkey = spFmtDate(hd);
+    var hm = (log[hkey] && log[hkey].minutes) || 0;
+    hdays.push({ d: hd, key: hkey, minutes: hm });
+    htotal += hm;
+    if (hm > 0) active++;
+    if (hm > best) best = hm;
+  }
+  var hscale = Math.max(60, best);
+  var heat = $('pomoHeatmap');
+  if (heat) {
+    var hh = '';
+    for (var q = 0; q < hdays.length; q++) {
+      var c = hdays[q];
+      var lvl = 0;
+      if (c.minutes > 0) lvl = Math.min(4, Math.max(1, Math.ceil((c.minutes / hscale) * 4)));
+      hh += '<span class="heat-cell' + (lvl ? ' level-' + lvl : '') + (c.key === todayKey ? ' today' : '') + '" title="' + esc((c.d.getMonth() + 1) + '월 ' + c.d.getDate() + '일 · ' + c.minutes + '분') + '"></span>';
+    }
+    heat.innerHTML = hh;
+    heat.setAttribute('aria-label', '최근 4주 집중 총 ' + htotal + '분, 학습한 날 ' + active + '일');
+  }
+  var ht = $('pomoHeatTotal'); if (ht) ht.textContent = htotal > 0 ? '총 ' + spFmtDuration(htotal) : '';
+  var hs = $('pomoHeatStats');
+  if (hs) hs.textContent = htotal === 0
+    ? '최근 4주 기록이 없어요. 집중 세션을 마치면 여기에 쌓입니다.'
+    : '학습일 평균 ' + spFmtDuration(htotal / Math.max(1, active)) + ' · 최고 기록 ' + spFmtDuration(best) + ' · 학습일 ' + active + '일 / 28일';
+}
+function spRenderSubjectSelect() {
+  var sel = $('pomoSubject');
+  if (!sel) return;
+  var subs = [];
+  try { subs = getSubjects(); } catch (e) { subs = []; }
+  var list = [];
+  for (var i = 0; i < subs.length; i++) if (subs[i] && list.indexOf(String(subs[i])) < 0) list.push(String(subs[i]));
+  if (list.indexOf('기타') < 0) list.push('기타');
+  var cur = spCleanSubject(state.spSettings.subject);
+  if (list.indexOf(cur) < 0) cur = '기타';
+  var h = '';
+  for (var j = 0; j < list.length; j++) h += '<option value="' + esc(list[j]) + '">' + esc(list[j]) + '</option>';
+  sel.innerHTML = h;
+  sel.value = cur;
+  state.spSettings.subject = cur;
+  var lab = $('pomoSubjectLabel'); if (lab) lab.textContent = cur;
+}
+
+/* =====================================================================
+   🎧 백색소음 믹서 (Web Audio API 순수 합성 · 외부 파일 없음)
+   ===================================================================== */
+var spNoiseCtx = null;
+var spNoiseBus = null;
+var spNoiseLowShelf = null;
+var spNoiseHighShelf = null;
+var spNoiseMasterGain = null;
+var spNoiseBuffers = null;
+var spNoiseNodes = {};
+var spNoisePlaying = false;
+
+function spNoiseFillBuffer(data, kind) {
+  if (kind === 'pink') {
+    var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    for (var i = 0; i < data.length; i++) {
+      var w = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + w * 0.0555179;
+      b1 = 0.99332 * b1 + w * 0.0750759;
+      b2 = 0.96900 * b2 + w * 0.1538520;
+      b3 = 0.86650 * b3 + w * 0.3104856;
+      b4 = 0.55000 * b4 + w * 0.5329522;
+      b5 = -0.7616 * b5 - w * 0.0168980;
+      data[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362;
+      b6 = w * 0.115926;
+    }
+  } else if (kind === 'brown') {
+    var last = 0;
+    for (var j = 0; j < data.length; j++) {
+      var wb = Math.random() * 2 - 1;
+      last = (last + 0.02 * wb) / 1.02;
+      data[j] = last;
+    }
+  } else {
+    for (var k = 0; k < data.length; k++) data[k] = Math.random() * 2 - 1;
+  }
+  var sum = 0;
+  for (var a = 0; a < data.length; a++) sum += data[a] * data[a];
+  var rms = Math.sqrt(sum / data.length) || 1e-6;
+  var gk = 0.3 / rms;
+  var peak = 0;
+  for (var b = 0; b < data.length; b++) {
+    data[b] *= gk;
+    var ab = Math.abs(data[b]);
+    if (ab > peak) peak = ab;
+  }
+  if (peak > 0.95) {
+    var k2 = 0.95 / peak;
+    for (var c = 0; c < data.length; c++) data[c] *= k2;
+  }
+}
+function spNoiseMakeBuffer(ctx, seconds, kind) {
+  var len = Math.max(1, Math.floor(ctx.sampleRate * seconds));
+  var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  spNoiseFillBuffer(buf.getChannelData(0), kind);
+  return buf;
+}
+function spNoiseApplyMaster() {
+  if (!spNoiseMasterGain || !spNoiseCtx) return;
+  try { spNoiseMasterGain.gain.setTargetAtTime((state.spSettings.master / 100) * 0.95, spNoiseCtx.currentTime, 0.04); } catch (e) {}
+}
+function spNoiseApplyTone() {
+  if (!spNoiseCtx || !spNoiseLowShelf || !spNoiseHighShelf) return;
+  var t = spClampInt(state.spSettings.tone, 0, 100, 50);
+  var k = (t - 50) / 50;
+  try {
+    spNoiseLowShelf.gain.setTargetAtTime(-k * 9, spNoiseCtx.currentTime, 0.04);
+    spNoiseHighShelf.gain.setTargetAtTime(k * 9, spNoiseCtx.currentTime, 0.04);
+  } catch (e) {}
+}
+function spNoiseEnsureCtx() {
+  var Ctor = (typeof window !== 'undefined' && window) ? (window.AudioContext || window.webkitAudioContext) : null;
+  if (!Ctor) return null;
+  if (!spNoiseCtx) {
+    try {
+      spNoiseCtx = new Ctor();
+      spNoiseBus = spNoiseCtx.createGain();
+      spNoiseBus.gain.value = 1;
+      spNoiseLowShelf = spNoiseCtx.createBiquadFilter();
+      spNoiseLowShelf.type = 'lowshelf';
+      spNoiseLowShelf.frequency.value = 220;
+      spNoiseHighShelf = spNoiseCtx.createBiquadFilter();
+      spNoiseHighShelf.type = 'highshelf';
+      spNoiseHighShelf.frequency.value = 3400;
+      spNoiseMasterGain = spNoiseCtx.createGain();
+      spNoiseMasterGain.gain.value = 0.9;
+      var comp = spNoiseCtx.createDynamicsCompressor();
+      try { comp.threshold.value = -10; comp.knee.value = 8; comp.ratio.value = 6; comp.attack.value = 0.01; comp.release.value = 0.25; } catch (e) {}
+      spNoiseBus.connect(spNoiseLowShelf);
+      spNoiseLowShelf.connect(spNoiseHighShelf);
+      spNoiseHighShelf.connect(spNoiseMasterGain);
+      spNoiseMasterGain.connect(comp);
+      comp.connect(spNoiseCtx.destination);
+      spNoiseBuffers = {
+        white: spNoiseMakeBuffer(spNoiseCtx, 3.1, 'white'),
+        pink: spNoiseMakeBuffer(spNoiseCtx, 5.3, 'pink'),
+        brown: spNoiseMakeBuffer(spNoiseCtx, 7.1, 'brown')
+      };
+      spNoiseApplyTone();
+      spNoiseApplyMaster();
+    } catch (e) {
+      spNoiseCtx = null; spNoiseBus = null; spNoiseLowShelf = null; spNoiseHighShelf = null; spNoiseMasterGain = null; spNoiseBuffers = null;
+      return null;
+    }
+  }
+  if (spNoiseCtx.state === 'suspended' && typeof spNoiseCtx.resume === 'function') { try { spNoiseCtx.resume(); } catch (e2) {} }
+  return spNoiseCtx;
+}
+function spNoiseBiquad(ctx, type, freq, q) {
+  var f = ctx.createBiquadFilter();
+  f.type = type;
+  f.frequency.value = freq;
+  f.Q.value = q;
+  return f;
+}
+function spNoiseGain(ctx, v) {
+  var g = ctx.createGain();
+  g.gain.value = v;
+  return g;
+}
+function spNoiseLoop(ctx, buffer, offset) {
+  var src = ctx.createBufferSource();
+  src.buffer = buffer;
+  src.loop = true;
+  try { src.start(0, offset || 0); } catch (e) { try { src.start(); } catch (e2) {} }
+  return src;
+}
+function spNoiseLfo(ctx, sources, freq, depth, param) {
+  var osc = ctx.createOscillator();
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  var g = ctx.createGain();
+  g.gain.value = depth;
+  osc.connect(g);
+  g.connect(param);
+  osc.start();
+  sources.push(osc);
+}
+function spNoiseTicker(ctx, minGap, maxGap, play) {
+  var nextAt = ctx.currentTime + 0.08;
+  var timer = setInterval(function () {
+    if (ctx.state === 'closed') return;
+    var now = ctx.currentTime;
+    if (nextAt < now) nextAt = now + 0.03;
+    var horizon = now + 0.7;
+    var guard = 0;
+    while (nextAt < horizon && guard < 60) {
+      try { play(nextAt); } catch (e) {}
+      nextAt += minGap + Math.random() * (maxGap - minGap);
+      guard++;
+    }
+  }, 220);
+  return function stopTicker() { clearInterval(timer); };
+}
+function spNoiseDrop(ctx, out, t) {
+  var osc = ctx.createOscillator();
+  var g = ctx.createGain();
+  var f = 900 + Math.random() * 1900;
+  var dur = 0.05 + Math.random() * 0.055;
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(f, t);
+  osc.frequency.exponentialRampToValueAtTime(f * (0.55 + Math.random() * 0.25), t + 0.045);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.018 + Math.random() * 0.05, t + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  osc.connect(g);
+  g.connect(out);
+  osc.start(t);
+  osc.stop(t + dur + 0.03);
+}
+function spNoiseBurst(ctx, out, t, freq, q, peak, dur) {
+  var s = ctx.createBufferSource();
+  s.buffer = spNoiseBuffers.white;
+  var f = ctx.createBiquadFilter();
+  f.type = 'bandpass';
+  f.frequency.value = freq;
+  f.Q.value = q;
+  var g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(peak, t + 0.003);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(f);
+  f.connect(g);
+  g.connect(out);
+  s.start(t, Math.random() * 2.5, dur + 0.03);
+}
+function spNoiseCrackle(ctx, out, t) {
+  var r = Math.random();
+  if (r < 0.16) {
+    spNoiseBurst(ctx, out, t, 600 + Math.random() * 800, 0.9, 0.11 + Math.random() * 0.10, 0.05 + Math.random() * 0.06);
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    var f0 = 105 + Math.random() * 70;
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(f0, t);
+    osc.frequency.exponentialRampToValueAtTime(f0 * 0.5, t + 0.07);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.07 + Math.random() * 0.05, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+    osc.connect(g);
+    g.connect(out);
+    osc.start(t);
+    osc.stop(t + 0.13);
+  } else if (r < 0.55) {
+    spNoiseBurst(ctx, out, t, 2200 + Math.random() * 2600, 1.4, 0.018 + Math.random() * 0.03, 0.012 + Math.random() * 0.02);
+  } else {
+    spNoiseBurst(ctx, out, t, 1000 + Math.random() * 1800, 1.2, 0.03 + Math.random() * 0.045, 0.02 + Math.random() * 0.035);
+  }
+}
+function spNoiseBuildChannel(ctx, id) {
+  var out = ctx.createGain();
+  out.gain.value = 0;
+  var srcs = [];
+  var stops = [];
+  var b = spNoiseBuffers;
+  var chain = function (src, nodes, dest) {
+    var prev = src;
+    for (var i = 0; i < nodes.length; i++) { prev.connect(nodes[i]); prev = nodes[i]; }
+    prev.connect(dest);
+  };
+  if (id === 'rain') {
+    var hiss = spNoiseLoop(ctx, b.white, 0);
+    chain(hiss, [spNoiseBiquad(ctx, 'highpass', 480, 0.4), spNoiseBiquad(ctx, 'lowpass', 5200, 0.3), spNoiseGain(ctx, 0.85)], out);
+    srcs.push(hiss);
+    var body = spNoiseLoop(ctx, b.pink, 1.7);
+    chain(body, [spNoiseBiquad(ctx, 'lowpass', 760, 0.5), spNoiseGain(ctx, 0.35)], out);
+    srcs.push(body);
+    stops.push(spNoiseTicker(ctx, 0.09, 0.26, function (t) { spNoiseDrop(ctx, out, t); }));
+  } else if (id === 'fire') {
+    var roar = spNoiseLoop(ctx, b.brown, 0);
+    var lp = spNoiseBiquad(ctx, 'lowpass', 430, 0.8);
+    var rg = spNoiseGain(ctx, 0.9);
+    chain(roar, [lp, rg], out);
+    srcs.push(roar);
+    spNoiseLfo(ctx, srcs, 0.27, 0.22, rg.gain);
+    spNoiseLfo(ctx, srcs, 0.71, 90, lp.frequency);
+    stops.push(spNoiseTicker(ctx, 0.07, 0.42, function (t) { spNoiseCrackle(ctx, out, t); }));
+  } else if (id === 'cafe') {
+    var pink = spNoiseLoop(ctx, b.pink, 0);
+    chain(pink, [spNoiseBiquad(ctx, 'lowpass', 4200, 0.3), spNoiseGain(ctx, 1.0)], out);
+    srcs.push(pink);
+    var mur = spNoiseLoop(ctx, b.pink, 2.6);
+    var mg = spNoiseGain(ctx, 0.55);
+    chain(mur, [spNoiseBiquad(ctx, 'bandpass', 520, 1.0), mg], out);
+    srcs.push(mur);
+    spNoiseLfo(ctx, srcs, 0.31, 0.16, mg.gain);
+    spNoiseLfo(ctx, srcs, 0.117, 0.10, mg.gain);
+    var air = spNoiseLoop(ctx, b.white, 1.3);
+    chain(air, [spNoiseBiquad(ctx, 'highpass', 6500, 0.5), spNoiseGain(ctx, 0.1)], out);
+    srcs.push(air);
+  } else if (id === 'waves') {
+    var sea = spNoiseLoop(ctx, b.brown, 0);
+    var wlp = spNoiseBiquad(ctx, 'lowpass', 520, 0.6);
+    var swell = spNoiseGain(ctx, 0.55);
+    chain(sea, [wlp, swell], out);
+    srcs.push(sea);
+    spNoiseLfo(ctx, srcs, 0.085, 0.40, swell.gain);
+    spNoiseLfo(ctx, srcs, 0.19, 0.06, swell.gain);
+    spNoiseLfo(ctx, srcs, 0.11, 170, wlp.frequency);
+    var foam = spNoiseLoop(ctx, b.white, 1.3);
+    var foG = spNoiseGain(ctx, 0.10);
+    chain(foam, [spNoiseBiquad(ctx, 'bandpass', 1500, 0.6), foG], out);
+    srcs.push(foam);
+    spNoiseLfo(ctx, srcs, 0.085, 0.085, foG.gain);
+  } else {
+    var deep = spNoiseLoop(ctx, b.brown, 2.3);
+    chain(deep, [spNoiseBiquad(ctx, 'lowpass', 240, 0.5), spNoiseGain(ctx, 1.0)], out);
+    srcs.push(deep);
+    var dair = spNoiseLoop(ctx, b.pink, 0.9);
+    chain(dair, [spNoiseBiquad(ctx, 'lowpass', 600, 0.4), spNoiseGain(ctx, 0.18)], out);
+    srcs.push(dair);
+  }
+  return {
+    gain: out,
+    stop: function () {
+      for (var i = 0; i < stops.length; i++) { try { stops[i](); } catch (e) {} }
+      for (var j = 0; j < srcs.length; j++) { try { srcs[j].stop(); } catch (e2) {} }
+      try { out.disconnect(); } catch (e3) {}
+    }
+  };
+}
+function spNoiseTarget(id) {
+  var s = state.spSettings;
+  var meta = spNoiseMeta(id);
+  if (!meta) return 0;
+  return (spClampInt(s.noiseVol[id], 0, 100, meta.defVol) / 100) * meta.base;
+}
+function spNoiseStartChannel(id) {
+  if (!spNoiseCtx || !spNoiseBus) return;
+  if (spNoiseNodes[id]) return;
+  var rec;
+  try {
+    rec = spNoiseBuildChannel(spNoiseCtx, id);
+    rec.gain.connect(spNoiseBus);
+  } catch (e) { return; }
+  spNoiseNodes[id] = rec;
+  var t = spNoiseCtx.currentTime;
+  try {
+    rec.gain.gain.setValueAtTime(0, t);
+    rec.gain.gain.setTargetAtTime(Math.max(0, spNoiseTarget(id)), t, 0.08);
+  } catch (e2) {}
+}
+function spNoiseStopChannel(id) {
+  var rec = spNoiseNodes[id];
+  if (!rec) return;
+  delete spNoiseNodes[id];
+  var ctx = spNoiseCtx;
+  if (ctx && ctx.state !== 'closed') {
+    try {
+      var t = ctx.currentTime;
+      rec.gain.gain.cancelScheduledValues(t);
+      rec.gain.gain.setValueAtTime(rec.gain.gain.value, t);
+      rec.gain.gain.linearRampToValueAtTime(0, t + 0.14);
+    } catch (e) {}
+    setTimeout(function () { rec.stop(); }, 220);
+  } else {
+    rec.stop();
+  }
+}
+function spNoiseSetChannelVol(id) {
+  var rec = spNoiseNodes[id];
+  if (rec && spNoiseCtx) {
+    try { rec.gain.gain.setTargetAtTime(Math.max(0, spNoiseTarget(id)), spNoiseCtx.currentTime, 0.05); } catch (e) {}
+  }
+}
+function spNoiseSyncChannels() {
+  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) {
+    var id = SP_NOISE_CHANNELS[i].id;
+    var on = !!state.spSettings.noiseOn[id];
+    if (on && !spNoiseNodes[id]) spNoiseStartChannel(id);
+    else if (!on && spNoiseNodes[id]) spNoiseStopChannel(id);
+    else if (on) spNoiseSetChannelVol(id);
+  }
+}
+function spNoiseApplyPreset(presetId) {
+  var mix = SP_NOISE_PRESETS[presetId];
+  if (!mix) return false;
+  var s = state.spSettings;
+  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) {
+    var ch = SP_NOISE_CHANNELS[i];
+    var has = hasOwnKey(mix, ch.id);
+    s.noiseOn[ch.id] = has;
+    if (has) s.noiseVol[ch.id] = spClampInt(mix[ch.id], 0, 100, ch.defVol);
+  }
+  s.noisePreset = presetId;
+  spSaveSettings();
+  return true;
+}
+function spNoiseClearPreset() {
+  if (!state.spSettings.noisePreset) return;
+  state.spSettings.noisePreset = '';
+}
+function spNoiseStart(quiet) {
+  var s = state.spSettings;
+  var anyOn = false;
+  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) if (s.noiseOn[SP_NOISE_CHANNELS[i].id]) anyOn = true;
+  if (!anyOn) {
+    spNoiseApplyPreset(hasOwnKey(SP_NOISE_PRESETS, s.noisePreset) ? s.noisePreset : 'rainy');
+  }
+  var ctx = spNoiseEnsureCtx();
+  if (!ctx) {
+    if (!quiet) toast('이 기기에서는 소리를 재생할 수 없어요');
+    spNoisePaint();
+    return false;
+  }
+  spNoisePlaying = true;
+  spNoiseSyncChannels();
+  spNoisePaint();
+  return true;
+}
+function spNoiseStop(quiet) {
+  if (!spNoisePlaying) return;
+  spNoisePlaying = false;
+  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) {
+    var id = SP_NOISE_CHANNELS[i].id;
+    if (spNoiseNodes[id]) spNoiseStopChannel(id);
+  }
+  spNoisePaint();
+  if (!quiet) toast('백색소음을 멈췄어요');
+}
+function spNoiseOnTimerStart() {
+  if (!state.spSettings.syncTimer || spNoisePlaying) return;
+  spNoiseStart(true);
+}
+function spNoiseOnTimerStop() {
+  if (!state.spSettings.syncTimer || !spNoisePlaying) return;
+  spNoiseStop(true);
+}
+function spNoiseUseBuiltinPreset(presetId) {
+  if (!hasOwnKey(SP_NOISE_PRESETS, presetId)) return;
+  spNoiseApplyPreset(presetId);
+  var ctx = spNoiseEnsureCtx();
+  if (!ctx) { spNoisePaint(); toast('이 기기에서는 소리를 재생할 수 없어요'); return; }
+  spNoisePlaying = true;
+  spNoiseSyncChannels();
+  spNoisePaint();
+  spShowMsg($('noiseMsg'), '내장 프리셋을 불러왔어요. 필요하면 아래에서 나만의 프리셋으로 저장해 보세요.', 'ok');
+}
+function spNoiseToggleChannel(id) {
+  var meta = spNoiseMeta(id);
+  if (!meta) return;
+  var s = state.spSettings;
+  var next = !s.noiseOn[id];
+  s.noiseOn[id] = next;
+  spNoiseClearPreset();
+  spSaveSettings();
+  if (next) {
+    if (!spNoisePlaying) {
+      if (!spNoiseStart(true)) toast('이 기기에서는 소리를 재생할 수 없어요');
+    } else {
+      spNoiseStartChannel(id);
+    }
+  } else {
+    spNoiseStopChannel(id);
+    var anyOn = false;
+    for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) if (s.noiseOn[SP_NOISE_CHANNELS[i].id]) anyOn = true;
+    if (spNoisePlaying && !anyOn) spNoisePlaying = false;
+  }
+  spNoisePaint();
+}
+function spNoiseToggleSync() {
+  state.spSettings.syncTimer = !state.spSettings.syncTimer;
+  spSaveSettings();
+  spNoisePaint();
+  toast(state.spSettings.syncTimer ? '타이머와 함께 켜고 끌게요' : '타이머와 따로 재생할게요');
+}
+function spNoisePaint() {
+  var s = state.spSettings;
+  var onCount = 0;
+  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) if (s.noiseOn[SP_NOISE_CHANNELS[i].id]) onCount++;
+  var playBtn = $('noisePlayBtn');
+  var status = $('noiseStatus');
+  if (playBtn) {
+    playBtn.textContent = spNoisePlaying ? '⏸ 정지' : '▶ 재생';
+    playBtn.classList.toggle('playing', spNoisePlaying);
+    playBtn.setAttribute('aria-pressed', spNoisePlaying ? 'true' : 'false');
+  }
+  if (status) status.textContent = spNoisePlaying ? '재생 중' : (onCount > 0 ? '대기 중' : '꺼짐');
+  for (var j = 0; j < SP_NOISE_CHANNELS.length; j++) {
+    var ch = SP_NOISE_CHANNELS[j], id = ch.id;
+    var on = !!s.noiseOn[id];
+    var vol = spClampInt(s.noiseVol[id], 0, 100, ch.defVol);
+    var row = $('noiseRow_' + id), sw = $('noiseSw_' + id), rg = $('noiseRange_' + id), val = $('noiseVal_' + id);
+    if (row) row.classList.toggle('on', on);
+    if (sw) { sw.classList.toggle('on', on); sw.setAttribute('aria-checked', on ? 'true' : 'false'); }
+    if (rg && String(rg.value) !== String(vol)) rg.value = String(vol);
+    if (val) val.textContent = vol + '%';
+  }
+  var presetIds = ['rainy', 'fire', 'deep'];
+  var presetEls = ['noisePresetRainy', 'noisePresetFire', 'noisePresetDeep'];
+  for (var p = 0; p < presetIds.length; p++) {
+    var pb = $(presetEls[p]);
+    if (pb) pb.classList.toggle('on', presetIds[p] === s.noisePreset);
+  }
+  var sb = $('noiseSyncBtn');
+  if (sb) { sb.classList.toggle('on', !!s.syncTimer); sb.setAttribute('aria-checked', s.syncTimer ? 'true' : 'false'); }
+  var mm = $('noiseMaster'); if (mm && String(mm.value) !== String(s.master)) mm.value = String(s.master);
+  var mmv = $('noiseMasterVal'); if (mmv) mmv.textContent = s.master + '%';
+  var tt = $('noiseTone'); if (tt && String(tt.value) !== String(s.tone)) tt.value = String(s.tone);
+  var ttv = $('noiseToneVal'); if (ttv) ttv.textContent = String(s.tone);
+}
+function spNoiseRenderCustomPresets() {
+  var box = $('noiseCustomPresets');
+  if (!box) return;
+  var list = state.spSettings.customPresets;
+  if (!list.length) {
+    box.innerHTML = '<p class="sdp-hint">아직 저장한 나만의 프리셋이 없어요.</p>';
+    return;
+  }
+  var h = '';
+  for (var i = 0; i < list.length; i++) {
+    var p = list[i];
+    var live = 0;
+    for (var k = 0; k < SP_NOISE_CHANNELS.length; k++) if (p.on[SP_NOISE_CHANNELS[k].id]) live++;
+    h += '<div class="ncp-row" id="ncpRow_' + esc(p.id) + '">'
+      + '<span class="ncp-name">' + esc(p.name) + ' <span class="sdp-mini">' + live + '채널 · 마스터 ' + p.master + '% · 톤 ' + p.tone + '</span></span>'
+      + '<button type="button" class="ncp-btn" data-act="noise-preset-apply" data-arg="' + esc(p.id) + '">적용</button>'
+      + '<button type="button" class="ncp-btn danger" data-act="noise-preset-del" data-arg="' + esc(p.id) + '" aria-label="' + esc(p.name + ' 프리셋 삭제') + '">×</button>'
+      + '</div>';
+  }
+  box.innerHTML = h;
+}
+function spNoiseSaveCustomPreset() {
+  var inp = $('noisePresetName');
+  var name = spCleanLabel(inp ? inp.value : '', 24);
+  if (!name) {
+    spShowMsg($('noiseMsg'), '프리셋 이름을 입력해 주세요.', 'err');
+    if (inp && inp.focus) inp.focus();
+    return;
+  }
+  var s = state.spSettings;
+  var anyOn = false;
+  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) if (s.noiseOn[SP_NOISE_CHANNELS[i].id]) anyOn = true;
+  if (!anyOn) {
+    spShowMsg($('noiseMsg'), '먼저 켤 채널을 하나 이상 골라 주세요.', 'err');
+    return;
+  }
+  var ch = spCleanChannels({ on: s.noiseOn, vol: s.noiseVol }, false, s.noiseVol);
+  var existing = null;
+  for (var j = 0; j < s.customPresets.length; j++) if (s.customPresets[j].name === name) existing = s.customPresets[j];
+  var rec = {
+    id: existing ? existing.id : ('np' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36)),
+    name: name, on: ch.on, vol: ch.vol,
+    master: spClampInt(s.master, 0, 100, 90), tone: spClampInt(s.tone, 0, 100, 50)
+  };
+  if (existing) {
+    for (var r = 0; r < s.customPresets.length; r++) if (s.customPresets[r] === existing) s.customPresets[r] = rec;
+  } else {
+    if (s.customPresets.length >= SP_CUSTOM_PRESET_MAX) {
+      spShowMsg($('noiseMsg'), '나만의 프리셋은 최대 ' + SP_CUSTOM_PRESET_MAX + '개까지 저장할 수 있어요.', 'err');
+      return;
+    }
+    s.customPresets.push(rec);
+  }
+  spSaveSettings();
+  if (inp) inp.value = '';
+  spNoiseRenderCustomPresets();
+  spShowMsg($('noiseMsg'), existing ? ('프리셋 「' + name + '」을 업데이트했어요.') : ('나만의 프리셋 「' + name + '」을 저장했어요.'), 'ok');
+  toast(existing ? '프리셋을 업데이트했어요' : '나만의 프리셋을 저장했어요');
+}
+function spNoiseApplyCustomPreset(id) {
+  var s = state.spSettings;
+  var p = null;
+  for (var i = 0; i < s.customPresets.length; i++) if (s.customPresets[i].id === id) p = s.customPresets[i];
+  if (!p) return;
+  for (var k = 0; k < SP_NOISE_CHANNELS.length; k++) {
+    var ch = SP_NOISE_CHANNELS[k];
+    s.noiseOn[ch.id] = !!p.on[ch.id];
+    s.noiseVol[ch.id] = spClampInt(p.vol[ch.id], 0, 100, ch.defVol);
+  }
+  s.master = spClampInt(p.master, 0, 100, s.master);
+  s.tone = spClampInt(p.tone, 0, 100, s.tone);
+  s.noisePreset = '';
+  spSaveSettings();
+  spNoiseApplyMaster();
+  spNoiseApplyTone();
+  var ctx = spNoiseEnsureCtx();
+  if (!ctx) {
+    spNoisePaint();
+    spShowMsg($('noiseMsg'), '이 기기에서는 소리를 재생할 수 없어요.', 'err');
+    return;
+  }
+  spNoisePlaying = true;
+  spNoiseSyncChannels();
+  spNoisePaint();
+  spShowMsg($('noiseMsg'), '프리셋 「' + p.name + '」을 불러왔어요.', 'ok');
+}
+function spNoiseDeleteCustomPreset(id) {
+  var s = state.spSettings;
+  var kept = [], name = '';
+  for (var i = 0; i < s.customPresets.length; i++) {
+    if (s.customPresets[i].id === id) name = s.customPresets[i].name;
+    else kept.push(s.customPresets[i]);
+  }
+  if (!name) return;
+  s.customPresets = kept;
+  spSaveSettings();
+  spNoiseRenderCustomPresets();
+  spShowMsg($('noiseMsg'), '프리셋 「' + name + '」을 삭제했어요.', 'ok');
+  toast('프리셋을 삭제했어요');
+}
+
+/* =====================================================================
+   📁 내 오디오 — 로컬 오디오 파일 반복 재생 (IndexedDB · 이 기기 전용)
+   ===================================================================== */
+var spTrackCurrent = null;
+var spTrackPlaying = false;
+var spTrackUrl = '';
+
+function spIdbOpen() {
+  return new Promise(function (resolve, reject) {
+    try {
+      if (typeof indexedDB === 'undefined' || !indexedDB) { reject(new Error('no-indexeddb')); return; }
+      var req = indexedDB.open(SP_AUDIO_DB, 1);
+      req.onupgradeneeded = function () {
+        var db = req.result;
+        try { if (!db.objectStoreNames.contains(SP_AUDIO_STORE)) db.createObjectStore(SP_AUDIO_STORE, { keyPath: 'id' }); } catch (e) {}
+      };
+      req.onsuccess = function () { resolve(req.result); };
+      req.onerror = function () { reject(req.error || new Error('idb-open-failed')); };
+    } catch (e) { reject(e); }
+  });
+}
+function spTrackStorePut(rec) {
+  if (typeof indexedDB === 'undefined') { SP_TRACK_MEM[rec.id] = rec; return Promise.resolve(true); }
+  return spIdbOpen().then(function (db) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var tx = db.transaction(SP_AUDIO_STORE, 'readwrite');
+        tx.objectStore(SP_AUDIO_STORE).put(rec);
+        tx.oncomplete = function () { try { db.close(); } catch (e) {} resolve(true); };
+        tx.onerror = function () { try { db.close(); } catch (e2) {} reject(tx.error || new Error('idb-put-failed')); };
+      } catch (e3) { try { db.close(); } catch (e4) {} reject(e3); }
+    });
+  });
+}
+function spTrackStoreGet(id) {
+  if (typeof indexedDB === 'undefined') return Promise.resolve(SP_TRACK_MEM[id] || null);
+  return spIdbOpen().then(function (db) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var tx = db.transaction(SP_AUDIO_STORE, 'readonly');
+        var req = tx.objectStore(SP_AUDIO_STORE).get(id);
+        req.onsuccess = function () { try { db.close(); } catch (e) {} resolve(req.result || null); };
+        req.onerror = function () { try { db.close(); } catch (e2) {} reject(req.error || new Error('idb-get-failed')); };
+      } catch (e3) { try { db.close(); } catch (e4) {} reject(e3); }
+    });
+  });
+}
+function spTrackStoreDelete(id) {
+  if (typeof indexedDB === 'undefined') { delete SP_TRACK_MEM[id]; return Promise.resolve(true); }
+  return spIdbOpen().then(function (db) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var tx = db.transaction(SP_AUDIO_STORE, 'readwrite');
+        tx.objectStore(SP_AUDIO_STORE).delete(id);
+        tx.oncomplete = function () { try { db.close(); } catch (e) {} resolve(true); };
+        tx.onerror = function () { try { db.close(); } catch (e2) {} reject(tx.error || new Error('idb-del-failed')); };
+      } catch (e3) { try { db.close(); } catch (e4) {} reject(e3); }
+    });
+  });
+}
+function spTrackOnFile(e) {
+  var input = (e && e.target) || $('noiseTrackFile');
+  var files = input && input.files ? input.files : [];
+  if (!files || !files.length) return;
+  var f = files[0];
+  try { input.value = ''; } catch (e1) {}
+  spHandleTrackFile(f);
+}
+function spHandleTrackFile(f) {
+  if (!f) return;
+  var s = state.spSettings;
+  if (s.customTracks.length >= SP_TRACK_MAX_COUNT) {
+    spShowMsg($('noiseTrackMsg'), '내 오디오는 최대 ' + SP_TRACK_MAX_COUNT + '개까지 추가할 수 있어요.', 'err');
+    return;
+  }
+  var name = spCleanLabel(f.name || '오디오', 80);
+  var ext = '';
+  var m = /\.([A-Za-z0-9]{2,5})$/.exec(name);
+  if (m) ext = m[1].toLowerCase();
+  var mime = String(f.type || '');
+  if (['mp3', 'wav', 'm4a', 'ogg', 'aac', 'flac', 'webm'].indexOf(ext) < 0 && mime.indexOf('audio/') !== 0) {
+    spShowMsg($('noiseTrackMsg'), 'mp3·wav·m4a·ogg 오디오 파일만 추가할 수 있어요.', 'err');
+    return;
+  }
+  var size = Number(f.size) || 0;
+  if (size > SP_TRACK_MAX_BYTES) {
+    spShowMsg($('noiseTrackMsg'), '파일이 너무 커요. 한 파일당 20MB까지 추가할 수 있어요.', 'err');
+    return;
+  }
+  if (size <= 0) {
+    spShowMsg($('noiseTrackMsg'), '빈 파일이에요. 다른 오디오 파일을 골라 주세요.', 'err');
+    return;
+  }
+  var id = 'tr' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36);
+  spShowMsg($('noiseTrackMsg'), '오디오 파일을 저장하는 중…', 'info');
+  var readP;
+  try {
+    if (typeof f.arrayBuffer === 'function') {
+      readP = f.arrayBuffer();
+    } else {
+      readP = new Promise(function (resolve, reject) {
+        var fr = new FileReader();
+        fr.onload = function () { resolve(fr.result); };
+        fr.onerror = function () { reject(new Error('read-failed')); };
+        fr.readAsArrayBuffer(f);
+      });
+    }
+  } catch (e2) {
+    spShowMsg($('noiseTrackMsg'), '파일을 읽지 못했어요.', 'err');
+    return;
+  }
+  Promise.resolve(readP).then(function (buf) {
+    return spTrackStorePut({
+      id: id, name: name, mime: mime || ('audio/' + (ext || 'mpeg')), size: size,
+      data: buf, addedAt: Date.now()
+    });
+  }).then(function () {
+    state.spSettings.customTracks.push({
+      id: id, name: name, mime: mime || ('audio/' + (ext || 'mpeg')), size: size, addedAt: Date.now()
+    });
+    spSaveSettings();
+    spRenderTracks();
+    spShowMsg($('noiseTrackMsg'), '「' + name + '」을 이 기기에 저장했어요. 재생을 누르면 반복 재생돼요.', 'ok');
+    toast('내 오디오를 추가했어요');
+  }, function () {
+    spShowMsg($('noiseTrackMsg'), '이 브라우저에서는 오디오 파일을 저장하지 못했어요 (IndexedDB 사용 불가).', 'err');
+  });
+}
+function spRenderTracks() {
+  var box = $('noiseTracks');
+  var s = state.spSettings;
+  var cnt = $('noiseTrackStatus');
+  if (cnt) cnt.textContent = s.customTracks.length + '개';
+  var lb = $('noiseTrackLoopBtn');
+  if (lb) { lb.classList.toggle('on', !!s.trackLoop); lb.setAttribute('aria-checked', s.trackLoop ? 'true' : 'false'); }
+  var vv = $('noiseTrackVolVal'); if (vv) vv.textContent = s.trackVol + '%';
+  var vr = $('noiseTrackVol'); if (vr && String(vr.value) !== String(s.trackVol)) vr.value = String(s.trackVol);
+  if (!box) return;
+  if (!s.customTracks.length) {
+    box.innerHTML = '<p class="sdp-hint">아직 추가한 오디오 파일이 없어요. 빗소리·음악·강의 녹음을 올려 반복 재생해 보세요.</p>';
+    return;
+  }
+  var h = '';
+  for (var i = 0; i < s.customTracks.length; i++) {
+    var t = s.customTracks[i];
+    var active = !!(spTrackCurrent && spTrackCurrent.id === t.id && spTrackPlaying);
+    h += '<div class="nt-row' + (active ? ' on' : '') + '" id="ntRow_' + esc(t.id) + '">'
+      + '<div class="nt-top"><span class="nt-name">' + esc(t.name) + '</span><span class="nt-meta">' + esc(fmtBytes(t.size)) + '</span></div>'
+      + '<div class="nt-actions">'
+      + '<button type="button" class="btn small' + (active ? ' primary' : '') + '" data-act="track-play" data-arg="' + esc(t.id) + '">' + (active ? '⏸ 정지' : '▶ 재생') + '</button>'
+      + '<button type="button" class="btn small ghost" data-act="pl-add-track" data-arg="' + esc(t.id) + '">+ 플리에 추가</button>'
+      + '<button type="button" class="btn small ghost" data-act="track-del" data-arg="' + esc(t.id) + '" aria-label="' + esc(t.name + ' 삭제') + '">삭제</button>'
+      + '</div></div>';
+  }
+  box.innerHTML = h;
+}
+function spTrackStop(quiet) {
+  var audio = $('noiseTrackAudio');
+  if (audio) {
+    try { audio.pause(); } catch (e) {}
+    try { audio.currentTime = 0; } catch (e2) {}
+  }
+  if (spTrackUrl && typeof URL !== 'undefined' && URL && typeof URL.revokeObjectURL === 'function') {
+    try { URL.revokeObjectURL(spTrackUrl); } catch (e3) {}
+  }
+  spTrackUrl = '';
+  spTrackPlaying = false;
+  if (!quiet) { spTrackCurrent = null; spRenderTracks(); }
+}
+function spTrackPlay(id) {
+  var s = state.spSettings;
+  var meta = null;
+  for (var i = 0; i < s.customTracks.length; i++) if (s.customTracks[i].id === id) meta = s.customTracks[i];
+  if (!meta) return;
+  var audio = $('noiseTrackAudio');
+  if (!audio) return;
+  if (spTrackPlaying && spTrackCurrent && spTrackCurrent.id === id) { spTrackStop(); return; }
+  spTrackStop(true);
+  var canUrl = (typeof URL !== 'undefined' && URL && typeof URL.createObjectURL === 'function');
+  var srcP;
+  if (typeof indexedDB === 'undefined') srcP = Promise.resolve(SP_TRACK_MEM[id] || null);
+  else srcP = spTrackStoreGet(id);
+  Promise.resolve(srcP).then(function (rec) {
+    if (!rec || !rec.data) {
+      spShowMsg($('noiseTrackMsg'), '이 기기 IndexedDB에 파일이 없어요. 다른 기기에서 추가한 항목이면 이 기기에서 다시 올려 주세요.', 'err');
+      return;
+    }
+    spTrackStop(true);
+    if (canUrl && typeof Blob !== 'undefined') {
+      try { spTrackUrl = URL.createObjectURL(new Blob([rec.data], { type: rec.mime || meta.mime || 'audio/mpeg' })); } catch (e) { spTrackUrl = ''; }
+    }
+    if (spTrackUrl) audio.src = spTrackUrl;
+    audio.loop = !!state.spSettings.trackLoop;
+    try { audio.volume = spClampInt(state.spSettings.trackVol, 0, 100, 80) / 100; } catch (e2) {}
+    spTrackCurrent = { id: meta.id, name: meta.name };
+    spTrackPlaying = true;
+    try {
+      var p = (typeof audio.play === 'function') ? audio.play() : null;
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {
+          spTrackPlaying = false;
+          spRenderTracks();
+          spShowMsg($('noiseTrackMsg'), '재생을 시작하지 못했어요. 재생 버튼을 다시 눌러 주세요.', 'err');
+        });
+      }
+    } catch (e3) {}
+    spRenderTracks();
+    spShowMsg($('noiseTrackMsg'), '「' + meta.name + '」 반복 재생 중', 'ok');
+  }, function () {
+    spShowMsg($('noiseTrackMsg'), '오디오 파일을 불러오지 못했어요.', 'err');
+  });
+}
+function spTrackDelete(id) {
+  var s = state.spSettings;
+  var name = '', kept = [];
+  for (var i = 0; i < s.customTracks.length; i++) {
+    if (s.customTracks[i].id === id) name = s.customTracks[i].name;
+    else kept.push(s.customTracks[i]);
+  }
+  if (!name) return;
+  if (spTrackCurrent && spTrackCurrent.id === id) spTrackStop();
+  s.customTracks = kept;
+  spSaveSettings();
+  spTrackStoreDelete(id).then(null, function () {});
+  spPlRemoveLocalTrack(id);
+  spRenderTracks();
+  spShowMsg($('noiseTrackMsg'), '「' + name + '」을 삭제했어요.', 'ok');
+  toast('오디오 파일을 삭제했어요');
+}
+function spToggleTrackLoop() {
+  state.spSettings.trackLoop = !state.spSettings.trackLoop;
+  spSaveSettings();
+  var audio = $('noiseTrackAudio');
+  if (audio) audio.loop = !!state.spSettings.trackLoop;
+  spRenderTracks();
+  toast(state.spSettings.trackLoop ? '내 오디오를 반복 재생할게요' : '반복 재생을 껐어요');
+}
+
+/* =====================================================================
+   🎵 플리 — YouTube · YouTube Music · Spotify 공식 임베드 + 내 오디오 대기열
+   ===================================================================== */
+function spPlQuery(qs) {
+  var out = {};
+  if (!qs) return out;
+  var q = qs.charAt(0) === '?' ? qs.slice(1) : qs;
+  var hashAt = q.indexOf('#');
+  if (hashAt >= 0) q = q.slice(0, hashAt);
+  var parts = q.split('&');
+  for (var i = 0; i < parts.length; i++) {
+    if (!parts[i]) continue;
+    var eq = parts[i].indexOf('=');
+    var k = eq < 0 ? parts[i] : parts[i].slice(0, eq);
+    var v = eq < 0 ? '' : parts[i].slice(eq + 1);
+    try { k = decodeURIComponent(k.replace(/\+/g, ' ')); v = decodeURIComponent(v.replace(/\+/g, ' ')); } catch (e) {}
+    if (!hasOwnKey(out, k)) out[k] = v;
+  }
+  return out;
+}
+function spPlValidYtId(v) { return /^[A-Za-z0-9_-]{11}$/.test(String(v || '')); }
+function spPlValidList(v) { v = String(v || ''); return /^[A-Za-z0-9_-]{6,64}$/.test(v) ? v : ''; }
+function spPlYtEmbed(videoId, list) {
+  var base = 'https://www.youtube-nocookie.com/embed/';
+  if (videoId) return base + encodeURIComponent(videoId) + (list ? ('?list=' + encodeURIComponent(list)) : '');
+  return base + 'videoseries?list=' + encodeURIComponent(list);
+}
+function spPlSafeEmbed(u) {
+  u = String(u || '');
+  if (/^https:\/\/www\.youtube-nocookie\.com\/embed\/(videoseries|[A-Za-z0-9_-]{11})(\?list=[A-Za-z0-9_-]{6,64})?$/.test(u)) return u;
+  if (/^https:\/\/open\.spotify\.com\/embed\/(track|album|playlist|episode)\/[A-Za-z0-9]{10,40}$/.test(u)) return u;
+  return '';
+}
+function spPlParseUrl(raw) {
+  var s = String(raw === null || raw === undefined ? '' : raw).trim();
+  if (!s) return { ok: false, error: '링크를 붙여넣어 주세요.' };
+  if (s.length > 600) return { ok: false, error: '링크가 너무 길어요.' };
+  s = s.replace(/^<+/, '').replace(/>+$/, '');
+  var m = /^(https?:\/\/)?([^\/?#]+)([^?#]*)(\?[^#]*)?(#.*)?$/i.exec(s);
+  if (!m) return { ok: false, error: '올바른 주소가 아니에요. 링크를 다시 확인해 주세요.' };
+  var scheme = String(m[1] || '').toLowerCase();
+  if (scheme && scheme !== 'http://' && scheme !== 'https://') return { ok: false, error: '올바른 주소가 아니에요. 링크를 다시 확인해 주세요.' };
+  var host = String(m[2] || '').toLowerCase().replace(/\.$/, '');
+  if (!/^[a-z0-9.-]+$/.test(host)) return { ok: false, error: '올바른 주소가 아니에요. 링크를 다시 확인해 주세요.' };
+  var path = String(m[3] || '');
+  var q = spPlQuery(String(m[4] || ''));
+  var allowedHosts = ['youtu.be', 'youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com', 'open.spotify.com'];
+  if (allowedHosts.indexOf(host) < 0) return { ok: false, error: 'YouTube·YouTube Music·Spotify 링크만 지원해요.' };
+  if (host === 'youtu.be') {
+    var ys = path.split('/');
+    var vid = ys[1] || '';
+    if (!spPlValidYtId(vid)) return { ok: false, error: 'YouTube 주소에서 영상 ID를 찾지 못했어요.' };
+    var ylist = spPlValidList(q.list || '');
+    return { ok: true, kind: 'youtube', platform: 'YouTube', videoId: vid, list: ylist, url: 'https://www.youtube.com/watch?v=' + vid + (ylist ? '&list=' + ylist : ''), embedUrl: spPlYtEmbed(vid, ylist) };
+  }
+  if (host === 'youtube.com' || host === 'www.youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com') {
+    var isMusic = host === 'music.youtube.com';
+    if (path === '/watch' || path === '/watch/') {
+      var v = String(q.v || '');
+      if (!spPlValidYtId(v)) return { ok: false, error: 'YouTube 영상 주소에서 영상 ID를 찾지 못했어요.' };
+      var l = spPlValidList(q.list || '');
+      return { ok: true, kind: 'youtube', platform: isMusic ? 'YouTube Music' : 'YouTube', videoId: v, list: l, url: 'https://www.youtube.com/watch?v=' + v + (l ? '&list=' + l : ''), embedUrl: spPlYtEmbed(v, l) };
+    }
+    if (path.indexOf('/shorts/') === 0) {
+      var sv = path.split('/')[2] || '';
+      if (!spPlValidYtId(sv)) return { ok: false, error: 'Shorts 주소에서 영상 ID를 찾지 못했어요.' };
+      return { ok: true, kind: 'youtube', platform: 'YouTube Shorts', videoId: sv, list: '', url: 'https://www.youtube.com/shorts/' + sv, embedUrl: spPlYtEmbed(sv, '') };
+    }
+    if (path === '/playlist' || path === '/playlist/') {
+      var pl = spPlValidList(q.list || '');
+      if (!pl) return { ok: false, error: '재생목록 주소에서 목록 ID를 찾지 못했어요.' };
+      return { ok: true, kind: 'youtube', platform: isMusic ? 'YouTube Music 재생목록' : 'YouTube 재생목록', videoId: '', list: pl, url: 'https://www.youtube.com/playlist?list=' + pl, embedUrl: spPlYtEmbed('', pl) };
+    }
+    if (path.indexOf('/embed/') === 0) {
+      var ev = path.split('/')[2] || '';
+      if (!spPlValidYtId(ev)) return { ok: false, error: 'YouTube 임베드 주소에서 영상 ID를 찾지 못했어요.' };
+      var el2 = spPlValidList(q.list || '');
+      return { ok: true, kind: 'youtube', platform: 'YouTube', videoId: ev, list: el2, url: 'https://www.youtube.com/watch?v=' + ev + (el2 ? '&list=' + el2 : ''), embedUrl: spPlYtEmbed(ev, el2) };
+    }
+    if (path.indexOf('/live/') === 0) {
+      var lv = path.split('/')[2] || '';
+      if (!spPlValidYtId(lv)) return { ok: false, error: 'YouTube 라이브 주소에서 영상 ID를 찾지 못했어요.' };
+      return { ok: true, kind: 'youtube', platform: 'YouTube', videoId: lv, list: '', url: 'https://www.youtube.com/watch?v=' + lv, embedUrl: spPlYtEmbed(lv, '') };
+    }
+    return { ok: false, error: '지원하지 않는 YouTube 주소예요. 영상(watch)·Shorts·재생목록(playlist) 링크를 붙여넣어 주세요.' };
+  }
+  if (host === 'open.spotify.com') {
+    var sm = /^\/(?:intl-[a-z-]{2,7}\/)?(track|album|playlist|episode)\/([A-Za-z0-9]{10,40})\/?$/.exec(path);
+    if (!sm) return { ok: false, error: 'Spotify 주소에서 곡·앨범·재생목록을 찾지 못했어요.' };
+    var type = sm[1], sid = sm[2];
+    return { ok: true, kind: 'spotify', platform: 'Spotify', spotifyType: type, spotifyId: sid, url: 'https://open.spotify.com/' + type + '/' + sid, embedUrl: 'https://open.spotify.com/embed/' + type + '/' + sid };
+  }
+  return { ok: false, error: 'YouTube·YouTube Music·Spotify 링크만 지원해요.' };
+}
+function spPlDefaults() { return { items: [], currentId: '', loop: false }; }
+function spPlLoad() {
+  var raw = parseJsonObj(lsGet(SP_PLAYLIST_STORE));
+  var d = spPlDefaults();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return d;
+  if (Array.isArray(raw.items)) {
+    for (var i = 0; i < raw.items.length && d.items.length < SP_PL_MAX; i++) {
+      var it = raw.items[i];
+      if (!it || typeof it !== 'object') continue;
+      var kind = (it.kind === 'local' || it.kind === 'spotify' || it.kind === 'youtube') ? it.kind : '';
+      if (!kind) continue;
+      var rec = { id: String(it.id || ('pl' + i)), kind: kind, title: spCleanLabel(it.title, 80), url: String(it.url || ''), platform: spCleanLabel(it.platform, 24) };
+      if (kind === 'local') {
+        rec.trackId = String(it.trackId || '');
+        if (!rec.trackId) continue;
+        rec.embedUrl = '';
+      } else {
+        rec.embedUrl = spPlSafeEmbed(it.embedUrl);
+        if (!rec.embedUrl) continue;
+        rec.trackId = '';
+      }
+      d.items.push(rec);
+    }
+  }
+  d.loop = !!raw.loop;
+  d.currentId = '';
+  if (raw.currentId) {
+    for (var j = 0; j < d.items.length; j++) if (d.items[j].id === String(raw.currentId)) d.currentId = d.items[j].id;
+  }
+  return d;
+}
+function spPlSave() {
+  lsSet(SP_PLAYLIST_STORE, JSON.stringify({ items: state.playlist.items, currentId: state.playlist.currentId, loop: !!state.playlist.loop }));
+}
+function spPlFind(id) {
+  var items = state.playlist.items;
+  for (var i = 0; i < items.length; i++) if (items[i].id === id) return items[i];
+  return null;
+}
+function spPlCurrent() {
+  if (!state.playlist.currentId) return null;
+  return spPlFind(state.playlist.currentId);
+}
+function spPlAddFromInput() {
+  var urlEl = $('plUrl'), titleEl = $('plTitle');
+  var parsed = spPlParseUrl(urlEl ? urlEl.value : '');
+  if (!parsed.ok) {
+    spShowMsg($('plMsg'), parsed.error, 'err');
+    if (urlEl && urlEl.focus) urlEl.focus();
+    return;
+  }
+  var pl = state.playlist;
+  for (var i = 0; i < pl.items.length; i++) {
+    if (pl.items[i].kind !== 'local' && pl.items[i].embedUrl === parsed.embedUrl) {
+      spShowMsg($('plMsg'), '이미 플리에 있는 링크예요.', 'info');
+      return;
+    }
+  }
+  if (pl.items.length >= SP_PL_MAX) {
+    spShowMsg($('plMsg'), '플리는 최대 ' + SP_PL_MAX + '곡까지 담을 수 있어요.', 'err');
+    return;
+  }
+  var title = spCleanLabel(titleEl ? titleEl.value : '', 80);
+  if (!title) {
+    title = parsed.platform;
+    if (parsed.kind === 'spotify' && parsed.spotifyType) title = 'Spotify ' + parsed.spotifyType;
+  }
+  var item = {
+    id: 'pl' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36),
+    kind: parsed.kind, url: parsed.url, embedUrl: parsed.embedUrl,
+    title: title, platform: parsed.platform, trackId: ''
+  };
+  pl.items.push(item);
+  if (!pl.currentId) pl.currentId = item.id;
+  spPlSave();
+  if (urlEl) urlEl.value = '';
+  if (titleEl) titleEl.value = '';
+  spShowMsg($('plMsg'), '플리에 추가했어요 · 「' + title + '」', 'ok');
+  spPlRenderAll(true);
+  toast('플리에 추가했어요');
+}
+function spPlAddLocal(trackId) {
+  var s = state.spSettings;
+  var meta = null;
+  for (var i = 0; i < s.customTracks.length; i++) if (s.customTracks[i].id === trackId) meta = s.customTracks[i];
+  if (!meta) return;
+  var pl = state.playlist;
+  for (var j = 0; j < pl.items.length; j++) {
+    if (pl.items[j].kind === 'local' && pl.items[j].trackId === trackId) {
+      spShowMsg($('plMsg'), '이미 플리에 있는 내 오디오예요.', 'info');
+      return;
+    }
+  }
+  if (pl.items.length >= SP_PL_MAX) {
+    spShowMsg($('plMsg'), '플리는 최대 ' + SP_PL_MAX + '곡까지 담을 수 있어요.', 'err');
+    return;
+  }
+  var item = { id: 'pl' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36), kind: 'local', url: '', embedUrl: '', title: meta.name, platform: '내 오디오', trackId: meta.id };
+  pl.items.push(item);
+  if (!pl.currentId) pl.currentId = item.id;
+  spPlSave();
+  spShowMsg($('plMsg'), '「' + meta.name + '」을 플리에 추가했어요.', 'ok');
+  spPlRenderAll(true);
+  toast('플리에 추가했어요');
+}
+function spPlPlay(id) {
+  var it = spPlFind(id);
+  if (!it) return;
+  state.playlist.currentId = it.id;
+  spPlSave();
+  spPlRenderAll(true);
+  if (it.kind === 'local') spPlPlayLocal(it);
+  else spPlStopLocal();
+}
+function spPlStep(dir) {
+  var pl = state.playlist;
+  if (!pl.items.length) { spShowMsg($('plMsg'), '대기열이 비어 있어요. 링크를 먼저 추가해 주세요.', 'info'); return; }
+  var idx = -1;
+  for (var i = 0; i < pl.items.length; i++) if (pl.items[i].id === pl.currentId) idx = i;
+  var next = idx + dir;
+  if (idx < 0) next = 0;
+  else if (next < 0) next = pl.loop ? pl.items.length - 1 : -1;
+  else if (next >= pl.items.length) next = pl.loop ? 0 : -1;
+  if (next < 0) {
+    spShowMsg($('plMsg'), dir < 0 ? '이전 곡이 없어요.' : '다음 곡이 없어요. 반복을 켜면 처음으로 돌아가요.', 'info');
+    return;
+  }
+  var it = pl.items[next];
+  pl.currentId = it.id;
+  spPlSave();
+  spPlRenderAll(true);
+  if (it.kind === 'local') spPlPlayLocal(it);
+  else spPlStopLocal();
+}
+function spPlPrev() { spPlStep(-1); }
+function spPlNext() { spPlStep(1); }
+function spPlMove(id, dir) {
+  var items = state.playlist.items;
+  var idx = -1;
+  for (var i = 0; i < items.length; i++) if (items[i].id === id) idx = i;
+  if (idx < 0) return;
+  var to = idx + dir;
+  if (to < 0 || to >= items.length) return;
+  var tmp = items[idx];
+  items[idx] = items[to];
+  items[to] = tmp;
+  spPlSave();
+  spPlRenderQueue();
+}
+function spPlStopLocal() {
+  var audio = $('plLocalAudio');
+  if (audio) {
+    try { audio.pause(); } catch (e) {}
+    try { audio.currentTime = 0; } catch (e2) {}
+  }
+  if (spPlLocalUrl && typeof URL !== 'undefined' && URL && typeof URL.revokeObjectURL === 'function') {
+    try { URL.revokeObjectURL(spPlLocalUrl); } catch (e3) {}
+  }
+  spPlLocalUrl = '';
+  spPlLocalId = '';
+  spPlLocalPlaying = false;
+}
+var spPlLocalUrl = '';
+var spPlLocalId = '';
+var spPlLocalPlaying = false;
+var spPlEmbedShownId = '';
+function spPlPlayLocal(cur) {
+  var audio = $('plLocalAudio');
+  if (!audio) return;
+  if (spPlLocalId === cur.id && spPlLocalPlaying) return;
+  spPlStopLocal();
+  var canUrl = (typeof URL !== 'undefined' && URL && typeof URL.createObjectURL === 'function');
+  var srcP;
+  if (typeof indexedDB === 'undefined') srcP = Promise.resolve(SP_TRACK_MEM[cur.trackId] || null);
+  else srcP = spTrackStoreGet(cur.trackId);
+  Promise.resolve(srcP).then(function (rec) {
+    if (!rec || !rec.data) {
+      spShowMsg($('plMsg'), '이 기기에 「' + cur.title + '」 파일이 없어요. 내 오디오에서 다시 올려 주세요.', 'err');
+      return;
+    }
+    if (canUrl && typeof Blob !== 'undefined') {
+      try { spPlLocalUrl = URL.createObjectURL(new Blob([rec.data], { type: rec.mime || 'audio/mpeg' })); } catch (e) { spPlLocalUrl = ''; }
+    }
+    if (spPlLocalUrl) audio.src = spPlLocalUrl;
+    audio.loop = !!state.playlist.loop;
+    try { audio.volume = spClampInt(state.spSettings.trackVol, 0, 100, 80) / 100; } catch (e2) {}
+    spPlLocalId = cur.id;
+    spPlLocalPlaying = true;
+    try {
+      var p = (typeof audio.play === 'function') ? audio.play() : null;
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {
+          spPlLocalPlaying = false;
+          spShowMsg($('plMsg'), '재생을 시작하지 못했어요. 항목을 다시 눌러 주세요.', 'err');
+        });
+      }
+    } catch (e3) {}
+    spShowMsg($('plMsg'), '「' + cur.title + '」 재생 중', 'ok');
+  }, function () {
+    spShowMsg($('plMsg'), '오디오 파일을 불러오지 못했어요.', 'err');
+  });
+}
+function spPlRemoveLocalTrack(trackId) {
+  var pl = state.playlist;
+  if (!pl || !pl.items) return;
+  var kept = [], removedCurrent = false;
+  for (var i = 0; i < pl.items.length; i++) {
+    var it = pl.items[i];
+    if (it.kind === 'local' && it.trackId === trackId) {
+      if (it.id === pl.currentId) removedCurrent = true;
+      continue;
+    }
+    kept.push(it);
+  }
+  if (kept.length === pl.items.length) return;
+  pl.items = kept;
+  if (removedCurrent) {
+    pl.currentId = kept.length ? kept[0].id : '';
+    spPlStopLocal();
+  }
+  spPlSave();
+  spPlRenderAll(true);
+}
+function spPlRemove(id) {
+  var pl = state.playlist;
+  var idx = -1;
+  for (var i = 0; i < pl.items.length; i++) if (pl.items[i].id === id) idx = i;
+  if (idx < 0) return;
+  var wasCurrent = pl.items[idx].id === pl.currentId;
+  pl.items.splice(idx, 1);
+  if (wasCurrent) {
+    spPlStopLocal();
+    pl.currentId = pl.items.length ? pl.items[Math.min(idx, pl.items.length - 1)].id : '';
+    spPlEmbedShownId = '';
+  }
+  spPlSave();
+  spPlRenderAll(true);
+  spShowMsg($('plMsg'), '대기열에서 삭제했어요.', 'ok');
+}
+function spPlToggleLoop() {
+  state.playlist.loop = !state.playlist.loop;
+  spPlSave();
+  spPlRenderQueue();
+  var audio = $('plLocalAudio');
+  var cur = spPlCurrent();
+  if (audio && cur && cur.kind === 'local') audio.loop = !!state.playlist.loop;
+  toast(state.playlist.loop ? '플리 전체를 반복할게요' : '플리 반복을 껐어요');
+}
+function spPlToggleBig() {
+  state.plEmbedBig = !state.plEmbedBig;
+  var cur = spPlCurrent();
+  var emb = $('plEmbed');
+  if (emb && cur && cur.kind === 'spotify') emb.className = 'pl-embed spotify' + (state.plEmbedBig ? ' big' : '');
+  toast(state.plEmbedBig ? 'Spotify 임베드를 크게 볼게요' : 'Spotify 임베드를 작게 볼게요');
+}
+function spPlRenderQueue() {
+  var pl = state.playlist;
+  var box = $('plQueue');
+  var st = $('plStatus');
+  if (st) st.textContent = pl.items.length ? (pl.items.length + '곡' + (pl.loop ? ' · 반복' : '')) : '대기열 비어 있음';
+  var lb = $('plLoopBtn');
+  if (lb) { lb.classList.toggle('on', !!pl.loop); lb.setAttribute('aria-checked', pl.loop ? 'true' : 'false'); }
+  if (!box) return;
+  if (!pl.items.length) {
+    box.innerHTML = '<p class="sdp-hint">대기열이 비어 있어요. 위에 YouTube·Spotify 링크를 붙여넣어 추가해 보세요.</p>';
+    return;
+  }
+  var h = '';
+  for (var i = 0; i < pl.items.length; i++) {
+    var it = pl.items[i];
+    var nowCls = it.id === pl.currentId ? ' now' : '';
+    var ico = it.kind === 'local' ? '📁' : (it.kind === 'spotify' ? '●' : '▶');
+    h += '<div class="pl-item' + nowCls + '" role="listitem" id="plItem_' + esc(it.id) + '">'
+      + '<button type="button" class="pl-pick" data-act="pl-play" data-arg="' + esc(it.id) + '" title="지금 재생">'
+      + '<span class="pl-ttl">' + (it.id === pl.currentId ? '♪ ' : '') + esc(it.title || '제목 없음') + '</span>'
+      + '<span class="pl-kind">' + ico + ' ' + esc(it.platform || (it.kind === 'local' ? '내 오디오' : it.kind)) + '</span></button>'
+      + '<button type="button" class="pl-mini" data-act="pl-up" data-arg="' + esc(it.id) + '" aria-label="위로" title="위로"' + (i === 0 ? ' disabled' : '') + '>↑</button>'
+      + '<button type="button" class="pl-mini" data-act="pl-down" data-arg="' + esc(it.id) + '" aria-label="아래로" title="아래로"' + (i === pl.items.length - 1 ? ' disabled' : '') + '>↓</button>'
+      + '<button type="button" class="pl-mini danger" data-act="pl-del" data-arg="' + esc(it.id) + '" aria-label="삭제" title="삭제">×</button>'
+      + '</div>';
+  }
+  box.innerHTML = h;
+}
+function spPlRenderNow(force) {
+  var now = $('plNow'), emb = $('plEmbed'), note = $('plSpotifyNote'), titleEl = $('plNowTitle'), bigBtn = $('plBigBtn');
+  if (!now || !emb) return;
+  var cur = spPlCurrent();
+  if (!cur) {
+    now.hidden = true;
+    spPlEmbedShownId = '';
+    emb.innerHTML = '';
+    emb.className = 'pl-embed';
+    if (note) note.hidden = true;
+    if (bigBtn) bigBtn.hidden = true;
+    spPlStopLocal();
+    return;
+  }
+  now.hidden = false;
+  if (titleEl) titleEl.textContent = (cur.kind === 'local' ? '📁 ' : (cur.kind === 'spotify' ? 'Spotify · ' : 'YouTube · ')) + (cur.title || '지금 재생');
+  if (cur.kind === 'local') {
+    if (bigBtn) bigBtn.hidden = true;
+    if (note) note.hidden = true;
+    if (spPlEmbedShownId !== cur.id) {
+      emb.innerHTML = '';
+      emb.className = 'pl-embed';
+      spPlEmbedShownId = cur.id;
+    }
+    return;
+  }
+  if (spPlEmbedShownId !== cur.id || force === true) {
+    if (force === true) spPlStopLocal();
+    if (cur.kind === 'spotify') {
+      emb.className = 'pl-embed spotify' + (state.plEmbedBig ? ' big' : '');
+      emb.innerHTML = '<iframe src="' + esc(cur.embedUrl) + '" title="' + esc('Spotify · ' + (cur.title || '플리')) + '" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      if (note) { note.textContent = SP_SPOTIFY_NOTE; note.hidden = false; }
+      if (bigBtn) bigBtn.hidden = false;
+      spPlEmbedShownId = cur.id;
+    } else {
+      emb.className = 'pl-embed yt';
+      emb.innerHTML = '<iframe src="' + esc(cur.embedUrl) + '" title="' + esc('YouTube · ' + (cur.title || '플리')) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+      if (note) note.hidden = true;
+      if (bigBtn) bigBtn.hidden = true;
+      spPlEmbedShownId = cur.id;
+    }
+  }
+}
+function spPlRenderAll(forceEmbed) {
+  spPlRenderQueue();
+  spPlRenderNow(forceEmbed === true);
+}
+
+/* =====================================================================
+   전체 렌더 · 초기화 · 복원
+   ===================================================================== */
+function spRenderSideStudy() {
+  if (!state.spSettings) state.spSettings = spLoadSettings();
+  if (!state.playlist) state.playlist = spPlLoad();
+  spRenderSubjectSelect();
+  spSyncPomoForm();
+  spPomoPaint();
+  spRenderPomoStats();
+  spNoisePaint();
+  spNoiseRenderCustomPresets();
+  spRenderTracks();
+  spPlRenderAll();
+}
+function spAfterDataRestore() {
+  spStopPomoTick();
+  spPomo.running = false;
+  spPomo.endsAt = 0;
+  spPomo.mode = 'focus';
+  state.spSettings = spLoadSettings();
+  state.playlist = spPlLoad();
+  spPomo.remaining = spModeSec('focus');
+  spTrackStop(true);
+  spTrackCurrent = null;
+  spTrackPlaying = false;
+  spPlStopLocal();
+  spPlEmbedShownId = '';
+  spNoiseSyncChannels();
+  spNoiseApplyMaster();
+  spNoiseApplyTone();
+  if (spPanelOpen) spRenderSideStudy();
+  else { spPomoPaint(); spRenderPomoStats(); }
+}
+function spRenderAfterBrand() {
+  if (spPanelOpen) spRenderSubjectSelect();
+  spPomoPaint();
+}
+function spInitSideStudy() {
+  state.spSettings = spLoadSettings();
+  state.playlist = spPlLoad();
+  state.plEmbedBig = false;
+  spPanelOpen = spInitialOpen();
+  spPomo.mode = 'focus';
+  spPomo.remaining = spModeSec('focus');
+  spPomo.running = false;
+  spPomo.endsAt = 0;
+  spApplyPanelState();
+  var sel = $('pomoSubject');
+  if (sel) sel.addEventListener('change', function () {
+    state.spSettings.subject = spCleanSubject(sel.value);
+    spSaveSettings();
+    spPomoPaint();
+  });
+  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) {
+    (function (ch) {
+      var rg = $('noiseRange_' + ch.id);
+      if (!rg) return;
+      rg.addEventListener('input', function () {
+        var v = spClampInt(rg.value, 0, 100, state.spSettings.noiseVol[ch.id]);
+        state.spSettings.noiseVol[ch.id] = v;
+        var val = $('noiseVal_' + ch.id); if (val) val.textContent = v + '%';
+        spNoiseSetChannelVol(ch.id);
+      });
+      rg.addEventListener('change', function () {
+        var v = spClampInt(rg.value, 0, 100, state.spSettings.noiseVol[ch.id]);
+        state.spSettings.noiseVol[ch.id] = v;
+        spNoiseClearPreset();
+        spSaveSettings();
+        spNoisePaint();
+      });
+    })(SP_NOISE_CHANNELS[i]);
+  }
+  var mm = $('noiseMaster');
+  if (mm) {
+    mm.addEventListener('input', function () {
+      state.spSettings.master = spClampInt(mm.value, 0, 100, state.spSettings.master);
+      var v = $('noiseMasterVal'); if (v) v.textContent = state.spSettings.master + '%';
+      spNoiseApplyMaster();
+    });
+    mm.addEventListener('change', function () {
+      state.spSettings.master = spClampInt(mm.value, 0, 100, state.spSettings.master);
+      spNoiseApplyMaster();
+      spSaveSettings();
+      spNoisePaint();
+    });
+  }
+  var tt = $('noiseTone');
+  if (tt) {
+    tt.addEventListener('input', function () {
+      state.spSettings.tone = spClampInt(tt.value, 0, 100, state.spSettings.tone);
+      var v = $('noiseToneVal'); if (v) v.textContent = String(state.spSettings.tone);
+      spNoiseApplyTone();
+    });
+    tt.addEventListener('change', function () {
+      state.spSettings.tone = spClampInt(tt.value, 0, 100, state.spSettings.tone);
+      spNoiseApplyTone();
+      spSaveSettings();
+      spNoisePaint();
+    });
+  }
+  var tv = $('noiseTrackVol');
+  if (tv) {
+    tv.addEventListener('input', function () {
+      state.spSettings.trackVol = spClampInt(tv.value, 0, 100, state.spSettings.trackVol);
+      var v = $('noiseTrackVolVal'); if (v) v.textContent = state.spSettings.trackVol + '%';
+      var audio = $('noiseTrackAudio');
+      try { if (audio) audio.volume = state.spSettings.trackVol / 100; } catch (e) {}
+    });
+    tv.addEventListener('change', function () {
+      state.spSettings.trackVol = spClampInt(tv.value, 0, 100, state.spSettings.trackVol);
+      spSaveSettings();
+      spRenderTracks();
+    });
+  }
+  var tf = $('noiseTrackFile');
+  if (tf) tf.addEventListener('change', spTrackOnFile);
+  spRenderSideStudy();
+}
+
 /* ================= 동작 처리 ================= */
 function handleAction(act, arg) {
   arg = (arg === null || arg === undefined) ? '' : String(arg);
@@ -15524,6 +17753,35 @@ function handleAction(act, arg) {
     case 'quiz-delete-ask': quizDeleteAsk(arg); break;
     case 'quiz-delete-yes': quizDeleteYes(arg); break;
     case 'quiz-delete-no': quizDeleteNo(); break;
+
+    /* ⏱ 오른쪽 스터디 패널 (뽀모도로 · 백색소음 · 내 오디오 · 플리) */
+    case 'study-panel-toggle': spTogglePanel(); break;
+    case 'study-panel-close': spClosePanel(); break;
+    case 'pomo-toggle': if (spPomo.running) spPomoPause(); else spPomoStart(); break;
+    case 'pomo-reset': spPomoReset(); break;
+    case 'pomo-done': spPomoFinish(true); break;
+    case 'pomo-mode': spPomoSetMode(arg); break;
+    case 'pomo-settings-save': spSavePomoSettings(); break;
+    case 'noise-toggle': if (spNoisePlaying) spNoiseStop(false); else spNoiseStart(false); break;
+    case 'noise-preset': spNoiseUseBuiltinPreset(arg); break;
+    case 'noise-ch-toggle': spNoiseToggleChannel(arg); break;
+    case 'noise-sync-toggle': spNoiseToggleSync(); break;
+    case 'noise-preset-save': spNoiseSaveCustomPreset(); break;
+    case 'noise-preset-apply': spNoiseApplyCustomPreset(arg); break;
+    case 'noise-preset-del': spNoiseDeleteCustomPreset(arg); break;
+    case 'track-play': spTrackPlay(arg); break;
+    case 'track-del': spTrackDelete(arg); break;
+    case 'track-loop-toggle': spToggleTrackLoop(); break;
+    case 'pl-add': spPlAddFromInput(); break;
+    case 'pl-add-track': spPlAddLocal(arg); break;
+    case 'pl-play': spPlPlay(arg); break;
+    case 'pl-prev': spPlPrev(); break;
+    case 'pl-next': spPlNext(); break;
+    case 'pl-up': spPlMove(arg, -1); break;
+    case 'pl-down': spPlMove(arg, 1); break;
+    case 'pl-del': spPlRemove(arg); break;
+    case 'pl-loop-toggle': spPlToggleLoop(); break;
+    case 'pl-embed-big': spPlToggleBig(); break;
   }
 }
 
@@ -15830,6 +18088,7 @@ function init() {
   renderSharePreview();
   renderCsvImportPanel();
   shareHandleLocationHash();
+  spInitSideStudy();
   fbSyncInit();
   registerServiceWorker();
 }

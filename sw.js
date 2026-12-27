@@ -7,8 +7,9 @@
  * - Gemini generateContent · streamGenerateContent?alt=sse(4단계 AI 스트리밍) 같은 POST 요청도 절대 캐시하지 않는다.
  * - 6단계 배포에서 CACHE_NAME을 jaeyunstudy-v4로 올려 이전 앱 셸 캐시(jaeyunstudy-v3)를 활성화 시 정리한다.
  * - JaeyunStudy 이름 변경 · OpenRouter 무료 모델 배포에서 CACHE_NAME을 jaeyunstudy-v5로 올려 이전 앱 셸 캐시(jaeyunstudy-v4)를 활성화 시 정리한다.
+ * - ⏱ 오른쪽 스터디 패널(뽀모도로 · 백색소음 커스텀 · 내 오디오 · 플리) 배포에서 CACHE_NAME을 jaeyunstudy-v6로 올려 이전 앱 셸 캐시(jaeyunstudy-v5)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v5';
+var CACHE_NAME = 'jaeyunstudy-v6';
 
 var APP_SHELL = [
   './',

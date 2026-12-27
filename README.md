@@ -171,9 +171,36 @@ service cloud.firestore {
 - 탭이 다시 보이면(`visibilitychange`) 락이 없을 때 자동으로 다시 요청하고, `■ 정지`·오류·정리(`recFinalize`) 때 `release()`로 깨끗하게 해제합니다.
 - 녹음 중에 탭을 닫거나 새로고침하면 `beforeunload` 핸들러(`onBeforeUnloadGuard`)가 경고를 띄워 수업 녹음을 실수로 잃지 않게 막습니다.
 
+
+## ⏱ 오른쪽 스터디 패널 (뽀모도로 · 백색소음 커스텀 · 내 오디오 · 🎵 플리)
+
+오른쪽에 붙는 **`⏱ 스터디`** 패널입니다. PC(≥1100px)에서는 오른쪽 300px 도크(기본 열림, `⏱ 닫기` 버튼으로 접기, `asn_study_panel_open`에 기억)이고, 태블릿·모바일(<1100px)에서는 화면 아래 `⏱ 스터디` 버튼으로 여는 슬라이드 드로어예요. 타이머·소리는 **절대 자동 시작되지 않고** 사용자가 `시작`·`재생`을 누를 때만 시작합니다.
+
+### 🍅 뽀모도로 타이머 · 과목 연동 · 집중 기록 (`asn_pomo_settings_v1` · `asn_pomo_log_v1`)
+- 기본값: 집중 **50분** · 휴식 **10분** · 긴 휴식 **30분** · 긴 휴식 간격 **10세션** · 하루 목표 **120분** (타이머 설정에서 1~120 / 1~60 / 1~60 / 2~10 / 30~600 범위로 바꿔 저장).
+- 모드 전환(집중/휴식/긴 휴식) · `시작/일시정지/계속` · `초기화` · `완료`(30초 이상 집중하면 지금까지 분을 기록). 실행 중에는 탭 제목이 `⏱ mm:ss · JaeyunStudy`로 바뀌고 상단 토글 버튼에도 남은 시간이 보여요. 완료 시 `AudioContext`(지원 기기만) 알림음 + 토스트.
+- **과목 연동**: `getSubjects()`의 JaeyunStudy 과목(기본 `일반화학1`·`일반생물학1`·`의학개론` + 직접 추가한 과목)과 자유 항목 `기타` 중에서 골라 세션 분이 `asn_pomo_log_v1`의 `{ "YYYY-MM-DD": { minutes, sessions, subjects: { 과목: 분 } } }`에 쌓입니다(365일 보관).
+- **집중 기록**: 오늘 분/목표 진행 바, **이번 주(월~일) 집중 막대 차트**, **최근 4주(28칸) 잔디 히트맵**(플랫 `#a78bfa` 4단계 농도 + 오늘 테두리).
+
+### 🎧 백색소음 믹서 + 커스텀 기능
+- **외부 오디오 파일 없이** Web Audio API로 합성하는 5채널: 빗소리 · 모닥불 · 카페·백색소음 · 파도·바람 · 깊은 집중(브라운). 내장 프리셋 3개(`비 오는 날` · `모닥불` · `깊은 집중`)는 읽기 전용.
+- **마스터 볼륨**(0~100%) + **톤 필터**(0~100 · 50이 원음, 낮추면 저음 위주로 어둡게 / 높이면 고음 밝게 — lowshelf 220Hz · highshelf 3.4kHz ±9dB).
+- **나만의 프리셋**: 지금 켠 채널·채널 볼륨·마스터·톤을 이름(최대 24자, 최대 12개)으로 저장 → `적용` 한 번으로 불러오기 → `×`로 삭제. 내장 프리셋은 삭제되지 않아요.
+- **타이머와 함께 켜기·끄기** 스위치(기본 꺼짐)를 켜면 타이머 시작/정지와 함께 소리도 시작/정지합니다.
+- **📁 내 오디오**: `.mp3` `.wav` `.m4a` `.ogg` 등(파일당 20MB, 최대 12개)을 이 기기의 **IndexedDB(`asn_study_audio` / `tracks`)** 에만 저장하고 반복 재생(켜고 끄기) · 볼륨(0~100%) · 삭제 · `+ 플리에 추가`를 지원해요. 파일 본체는 localStorage·백업·Firebase에 **전혀 들어가지 않고**, 이름·크기 같은 목록 정보만 `asn_pomo_settings_v1.customTracks`로 동기화돼요.
+
+### 🎵 플리 (Playlist Queue · 디스코드 노래챗봇식 대기열)
+- **공식 임베드만 사용**(음원 추출·다운로드 없음):
+  - YouTube / YouTube Music: `youtube.com/watch?v=`, `youtu.be/`, `music.youtube.com/watch?v=`, `youtube.com/shorts/`, `youtube.com/playlist?list=` → `https://www.youtube-nocookie.com/embed/...`(재생목록 `list=` 지원, 재생목록 전용은 `videoseries?list=`).
+  - Spotify: `open.spotify.com/(track|album|playlist|episode)/<id>` → `https://open.spotify.com/embed/...` (152px 컴팩트, `⤢`로 352px 크게 보기). `Spotify는 브라우저 로그인 시 전곡, 비로그인 시 30초 미리듣기로 재생돼요.` 안내 표시.
+- 링크 + 선택 제목으로 `+ 추가`(지원하지 않는 주소는 친절한 한국어 오류), 대기열 항목 클릭으로 지금 재생, `⏮ 이전` / `다음 ⏭`, `↑`/`↓` 순서 바꾸기, `×` 삭제, **반복(루프) 스위치**. 내 오디오 파일도 대기열에 넣어 함께/따로 재생할 수 있어요.
+- 대기열은 `asn_playlist_v1`(`{ items, currentId, loop }`, 최대 60곡)에 저장되고 JSON 백업·Firebase 동기화에 포함됩니다. 임베드 주소는 공식 YouTube/Spotify 임베드 형식만 허용하도록 다시 검사해요.
+- 참고: 임베드 안의 실제 오디오/DRM 재생은 브라우저·로그인 상태·헤드리스 환경에 따라 제한될 수 있습니다(자동 재생 없음).
+
+
 ## 📴 오프라인 PWA (서비스워커 `sw.js`)
 
-- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v5'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리). 5단계 배포에서 `jaeyunstudy-v2` → `jaeyunstudy-v3`로, 6단계 배포에서 `jaeyunstudy-v3` → `jaeyunstudy-v4`로, JaeyunStudy 이름 변경·OpenRouter 무료 모델 배포에서 `jaeyunstudy-v4` → `jaeyunstudy-v5`로 올렸습니다.
+- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v6'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리). 5단계 배포에서 `jaeyunstudy-v2` → `jaeyunstudy-v3`로, 6단계 배포에서 `jaeyunstudy-v3` → `jaeyunstudy-v4`로, JaeyunStudy 이름 변경·OpenRouter 무료 모델 배포에서 `jaeyunstudy-v4` → `jaeyunstudy-v5`로, ⏱ 오른쪽 스터디 패널(뽀모도로 · 백색소음 커스텀 · 내 오디오 · 플리) 배포에서 `jaeyunstudy-v5` → `jaeyunstudy-v6`로 올렸습니다.
 - **네트워크 우선(network-first)**: 온라인이면 HTML을 네트워크에서 먼저 가져와(`cache: 'no-cache'` 재검증) 배포 업데이트가 바로 반영되고, 성공한 응답으로 캐시를 갱신합니다. 오프라인(또는 네트워크 실패)이면 캐시된 `index.html`로 즉시 열립니다.
 - **외부 API는 절대 캐시하지 않음**: `firebaseapp.com`, `firestore.googleapis.com`, `googleapis.com`, `gstatic.com`, `cdnjs.cloudflare.com`, `youtube.com`, `ytimg.com` 등 다른 출처(`url.origin !== self.location.origin`)와 `EXTERNAL_API_HOSTS`, 그리고 GET이 아닌 요청(POST `generateContent`·`streamGenerateContent?alt=sse` 등, 4단계 AI 스트리밍 포함)은 `respondWith` 없이 그대로 통과시켜 절대 캐시하지 않습니다.
 - `index.html`은 `'serviceWorker' in navigator` 이고 `https:` 또는 `localhost`/`127.0.0.1`일 때만 `./sw.js`를 조용히 등록하며, 등록 실패는 삼켜져 앱 동작에 영향이 없습니다.
@@ -186,13 +213,14 @@ service cloud.firestore {
 - 입력한 노트·자료·퀴즈 기록과 Gemini API 키는 브라우저의 `localStorage`에 저장됩니다. Gemini API 키는 `☁ 동기화`의 `Gemini API 키도 같이 동기화` 스위치(기본 켜짐)가 켜져 있고 Google 로그인 상태일 때만 본인 계정(uid)의 Firestore 문서로 동기화되고, 스위치를 끄면 기기마다 따로 보관됩니다. 기존에 저장해 둔 `asn_*` 값은 그대로 호환됩니다.
 - AI 기능을 사용할 때만 브라우저가 사용자의 키로 선택한 제공사 — Google Gemini API(`generativelanguage.googleapis.com`) 또는 OpenRouter(`openrouter.ai/api/v1`) — 에 직접 요청합니다. 키는 저장소 코드·GitHub·별도 서버·백업 파일에 저장되지 않습니다. 공용 PC에서는 사용 후 `로그아웃`(스위치가 켜져 있으면 이 기기의 키가 자동 삭제)하거나 `키 삭제`를 눌러 주세요. (코드에 내장된 `AIza...` 값 하나는 Firebase 웹 공개 클라이언트 식별자 `DEFAULT_FIREBASE_CONFIG.apiKey`이며 Gemini API 키가 아닙니다. Gemini API 키 하드코딩은 0건입니다.)
 - 첫 방문 시에는 개인 기록 없이 깨끗한 기본 상태로 시작합니다.
+- ⏱ 스터디 패널은 `asn_pomo_settings_v1`(타이머·소음·커스텀 프리셋·내 오디오 목록), `asn_pomo_log_v1`(집중 기록), `asn_playlist_v1`(플리 대기열)을 사용하고, 패널 열림 상태 `asn_study_panel_open`은 기기 설정이라 동기화에서 제외합니다. 내 오디오 파일 본체는 IndexedDB에만 있습니다.
 
 ## 파일 구조
 
 ```text
 .
 ├── index.html            # JaeyunStudy (단일 HTML 웹앱)
-├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v5 · network-first · 외부 API·스트리밍 POST 통과)
+├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v6 · network-first · 외부 API·스트리밍 POST 통과)
 ├── manifest.webmanifest  # 홈 화면 설치용 웹 앱 매니페스트 (이름·테마 #090c10·아이콘)
 ├── icon.svg              # 앱 아이콘 원본 (플랫 단색 #090c10 + 보라 펼친 책, 그라데이션·글로우 없음, 512×512)
 ├── favicon-32.png        # 탭 파비콘 (32×32)

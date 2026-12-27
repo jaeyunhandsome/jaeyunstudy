@@ -17,14 +17,15 @@
  * - 모바일 서랍 높이 버그(backdrop-filter containing block) 수정 배포에서 CACHE_NAME을 jaeyunstudy-v15로 올려 이전 앱 셸 캐시(jaeyunstudy-v13)를 활성화 시 정리한다.
  * - 아이콘 주소 버전(?v=2) 추가로 설치된 앱이 새 플랫 아이콘을 다시 받게 함, 캐시 v17
  * - 스터디 패널 닫기 버그(모바일 헤더 z70이 패널 z69·닫기 버튼을 덮고 하단 버튼이 패널 아래 깔림) 수정 배포에서 CACHE_NAME을 jaeyunstudy-v16으로 올려 이전 앱 셸 캐시(jaeyunstudy-v15)를 활성화 시 정리한다.
+ * - 리뷰 버그 수정(퀴즈 정답 미리보기·키 동기화 기본 OFF·테마 활성 표시·접근성 라벨·오타) 배포에서 CACHE_NAME을 jaeyunstudy-v19로 올려 이전 앱 셸 캐시(jaeyunstudy-v18)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v18';
+var CACHE_NAME = 'jaeyunstudy-v19';
 
 var APP_SHELL = [
   './',
   './index.html',
-  './plus.js?v=1',
-  './plus.css?v=1',
+  './plus.js?v=2',
+  './plus.css?v=2',
   './manifest.webmanifest',
   './icon.svg?v=2',
   './favicon-32.png?v=2',

@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="./plus.css?v=1">
+<link rel="stylesheet" href="./plus.css?v=2">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
 <style>
@@ -2144,9 +2144,9 @@
     <div class="set-divider"></div>
     <div class="set-item">
       <div class="sec-head">자동 참고 · 직접 편집</div>
-      <label class="set-check-row" for="aiAutoCtxToggle"><input type="checkbox" id="aiAutoCtxToggle" data-act="ai-auto-ctx-toggle" checked> 자동으로 노트·자료 참고하기</label>
+      <label class="set-check-row" for="aiAutoCtxToggle"><input type="checkbox" id="aiAutoCtxToggle" data-act="ai-auto-ctx-toggle" aria-label="자동으로 노트·자료 참고하기" checked> 자동으로 노트·자료 참고하기</label>
       <p class="field-hint">AI 채팅이 질문과 관련된 내 노트·카드·퀴즈·시험 D-day를 색인에서 찾아 알아서 참고해요. 끄면 직접 고른 참고 노트만 보내요.</p>
-      <label class="set-check-row" for="aiAutoApplyToggle"><input type="checkbox" id="aiAutoApplyToggle" data-act="ai-auto-apply-toggle"> 추가·수정 제안 자동 적용</label>
+      <label class="set-check-row" for="aiAutoApplyToggle"><input type="checkbox" id="aiAutoApplyToggle" data-act="ai-auto-apply-toggle" aria-label="추가·수정 제안 자동 적용"> 추가·수정 제안 자동 적용</label>
       <p class="field-hint">AI가 제안한 노트·카드·퀴즈 변경을 미리보기 없이 바로 적용해요. 삭제는 켜져 있어도 항상 직접 눌러야 하고 30일 휴지통으로 가요.</p>
     </div>
     </div>
@@ -2187,16 +2187,16 @@
         </div>
         <div class="set-item">
           <div class="sec-head">왼쪽 사이드바</div>
-          <label class="set-check-row" for="setSidebarCollapseToggle"><input type="checkbox" id="setSidebarCollapseToggle" data-act="sidebar-collapse-setting-toggle" checked> 사이드바 접기/펴기 사용</label>
+          <label class="set-check-row" for="setSidebarCollapseToggle"><input type="checkbox" id="setSidebarCollapseToggle" data-act="sidebar-collapse-setting-toggle" aria-label="사이드바 접기/펴기 사용" checked> 사이드바 접기/펴기 사용</label>
           <p class="field-hint">PC에서는 왼쪽 사이드바를 접고 펼 수 있고, 모바일에서는 햄버거 서랍을 써요. 끄면 PC는 사이드바가 고정되고 모바일은 상단 탭바로 돌아가요.</p>
         </div>
         <div class="set-item">
           <div class="sec-head">화면 · 글자 크기 · 테마</div>
           <label class="field-label" for="plusFontScale">글자 크기 <span id="plusFontVal" class="mono">100%</span></label>
-          <input id="plusFontScale" type="range" min="85" max="130" step="5" value="100" style="width:100%">
+          <input id="plusFontScale" type="range" min="85" max="130" step="5" value="100" style="width:100%" aria-label="글자 크기">
           <div class="confirm-row">
-            <button type="button" class="btn small" id="plusThemeDark">🌙 다크</button>
-            <button type="button" class="btn small" id="plusThemeLight">☀️ 라이트</button>
+            <button type="button" class="btn small" id="plusThemeDark" aria-pressed="false">🌙 다크</button>
+            <button type="button" class="btn small" id="plusThemeLight" aria-pressed="false">☀️ 라이트</button>
           </div>
           <p class="field-hint">이 기기에만 저장돼요.</p>
         </div>
@@ -2253,7 +2253,7 @@
       <div id="dataResetAll" hidden>
         <div class="confirm-box">
           <p class="confirm-text">노트·카드·퀴즈·채팅·설정 등 이 브라우저에 저장된 모든 데이터를 지울까요? 되돌릴 수 없어요.</p>
-          <label class="set-check-row" for="resetKeepKey"><input type="checkbox" id="resetKeepKey" checked> Gemini · OpenRouter API 키는 유지</label>
+          <label class="set-check-row" for="resetKeepKey"><input type="checkbox" id="resetKeepKey" aria-label="Gemini · OpenRouter API 키는 유지" checked> Gemini · OpenRouter API 키는 유지</label>
           <div class="confirm-row">
             <button type="button" class="btn danger" data-act="data-reset-all-yes">전체 초기화</button>
             <button type="button" class="btn ghost" data-act="data-reset-all-no">취소</button>
@@ -2277,7 +2277,7 @@
           <span class="sync-key-toggle-label" id="syncIncludeKeyLabel">Gemini API 키도 같이 동기화</span>
           <p class="field-hint sync-key-toggle-hint" id="syncIncludeKeyHint">켜 두면 한 기기에서만 넣어도 폰·PC에 같이 적용되고, 로그아웃하면 이 기기에서 API 키가 자동으로 지워져요.</p>
         </div>
-        <button type="button" class="switch on" id="syncIncludeKeyToggle" role="switch" aria-checked="true" aria-labelledby="syncIncludeKeyLabel" data-act="sync-include-key-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
+        <button type="button" class="switch" id="syncIncludeKeyToggle" role="switch" aria-checked="false" aria-labelledby="syncIncludeKeyLabel" data-act="sync-include-key-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
       </div>
       <p id="syncConfigMsg" class="field-hint" hidden></p>
       <p class="field-hint sync-lead">같은 Google 계정으로 폰·PC에서 로그인하면 노트·카드·퀴즈·AI 대화가 실시간으로 동기화돼요.</p>
@@ -2393,13 +2393,13 @@ var BUILTIN_NOTES = [
       '몰질량 M(g/mol)은 1 mol의 질량으로, 원자량·분자량에 g/mol을 붙인 값이다. 몰 수는 n = m / M.',
       '화학반응식의 계수비가 곧 몰비다. 반응물과 생성물 사이의 몰 수 관계를 계수에서 그대로 읽는다.',
       '한계반응물은 (각 반응물의 몰 수 ÷ 반응식 계수)가 가장 작은 반응물이다. 먼저 떨어져 반응을 멈추게 한다.',
-      '이론수득률은 한계반응물이 전부 반응한다고 가정했을 때 얻어야 하는 생성물의 양이고, 백분율 수득률 = 실제 수득량 ÷ 이론수득률 × 100(%).'
+      '이론 수득량은 한계반응물이 전부 반응한다고 가정했을 때 얻어야 하는 생성물의 양이고, 백분율 수득률 = 실제 수득량 ÷ 이론 수득량 × 100(%).'
     ],
     formulas: [
       { label: '몰 수', text: 'n = m / M   (m: 질량 g, M: 몰질량 g/mol)' },
       { label: '입자 수', text: 'N = n × N_A   (N_A = 6.022 × 10²³ /mol)' },
       { label: '한계반응물 판별', text: '몰 수 ÷ 반응식 계수가 가장 작은 반응물' },
-      { label: '백분율 수득률', text: '(실제 수득량 ÷ 이론수득률) × 100 %' }
+      { label: '백분율 수득률', text: '(실제 수득량 ÷ 이론 수득량) × 100 %' }
     ],
     mindmap: [
       {
@@ -2433,7 +2433,7 @@ var BUILTIN_NOTES = [
             { text: '나머지 반응물은 과량으로 남는다' }
           ] },
           { text: '수득률', children: [
-            { text: '이론수득률: 한계반응물 기준' },
+            { text: '이론 수득량: 한계반응물 기준' },
             { text: '백분율 수득률 = 실제 ÷ 이론 × 100' }
           ] }
         ]
@@ -2444,14 +2444,14 @@ var BUILTIN_NOTES = [
       '몰질량 M(g/mol)을 쓰면 n = m / M으로 몰 수를 구한다.',
       '화학반응식의 계수비는 그대로 몰비다.',
       '한계반응물은 (몰 수 ÷ 계수)가 가장 작은 반응물이다.',
-      '백분율 수득률 = 실제 수득량 ÷ 이론수득률 × 100(%)'
+      '백분율 수득률 = 실제 수득량 ÷ 이론 수득량 × 100(%)'
     ],
     cards: [
       { id: 'chem-mol-c1', q: '1 mol은 입자 몇 개를 뜻하나?', a: '6.022 × 10²³개 (아보가드로수)', ex: '1 mol은 탄소-12 12 g에 들어 있는 원자 수만큼의 입자 묶음이다.' },
       { id: 'chem-mol-c2', q: '몰질량 M(g/mol)으로 몰 수 n을 구하는 식은?', a: 'n = m / M', ex: '질량 m(g)을 몰질량 M(g/mol)으로 나누면 몰 수(mol)다. 예) H₂O 36 g ÷ 18 g/mol = 2 mol.' },
       { id: 'chem-mol-c3', q: '2H₂ + O₂ → 2H₂O 반응에서 H₂ 4 mol, O₂ 1 mol이 반응한다. 한계반응물은?', a: 'O₂', ex: 'H₂는 4 ÷ 2 = 2, O₂는 1 ÷ 1 = 1로 몫이 더 작은 O₂가 한계반응물. H₂O는 2 mol 생기고 H₂는 2 mol 남는다.' },
-      { id: 'chem-mol-c4', q: '백분율 수득률 계산식은?', a: '실제 수득량 ÷ 이론수득률 × 100', ex: '이론 10 g 중 실제 8 g을 얻으면 8 ÷ 10 × 100 = 80%다.' },
-      { id: 'chem-mol-c5', q: '이론수득률은 어떤 반응물을 기준으로 계산하나?', a: '한계반응물', ex: '한계반응물이 전부 반응한다고 가정했을 때 나오는 생성물의 양이 이론수득률이다.' }
+      { id: 'chem-mol-c4', q: '백분율 수득률 계산식은?', a: '실제 수득량 ÷ 이론 수득량 × 100', ex: '이론 10 g 중 실제 8 g을 얻으면 8 ÷ 10 × 100 = 80%다.' },
+      { id: 'chem-mol-c5', q: '이론 수득량은 어떤 반응물을 기준으로 계산하나?', a: '한계반응물', ex: '한계반응물이 전부 반응한다고 가정했을 때 나오는 생성물의 양이 이론 수득량이다.' }
     ],
     quizzes: [
       {
@@ -2468,7 +2468,7 @@ var BUILTIN_NOTES = [
       },
       {
         id: 'chem-mol-q3', type: 'mc',
-        q: '어떤 반응의 이론수득률이 12.0 g인데 실제로 9.0 g을 얻었다. 백분율 수득률은?',
+        q: '어떤 반응의 이론 수득량이 12.0 g인데 실제로 9.0 g을 얻었다. 백분율 수득률은?',
         choices: ['33%', '75%', '120%', '133%'], answer: 1,
         explain: '백분율 수득률 = 실제 ÷ 이론 × 100 = 9.0 ÷ 12.0 × 100 = 75%다.'
       },
@@ -5997,7 +5997,8 @@ function choicesHtml(q, picked, mode, locked) {
     var isPicked = pickedMatches(q, picked, it.val);
     var extra = '';
     var tag = '';
-    if (mode === 'practice' || mode === 'review' || mode === 'diag') {
+    var revealed = (mode === 'review') || !!locked;
+    if (revealed && (mode === 'practice' || mode === 'review' || mode === 'diag')) {
       if (correct) { extra += ' correct'; if (mode === 'review' || isPicked) tag = '<span class="ctag ctag-ok">정답' + (isPicked ? ' · 내 선택' : '') + '</span>'; }
       else if (mode === 'review' && isPicked) { tag = '<span class="ctag ctag-bad">내 답</span>'; }
       else if ((mode === 'practice' || mode === 'diag') && isPicked && !correct) { tag = '<span class="ctag ctag-bad">내 선택</span>'; }
@@ -11817,9 +11818,9 @@ var FB_SYNC_CHUNK_MAX = 20;
 var FB_SYNC_CHUNK_COLL = 'sync_chunks';
 var FB_SYNC_RULES_TEXT = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{uid}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == uid;\n    }\n  }\n}";
 
-/* Gemini API 키를 함께 동기화할지 (기기별 설정 · localStorage.asn_sync_include_key, 값이 없으면 기본 ON) */
+/* Gemini API 키를 함께 동기화할지 (기기별 설정 · localStorage.asn_sync_include_key, 명시적으로 켠 경우에만 ON, 기본 OFF) */
 function includeKeyEnabled() {
-  return lsGet(SYNC_INCLUDE_KEY_STORE) !== '0';
+  return lsGet(SYNC_INCLUDE_KEY_STORE) === '1';
 }
 /* 페이로드/스냅샷 data에서 API 키 문자열만 추출 (없으면 '') */
 function fbSyncExtractKey(data) {
@@ -19610,6 +19611,6 @@ if (typeof document !== 'undefined') {
   });
 })();
 </script>
-<script src="./plus.js?v=1"></script>
+<script src="./plus.js?v=2"></script>
 </body>
 </html>

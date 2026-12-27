@@ -13,8 +13,9 @@
  * - 왼쪽 사이드바 접기/펴기 설정 온/오프 토글 배포에서 CACHE_NAME을 jaeyunstudy-v10으로 올려 이전 앱 셸 캐시(jaeyunstudy-v9)를 활성화 시 정리한다.
  * - 아이콘 플랫화(밝은 연보라 글줄을 본체 보라로 통일) 배포에서 CACHE_NAME을 jaeyunstudy-v9로 올려 이전 앱 셸 캐시(jaeyunstudy-v8)를 활성화 시 정리한다.
  * - 모바일 반응형 보강 배포에서 CACHE_NAME을 jaeyunstudy-v11로 올려 이전 앱 셸 캐시(jaeyunstudy-v10)를 활성화 시 정리한다.
+ * - 모바일 사이드바 서랍 배포에서 CACHE_NAME을 jaeyunstudy-v12로 올려 이전 앱 셸 캐시(jaeyunstudy-v11)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v11';
+var CACHE_NAME = 'jaeyunstudy-v12';
 
 var APP_SHELL = [
   './',

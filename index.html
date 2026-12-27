@@ -12255,15 +12255,17 @@ function readStreamBytes(readable) {
   }
   return pump();
 }
+/* Chrome은 TransformStream 백프레셔로 write가 read보다 먼저 끝나지 않을 수 있어서
+   읽기를 동시에 시작해 두고 write·close를 마친 뒤 둘 다 기다린다 (실브라우저에서 발견해 수정한 데드락 방지). */
 function deflateRawBytes(bytes) {
   return new Promise(function (resolve, reject) {
     try {
       if (typeof CompressionStream === 'undefined') { reject(new Error('no CompressionStream')); return; }
       var cs = new CompressionStream('deflate-raw');
+      var readP = readStreamBytes(cs.readable);
       var writer = cs.writable.getWriter();
-      Promise.resolve(writer.write(new Uint8Array(bytes))).then(function () { return writer.close(); })
-        .then(function () { return readStreamBytes(cs.readable); })
-        .then(function (u8) { resolve(u8); }, reject);
+      var writeP = Promise.resolve(writer.write(new Uint8Array(bytes))).then(function () { return writer.close(); });
+      Promise.all([writeP, readP]).then(function (res) { resolve(res[1]); }, reject);
     } catch (e) { reject(e); }
   });
 }
@@ -12272,10 +12274,10 @@ function inflateRawBytes(bytes) {
     try {
       if (typeof DecompressionStream === 'undefined') { reject(new Error('no DecompressionStream')); return; }
       var ds = new DecompressionStream('deflate-raw');
+      var readP = readStreamBytes(ds.readable);
       var writer = ds.writable.getWriter();
-      Promise.resolve(writer.write(new Uint8Array(bytes))).then(function () { return writer.close(); })
-        .then(function () { return readStreamBytes(ds.readable); })
-        .then(function (u8) { resolve(u8); }, reject);
+      var writeP = Promise.resolve(writer.write(new Uint8Array(bytes))).then(function () { return writer.close(); });
+      Promise.all([writeP, readP]).then(function (res) { resolve(res[1]); }, reject);
     } catch (e) { reject(e); }
   });
 }

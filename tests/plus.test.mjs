@@ -65,14 +65,22 @@ test('정적 점검: manifest·sw·index 연동', () => {
   assert.ok(Array.isArray(manifest.shortcuts) && manifest.shortcuts.length >= 3);
   assert.ok(manifest.share_target && manifest.share_target.params.title);
   const sw = read('sw.js');
-  assert.match(sw, /jaeyunstudy-v18/);
+  assert.match(sw, /jaeyunstudy-v19/);
   assert.match(sw, /plus\.js/);
   assert.match(sw, /notificationclick/);
   const index = read('index.html');
-  assert.match(index, /plus\.js\?v=1/);
-  assert.match(index, /plus\.css\?v=1/);
+  assert.match(index, /plus\.js\?v=2/);
+  assert.match(index, /plus\.css\?v=2/);
   assert.match(index, /type === 'short'/);
   assert.match(index, /plusOccHtml/);
   assert.ok(existsSync(new URL('plus.js', root)));
   assert.ok(existsSync(new URL('plus.css', root)));
+});
+
+test('리뷰 버그: 퀴즈 정답은 답한 뒤에만 공개, 키 동기화 기본 OFF', () => {
+  const index = read('index.html');
+  assert.match(index, /var revealed = \(mode === 'review'\) \|\| !!locked;/);
+  assert.match(index, /if \(revealed && \(mode === 'practice'/);
+  assert.match(index, /return lsGet\(SYNC_INCLUDE_KEY_STORE\) === '1';/);
+  assert.doesNotMatch(index, /이론수득률/);
 });

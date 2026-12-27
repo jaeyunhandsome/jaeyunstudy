@@ -62,3 +62,5 @@ html[data-theme="light"] .top, html[data-theme="light"] .tabbar { background: rg
   .plus-overlay { padding-top: 3vh; }
   .plus-short-row .btn { min-height: 44px; }
 }
+
+#plusThemeDark.on, #plusThemeLight.on { background: var(--purple-soft); border-color: var(--purple-line); color: var(--purple); font-weight: 700; }

@@ -126,6 +126,9 @@
     try { localStorage.setItem('plus_theme', t); } catch (e) {}
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', t === 'light' ? '#f4f5f9' : '#090c10');
+    var dark = el('plusThemeDark'), light = el('plusThemeLight');
+    if (dark) { dark.classList.toggle('on', t !== 'light'); dark.setAttribute('aria-pressed', t !== 'light' ? 'true' : 'false'); }
+    if (light) { light.classList.toggle('on', t === 'light'); light.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false'); }
   }
   function applyFont(pct) {
     var v = Math.min(130, Math.max(85, pct)) / 100;
@@ -143,6 +146,9 @@
     var dark = el('plusThemeDark'), light = el('plusThemeLight');
     if (dark && !dark.dataset.plusBound) { dark.dataset.plusBound = '1'; dark.addEventListener('click', function () { applyTheme('dark'); }); }
     if (light && !light.dataset.plusBound) { light.dataset.plusBound = '1'; light.addEventListener('click', function () { applyTheme('light'); }); }
+    var savedTheme = 'dark';
+    try { if (localStorage.getItem('plus_theme') === 'light') savedTheme = 'light'; } catch (e) {}
+    applyTheme(savedTheme);
     var saved = 100;
     try { var f = parseFloat(localStorage.getItem('plus_font_scale')); if (f >= 0.85 && f <= 1.3) saved = Math.round(f * 100); } catch (e) {}
     applyFont(saved);
@@ -235,6 +241,7 @@
       b.type = 'button'; b.className = 'plus-star' + (favs.indexOf(id) >= 0 ? ' on' : '');
       b.textContent = favs.indexOf(id) >= 0 ? '★' : '☆';
       b.setAttribute('aria-label', '즐겨찾기 토글');
+      b.setAttribute('aria-pressed', favs.indexOf(id) >= 0 ? 'true' : 'false');
       b.setAttribute('data-plus-fav', id);
       card.appendChild(b);
     });

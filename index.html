@@ -957,6 +957,8 @@
 
   /* 사이드바 접기/펼치기 버튼 — 모바일(<900px)에서는 숨김 */
   .sidebar-toggle { display: none; }
+  /* 설정에서 사이드바 접기/펴기를 끄면 접기·열기 버튼 숨김(사이드바 고정) */
+  body.sidebar-collapse-off .sidebar-toggle { display: none !important; }
 
   /* ---------- PC (≥900px): 왼쪽 사이드바 내비게이션 ----------
      DOM은 그대로 두고(같은 버튼 엘리먼트) CSS Grid/Flex만으로
@@ -2013,6 +2015,11 @@
             </select>
           </div>
           <p class="field-hint">실전 타이머 시험 설정과 진행 화면에 권장 시간으로 표시돼요.</p>
+        </div>
+        <div class="set-item">
+          <div class="sec-head">왼쪽 사이드바</div>
+          <label class="set-check-row" for="setSidebarCollapseToggle"><input type="checkbox" id="setSidebarCollapseToggle" data-act="sidebar-collapse-setting-toggle" checked> 사이드바 접기/펴기 사용</label>
+          <p class="field-hint">PC(넓은 화면)에서 왼쪽 사이드바를 접고 펼 수 있어요. 끄면 접기 버튼이 사라지고 사이드바가 고정돼요. 모바일에서는 원래대로 상단 탭을 써요.</p>
         </div>
         <div class="set-item">
           <div class="sec-head">기본 샘플 노트</div>
@@ -3751,6 +3758,7 @@ function renderTrashSection() {
 var state = {
   tab: 'notes',
   sidebarCollapsed: false,
+  sidebarCollapseEnabled: true,
   noteSubject: 'all',
   noteQuery: '',
   openNoteId: null,
@@ -3990,18 +3998,30 @@ function show(el, on) { if (el) el.hidden = !on; }
 
 /* ---------- PC 사이드바 접기/펼치기 ---------- */
 function isSidebarCollapsed() { return lsGet('asn_sidebar_collapsed') === '1'; }
+function isSidebarCollapseEnabled() { return lsGet('asn_sidebar_collapse_enabled') !== '0'; }
 function applySidebarState() {
-  var collapsed = !!state.sidebarCollapsed;
-  try { if (document.body && document.body.classList) document.body.classList.toggle('sidebar-collapsed', collapsed); } catch (e) {}
+  var collapsed = !!state.sidebarCollapseEnabled && !!state.sidebarCollapsed;
+  try { if (document.body && document.body.classList) { document.body.classList.toggle('sidebar-collapsed', collapsed); document.body.classList.toggle('sidebar-collapse-off', !state.sidebarCollapseEnabled); } } catch (e) {}
+  var setToggle = $('setSidebarCollapseToggle');
+  if (setToggle) setToggle.checked = !!state.sidebarCollapseEnabled;
   var openBtn = $('sidebarOpenBtn');
   if (openBtn) openBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
   var closeBtn = $('sidebarCloseBtn');
   if (closeBtn) closeBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
 }
 function setSidebarCollapsed(collapsed) {
+  if (!state.sidebarCollapseEnabled) return;
   state.sidebarCollapsed = !!collapsed;
   lsSet('asn_sidebar_collapsed', state.sidebarCollapsed ? '1' : '0');
   applySidebarState();
+}
+function onSidebarCollapseSettingToggle() {
+  var el = $('setSidebarCollapseToggle');
+  var on = el ? !!el.checked : !state.sidebarCollapseEnabled;
+  state.sidebarCollapseEnabled = on;
+  lsSet('asn_sidebar_collapse_enabled', on ? '1' : '0');
+  applySidebarState();
+  toast(on ? '사이드바 접기/펴기를 켰어요' : '사이드바를 고정했어요 — 접기 버튼이 사라져요');
 }
 
 /* ================= 노트 탭 ================= */
@@ -18587,6 +18607,7 @@ function handleAction(act, arg) {
   switch (act) {
     case 'tab': setTab(arg); break;
     case 'sidebar-toggle': setSidebarCollapsed(!state.sidebarCollapsed); break;
+    case 'sidebar-collapse-setting-toggle': onSidebarCollapseSettingToggle(); break;
 
     case 'note-subject': state.noteSubject = arg || 'all'; state.openNoteId = null; ssDel('asn_s_open'); renderNotesView(); break;
     case 'toggle-subject-form':
@@ -19193,6 +19214,7 @@ function registerServiceWorker() {
 function init() {
   // sessionStorage 복원 (localStorage에는 아무것도 쓰지 않는다)
   applyBrand();
+  state.sidebarCollapseEnabled = isSidebarCollapseEnabled();
   state.sidebarCollapsed = isSidebarCollapsed();
   applySidebarState();
   hideUndoBar();

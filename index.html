@@ -7472,6 +7472,8 @@ function chatNew() {
   ch.deleteConfirm = false;
   ch.saveIdx = null;
   ch.mediaView = null;
+  ch.ctxOpen = null;
+  ch.ctxInfo = null;
   renderChatMediaModal();
   renderAiChat();
   var inp = $('chatInput'); if (inp && inp.focus) { try { inp.focus(); } catch (e) {} }
@@ -7491,6 +7493,8 @@ function chatOpen(id) {
   ch.saveIdx = null;
   ch.savedNote = {};
   ch.mediaView = null;
+  ch.ctxOpen = null;
+  ch.ctxInfo = null;
   renderChatMediaModal();
   renderAiChat();
 }
@@ -7965,6 +7969,7 @@ function chatSend() {
   ch.err = '';
   ch.saveIdx = null;
   ch.deleteConfirm = false;
+  ch.ctxOpen = null;
   ch.streaming = false;
   ch.streamText = '';
   ch.abort = null;

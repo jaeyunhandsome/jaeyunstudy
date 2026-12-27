@@ -12,8 +12,9 @@
  * - ◨ 오른쪽 ⏱ 스터디 패널 접기·열기 토글(헤더 ◨ · PC 상단 우측 ☰ 재열기 + 실행 중 mm:ss · 슬라이드 그리드 전환) 배포에서 CACHE_NAME을 jaeyunstudy-v8로 올려 이전 앱 셸 캐시(jaeyunstudy-v7)를 활성화 시 정리한다.
  * - 왼쪽 사이드바 접기/펴기 설정 온/오프 토글 배포에서 CACHE_NAME을 jaeyunstudy-v10으로 올려 이전 앱 셸 캐시(jaeyunstudy-v9)를 활성화 시 정리한다.
  * - 아이콘 플랫화(밝은 연보라 글줄을 본체 보라로 통일) 배포에서 CACHE_NAME을 jaeyunstudy-v9로 올려 이전 앱 셸 캐시(jaeyunstudy-v8)를 활성화 시 정리한다.
+ * - 모바일 반응형 보강 배포에서 CACHE_NAME을 jaeyunstudy-v11로 올려 이전 앱 셸 캐시(jaeyunstudy-v10)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v10';
+var CACHE_NAME = 'jaeyunstudy-v11';
 
 var APP_SHELL = [
   './',

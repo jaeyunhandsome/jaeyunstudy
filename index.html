@@ -1364,6 +1364,103 @@
   .diag-hist-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; padding: 7px 10px; background: var(--fill); border: 1px solid var(--line); border-radius: 12px; font-size: 12px; color: var(--quiet); min-width: 0; }
   .diag-hist-row b { color: var(--text); font-weight: 700; }
   .diag-meta { font-size: 12.5px; color: var(--quiet); }
+
+  /* ---------- 모바일 반응형 보강 (<900px) ----------
+     PC 레이아웃(≥900px 사이드바)은 건드리지 않고, 휴대폰에서만
+     헤더 높이 축소 · 입력 확대 방지 · 터치 영역 · 하단 바 겹침 · 시트 형태를 고친다. */
+  @media (max-width: 899px) {
+    .wrap {
+      --pad-l: max(14px, env(safe-area-inset-left));
+      --pad-r: max(14px, env(safe-area-inset-right));
+      padding-left: var(--pad-l);
+      padding-right: var(--pad-r);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+    .top {
+      margin: 0 calc(-1 * var(--pad-r)) 10px calc(-1 * var(--pad-l));
+      padding: calc(6px + env(safe-area-inset-top)) var(--pad-r) 8px var(--pad-l);
+    }
+    .brand { flex-wrap: nowrap; gap: 8px; }
+    .brand h1 { font-size: 17px; }
+    .brand-sub, .head-meta { display: none; }
+    .brand-tools { flex-wrap: nowrap; margin-left: auto; }
+    .ai-set-btn { min-height: 44px; padding: 0 12px; white-space: nowrap; }
+    .tabbar { margin-top: 6px; }
+    .tab { font-size: 13.5px; min-height: 46px; }
+    button, .chip, .choice, .note-card, .flashcard { touch-action: manipulation; }
+
+    /* 입력칸 포커스 시 iOS 자동 확대 방지 (16px 미만이면 확대됨) */
+    .input, select.input, textarea.input, .sync-cfg,
+    .sdp-input, .sdp-select, .sdp-num { font-size: 16px; }
+
+    .card { padding: 14px; border-radius: 18px; }
+    .detail-title { font-size: 20px; }
+    .flashcard { min-height: 220px; padding: 20px 16px; }
+    .fc-q { font-size: 19px; }
+    .fc-a { font-size: 20px; }
+    .q-text { font-size: 17px; }
+    .choice { min-height: 52px; }
+    .exam-timer { font-size: 30px; }
+    .done-num { font-size: 34px; }
+    .score-num { font-size: 36px; }
+    .seg-btn { white-space: normal; line-height: 1.2; }
+    .set-tabs .seg-btn { font-size: 12px; padding: 4px 2px; }
+
+    /* 작은 터치 영역 키우기 */
+    .switch { width: 52px; height: 32px; }
+    .switch-knob { width: 24px; height: 24px; margin-top: -12px; }
+    .switch.on .switch-knob { transform: translateX(20px); }
+    .tts-btn { min-height: 40px; padding: 6px 13px; }
+    .ctx-chip { min-height: 38px; }
+    .cite-pill { padding: 3px 9px; }
+    .sdp-toggle { width: 40px; height: 40px; }
+    .ncp-btn { min-height: 40px; padding: 0 10px; }
+    .pl-mini { width: 38px; height: 42px; }
+    .undo-close { width: 40px; height: 44px; }
+    .undo-bar .btn.small { min-height: 44px; }
+    .print-opt { min-height: 44px; }
+    .sdp-presets .chip { min-height: 40px; }
+    .chat-media-pdf { min-height: 42px; }
+    .act-raw summary { min-height: 40px; }
+    .chunk-range-row .input { min-height: 44px; }
+    .sdp-select, .sdp-input, .sdp-num { min-height: 44px; }
+    .sdp-modes .seg-btn { min-height: 44px; }
+    .pl-controls .btn, .nt-actions .btn, .sdp-inline-form .btn { min-height: 44px; }
+    .set-check-row input { width: 22px; height: 22px; flex: 0 0 auto; }
+
+    /* 설정·AI 시트: 화면 하단에서 올라오는 바텀시트 형태 */
+    .ai-overlay { align-items: flex-end; padding: 0; }
+    .ai-sheet {
+      max-width: none; max-height: 92dvh;
+      border-radius: 22px 22px 0 0; border-bottom: 0;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    }
+    .chat-media-overlay { padding: 10px; }
+    .chat-media-modal img { max-height: 68dvh; }
+    #noteSourcePanel.cite-modal { width: calc(100vw - 20px); max-height: calc(100dvh - 24px); }
+
+    /* 하단 고정 스터디 바와 토스트·되돌리기 바 겹침 방지 */
+    .study-panel-btn {
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+      height: 48px;
+    }
+    .side-study { width: min(360px, 100vw); padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+    .toast { bottom: calc(72px + env(safe-area-inset-bottom)); }
+    .undo-bar { bottom: calc(128px + env(safe-area-inset-bottom)); width: calc(100vw - 24px); }
+
+    /* 가로 넘침 가드 */
+    img, video, iframe, canvas, svg { max-width: 100%; }
+    pre { max-width: 100%; overflow-x: auto; }
+    a { overflow-wrap: anywhere; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; -webkit-overflow-scrolling: touch; }
+    .md-table { min-width: 0; }
+  }
+  @media (max-width: 420px) {
+    .tab { font-size: 13px; }
+    .brand h1 { font-size: 16px; }
+    .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>
 </head>
 <body>

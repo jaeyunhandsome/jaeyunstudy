@@ -1124,7 +1124,7 @@
     #printSheet .ps-meta { font-size: 10pt; color: #333; margin-bottom: 3mm; }
     #printSheet .ps-summary { font-size: 11pt; margin-bottom: 4mm; padding: 3mm; border: 1px solid #bbb; border-radius: 2mm; background: #f6f6f6; }
     #printSheet .ps-sec { margin-top: 5mm; }
-    #printSheet .ps-sec h2 { font-size: 13pt; font-weight: 800; border-bottom: 1.5px solid #111; padding-bottom: 1mm; margin: 0 0 2mm; color: #111; }
+    #printSheet .ps-sec h3 { font-size: 13pt; font-weight: 800; border-bottom: 1.5px solid #111; padding-bottom: 1mm; margin: 0 0 2mm; color: #111; }
     #printSheet .ps-item { break-inside: avoid; }
     #printSheet .ps-item, #printSheet .md-table, #printSheet .md-list, #printSheet .md-table td { color: #111; }
     #printSheet .md-h { color: #111; }
@@ -1575,13 +1575,13 @@
           <p class="hint">과목 이름을 바꾸면 그 과목의 노트·카드·퀴즈에 모두 반영돼요. 삭제하면 그 과목의 노트는 ‘기타’로 옮겨져요. 위·아래 버튼으로 표시 순서를 바꿔요.</p>
           <div id="subjectManagerList" class="subject-mgr-list"></div>
           <div class="subject-form-row">
-            <input id="subjectMgrNew" class="input" type="text" placeholder="새 과목 이름 (예: 유기화학)" autocomplete="off" maxlength="24">
+            <input id="subjectMgrNew" aria-label="새 과목 이름" class="input" type="text" placeholder="새 과목 이름 (예: 유기화학)" autocomplete="off" maxlength="24">
             <button type="button" class="btn primary" data-act="subject-mgr-add">추가</button>
           </div>
           <p id="subjectMgrMsg" class="form-err" hidden></p>
           <div id="subjectRenameForm" class="subject-form" hidden>
             <div class="subject-form-row">
-              <input id="subjectRenameInput" class="input" type="text" placeholder="새 과목 이름" autocomplete="off" maxlength="24">
+              <input id="subjectRenameInput" aria-label="바꿀 과목 이름" class="input" type="text" placeholder="새 과목 이름" autocomplete="off" maxlength="24">
               <button type="button" class="btn primary" data-act="subject-rename-save">저장</button>
               <button type="button" class="btn ghost" data-act="subject-rename-cancel">취소</button>
             </div>
@@ -1592,13 +1592,13 @@
         </div>
         <div id="subjectForm" class="subject-form" hidden>
           <div class="subject-form-row">
-            <input id="subjectNameInput" class="input" type="text" placeholder="새 과목 이름 (예: 유기화학)" autocomplete="off" maxlength="24">
+            <input id="subjectNameInput" aria-label="새 과목 이름" class="input" type="text" placeholder="새 과목 이름 (예: 유기화학)" autocomplete="off" maxlength="24">
             <button type="button" class="btn primary" data-act="subject-save">과목 추가</button>
             <button type="button" class="btn ghost" data-act="subject-cancel">취소</button>
           </div>
           <p id="subjectErr" class="form-err" hidden>과목 이름을 입력해 주세요.</p>
         </div>
-        <input id="noteSearch" class="input search" type="search" placeholder="제목·본문·키워드 검색" autocomplete="off">
+        <input id="noteSearch" aria-label="노트 검색" class="input search" type="search" placeholder="제목·본문·키워드 검색" autocomplete="off">
         <div id="noteList" class="note-grid"></div>
         <div id="noteEmpty" class="empty" hidden></div>
       </div>
@@ -1652,7 +1652,7 @@
         <div id="chatList" class="chiprow" aria-label="대화 목록"></div>
         <div id="chatRenameBox" class="subject-form" hidden>
           <div class="subject-form-row">
-            <input id="chatTitleInput" class="input" type="text" placeholder="대화 이름" autocomplete="off" maxlength="40">
+            <input id="chatTitleInput" aria-label="대화 이름" class="input" type="text" placeholder="대화 이름" autocomplete="off" maxlength="40">
             <button type="button" class="btn primary" data-act="chat-rename-save">이름 저장</button>
             <button type="button" class="btn ghost" data-act="chat-rename-cancel">취소</button>
           </div>
@@ -1681,7 +1681,7 @@
         <div id="chatRecBar" class="rec-bar" hidden></div>
         <p id="chatRecErr" class="form-err rec-err" hidden></p>
         <p class="hint chat-attach-hint">사진·오디오는 최대 5개까지 — 여러 개 한 번에 고르거나, 스크린샷을 이 영역에 붙여넣기(Ctrl+V)하거나, 끌어다 놓아도 돼요. 오디오만 올리고 바로 보내면 녹음 내용을 정리해 설명해요.</p>
-        <textarea id="chatInput" class="input tutor-input" rows="3" placeholder="무엇이든 물어보세요. (Enter 전송 · Shift+Enter 줄바꿈)" maxlength="4000"></textarea>
+        <textarea id="chatInput" aria-label="AI에게 질문 입력" class="input tutor-input" rows="3" placeholder="무엇이든 물어보세요. (Enter 전송 · Shift+Enter 줄바꿈)" maxlength="4000"></textarea>
         <div class="confirm-row">
           <button type="button" class="btn primary" id="chatSendBtn" data-act="chat-send">보내기</button>
           <button type="button" class="btn danger-ghost" id="chatStopBtn" data-act="chat-stop" hidden>■ 중지</button>
@@ -1778,7 +1778,7 @@
           </div>
           <div id="matSubjectForm" class="subject-form" hidden>
             <div class="subject-form-row">
-              <input id="matSubjectNameInput" class="input" type="text" placeholder="새 과목 이름 (예: 유기화학)" autocomplete="off" maxlength="24">
+              <input id="matSubjectNameInput" aria-label="새 과목 이름" class="input" type="text" placeholder="새 과목 이름 (예: 유기화학)" autocomplete="off" maxlength="24">
               <button type="button" class="btn primary" data-act="mat-subject-save">추가</button>
               <button type="button" class="btn ghost" data-act="mat-subject-cancel">취소</button>
             </div>
@@ -1879,11 +1879,11 @@
         <details class="sdp-details" id="pomoSettingsBox">
           <summary class="sdp-sum">타이머 설정 (50 / 10 / 30 · 목표 120분)</summary>
           <div class="sdp-form-grid">
-            <label>집중(분)<input id="pomoFocusMin" class="input sdp-num" type="number" min="1" max="120" inputmode="numeric" value="50"></label>
-            <label>휴식(분)<input id="pomoRestMin" class="input sdp-num" type="number" min="1" max="60" inputmode="numeric" value="10"></label>
-            <label>긴 휴식(분)<input id="pomoLongMin" class="input sdp-num" type="number" min="1" max="60" inputmode="numeric" value="30"></label>
-            <label>긴 휴식 간격(세션)<input id="pomoIntervalMin" class="input sdp-num" type="number" min="2" max="10" inputmode="numeric" value="10"></label>
-            <label>하루 목표(분)<input id="pomoGoalMin" class="input sdp-num" type="number" min="30" max="600" inputmode="numeric" value="120"></label>
+            <label>집중(분)<input id="pomoFocusMin" aria-label="집중 시간(분)" class="input sdp-num" type="number" min="1" max="120" inputmode="numeric" value="50"></label>
+            <label>휴식(분)<input id="pomoRestMin" aria-label="휴식 시간(분)" class="input sdp-num" type="number" min="1" max="60" inputmode="numeric" value="10"></label>
+            <label>긴 휴식(분)<input id="pomoLongMin" aria-label="긴 휴식 시간(분)" class="input sdp-num" type="number" min="1" max="60" inputmode="numeric" value="30"></label>
+            <label>긴 휴식 간격(세션)<input id="pomoIntervalMin" aria-label="긴 휴식 간격(회)" class="input sdp-num" type="number" min="2" max="10" inputmode="numeric" value="10"></label>
+            <label>하루 목표(분)<input id="pomoGoalMin" aria-label="하루 목표 시간(분)" class="input sdp-num" type="number" min="30" max="600" inputmode="numeric" value="120"></label>
           </div>
           <button type="button" class="btn wide" id="pomoSettingsSaveBtn" data-act="pomo-settings-save">설정 저장</button>
         </details>
@@ -1970,7 +1970,7 @@
           <div class="sdp-range-label"><span>톤 (어둡게 ↔ 밝게)</span><span id="noiseToneVal" class="mono">50</span></div>
           <input type="range" class="sdp-range" id="noiseTone" min="0" max="100" step="1" value="50" aria-label="톤 필터 밝기">
           <div class="sdp-inline-form">
-            <input id="noisePresetName" class="input sdp-input" type="text" maxlength="24" placeholder="프리셋 이름 (예: 비 오는 도서관)" autocomplete="off">
+            <input id="noisePresetName" aria-label="백색소음 프리셋 이름" class="input sdp-input" type="text" maxlength="24" placeholder="프리셋 이름 (예: 비 오는 도서관)" autocomplete="off">
             <button type="button" class="btn small" id="noisePresetSaveBtn" data-act="noise-preset-save">저장</button>
           </div>
           <p class="sdp-hint">지금 켠 채널·볼륨·마스터·톤을 나만의 프리셋으로 저장해요. 내장 프리셋 3개는 그대로 둬요.</p>
@@ -2013,10 +2013,10 @@
           <span id="plStatus" class="sdp-mini">대기열 비어 있음</span>
         </div>
         <div class="sdp-inline-form">
-          <input id="plUrl" class="input sdp-input" type="url" placeholder="YouTube · YouTube Music · Spotify 링크" autocomplete="off" inputmode="url">
+          <input id="plUrl" aria-label="플레이리스트 링크" class="input sdp-input" type="url" placeholder="YouTube · YouTube Music · Spotify 링크" autocomplete="off" inputmode="url">
         </div>
         <div class="sdp-inline-form">
-          <input id="plTitle" class="input sdp-input" type="text" maxlength="80" placeholder="제목 (선택)" autocomplete="off">
+          <input id="plTitle" aria-label="플레이리스트 제목" class="input sdp-input" type="text" maxlength="80" placeholder="제목 (선택)" autocomplete="off">
           <button type="button" class="btn small primary" id="plAddBtn" data-act="pl-add">+ 추가</button>
         </div>
         <p id="plMsg" class="sdp-hint" hidden></p>
@@ -2094,7 +2094,7 @@
           <option value="__custom__">직접 입력</option>
         </select>
       </div>
-      <input id="aiModelCustom" class="input" type="text" placeholder="모델 이름 직접 입력 (예: gemini-3.8-flash)" autocomplete="off" spellcheck="false" maxlength="80" hidden>
+      <input id="aiModelCustom" aria-label="Gemini 모델 이름 직접 입력" class="input" type="text" placeholder="모델 이름 직접 입력 (예: gemini-3.8-flash)" autocomplete="off" spellcheck="false" maxlength="80" hidden>
       <p id="aiModelState" class="field-hint" hidden></p>
       <button type="button" class="btn wide" id="aiModelLoadBtn" data-act="ai-model-load">내 키로 모델 불러오기</button>
       <p id="aiModelLoadMsg" class="field-hint" hidden></p>
@@ -2125,7 +2125,7 @@
         <div class="select-wrap">
           <select id="orModelSelect" class="input select" aria-label="OpenRouter 모델 선택"></select>
         </div>
-        <input id="orModelCustom" class="input" type="text" placeholder="모델 ID 직접 입력 (예: google/gemma-4-31b-it:free)" autocomplete="off" spellcheck="false" maxlength="120" hidden>
+        <input id="orModelCustom" aria-label="OpenRouter 모델 ID 직접 입력" class="input" type="text" placeholder="모델 ID 직접 입력 (예: google/gemma-4-31b-it:free)" autocomplete="off" spellcheck="false" maxlength="120" hidden>
         <p id="orModelState" class="field-hint" hidden></p>
         <button type="button" class="btn wide" id="orModelLoadBtn" data-act="or-model-load">내 키로 모델 불러오기</button>
         <p id="orModelLoadMsg" class="field-hint" hidden></p>
@@ -4481,7 +4481,7 @@ function rawHtml(n) {
     h += '<p class="raw-media" id="rawPdf"><b>PDF 파일</b><span class="file-chip-size">' + esc(pdfLabel(n.pdfName, n.pdfSize)) + '</span></p>';
     h += '<p class="field-hint pdf-guide">' + esc(PDF_GUIDE) + '</p>';
   }
-  h += '<textarea id="rawEditor" class="input textarea raw-editor" rows="10" placeholder="강의 원문이나 메모를 붙여넣으세요.">' + esc(getRaw(n)) + '</textarea>';
+  h += '<textarea id="rawEditor" aria-label="강의 원문 편집" class="input textarea raw-editor" rows="10" placeholder="강의 원문이나 메모를 붙여넣으세요.">' + esc(getRaw(n)) + '</textarea>';
   h += '<div class="raw-foot"><button type="button" class="btn primary" data-act="raw-save">원문 메모 저장</button><span id="rawMsg" class="save-msg">' + esc(state.rawMsg || '') + '</span></div>';
   return h;
 }
@@ -4625,7 +4625,7 @@ function noteEditMmHtml(nodes, prefix, depth) {
     var nd = nodes[i] || {};
     var pad = depth * 14;
     h += '<div class="mm-edit-row" style="margin-left:' + pad + 'px">'
-      + '<input class="input" type="text" id="neMm_' + p.replace(/\./g, '_') + '" data-ne="mm" data-ne-path="' + p + '" value="' + esc(nd.text || '') + '" maxlength="120" placeholder="' + (depth === 0 ? '대주제' : '소주제') + '">'
+      + '<input class="input" type="text" id="neMm_' + p.replace(/\./g, '_') + '" aria-label="마인드맵 항목" data-ne="mm" data-ne-path="' + p + '" value="' + esc(nd.text || '') + '" maxlength="120" placeholder="' + (depth === 0 ? '대주제' : '소주제') + '">'
       + (depth < 2 ? '<button type="button" class="btn small" data-act="note-edit-mm-add-child" data-arg="' + p + '" aria-label="하위 항목 추가">+ 하위</button>' : '')
       + '<button type="button" class="btn small danger-ghost" data-act="note-edit-mm-del" data-arg="' + p + '" aria-label="항목 삭제">삭제</button>'
       + '</div>';
@@ -4649,7 +4649,7 @@ function noteEditHtml() {
 
   h += '<div class="sec-head">핵심 포인트</div><div class="edit-list">';
   for (var p = 0; p < d.points.length; p++) {
-    h += '<div class="edit-row"><textarea class="input" rows="2" id="nePoint_' + p + '" data-ne="point" data-ne-idx="' + p + '" maxlength="400">' + esc(d.points[p]) + '</textarea>'
+    h += '<div class="edit-row"><textarea class="input" rows="2" id="nePoint_' + p + '" aria-label="핵심 포인트" data-ne="point" data-ne-idx="' + p + '" maxlength="400">' + esc(d.points[p]) + '</textarea>'
       + '<button type="button" class="btn small danger-ghost" data-act="note-edit-point-del" data-arg="' + p + '">삭제</button></div>';
   }
   if (!d.points.length) h += '<p class="field-hint">핵심 포인트가 없어요. 아래 버튼으로 추가해 보세요.</p>';
@@ -4661,9 +4661,9 @@ function noteEditHtml() {
     h += '<div class="edit-formula"><div class="edit-formula-head"><span class="edit-formula-num">공식 ' + (f + 1) + '</span>'
       + '<button type="button" class="btn small danger-ghost" data-act="note-edit-formula-del" data-arg="' + f + '">삭제</button></div>'
       + '<div class="edit-formula-row">'
-      + '<input class="input" type="text" id="neFormulaLabel_' + f + '" data-ne="formula-label" data-ne-idx="' + f + '" value="' + esc(fm.label || '') + '" placeholder="이름 (예: 몰 수)" maxlength="60">'
-      + '<input class="input" type="text" id="neFormulaExpr_' + f + '" data-ne="formula-expr" data-ne-idx="' + f + '" value="' + esc(fm.expr || '') + '" placeholder="식 또는 정의" maxlength="300">'
-      + '<input class="input" type="text" id="neFormulaNote_' + f + '" data-ne="formula-note" data-ne-idx="' + f + '" value="' + esc(fm.note || '') + '" placeholder="한 줄 메모 (선택)" maxlength="200">'
+      + '<input class="input" type="text" id="neFormulaLabel_' + f + '" aria-label="공식·정의 이름" data-ne="formula-label" data-ne-idx="' + f + '" value="' + esc(fm.label || '') + '" placeholder="이름 (예: 몰 수)" maxlength="60">'
+      + '<input class="input" type="text" id="neFormulaExpr_' + f + '" aria-label="공식·정의 식" data-ne="formula-expr" data-ne-idx="' + f + '" value="' + esc(fm.expr || '') + '" placeholder="식 또는 정의" maxlength="300">'
+      + '<input class="input" type="text" id="neFormulaNote_' + f + '" aria-label="공식·정의 메모" data-ne="formula-note" data-ne-idx="' + f + '" value="' + esc(fm.note || '') + '" placeholder="한 줄 메모 (선택)" maxlength="200">'
       + '</div></div>';
   }
   if (!d.formulas.length) h += '<p class="field-hint">공식·정의가 없어요.</p>';
@@ -4676,7 +4676,7 @@ function noteEditHtml() {
 
   h += '<div class="sec-head">암기 체크</div><div class="edit-list">';
   for (var c = 0; c < d.checks.length; c++) {
-    h += '<div class="edit-row"><input class="input" type="text" id="neCheck_' + c + '" data-ne="check" data-ne-idx="' + c + '" value="' + esc(d.checks[c]) + '" maxlength="300">'
+    h += '<div class="edit-row"><input class="input" type="text" id="neCheck_' + c + '" aria-label="암기 체크 항목" data-ne="check" data-ne-idx="' + c + '" value="' + esc(d.checks[c]) + '" maxlength="300">'
       + '<button type="button" class="btn small danger-ghost" data-act="note-edit-check-del" data-arg="' + c + '">삭제</button></div>';
   }
   if (!d.checks.length) h += '<p class="field-hint">암기 체크 항목이 없어요.</p>';
@@ -6201,7 +6201,7 @@ function quizFormHtml() {
     h += '<div class="field"><div class="field-label">보기</div><div class="edit-list">';
     for (var c = 0; c < f.choices.length; c++) {
       h += '<div class="edit-choice-row"><span class="cnum">' + (c + 1) + '</span>'
-        + '<input class="input" type="text" id="qfChoice_' + c + '" data-qf="choice" data-qf-idx="' + c + '" value="' + esc(f.choices[c]) + '" maxlength="200" placeholder="보기 ' + (c + 1) + '">'
+        + '<input class="input" type="text" id="qfChoice_' + c + '" aria-label="퀴즈 보기 ' + (c + 1) + '" data-qf="choice" data-qf-idx="' + c + '" value="' + esc(f.choices[c]) + '" maxlength="200" placeholder="보기 ' + (c + 1) + '">'
         + (f.choices.length > 2 ? '<button type="button" class="btn small danger-ghost" data-act="quiz-form-choice-del" data-arg="' + c + '" aria-label="보기 삭제"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : '')
         + '</div>';
     }
@@ -7213,7 +7213,7 @@ function renderMatPdfChunkPanel() {
       + '<div class="chunk-range-row"><label for="matChunkFrom">쪽 범위</label>'
       + '<input id="matChunkFrom" class="input" type="number" min="1" max="' + totalPages + '" value="' + esc(String(state.matChunkFrom || 1)) + '">'
       + '<span>~</span>'
-      + '<input id="matChunkTo" class="input" type="number" min="1" max="' + totalPages + '" value="' + esc(String(state.matChunkTo || totalPages)) + '">'
+      + '<input id="matChunkTo" aria-label="자료 나눠 읽기 끝 페이지" class="input" type="number" min="1" max="' + totalPages + '" value="' + esc(String(state.matChunkTo || totalPages)) + '">'
       + '<button type="button" class="btn small" data-act="mat-chunk-range"' + (busyNow ? ' disabled' : '') + '>선택 쪽만 정리</button>'
       + '<button type="button" class="btn small primary" data-act="mat-chunk-all"' + (busyNow ? ' disabled' : '') + '>전체 분할 정리</button></div>'
       + '<p class="hint">청크별로 요약·핵심·공식·플래시카드·퀴즈를 뽑아 1개 노트로 합병해요. 중간에 실패하면 완료된 청크는 보관해 두고 이어서 다시 시도할 수 있어요.</p>';
@@ -13457,17 +13457,17 @@ function buildPrintSheetHtml(n, opts) {
   var h = '';
   var meta = [n.subject || '', n.tag || ''].filter(function (x) { return !!x; }).join(' · ');
   h += '<div class="print-sheet-head"><span>' + esc(getAppTitle()) + '</span><span>출력일 ' + esc(notePrintDateText()) + '</span></div>';
-  h += '<h1 class="ps-title">' + esc(n.title || '') + '</h1>';
+  h += '<h2 class="ps-title">' + esc(n.title || '') + '</h2>';
   if (meta) h += '<div class="ps-meta">' + esc(meta) + '</div>';
   if (n.summary) h += '<div class="ps-summary">' + mdRichHtml(n.summary) + '</div>';
   if (opts.summary !== false) {
     if (n.points && n.points.length) {
-      h += '<section class="ps-sec"><h2>핵심 포인트</h2><ul class="ps-points">';
+      h += '<section class="ps-sec"><h3>핵심 포인트</h3><ul class="ps-points">';
       for (var i = 0; i < n.points.length; i++) h += '<li class="ps-item">' + mdRichHtml(n.points[i]) + '</li>';
       h += '</ul></section>';
     }
     if (n.formulas && n.formulas.length) {
-      h += '<section class="ps-sec"><h2>꼭 기억할 공식 · 정의</h2>';
+      h += '<section class="ps-sec"><h3>꼭 기억할 공식 · 정의</h3>';
       for (var j = 0; j < n.formulas.length; j++) {
         var f = n.formulas[j] || {};
         h += '<div class="ps-formula ps-item">' + (f.label ? '<div class="ps-flabel">' + mdRichHtml(f.label) + '</div>' : '') + '<div class="ps-ftext">' + mdRichHtml(f.text || '') + '</div></div>';
@@ -13476,10 +13476,10 @@ function buildPrintSheetHtml(n, opts) {
     }
   }
   if (opts.mindmap !== false && n.mindmap && n.mindmap.length) {
-    h += '<section class="ps-sec"><h2>마인드맵</h2>' + printMindmapHtml(n.mindmap) + '</section>';
+    h += '<section class="ps-sec"><h3>마인드맵</h3>' + printMindmapHtml(n.mindmap) + '</section>';
   }
   if (opts.checks !== false && n.checks && n.checks.length) {
-    h += '<section class="ps-sec"><h2>암기 체크</h2>';
+    h += '<section class="ps-sec"><h3>암기 체크</h3>';
     for (var k = 0; k < n.checks.length; k++) {
       var on = lsGet('asn_chk_' + n.id + '_' + k) === '1';
       h += '<div class="ps-check ps-item"><span class="box">' + (on ? '☑' : '☐') + '</span>' + mdRichHtml(n.checks[k]) + '</div>';
@@ -13491,7 +13491,7 @@ function buildPrintSheetHtml(n, opts) {
     var allCards = getAllCards();
     for (var ci = 0; ci < allCards.length; ci++) if (allCards[ci].noteId === n.id) cards.push(allCards[ci]);
     if (cards.length) {
-      h += '<section class="ps-sec"><h2>플래시카드 ' + cards.length + '장</h2>';
+      h += '<section class="ps-sec"><h3>플래시카드 ' + cards.length + '장</h3>';
       for (var cc = 0; cc < cards.length; cc++) {
         h += '<div class="ps-card ps-item"><div class="q">Q. ' + mdRichHtml(cards[cc].q) + '</div><div class="a">A. ' + mdRichHtml(cards[cc].a) + '</div>'
           + (cards[cc].ex ? '<div class="ex">' + mdRichHtml(cards[cc].ex) + '</div>' : '') + '</div>';
@@ -13504,7 +13504,7 @@ function buildPrintSheetHtml(n, opts) {
     var allQ = getAllQuizzes();
     for (var qi = 0; qi < allQ.length; qi++) if (allQ[qi].noteId === n.id) qs.push(allQ[qi]);
     if (qs.length) {
-      h += '<section class="ps-sec"><h2>퀴즈 ' + qs.length + '문항</h2>';
+      h += '<section class="ps-sec"><h3>퀴즈 ' + qs.length + '문항</h3>';
       for (var qq = 0; qq < qs.length; qq++) {
         var q = qs[qq];
         h += '<div class="ps-quiz ps-item"><div class="q">' + (qq + 1) + '. ' + mdRichHtml(q.q) + '</div>';
@@ -13522,7 +13522,7 @@ function buildPrintSheetHtml(n, opts) {
   }
   if (opts.raw) {
     var raw = String(getRaw(n) || '');
-    if (raw) h += '<section class="ps-sec"><h2>원문 메모</h2><pre class="ps-raw">' + esc(raw) + '</pre></section>';
+    if (raw) h += '<section class="ps-sec"><h3>원문 메모</h3><pre class="ps-raw">' + esc(raw) + '</pre></section>';
   }
   return h;
 }
@@ -14683,10 +14683,10 @@ function studyExamFormHtml() {
   var h = '<div class="exam-form' + (editing ? ' editing' : '') + '">';
   h += '<div class="sec-head">' + (editing ? '시험 일정 수정' : '시험 추가') + '</div>';
   h += '<div class="exam-form-row">'
-    + '<input id="examTitleInput" class="input" type="text" placeholder="시험 이름 (예: 일반화학 기말고사)" autocomplete="off" maxlength="60" data-exam-field="title" value="' + esc(f.title || '') + '">'
+    + '<input id="examTitleInput" aria-label="시험 이름" class="input" type="text" placeholder="시험 이름 (예: 일반화학 기말고사)" autocomplete="off" maxlength="60" data-exam-field="title" value="' + esc(f.title || '') + '">'
     + '</div>';
   h += '<div class="exam-form-row two">'
-    + '<input id="examSubjectInput" class="input" type="text" placeholder="과목 (선택)" autocomplete="off" maxlength="24" data-exam-field="subject" value="' + esc(f.subject || '') + '">'
+    + '<input id="examSubjectInput" aria-label="시험 과목" class="input" type="text" placeholder="과목 (선택)" autocomplete="off" maxlength="24" data-exam-field="subject" value="' + esc(f.subject || '') + '">'
     + '<input id="examDateInput" class="input" type="date" data-exam-field="date" aria-label="시험 날짜" value="' + esc(f.date || '') + '">'
     + '</div>';
   if (state.examErr) h += '<p id="examErr" class="form-err" role="alert">' + esc(state.examErr) + '</p>';

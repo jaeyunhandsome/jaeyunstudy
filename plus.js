@@ -394,7 +394,7 @@
       searchOverlay.innerHTML = '<div class="plus-sheet" role="dialog" aria-label="통합 검색">'
         + '<div class="plus-sheet-head"><h2 class="sec-title"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> 통합 검색</h2>'
         + '<button type="button" class="btn ghost small" data-plus-search-close="1">닫기</button></div>'
-        + '<input id="plusSearchInput" class="input search" type="search" placeholder="노트·카드·퀴즈·AI 채팅·자료 검색" autocomplete="off">'
+        + '<input id="plusSearchInput" aria-label="통합 검색" class="input search" type="search" placeholder="노트·카드·퀴즈·AI 채팅·자료 검색" autocomplete="off">'
         + '<div id="plusSearchResults" class="plus-results"></div></div>';
       document.body.appendChild(searchOverlay);
       searchOverlay.addEventListener('click', function (e) { if (e.target === searchOverlay) closeSearch(); });
@@ -598,8 +598,8 @@
       + '<input id="plusOccFile" class="file-input" type="file" accept="image/*"></div>'
       + '<div id="plusOccEditor"></div>'
       + '<div id="plusOccMasks"></div>'
-      + '<div class="field"><label class="field-label" for="plusOccQ">질문</label><input id="plusOccQ" class="input" type="text" maxlength="300" placeholder="예: 가려진 부위의 이름은?"></div>'
-      + '<div class="field"><label class="field-label" for="plusOccA">정답</label><input id="plusOccA" class="input" type="text" maxlength="400" placeholder="예: 미토콘드리아"></div>'
+      + '<div class="field"><label class="field-label" for="plusOccQ">질문</label><input id="plusOccQ" aria-label="이미지 가리기 카드 질문" class="input" type="text" maxlength="300" placeholder="예: 가려진 부위의 이름은?"></div>'
+      + '<div class="field"><label class="field-label" for="plusOccA">정답</label><input id="plusOccA" aria-label="이미지 가리기 카드 정답" class="input" type="text" maxlength="400" placeholder="예: 미토콘드리아"></div>'
       + '<div class="plus-row"><button type="button" class="btn primary" data-plus-occ-save="1">카드 저장</button>'
       + '<button type="button" class="btn ghost" data-plus-occ-clear="1">가리기 초기화</button></div>';
     var form = el('cardForm');

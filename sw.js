@@ -18,11 +18,13 @@
  * - 아이콘 주소 버전(?v=2) 추가로 설치된 앱이 새 플랫 아이콘을 다시 받게 함, 캐시 v17
  * - 스터디 패널 닫기 버그(모바일 헤더 z70이 패널 z69·닫기 버튼을 덮고 하단 버튼이 패널 아래 깔림) 수정 배포에서 CACHE_NAME을 jaeyunstudy-v16으로 올려 이전 앱 셸 캐시(jaeyunstudy-v15)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v17';
+var CACHE_NAME = 'jaeyunstudy-v18';
 
 var APP_SHELL = [
   './',
   './index.html',
+  './plus.js?v=1',
+  './plus.css?v=1',
   './manifest.webmanifest',
   './icon.svg?v=2',
   './favicon-32.png?v=2',
@@ -129,4 +131,21 @@ self.addEventListener('fetch', function (event) {
   /* 같은 출처의 앱 셸(매니페스트·아이콘·파비콘)도 네트워크 우선 + 오프라인 캐시 폴백.
      캐시 키는 URL 문자열로 통일(Vary: Accept-Encoding 차이 때문에 Request 객체 매칭이 빗나가지 않게) */
   event.respondWith(networkFirst(req, url.href, [], undefined));
+});
+
+/* 복습 알림 클릭 → 오늘 복습으로 이동 */
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var target = scopeUrl('./?tab=cards&mode=today');
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].url.indexOf(self.registration.scope) === 0 && 'focus' in list[i]) {
+          if ('navigate' in list[i]) list[i].navigate(target);
+          return list[i].focus();
+        }
+      }
+      return clients.openWindow(target);
+    })
+  );
 });

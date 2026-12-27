@@ -239,7 +239,7 @@
       if (card.querySelector('.plus-star')) return;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'plus-star' + (favs.indexOf(id) >= 0 ? ' on' : '');
-      b.textContent = favs.indexOf(id) >= 0 ? '★' : '☆';
+      b.innerHTML = favs.indexOf(id) >= 0 ? '<svg class="ico" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>' : '<svg class="ico" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>';
       b.setAttribute('aria-label', '즐겨찾기 토글');
       b.setAttribute('aria-pressed', favs.indexOf(id) >= 0 ? 'true' : 'false');
       b.setAttribute('data-plus-fav', id);
@@ -392,7 +392,7 @@
       searchOverlay = document.createElement('div');
       searchOverlay.className = 'plus-overlay'; searchOverlay.id = 'plusSearchOverlay';
       searchOverlay.innerHTML = '<div class="plus-sheet" role="dialog" aria-label="통합 검색">'
-        + '<div class="plus-sheet-head"><h2 class="sec-title">🔍 통합 검색</h2>'
+        + '<div class="plus-sheet-head"><h2 class="sec-title"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg> 통합 검색</h2>'
         + '<button type="button" class="btn ghost small" data-plus-search-close="1">닫기</button></div>'
         + '<input id="plusSearchInput" class="input search" type="search" placeholder="노트·카드·퀴즈·AI 채팅·자료 검색" autocomplete="off">'
         + '<div id="plusSearchResults" class="plus-results"></div></div>';
@@ -441,7 +441,7 @@
     if (!tools) return;
     var b = document.createElement('button');
     b.type = 'button'; b.id = 'plusSearchBtn'; b.className = 'plus-search-btn';
-    b.textContent = '🔍'; b.title = '통합 검색'; b.setAttribute('aria-label', '통합 검색 열기');
+    b.innerHTML = '<svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'; b.title = '통합 검색'; b.setAttribute('aria-label', '통합 검색 열기');
     b.addEventListener('click', openSearch);
     tools.insertBefore(b, tools.firstChild);
   }

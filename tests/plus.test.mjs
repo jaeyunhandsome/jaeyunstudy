@@ -65,12 +65,12 @@ test('정적 점검: manifest·sw·index 연동', () => {
   assert.ok(Array.isArray(manifest.shortcuts) && manifest.shortcuts.length >= 3);
   assert.ok(manifest.share_target && manifest.share_target.params.title);
   const sw = read('sw.js');
-  assert.match(sw, /jaeyunstudy-v19/);
+  assert.match(sw, /jaeyunstudy-v20/);
   assert.match(sw, /plus\.js/);
   assert.match(sw, /notificationclick/);
   const index = read('index.html');
-  assert.match(index, /plus\.js\?v=2/);
-  assert.match(index, /plus\.css\?v=2/);
+  assert.match(index, /plus\.js\?v=3/);
+  assert.match(index, /plus\.css\?v=3/);
   assert.match(index, /type === 'short'/);
   assert.match(index, /plusOccHtml/);
   assert.ok(existsSync(new URL('plus.js', root)));

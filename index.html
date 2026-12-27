@@ -1152,8 +1152,22 @@
     padding: calc(10px + env(safe-area-inset-top)) 12px calc(62px + env(safe-area-inset-bottom));
   }
   body.study-panel-open .side-study { display: flex; }
-  .sdp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 38px; padding: 0 2px 8px; border-bottom: 1px solid var(--line); min-width: 0; }
-  .sdp-title { font-size: 15px; font-weight: 800; color: var(--purple); white-space: nowrap; }
+  .sdp-head { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 2px 8px; border-bottom: 1px solid var(--line); min-width: 0; }
+  .sdp-title { flex: 0 0 auto; font-size: 15px; font-weight: 800; color: var(--purple); white-space: nowrap; }
+  .sdp-head .sdp-mini { flex: 1 1 auto; text-align: right; }
+  /* 스터디 패널 접기(헤더 ◨) · PC 접힘 시 상단 우측 재열기(☰ + 실행 중 mm:ss) — 왼쪽 사이드바 ◧/☰ 와 같은 플랫 토글 */
+  .sdp-toggle {
+    appearance: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    width: 34px; height: 34px; padding: 0;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--ground); color: var(--purple);
+    font-size: 16px; line-height: 1;
+    transition: background 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+  .sdp-toggle:hover { background: var(--purple-soft); border-color: var(--purple-line); }
+  .study-open-btn { display: none; }
+  .study-open-ico { display: inline-block; line-height: 1; }
+  .sdp-toggle:focus-visible, .study-open-btn:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
   .sdp-mini { font-size: 11.5px; color: var(--quiet); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sdp-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 10px; padding: 10px 2px 6px; }
   .sdp-card { background: var(--fill); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
@@ -1252,30 +1266,57 @@
   .pl-mini.danger { color: var(--bad); }
   .pl-controls .btn { min-height: 40px; padding: 0 10px; font-size: 12.5px; }
   @media print {
-    #studyPanelBtn, #studyBackdrop { display: none !important; }
+    #studyPanelBtn, #studyPanelOpenBtn, #studyBackdrop, .sdp-toggle { display: none !important; }
   }
   @media (min-width: 1100px) {
-    .study-panel-btn {
-      left: auto; right: 12px; bottom: auto; top: 12px;
-      width: auto; height: 36px; border-radius: 10px; padding: 0 12px; font-size: 12.5px;
-      justify-content: center;
-    }
+    /* PC에서는 하단 ⏱ 스터디 바 대신 헤더 ◨(닫기) 와 접힘 상태 상단 우측 ☰(열기) 토글을 쓴다 */
+    .study-panel-btn { display: none; }
     .study-backdrop { display: none !important; }
     #main { padding-top: 60px; }
-    .side-study {
-      position: sticky; top: 0; right: auto; bottom: auto;
-      grid-column: 3; align-self: start;
-      width: 300px; height: 100vh;
-      padding: 14px 12px 18px;
-      border-left: 1px solid var(--line);
+    /* 오른쪽 300px 트랙을 0px ↔ 300px 로 부드럽게 접고 펼친다(왼쪽 사이드바 접힘 상태 포함) */
+    .wrap {
+      grid-template-columns: 210px minmax(0, 1fr) 0px;
+      transition: grid-template-columns 260ms cubic-bezier(.4, 0, .2, 1);
     }
-    .sdp-head { padding-right: 92px; }
+    body.sidebar-collapsed .wrap { grid-template-columns: minmax(0, 1fr) 0px; }
     body.study-panel-open .wrap { grid-template-columns: 210px minmax(0, 1fr) 300px; }
     body.study-panel-open .top { grid-column: 1; }
     body.study-panel-open #main { grid-column: 2; }
+    body.sidebar-collapsed .side-study { grid-column: 2; }
     body.sidebar-collapsed.study-panel-open .wrap { grid-template-columns: minmax(0, 1fr) 300px; }
     body.sidebar-collapsed.study-panel-open #main { grid-column: 1; }
     body.sidebar-collapsed.study-panel-open .side-study { grid-column: 2; }
+    /* 접힘 상태: display:none 이 아니라 0px 트랙 + overflow hidden + visibility hidden → 타이머·백색소음·오디오·iframe 임베드가 끊기지 않는다 */
+    .side-study {
+      display: flex; position: sticky; top: 0; right: auto; bottom: auto;
+      grid-column: 3; align-self: start;
+      width: 100%; min-width: 0; height: 100vh;
+      padding: 0; overflow: hidden;
+      border-left: 1px solid transparent;
+      visibility: hidden;
+      transition: visibility 0s linear 260ms, border-color 260ms ease;
+    }
+    body.study-panel-open .side-study {
+      visibility: visible; border-left-color: var(--line);
+      transition: visibility 0s linear 0s, border-color 200ms ease;
+    }
+    .sdp-head { flex: 0 0 auto; width: 300px; padding: 14px 12px 8px; }
+    .sdp-scroll { flex: 1 1 auto; width: 300px; padding: 10px 12px 18px; }
+    body:not(.study-panel-open) .study-open-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      position: fixed; top: 12px; right: 12px; z-index: 66;
+      min-width: 34px; height: 34px; padding: 0 9px;
+      appearance: none; cursor: pointer;
+      border: 1px solid var(--line); border-radius: 10px;
+      background: var(--ground); color: var(--purple);
+      font-size: 15px; line-height: 1;
+      transition: background 150ms ease-out, border-color 150ms ease-out;
+    }
+    body:not(.study-panel-open) .study-open-btn:hover { background: var(--purple-soft); border-color: var(--purple-line); }
+    .study-open-timer { font-size: 12.5px; font-weight: 800; line-height: 1; color: var(--text); }
+  }
+  @media (min-width: 1100px) and (prefers-reduced-motion: reduce) {
+    .wrap, .side-study, .sdp-toggle, .study-open-btn { transition: none; }
   }
   @media (min-width: 1100px) and (max-width: 1279px) {
     body.study-panel-open #main { padding-left: 18px; padding-right: 18px; }
@@ -1636,6 +1677,7 @@
     <div class="sdp-head">
       <span class="sdp-title">⏱ 스터디</span>
       <span id="sdpHeadMeta" class="sdp-mini">뽀모도로 · 소음 · 플리</span>
+      <button type="button" id="studyPanelCloseBtn" class="sdp-toggle" data-act="study-panel-close" aria-controls="sideStudyPanel" aria-expanded="true" aria-label="스터디 패널 닫기" title="닫기">◨</button>
     </div>
     <div class="sdp-scroll">
       <!-- 뽀모도로 타이머 -->
@@ -1823,6 +1865,7 @@
   </aside>
 </div>
 <button type="button" id="studyPanelBtn" class="study-panel-btn" data-act="study-panel-toggle" aria-controls="sideStudyPanel" aria-expanded="false" title="⏱ 스터디 패널 열기·닫기">⏱ 스터디</button>
+<button type="button" id="studyPanelOpenBtn" class="study-open-btn" data-act="study-panel-toggle" aria-controls="sideStudyPanel" aria-expanded="false" aria-label="스터디 패널 열기" title="스터디 패널 열기"><span class="study-open-ico" aria-hidden="true">☰</span><span id="studyOpenTimer" class="study-open-timer mono" hidden></span></button>
 <div id="studyBackdrop" class="study-backdrop" data-act="study-panel-close" aria-hidden="true"></div>
 <div id="aiSetOverlay" class="ai-overlay" hidden>
   <div class="ai-sheet" role="dialog" aria-modal="true" aria-labelledby="aiSetTitle">
@@ -16890,11 +16933,24 @@ function spInitialOpen() {
 }
 function spUpdateToggleBtn() {
   var b = $('studyPanelBtn');
-  if (!b) return;
-  var txt = spPanelOpen ? '⏱ 닫기' : '⏱ 스터디';
-  if (spPomo.running) txt = '⏱ ' + spFmtTime(spPomo.remaining);
-  b.textContent = txt;
-  b.setAttribute('aria-expanded', spPanelOpen ? 'true' : 'false');
+  if (b) {
+    var txt = spPanelOpen ? '⏱ 닫기' : '⏱ 스터디';
+    if (spPomo.running) txt = '⏱ ' + spFmtTime(spPomo.remaining);
+    b.textContent = txt;
+    b.setAttribute('aria-expanded', spPanelOpen ? 'true' : 'false');
+  }
+  /* 헤더 ◨ 닫기 버튼 + PC 접힘 시 상단 우측 ☰ 재열기 버튼(실행 중·일시정지 중 남은 mm:ss 표시) */
+  var cb = $('studyPanelCloseBtn');
+  if (cb) cb.setAttribute('aria-expanded', spPanelOpen ? 'true' : 'false');
+  var ob = $('studyPanelOpenBtn');
+  if (ob) ob.setAttribute('aria-expanded', spPanelOpen ? 'true' : 'false');
+  var ot = $('studyOpenTimer');
+  if (ot) {
+    var total = spModeSec(spPomo.mode);
+    var showTime = !!spPomo.running || (spPomo.remaining > 0 && spPomo.remaining < total);
+    if (showTime) { ot.textContent = spFmtTime(spPomo.remaining); ot.hidden = false; }
+    else { ot.textContent = ''; ot.hidden = true; }
+  }
 }
 function spApplyPanelState() {
   try { if (document.body && document.body.classList) document.body.classList.toggle('study-panel-open', !!spPanelOpen); } catch (e) {}

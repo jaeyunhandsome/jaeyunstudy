@@ -174,11 +174,16 @@ service cloud.firestore {
 
 ## ⏱ 오른쪽 스터디 패널 (뽀모도로 · 백색소음 커스텀 · 내 오디오 · 🎵 플리)
 
-오른쪽에 붙는 **`⏱ 스터디`** 패널입니다. PC(≥1100px)에서는 오른쪽 300px 도크(기본 열림, `⏱ 닫기` 버튼으로 접기, `asn_study_panel_open`에 기억)이고, 태블릿·모바일(<1100px)에서는 화면 아래 `⏱ 스터디` 버튼으로 여는 슬라이드 드로어예요. 타이머·소리는 **절대 자동 시작되지 않고** 사용자가 `시작`·`재생`을 누를 때만 시작합니다.
+오른쪽에 붙는 **`⏱ 스터디`** 패널입니다. PC(≥1100px)에서는 오른쪽 300px 도크(기본 열림, `asn_study_panel_open`에 기억)이고, 태블릿·모바일(<1100px)에서는 화면 아래 `⏱ 스터디` 버튼으로 여는 슬라이드 드로어예요. 타이머·소리는 **절대 자동 시작되지 않고** 사용자가 `시작`·`재생`을 누를 때만 시작합니다.
+
+### ◨ 접기·열기 토글 (왼쪽 사이드바 `◧`/`☰` 와 같은 방식)
+- **접기:** 패널 헤더 오른쪽의 `◨` 아이콘 버튼(`#studyPanelCloseBtn`, `aria-label="스터디 패널 닫기"`, `title="닫기"`) — 왼쪽 사이드바 `◧` 와 같은 34×34 플랫 버튼(`#090c10` + `#a78bfa`). 모바일 드로어에서도 같은 버튼과 백드롭으로 닫습니다.
+- **PC(≥1100px) 다시 열기:** 패널이 접히면 오른쪽 300px 트랙이 `300px → 0px` 로 부드럽게 줄고 본문이 그만큼 넓어집니다(그리드 전환 260ms, `prefers-reduced-motion` 이면 즉시). 화면 **상단 우측 가장자리**에 왼쪽 `☰` 와 짝을 이루는 작은 `☰` 버튼(`#studyPanelOpenBtn`, `aria-label="스터디 패널 열기"`)이 뜨고, 뽀모도로가 실행(또는 일시정지) 중이면 그 옆에 남은 시간 `mm:ss`(`#studyOpenTimer`)가 실시간으로 붙습니다. 열려 있을 때는 헤더 `◨` 로 닫습니다.
+- 패널은 접힘 상태에서도 `display:none` 으로 지우지 않고 0px 트랙 + `overflow:hidden` + `visibility:hidden` 으로만 감춥니다. 그래서 열기·닫기를 반복해도 **뽀모도로 타이머 · 백색소음 · 내 오디오 · YouTube/Spotify iframe 임베드는 다시 만들지 않고** 그대로 이어집니다. 열림 상태는 `asn_study_panel_open`에 저장되어 새로고침해도 유지됩니다. 모바일(<1100px)은 기존처럼 하단 `⏱ 스터디` 바(실행 중 `⏱ mm:ss`) → 드로어입니다.
 
 ### 🍅 뽀모도로 타이머 · 과목 연동 · 집중 기록 (`asn_pomo_settings_v1` · `asn_pomo_log_v1`)
 - 기본값: 집중 **50분** · 휴식 **10분** · 긴 휴식 **30분** · 긴 휴식 간격 **10세션** · 하루 목표 **120분** (타이머 설정에서 1~120 / 1~60 / 1~60 / 2~10 / 30~600 범위로 바꿔 저장).
-- 모드 전환(집중/휴식/긴 휴식) · `시작/일시정지/계속` · `초기화` · `완료`(30초 이상 집중하면 지금까지 분을 기록). 실행 중에는 탭 제목이 `⏱ mm:ss · JaeyunStudy`로 바뀌고 상단 토글 버튼에도 남은 시간이 보여요. 완료 시 `AudioContext`(지원 기기만) 알림음 + 토스트.
+- 모드 전환(집중/휴식/긴 휴식) · `시작/일시정지/계속` · `초기화` · `완료`(30초 이상 집중하면 지금까지 분을 기록). 실행 중에는 탭 제목이 `⏱ mm:ss · JaeyunStudy`로 바뀌고, 모바일 하단 토글 버튼과 PC 접힘 상태의 상단 우측 `☰` 버튼 옆에도 남은 시간이 보여요. 완료 시 `AudioContext`(지원 기기만) 알림음 + 토스트.
 - **과목 연동**: `getSubjects()`의 JaeyunStudy 과목(기본 `일반화학1`·`일반생물학1`·`의학개론` + 직접 추가한 과목)과 자유 항목 `기타` 중에서 골라 세션 분이 `asn_pomo_log_v1`의 `{ "YYYY-MM-DD": { minutes, sessions, subjects: { 과목: 분 } } }`에 쌓입니다(365일 보관).
 - **집중 기록**: 오늘 분/목표 진행 바, **이번 주(월~일) 집중 막대 차트**, **최근 4주(28칸) 잔디 히트맵**(플랫 `#a78bfa` 4단계 농도 + 오늘 테두리).
 
@@ -211,7 +216,7 @@ service cloud.firestore {
 
 ## 📴 오프라인 PWA (서비스워커 `sw.js`)
 
-- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v7'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리). 5단계 배포에서 `jaeyunstudy-v2` → `jaeyunstudy-v3`로, 6단계 배포에서 `jaeyunstudy-v3` → `jaeyunstudy-v4`로, JaeyunStudy 이름 변경·OpenRouter 무료 모델 배포에서 `jaeyunstudy-v4` → `jaeyunstudy-v5`로, ⏱ 오른쪽 스터디 패널(뽀모도로 · 백색소음 커스텀 · 내 오디오 · 플리) 배포에서 `jaeyunstudy-v5` → `jaeyunstudy-v6`로, 📚 스타터 노트(토익·일반화학·일반생물학) + ⚡ 스키밍·🔊 발음 + 🎯 빠른 진단 테스트 배포에서 `jaeyunstudy-v6` → `jaeyunstudy-v7`로 올렸습니다.
+- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v8'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리). 5단계 배포에서 `jaeyunstudy-v2` → `jaeyunstudy-v3`로, 6단계 배포에서 `jaeyunstudy-v3` → `jaeyunstudy-v4`로, JaeyunStudy 이름 변경·OpenRouter 무료 모델 배포에서 `jaeyunstudy-v4` → `jaeyunstudy-v5`로, ⏱ 오른쪽 스터디 패널(뽀모도로 · 백색소음 커스텀 · 내 오디오 · 플리) 배포에서 `jaeyunstudy-v5` → `jaeyunstudy-v6`로, 📚 스타터 노트(토익·일반화학·일반생물학) + ⚡ 스키밍·🔊 발음 + 🎯 빠른 진단 테스트 배포에서 `jaeyunstudy-v6` → `jaeyunstudy-v7`로, ◨ 오른쪽 스터디 패널 접기·열기 토글(헤더 ◨ · PC 상단 우측 ☰ + 실행 중 mm:ss · 그리드 전환) 배포에서 `jaeyunstudy-v7` → `jaeyunstudy-v8`로 올렸습니다.
 - **네트워크 우선(network-first)**: 온라인이면 HTML을 네트워크에서 먼저 가져와(`cache: 'no-cache'` 재검증) 배포 업데이트가 바로 반영되고, 성공한 응답으로 캐시를 갱신합니다. 오프라인(또는 네트워크 실패)이면 캐시된 `index.html`로 즉시 열립니다.
 - **외부 API는 절대 캐시하지 않음**: `firebaseapp.com`, `firestore.googleapis.com`, `googleapis.com`, `gstatic.com`, `cdnjs.cloudflare.com`, `youtube.com`, `ytimg.com` 등 다른 출처(`url.origin !== self.location.origin`)와 `EXTERNAL_API_HOSTS`, 그리고 GET이 아닌 요청(POST `generateContent`·`streamGenerateContent?alt=sse` 등, 4단계 AI 스트리밍 포함)은 `respondWith` 없이 그대로 통과시켜 절대 캐시하지 않습니다.
 - `index.html`은 `'serviceWorker' in navigator` 이고 `https:` 또는 `localhost`/`127.0.0.1`일 때만 `./sw.js`를 조용히 등록하며, 등록 실패는 삼켜져 앱 동작에 영향이 없습니다.
@@ -231,7 +236,7 @@ service cloud.firestore {
 ```text
 .
 ├── index.html            # JaeyunStudy (단일 HTML 웹앱)
-├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v7 · network-first · 외부 API·스트리밍 POST 통과)
+├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v8 · network-first · 외부 API·스트리밍 POST 통과)
 ├── manifest.webmanifest  # 홈 화면 설치용 웹 앱 매니페스트 (이름·테마 #090c10·아이콘)
 ├── icon.svg              # 앱 아이콘 원본 (플랫 단색 #090c10 + 보라 펼친 책, 그라데이션·글로우 없음, 512×512)
 ├── favicon-32.png        # 탭 파비콘 (32×32)

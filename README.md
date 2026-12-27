@@ -198,9 +198,20 @@ service cloud.firestore {
 - 참고: 임베드 안의 실제 오디오/DRM 재생은 브라우저·로그인 상태·헤드리스 환경에 따라 제한될 수 있습니다(자동 재생 없음).
 
 
+## 📚 스타터 노트 · ⚡ 스키밍 · 🔊 발음(TTS) · 🎯 빠른 진단 테스트 (v7)
+
+- **스타터 노트 3개**가 기본 내장되어 있어요(노트 7 · 카드 55 · 퀴즈 30).
+  - **토익 (영어) — 입학 전 핵심 기초** (`토익` 과목): 시제·수일치·관계사·분사구문·전치사 vs 접속사, 빈출 어휘, LC/RC 파트별 구조와 780+ 전략 — 카드 12장(빈칸 6장·`{{정답::힌트}}`), 퀴즈 5문항.
+  - **일반화학 기초 — 고1~2 핵심 리부트** (`일반화학1`): 몰·화학식량($n = m/M$), 주기율표·전자배치·화학결합, 산-염기와 pH($\text{pH} = -\log[\text{H}^+]$), 산화-환원·반응식 균형 — 카드 12장(빈칸 6장), 퀴즈 5문항. 공식은 KaTeX 수식으로 렌더돼요.
+  - **일반생물학 기초 — 세포에서 DNA까지** (`일반생물학1`): 세포 구조·소기관, DNA·RNA와 센트럴 도그마, 세포 호흡·ATP, 효소 — 카드 12장(빈칸 6장), 퀴즈 5문항.
+- 카드 탭의 복습 범위 칩에 **`⚡ 스키밍`**이 추가됐어요. 카드를 한 장씩 빠르게 훑으면서 **`알고 있어요 →`**(SM-2 보통 `good`, 세션 큐에서 제거) / **`학습할게요 ←`**(SM-2 다시 `again` + 세션 큐 맨 뒤로 재배치)로 정렬하고, 상단 바에 `알고 있어요 N / 학습할게요 M / 남은 K`를 실시간 표시합니다. 모두 알고 있어요로 정리하면 `⚡ 스키밍 완료!` 카드와 `다시 스키밍` 버튼이 나와요. 키보드는 `Space` 뒤집기 · `→` 알고 있어요 · `←` 학습할게요 · `s` 발음.
+- **`🔊 발음`(Web Speech API `speechSynthesis`)** 버튼은 영어/토익 카드(빈칸 카드는 정답을 채운 문장)에만 붙고, 옆의 **US / GB / AU** 칩으로 억양(`en-US` / `en-GB` / `en-AU`)을 돌려 씁니다. 음성 합성을 지원하지 않는 브라우저에서는 한국어 안내만 표시하고 조용히 넘어가요. 억양 선택은 기기 상태(`state.ttsAccent`)로만 두고 저장소에 쓰지 않습니다.
+- 퀴즈 탭의 **`🎯 빠른 진단 테스트`**는 내장·저장 문제 전체에서 과목 → 노트 순서로 라운드로빈으로 고르게 최대 12문항(스타터 퀴즈 포함)을 뽑아 진단합니다. 결과 카드는 **예상 숙련도 점수(0–100%, `내장·저장 문제 기준 진단` — 공식 시험 점수가 아님)** · **과목·파트별 정답률 막대 그래프** · **가장 약한 파트(과목·노트)** 를 보여 주고, **`약점 집중 복습 →`**(퀴즈 탭을 그 과목·노트로 필터한 연습 모드로 이동)과 **`✨ 약점 AI 맞춤 문제 생성`**(노트 상세의 AI 추가 문제 생성기 `aiQuizRequest`/`aiQuizSave`를 약점 노트로 재사용)으로 이어 줍니다.
+- 진단 기록은 `localStorage.asn_diag_v1`(최근 12회, 점수·과목별 통계·약점만 저장, 키 없음)에 누적되고 JSON 백업/복원(병합은 id 기준)·Firestore 실시간 동기화에 자동 포함됩니다. `학습 기록 초기화`는 `asn_diag_v1`도 비웁니다.
+
 ## 📴 오프라인 PWA (서비스워커 `sw.js`)
 
-- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v6'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리). 5단계 배포에서 `jaeyunstudy-v2` → `jaeyunstudy-v3`로, 6단계 배포에서 `jaeyunstudy-v3` → `jaeyunstudy-v4`로, JaeyunStudy 이름 변경·OpenRouter 무료 모델 배포에서 `jaeyunstudy-v4` → `jaeyunstudy-v5`로, ⏱ 오른쪽 스터디 패널(뽀모도로 · 백색소음 커스텀 · 내 오디오 · 플리) 배포에서 `jaeyunstudy-v5` → `jaeyunstudy-v6`로 올렸습니다.
+- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v7'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리). 5단계 배포에서 `jaeyunstudy-v2` → `jaeyunstudy-v3`로, 6단계 배포에서 `jaeyunstudy-v3` → `jaeyunstudy-v4`로, JaeyunStudy 이름 변경·OpenRouter 무료 모델 배포에서 `jaeyunstudy-v4` → `jaeyunstudy-v5`로, ⏱ 오른쪽 스터디 패널(뽀모도로 · 백색소음 커스텀 · 내 오디오 · 플리) 배포에서 `jaeyunstudy-v5` → `jaeyunstudy-v6`로, 📚 스타터 노트(토익·일반화학·일반생물학) + ⚡ 스키밍·🔊 발음 + 🎯 빠른 진단 테스트 배포에서 `jaeyunstudy-v6` → `jaeyunstudy-v7`로 올렸습니다.
 - **네트워크 우선(network-first)**: 온라인이면 HTML을 네트워크에서 먼저 가져와(`cache: 'no-cache'` 재검증) 배포 업데이트가 바로 반영되고, 성공한 응답으로 캐시를 갱신합니다. 오프라인(또는 네트워크 실패)이면 캐시된 `index.html`로 즉시 열립니다.
 - **외부 API는 절대 캐시하지 않음**: `firebaseapp.com`, `firestore.googleapis.com`, `googleapis.com`, `gstatic.com`, `cdnjs.cloudflare.com`, `youtube.com`, `ytimg.com` 등 다른 출처(`url.origin !== self.location.origin`)와 `EXTERNAL_API_HOSTS`, 그리고 GET이 아닌 요청(POST `generateContent`·`streamGenerateContent?alt=sse` 등, 4단계 AI 스트리밍 포함)은 `respondWith` 없이 그대로 통과시켜 절대 캐시하지 않습니다.
 - `index.html`은 `'serviceWorker' in navigator` 이고 `https:` 또는 `localhost`/`127.0.0.1`일 때만 `./sw.js`를 조용히 등록하며, 등록 실패는 삼켜져 앱 동작에 영향이 없습니다.
@@ -209,7 +220,7 @@ service cloud.firestore {
 
 - `index.html` 하나로 동작하며 외부 스크립트·스타일·이미지 리소스를 정적으로 불러오지 않습니다. (같은 폴더의 파비콘·홈 화면 아이콘·`manifest.webmanifest`만 불러오고, 오프라인용 `sw.js`를 HTTPS/localhost에서 조용히 등록합니다. ☁ 동기화는 기본 내장 Firebase 설정으로 시작할 때 Firebase JS SDK v11 모듈 CDN을 동적 `import()`로 불러오고, 큰 PDF 텍스트 추출이 필요할 때만 pdf.js(3.11.174), 수식이 있는 내용을 그릴 때만 KaTeX(0.16.11)를 cdnjs에서 동적 `<script>`/`<link>`로 불러옵니다. 둘 다 실패해도 기존 15MB 이하 `inlineData` 직독과 원문 텍스트 표시로 그대로 동작합니다.)
 - 유튜브 링크를 넣으면 썸네일(`i.ytimg.com`)과 제목(`www.youtube.com/oembed`)만 읽어 미리보기 카드에 보여 줍니다(로딩 실패 시 조용히 생김).
-- 테스트: `python3 tools/test_jaeyunstudy_gemini.py` · `v2` · `sync` · `images` · `phase1` · `phase2` · `phase3`(3단계: SM-2·PWA·유튜브 미리보기·429 폴백·키 발급 가이드) · `phase4`(4단계: SSE 스트리밍·중지·폴백, 휴지통·되돌리기, 빈칸(cloze) 카드, PC 단축키) · `phase5`(5단계: 학습 현황·연속·D-day, Anki CSV 내보내기/가져오기, 노트 공유 링크·Markdown·HTML) · `phase6`(6단계: 자동 참고(RAG)·지식 색인, AI 직접 편집 `jaeyun-actions` 미리보기/자동 적용/휴지통 삭제, `[p.N]`/`[MM:SS]` 인용·원본 나란히 보기, 녹음 Wake Lock·beforeunload) · `openrouter`(JaeyunStudy 이름 변경, OpenRouter 무료 모델 라우팅·SSE·PDF/오디오 처리·키 동기화/백업 제외).
+- 테스트: `python3 tools/test_jaeyunstudy_gemini.py` · `v2` · `sync` · `images` · `phase1` · `phase2` · `phase3`(3단계: SM-2·PWA·유튜브 미리보기·429 폴백·키 발급 가이드) · `phase4`(4단계: SSE 스트리밍·중지·폴백, 휴지통·되돌리기, 빈칸(cloze) 카드, PC 단축키) · `phase5`(5단계: 학습 현황·연속·D-day, Anki CSV 내보내기/가져오기, 노트 공유 링크·Markdown·HTML) · `phase6`(6단계: 자동 참고(RAG)·지식 색인, AI 직접 편집 `jaeyun-actions` 미리보기/자동 적용/휴지통 삭제, `[p.N]`/`[MM:SS]` 인용·원본 나란히 보기, 녹음 Wake Lock·beforeunload) · `openrouter`(JaeyunStudy 이름 변경, OpenRouter 무료 모델 라우팅·SSE·PDF/오디오 처리·키 동기화/백업 제외) · `study_panel`(오른쪽 스터디 패널) · `v7`(스타터 노트 3개 · ⚡ 스키밍 · 🔊 발음 TTS · 🎯 빠른 진단 테스트).
 - 입력한 노트·자료·퀴즈 기록과 Gemini API 키는 브라우저의 `localStorage`에 저장됩니다. Gemini API 키는 `☁ 동기화`의 `Gemini API 키도 같이 동기화` 스위치(기본 켜짐)가 켜져 있고 Google 로그인 상태일 때만 본인 계정(uid)의 Firestore 문서로 동기화되고, 스위치를 끄면 기기마다 따로 보관됩니다. 기존에 저장해 둔 `asn_*` 값은 그대로 호환됩니다.
 - AI 기능을 사용할 때만 브라우저가 사용자의 키로 선택한 제공사 — Google Gemini API(`generativelanguage.googleapis.com`) 또는 OpenRouter(`openrouter.ai/api/v1`) — 에 직접 요청합니다. 키는 저장소 코드·GitHub·별도 서버·백업 파일에 저장되지 않습니다. 공용 PC에서는 사용 후 `로그아웃`(스위치가 켜져 있으면 이 기기의 키가 자동 삭제)하거나 `키 삭제`를 눌러 주세요. (코드에 내장된 `AIza...` 값 하나는 Firebase 웹 공개 클라이언트 식별자 `DEFAULT_FIREBASE_CONFIG.apiKey`이며 Gemini API 키가 아닙니다. Gemini API 키 하드코딩은 0건입니다.)
 - 첫 방문 시에는 개인 기록 없이 깨끗한 기본 상태로 시작합니다.
@@ -220,7 +231,7 @@ service cloud.firestore {
 ```text
 .
 ├── index.html            # JaeyunStudy (단일 HTML 웹앱)
-├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v6 · network-first · 외부 API·스트리밍 POST 통과)
+├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v7 · network-first · 외부 API·스트리밍 POST 통과)
 ├── manifest.webmanifest  # 홈 화면 설치용 웹 앱 매니페스트 (이름·테마 #090c10·아이콘)
 ├── icon.svg              # 앱 아이콘 원본 (플랫 단색 #090c10 + 보라 펼친 책, 그라데이션·글로우 없음, 512×512)
 ├── favicon-32.png        # 탭 파비콘 (32×32)

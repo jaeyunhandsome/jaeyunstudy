@@ -1281,6 +1281,46 @@
     body.study-panel-open #main { padding-left: 18px; padding-right: 18px; }
   }
 
+  /* ---------- ⚡ 스키밍 · 🔊 발음(TTS) ---------- */
+  .skim-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 8px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; font-size: 12.5px; color: var(--quiet); min-width: 0; line-height: 1.5; }
+  .skim-bar b { font-family: var(--mono); font-weight: 700; color: var(--text); }
+  .skim-bar .skim-know-n { color: var(--ok); }
+  .skim-bar .skim-learn-n { color: var(--bad); }
+  .skim-bar .skim-left-n { color: var(--purple); }
+  .skim-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; }
+  .skim-actions .btn { min-height: 52px; width: 100%; font-size: 15px; font-weight: 800; padding: 0 6px; }
+  .tts-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+  .tts-btn { appearance: none; border: 1px solid var(--purple-line); background: var(--purple-soft); color: var(--purple); border-radius: 999px; font-size: 12px; font-weight: 700; min-height: 32px; padding: 4px 11px; line-height: 1.2; }
+  .tts-btn:active { transform: scale(.97); }
+  .tts-btn.tts-accent { border-color: var(--line); background: var(--panel); color: var(--quiet); font-family: var(--mono); padding: 4px 9px; }
+  .tts-msg { text-align: center; overflow-wrap: anywhere; }
+  /* ---------- 🎯 빠른 진단 테스트 ---------- */
+  .diag-start, .diag-report, .diag-card { gap: 12px; }
+  .diag-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 16px; min-width: 0; }
+  .diag-score { font-size: 46px; font-weight: 800; color: var(--purple); line-height: 1; letter-spacing: -0.03em; font-family: var(--mono); }
+  .diag-pct-sign { font-size: 20px; margin-left: 2px; }
+  .diag-score-side { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 140px; }
+  .diag-score-title { font-size: 13px; font-weight: 800; color: var(--text); }
+  .diag-honest { font-size: 11.5px; color: var(--quiet); line-height: 1.5; }
+  .diag-sub { font-size: 12px; color: var(--quiet); }
+  .diag-bars { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .diag-bar-row { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .diag-bar-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; font-size: 12.5px; min-width: 0; }
+  .diag-bar-name { font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
+  .diag-bar-val { color: var(--quiet); font-size: 11.5px; }
+  .diag-bar-track { height: 8px; border-radius: 999px; background: var(--panel); overflow: hidden; }
+  .diag-bar-track i { display: block; height: 100%; border-radius: 999px; background: var(--purple); }
+  .diag-bar-row.weak .diag-bar-track i { background: var(--bad); }
+  .diag-bar-row.weak .diag-bar-name { color: var(--bad); }
+  .diag-weak-tag { font-size: 10.5px; font-weight: 700; color: var(--bad); background: var(--bad-soft); border: 1px solid var(--bad-line); border-radius: 999px; padding: 1px 7px; margin-left: 4px; white-space: nowrap; }
+  .diag-weak-box { display: flex; flex-direction: column; gap: 8px; background: var(--fill); border: 1px solid var(--line); border-radius: 16px; padding: 12px; min-width: 0; }
+  .diag-weak-title { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+  .diag-weak-main { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.5; overflow-wrap: anywhere; }
+  .diag-actions { display: flex; flex-direction: column; gap: 8px; }
+  .diag-hist { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .diag-hist-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; padding: 7px 10px; background: var(--fill); border: 1px solid var(--line); border-radius: 12px; font-size: 12px; color: var(--quiet); min-width: 0; }
+  .diag-hist-row b { color: var(--text); font-weight: 700; }
+  .diag-meta { font-size: 12.5px; color: var(--quiet); }
 </style>
 </head>
 <body>
@@ -1444,19 +1484,26 @@
         <div class="cp-row"><span id="cardProgressText" class="cp-text">알고 있음 0 / 0</span><span id="cardProgressPct" class="cp-pct mono"></span></div>
         <div class="prog"><i id="cardProgressBar"></i></div>
       </div>
+      <div id="skimBar" class="skim-bar" aria-live="polite" hidden></div>
       <div id="flashWrap" class="flash-wrap">
         <div id="flashcard" class="flashcard front" role="button" tabindex="0" data-act="card-flip" aria-label="카드 뒤집기"></div>
         <div id="srsRate" class="srs-rate" aria-label="복습 평가" hidden></div>
-        <div class="flash-actions">
+        <div class="flash-actions" id="flashActions">
           <button type="button" class="btn" data-act="card-prev">← 이전</button>
           <button type="button" class="btn hard" data-act="card-hard">헷갈림</button>
           <button type="button" class="btn know" data-act="card-know">알고 있음</button>
           <button type="button" class="btn" data-act="card-next">다음 →</button>
         </div>
+        <div id="skimActions" class="skim-actions" hidden>
+          <button type="button" class="btn hard" id="skimLearnBtn" data-act="card-skim-learn">← 학습할게요</button>
+          <button type="button" class="btn know" id="skimKnowBtn" data-act="card-skim-know">알고 있어요 →</button>
+        </div>
+        <p id="ttsMsg" class="field-hint tts-msg" hidden></p>
         <div id="cardKeyHints" class="key-hints" aria-hidden="true">
           <span><kbd>Space</kbd> 뒤집기</span>
-          <span><kbd>←</kbd><kbd>→</kbd> 카드 이동</span>
+          <span><kbd>←</kbd><kbd>→</kbd> 카드 이동 · 스키밍: 학습할게요 / 알고 있어요</span>
           <span><kbd>1</kbd>–<kbd>4</kbd> 평가 (뒤집은 뒤: 다시·어려움·보통·쉬움)</span>
+          <span><kbd>s</kbd> 발음 (영어 카드)</span>
         </div>
       </div>
       <div id="cardEmpty" class="empty" hidden></div>
@@ -1495,6 +1542,7 @@
       </div>
       <div class="row-tools quiz-tools">
         <button type="button" class="btn small" id="quizAddBtn" data-act="quiz-add-ask">+ 문제 추가</button>
+        <button type="button" class="btn small primary" id="quizDiagBtn" data-act="diag-start">🎯 빠른 진단 테스트</button>
       </div>
       <div id="quizForm" class="card form-card" hidden></div>
       <div id="quizBody" class="quiz-body"></div>
@@ -2307,6 +2355,122 @@ var BUILTIN_NOTES = [
     raw: '1주차 강의 메모 — 원자 구조와 주기율\n- 양자수: n(껍질), l(s=0, p=1, d=2), m_l(방향), m_s(스핀 ±1/2)\n- 한 오비탈 전자 2개 (파울리)\n- 채우는 순서: 1s 2s 2p 3s 3p 4s 3d\n- 훈트: 같은 오비탈은 홀전자 먼저\n- Z_eff = Z − S\n- 주기 오른쪽: 반지름 ↓, IE ↑, EN ↑\n- 같은 족 아래: 반지름 ↑, IE ↓'
   },
   {
+    id: 'chem-starter',
+    subject: '일반화학1',
+    tag: '입학 전 기초',
+    title: '일반화학 기초 — 고1~2 핵심 리부트',
+    summary: '고등 화학의 뼈대 4가지 — 몰(mol)과 화학식량, 주기율표·전자배치·화학결합, 산-염기와 pH, 산화-환원과 화학반응식 균형 — 를 공식과 예시로 처음부터 다시 정리한다.',
+    points: [
+      '① 몰(mol)과 화학식량 — 1 mol은 입자 $6.022 \\times 10^{23}$개(아보가드로수 $N_A$)를 한 묶음으로 센 것이다. 원자량·분자량에 g/mol을 붙이면 몰질량 $M$이고, 몰 수는 $n = m / M$ (m: 질량 g)이다. 입자 수는 $N = n \\times N_A$, 몰 농도는 $c = n / V$ (mol/L, M)다. 예: H₂O의 몰질량은 $2 \\times 1.0 + 16.0 = 18.0$ g/mol이므로 물 18 g은 1 mol이다.',
+      '② 주기율표·전자배치 — 주기율표는 18족 7주기다. 같은 족(세로줄)은 원자가 전자 수가 같아 성질이 비슷하고, 같은 주기(가로줄)는 전자 껍질 수가 같다. 전자는 에너지가 낮은 오비탈부터 1s → 2s → 2p → 3s → 3p → 4s → 3d 순서로 채우며(쌓음 원리), 한 오비탈에 반대 스핀 전자가 최대 2개(파울리 배타 원리), 같은 에너지 오비탈에는 홀전자부터 평행 스핀으로(훈트 규칙) 들어간다. 예: 산소(원자번호 8)는 $1s^2\\,2s^2\\,2p^4$.',
+      '③ 화학결합 — 이온결합은 금속 양이온과 비금속 음이온 사이의 정전기적 인력이다(NaCl: Na⁺ + Cl⁻). 공유결합은 비금속 원자가 전자쌍을 공유하는 결합이다(H₂O, CO₂). 수소결합은 H가 F·O·N처럼 전기음성도가 큰 원자와 공유결합할 때 생기는 분자 사이의 약한 인력으로, 물의 끓는점이 높고 얼음이 물에 뜨는 이유다. 수소결합은 공유결합보다 훨씬 약하다.',
+      '④ 산-염기와 pH — 아레니우스 산은 물에 녹아 H⁺(실제로는 H₃O⁺)를 내놓고(HCl), 염기는 OH⁻를 내놓는다(NaOH). 브뢴스테드-로리로 보면 산은 양성자(H⁺) 주개, 염기는 양성자 받개다. 25 °C에서 $\\text{pH} = -\\log[\\text{H}^+]$이고, 중성은 pH 7([H⁺] = 10⁻⁷ M), pH 7 미만은 산성, 7 초과는 염기성이다. $\\text{pOH} = -\\log[\\text{OH}^-]$, $\\text{pH} + \\text{pOH} = 14$다. 예: 0.01 M HCl은 pH 2, 0.01 M NaOH는 pH 12.',
+      '⑤ 강산·약산과 중화 — HCl·HNO₃·H₂SO₄·NaOH·KOH는 물에서 거의 모두 이온화하는 강산·강염기이고, CH₃COOH(아세트산)와 NH₃는 일부만 이온화하는 약산·약염기다. 중화 반응은 $\\text{H}^+ + \\text{OH}^- \\rightarrow \\text{H}_2\\text{O}$로, 산의 H⁺와 염기의 OH⁻가 1 : 1로 만나 물이 된다.',
+      '⑥ 산화-환원 — 산화는 전자를 잃는 것(산화수 증가), 환원은 전자를 얻는 것(산화수 감소)이고 두 일은 항상 함께 일어난다. 산화제는 자신이 환원되면서 남을 산화시키는 물질, 환원제는 자신이 산화되면서 남을 환원시키는 물질이다. 산화수 규칙: 홑원소 물질은 0, 중성 화합물의 합은 0, 이온은 그 전하이고, H는 보통 +1, O는 보통 −2, F는 −1이다(단, 금속 수소화물의 H는 −1, 과산화물의 O는 −1).',
+      '⑦ 화학반응식 균형 — 질량 보존 법칙에 따라 원자 종류와 수를 양쪽에서 똑같이 맞춘다. 복잡한 화합물부터 계수를 정하고 H → O → 나머지 순서로 맞추면 쉽다. 예: CH₄ + 2O₂ → CO₂ + 2H₂O, 2H₂ + O₂ → 2H₂O, Fe₂O₃ + 3CO → 2Fe + 3CO₂. 계수비가 곧 몰비다. 2Mg + O₂ → 2MgO에서 Mg는 0 → +2로 산화(환원제), O₂의 O는 0 → −2로 환원(산화제)된다.'
+    ],
+    formulas: [
+      { label: '몰 수', text: '$n = \\dfrac{m}{M}$  (m: 질량 g, M: 몰질량 g/mol)' },
+      { label: '입자 수', text: '$N = n \\times N_A$  ($N_A = 6.022 \\times 10^{23}$ /mol)' },
+      { label: '몰 농도', text: '$c = \\dfrac{n}{V}$  (mol/L, M)' },
+      { label: '기체의 몰 부피', text: '0 °C, 1 atm에서 기체 1 mol의 부피 = 22.4 L' },
+      { label: 'pH', text: '$\\text{pH} = -\\log[\\text{H}^+]$  (25 °C)' },
+      { label: 'pH와 pOH', text: '$\\text{pOH} = -\\log[\\text{OH}^-]$,  $\\text{pH} + \\text{pOH} = 14$  (25 °C)' },
+      { label: '중화 반응', text: '$\\text{H}^+ + \\text{OH}^- \\rightarrow \\text{H}_2\\text{O}$' },
+      { label: '전자 배치 순서', text: '1s → 2s → 2p → 3s → 3p → 4s → 3d' }
+    ],
+    mindmap: [
+      {
+        text: '① 몰과 화학식량', children: [
+          { text: '1 mol = 6.022 × 10²³개 (아보가드로수)' },
+          { text: '몰질량 M: 원자량·분자량 + g/mol', children: [
+            { text: 'H₂O: 18 g/mol' },
+            { text: 'CO₂: 44 g/mol' }
+          ] },
+          { text: 'n = m / M', children: [
+            { text: 'm: 질량 g, M: 몰질량 g/mol' },
+            { text: 'N = n × N_A' },
+            { text: 'c = n / V (mol/L)' }
+          ] }
+        ]
+      },
+      {
+        text: '② 주기율표와 결합', children: [
+          { text: '주기율표: 18족 7주기', children: [
+            { text: '같은 족: 원자가 전자 수 같음' },
+            { text: '같은 주기: 전자 껍질 수 같음' }
+          ] },
+          { text: '전자 배치', children: [
+            { text: '1s → 2s → 2p → 3s → 3p → 4s → 3d' },
+            { text: '오비탈당 전자 2개 (파울리)' },
+            { text: '홀전자 먼저 평행 스핀 (훈트)' }
+          ] },
+          { text: '화학결합', children: [
+            { text: '이온결합: 금속 양이온 + 비금속 음이온 (NaCl)' },
+            { text: '공유결합: 비금속 전자쌍 공유 (H₂O)' },
+            { text: '수소결합: F·O·N에 붙은 H와 분자 사이 인력' }
+          ] }
+        ]
+      },
+      {
+        text: '③ 산-염기와 pH', children: [
+          { text: '산: H⁺(H₃O⁺) 내놓음 / 염기: OH⁻ 내놓음' },
+          { text: 'pH = −log[H⁺] (25 °C)', children: [
+            { text: '중성 pH 7 · 산성 < 7 · 염기성 > 7' },
+            { text: 'pH + pOH = 14' }
+          ] },
+          { text: '강산·강염기 vs 약산·약염기', children: [
+            { text: '강: HCl · HNO₃ · H₂SO₄ · NaOH · KOH' },
+            { text: '약: CH₃COOH · NH₃' }
+          ] }
+        ]
+      },
+      {
+        text: '④ 산화-환원과 균형', children: [
+          { text: '산화: 전자 잃음 (산화수 ↑)' },
+          { text: '환원: 전자 얻음 (산화수 ↓)' },
+          { text: '산화제는 환원되고, 환원제는 산화된다' },
+          { text: '반응식 균형', children: [
+            { text: '원자 수를 양쪽 같게' },
+            { text: 'CH₄ + 2O₂ → CO₂ + 2H₂O' },
+            { text: '계수비 = 몰비' }
+          ] }
+        ]
+      }
+    ],
+    checks: [
+      '1 mol은 $6.022 \\times 10^{23}$개(아보가드로수)다.',
+      '몰 수는 $n = m / M$, 몰 농도는 $c = n / V$다.',
+      '전자 배치 순서는 1s → 2s → 2p → 3s → 3p → 4s → 3d다.',
+      '수소결합은 H가 F·O·N에 공유결합할 때 분자 사이에 생기는 약한 인력이다.',
+      '25 °C에서 $\\text{pH} = -\\log[\\text{H}^+]$, 중성은 pH 7, $\\text{pH} + \\text{pOH} = 14$다.',
+      '산화는 전자를 잃는 것, 환원은 전자를 얻는 것이다.',
+      '화학반응식은 원자 수를 양쪽 같게 맞추고, 계수비가 곧 몰비다.'
+    ],
+    cards: [
+      { id: 'chem-starter-c1', q: '몰 수 n을 질량 m과 몰질량 M으로 구하는 식은 {{n = m / M::질량 ÷ 몰질량}}이다.', a: 'n = m / M', ex: '질량 m(g)을 몰질량 M(g/mol)으로 나누면 몰 수(mol)다. 물 18 g ÷ 18 g/mol = 1 mol.' },
+      { id: 'chem-starter-c2', q: '물(H₂O)의 몰질량은 {{18::H 2개 + O 1개}} g/mol이다.', a: '18 g/mol', ex: 'H 2 × 1.0 + O 16.0 = 18.0 g/mol. 따라서 물 18 g은 1 mol이다.' },
+      { id: 'chem-starter-c3', q: '0.01 M HCl 수용액(25 °C)의 pH는 {{2::[H⁺] = 10⁻² M}}이다.', a: 'pH 2', ex: 'HCl은 강산이라 [H⁺] = 10⁻² M. pH = −log(10⁻²) = 2.' },
+      { id: 'chem-starter-c4', q: '산화는 전자를 {{잃는 것::산화수 증가}}이고, 환원은 전자를 얻는 것이다.', a: '잃는 것', ex: '산화와 환원은 항상 함께 일어난다. 전자를 잃으면 산화수가 커진다.' },
+      { id: 'chem-starter-c5', q: 'NaCl은 {{이온 결합::금속 양이온 + 비금속 음이온}}으로, H₂O는 공유 결합으로 이루어져 있다.', a: '이온 결합', ex: 'Na은 전자를 잃어 Na⁺, Cl은 얻어 Cl⁻가 되고 정전기적 인력으로 결합한다.' },
+      { id: 'chem-starter-c6', q: '물의 끓는점이 높은 이유는 분자 사이에 {{수소 결합::F·O·N에 붙은 H}}이 있기 때문이다.', a: '수소 결합', ex: 'H가 O·N·F처럼 전기음성도가 큰 원자와 공유결합할 때 생기는 분자 간 약한 인력이다.' },
+      { id: 'chem-starter-c7', q: '아보가드로수(N_A)는?', a: '6.022 × 10²³ /mol', ex: '1 mol은 입자 6.022 × 10²³개를 한 묶음으로 센 것이다.' },
+      { id: 'chem-starter-c8', q: '바닥 상태 원자의 전자 배치 순서(쌓음 원리)를 4s와 3d까지 써 보자.', a: '1s → 2s → 2p → 3s → 3p → 4s → 3d', ex: '에너지가 낮은 오비탈부터 채운다. 4s가 3d보다 에너지가 낮아 4s를 먼저 채운다.' },
+      { id: 'chem-starter-c9', q: '25 °C에서 중성인 수용액의 pH와 [H⁺]는?', a: 'pH 7, [H⁺] = 10⁻⁷ M', ex: 'pH 7 미만이면 산성, 7 초과면 염기성. pH + pOH = 14다.' },
+      { id: 'chem-starter-c10', q: '0.01 M NaOH 수용액(25 °C)의 pH는?', a: 'pH 12', ex: '[OH⁻] = 10⁻² M → pOH = 2 → pH = 14 − 2 = 12.' },
+      { id: 'chem-starter-c11', q: 'CH₄ + 2O₂ → CO₂ + 2H₂O에서 산화되는 원소와 환원되는 원소는?', a: 'C는 산화(−4 → +4), O는 환원(0 → −2)', ex: 'CH₄의 C 산화수는 −4, CO₂에서는 +4로 커진다(산화). O₂의 O는 0에서 −2로 작아진다(환원).' },
+      { id: 'chem-starter-c12', q: '화학반응식의 계수를 맞추는 까닭은?', a: '질량 보존 법칙 — 원자의 종류와 수가 양쪽에서 같아야 한다', ex: '2H₂ + O₂ → 2H₂O처럼 계수를 맞추면 원자 수가 같아지고, 계수비가 곧 몰비가 된다.' }
+    ],
+    quizzes: [
+      { id: 'chem-starter-q1', type: 'mc', q: '이산화탄소(CO₂) 22 g은 몇 mol인가? (CO₂ 몰질량 = 44 g/mol)', choices: ['0.25 mol', '0.5 mol', '1 mol', '2 mol'], answer: 1, explain: 'n = m / M = 22 g ÷ 44 g/mol = 0.5 mol이다.' },
+      { id: 'chem-starter-q2', type: 'mc', q: '25 °C에서 [H⁺] = 1 × 10⁻³ M인 수용액의 pH는?', choices: ['2', '3', '11', '12'], answer: 1, explain: 'pH = −log[H⁺] = −log(10⁻³) = 3이다. pH 7 미만이므로 산성이다.' },
+      { id: 'chem-starter-q3', type: 'mc', q: '다음 중 분자 사이에 수소 결합이 나타나는 것은?', choices: ['H₂O 분자 사이', 'Na⁺과 Cl⁻ 사이', 'CH₄ 분자 사이', 'H₂ 분자 사이'], answer: 0, explain: 'H₂O는 O(전기음성도 큰 원자)에 H가 공유결합해 수소 결합을 한다. Na⁺–Cl⁻는 이온결합, CH₄와 H₂는 수소 결합이 없다.' },
+      { id: 'chem-starter-q4', type: 'mc', q: 'Zn + Cu²⁺ → Zn²⁺ + Cu 반응에서 산화되는 물질은?', choices: ['Zn', 'Cu²⁺', 'Zn²⁺', 'Cu'], answer: 0, explain: 'Zn의 산화수는 0에서 +2로 커진다(전자 2개 잃음 → 산화, 환원제). Cu²⁺는 +2에서 0으로 작아진다(환원).' },
+      { id: 'chem-starter-q5', type: 'mc', q: 'aC₂H₆ + 7O₂ → 4CO₂ + 6H₂O에서 a는?', choices: ['1', '2', '3', '4'], answer: 1, explain: 'C가 오른쪽에 4개, H가 12개이므로 C₂H₆는 2개(a = 2). O는 양쪽 14개(4CO₂의 8개 + 6H₂O의 6개)로 맞는다.' }
+    ],
+    raw: '입학 전 기초 리부트 메모 — 일반화학\n- 몰: 1 mol = 6.022×10²³개, n = m/M, N = n×N_A, c = n/V\n- 주기율표: 18족 7주기, 같은 족=원자가 전자 수 같음\n- 전자 배치: 1s 2s 2p 3s 3p 4s 3d, 파울리·훈트\n- 결합: 이온결합(NaCl), 공유결합(H₂O), 수소결합(F·O·N–H)\n- pH = −log[H⁺], 중성 pH 7, pH + pOH = 14\n- 산화=전자 잃음(산화수↑), 환원=전자 얻음(산화수↓)\n- 반응식 균형은 원자 수를 양쪽 같게 — 계수비 = 몰비\n- 예: CH₄ + 2O₂ → CO₂ + 2H₂O, Zn + Cu²⁺ → Zn²⁺ + Cu'
+  },
+  {
     id: 'bio-cell',
     subject: '일반생물학1',
     tag: '1주차',
@@ -2411,6 +2575,123 @@ var BUILTIN_NOTES = [
     raw: '1주차 일반생물학 강의 메모\n- 원핵: 핵막 X, 핵양체, 리보솜 O, 세포벽\n- 진핵: 핵(전사, 인=rRNA), 내막계\n- 조면 ER 단백질 / 활면 ER 지질·해독\n- 골지체 수정·분류·포장, 리소좀 소화\n- 분비 경로: 조면 ER → 골지체 → 소낭 → 세포막\n- 미토콘드리아: 이중막, 크리스타, ATP\n- 세포막 유동 모자이크: 인지질 이중층 + 막단백질 + 콜레스테롤'
   },
   {
+    id: 'bio-starter',
+    subject: '일반생물학1',
+    tag: '입학 전 기초',
+    title: '일반생물학 기초 — 세포에서 DNA까지',
+    summary: '일반생물학 1학년의 출발점 4가지 — 세포 구조와 소기관, DNA·RNA와 센트럴 도그마, 세포 호흡과 ATP, 효소의 원리 — 를 기초부터 차근차근 정리한다.',
+    points: [
+      '① 세포 구조·소기관 — 세포설: 모든 생물은 세포로 이루어지고 모든 세포는 기존 세포에서 온다. 원핵세포(세균)는 핵막으로 둘러싸인 핵이 없어 DNA가 핵양체에 있으며, 막성 소기관이 없고 세포벽(펩티도글리칸)을 가진다. 진핵세포는 핵막이 있는 핵과 미토콘드리아·소포체·골지체·리소좀 같은 막성 소기관을 가진다. 핵은 DNA를 보관하고 전사를 담당하며, 안의 인에서 rRNA를 만들어 리보솜을 조립한다. 리보솜은 막이 없는 소기관으로 단백질 합성(번역) 장소다. 미토콘드리아는 이중막이며 안쪽 막이 접힌 크리스타를 이루고, 자체 DNA와 리보솜을 가진다.',
+      '② DNA·RNA 구조 — DNA는 뉴클레오타이드(디옥시리보스 + 인산 + 염기)가 이중 나선으로 쌓인 구조다. 염기 A는 T와 수소결합 2개로, G는 C와 수소결합 3개로 상보적 결합을 한다. RNA는 보통 단일 가닥이고 리보스를 가지며 T 대신 U를 쓴다. mRNA는 유전 정보를 리보솜으로 가져가고, tRNA는 아미노산을 운반하며, rRNA는 리보솜의 구성 성분이다.',
+      '③ 센트럴 도그마 — 유전 정보는 DNA →(복제) DNA, DNA →(전사) mRNA →(번역) 단백질 순으로 흐른다. DNA 복제는 반보존적이라 새 이중가닥마다 원래 가닥 1개와 새 가닥 1개가 들어가고, 양쪽 가닥이 각각 주형이 된다. 전사는 RNA 중합효소가 DNA 주형 가닥을 읽어 mRNA를 만드는 과정이고(진핵세포는 핵 안), 번역은 리보솜에서 mRNA의 코돈(3염기)과 tRNA의 안티코돈을 짝지어 아미노산을 연결하는 과정이다. 시작 코돈은 AUG(메티오닌), 종결 코돈은 UAA·UAG·UGA다.',
+      '④ 세포 호흡과 ATP — 총반응식은 $\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\rightarrow 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{ATP}$다. ① 해당 과정: 세포질에서 포도당(6탄소)이 피루브산 2개(3탄소)로 분해되고 ATP 2개(순생산)와 NADH가 나온다(산소 불필요). ② 피루브산 산화·TCA 회로: 미토콘드리아 기질에서 CO₂와 NADH·FADH₂·ATP가 나온다. ③ 산화적 인산화: 내막(크리스타)의 전자전달계에서 NADH·FADH₂의 전자가 O₂(최종 전자 수용체)에게 전달되고, 그 에너지로 H⁺를 펌핑해 만든 기울기로 ATP 합성효소가 ATP를 대량 생산한다.',
+      '⑤ ATP와 발효 — ATP(아데노신 3인산)는 말단 인산 결합이 끊어져 ADP + Pi가 될 때 에너지를 내놓는 세포의 에너지 화폐다. 산소가 없으면 전자전달계와 산화적 인산화가 멈추고, 세포는 해당 과정까지만 마친 뒤 젖산 발효(근육·젖산균)나 알코올 발효(효모)로 적은 ATP만 얻는다.',
+      '⑥ 효소의 원리 — 효소는 반응의 활성화에너지를 낮춰 반응 속도를 높이는 생물 촉매로 대부분 단백질이다. 기질은 효소의 특정 부위인 활성 부위에 결합해 효소-기질 복합체를 만들고 생성물이 된다. 효소는 반응 전후 변하지 않아 반복 사용되며, 반응의 평형 위치는 바꾸지 않는다.',
+      '⑦ 효소와 온도·pH·저해제 — 효소는 최적 온도(사람은 약 37 °C)와 최적 pH에서 활성이 가장 크다. 온도가 너무 높거나 pH가 극단으로 벗어나면 단백질의 3차 구조가 풀리는 변성(비가역)이 일어나 활성을 잃는다(낮은 온도는 변성이 아니라 반응 속도만 느려짐). 경쟁적 저해제는 기질과 모양이 비슷해 활성 부위를 다투므로 기질 농도를 높이면 극복되고, 비경쟁적 저해제는 다른 부위에 결합해 효소 모양을 바꾸므로 기질 농도를 높여도 극복되지 않는다.'
+    ],
+    formulas: [
+      { label: '센트럴 도그마', text: '$\\text{DNA} \\xrightarrow{\\text{replication}} \\text{DNA} \\xrightarrow{\\text{transcription}} \\text{mRNA} \\xrightarrow{\\text{translation}} \\text{protein}$  (복제 → 전사 → 번역)' },
+      { label: '염기쌍', text: '$\\text{A} = \\text{T}$ (수소결합 2개) · $\\text{G} \\equiv \\text{C}$ (수소결합 3개) · RNA는 T 대신 U' },
+      { label: '유전 암호', text: '코돈 = 3염기 · 시작 AUG(메티오닌) · 종결 UAA, UAG, UGA' },
+      { label: '세포 호흡 총반응식', text: '$\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\rightarrow 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{ATP}$' },
+      { label: '세포 호흡 3단계', text: '해당 과정(세포질) → 피루브산 산화·TCA 회로(미토콘드리아 기질) → 산화적 인산화(내막·크리스타)' },
+      { label: 'ATP ↔ ADP', text: '$\\text{ATP} \\rightarrow \\text{ADP} + \\text{P}_i + \\text{energy}$  (에너지 방출)' },
+      { label: '효소', text: '활성화에너지를 낮춰 반응 속도를 높인다 — 활성 부위에 기질 결합, 반응 전후 변하지 않음' }
+    ],
+    mindmap: [
+      {
+        text: '① 세포 구조와 소기관', children: [
+          { text: '원핵세포', children: [
+            { text: '핵막 없음 · DNA는 핵양체' },
+            { text: '막성 소기관 없음 · 리보솜은 있음' },
+            { text: '세포벽(펩티도글리칸)' }
+          ] },
+          { text: '진핵세포', children: [
+            { text: '핵막 있는 핵 · DNA 보관, 전사' },
+            { text: '인: rRNA 생성 · 리보솜 조립' },
+            { text: '미토콘드리아: 이중막, 크리스타, ATP' },
+            { text: '리보솜: 막 없음, 번역 장소' }
+          ] }
+        ]
+      },
+      {
+        text: '② DNA·RNA와 센트럴 도그마', children: [
+          { text: 'DNA: 이중 나선, 디옥시리보스' },
+          { text: '염기쌍: A=T(2개) · G≡C(3개)' },
+          { text: 'RNA: 단일 가닥, 리보스, T 대신 U', children: [
+            { text: 'mRNA 유전 정보 운반' },
+            { text: 'tRNA 아미노산 운반' },
+            { text: 'rRNA 리보솜 구성' }
+          ] },
+          { text: '복제 → 전사 → 번역', children: [
+            { text: '복제: 반보존적' },
+            { text: '전사: RNA 중합효소 (핵)' },
+            { text: '번역: 리보솜 · 코돈 3염기' }
+          ] },
+          { text: '시작 AUG(메티오닌) · 종결 UAA·UAG·UGA' }
+        ]
+      },
+      {
+        text: '③ 세포 호흡', children: [
+          { text: 'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP' },
+          { text: '해당 과정: 세포질, 피루브산 2개, ATP 순 2개' },
+          { text: 'TCA 회로: 미토콘드리아 기질, CO₂·NADH' },
+          { text: '산화적 인산화', children: [
+            { text: '전자전달계: 내막(크리스타)' },
+            { text: '최종 전자 수용체 O₂ → H₂O' },
+            { text: 'ATP 합성효소가 ATP 대량 생산' }
+          ] }
+        ]
+      },
+      {
+        text: '④ 효소', children: [
+          { text: '생물 촉매 · 대부분 단백질' },
+          { text: '활성 부위에 기질 결합' },
+          { text: '온도·pH: 최적 37 °C 부근', children: [
+            { text: '높은 온도·극단 pH → 변성(비가역)' },
+            { text: '낮은 온도 → 속도만 느려짐' }
+          ] },
+          { text: '저해제', children: [
+            { text: '경쟁적: 활성 부위 다툼 → 기질 농도로 극복' },
+            { text: '비경쟁적: 다른 부위 결합 → 극복 불가' }
+          ] }
+        ]
+      }
+    ],
+    checks: [
+      '원핵세포에는 핵막으로 둘러싸인 핵이 없고 DNA는 핵양체에 있다.',
+      'DNA에서 A는 T와, G는 C와 상보적으로 결합한다(A=T 2개, G≡C 3개 수소결합).',
+      '센트럴 도그마: DNA →(전사) mRNA →(번역) 단백질, DNA는 반보존적으로 복제된다.',
+      '시작 코돈은 AUG(메티오닌), 종결 코돈은 UAA·UAG·UGA다.',
+      '세포 호흡은 해당 과정(세포질) → TCA 회로(미토콘드리아 기질) → 산화적 인산화(내막) 순이다.',
+      '산화적 인산화의 최종 전자 수용체는 O₂다.',
+      '효소는 활성화에너지를 낮추고 반응 전후 변하지 않으며, 높은 온도나 극단 pH에서 변성된다.',
+      '경쟁적 저해제는 기질 농도를 높이면 극복되지만 비경쟁적 저해제는 극복되지 않는다.'
+    ],
+    cards: [
+      { id: 'bio-starter-c1', q: '원핵세포에는 핵막으로 둘러싸인 핵이 없고 DNA는 {{핵양체::원핵세포의 DNA가 모여 있는 곳}}에 있다.', a: '핵양체', ex: '원핵세포(세균)는 핵막이 없어 DNA가 핵양체에 있다. 리보솜과 세포막은 있다.' },
+      { id: 'bio-starter-c2', q: 'DNA에서 A는 T와, G는 {{C::염기 하나}}와 상보적으로 결합한다.', a: 'C (사이토신)', ex: 'A = T(수소결합 2개), G ≡ C(수소결합 3개). RNA에서는 T 대신 U를 쓴다.' },
+      { id: 'bio-starter-c3', q: 'DNA를 주형으로 mRNA를 만드는 과정을 {{전사::transcription}}라고 한다.', a: '전사', ex: '진핵세포에서는 핵 안에서 일어나고 RNA 중합효소가 담당한다.' },
+      { id: 'bio-starter-c4', q: '리보솜에서 mRNA의 코돈을 읽어 단백질을 합성하는 과정은 {{번역::translation}}이다.', a: '번역', ex: 'tRNA의 안티코돈이 mRNA의 코돈과 짝을 이뤄 아미노산을 연결한다.' },
+      { id: 'bio-starter-c5', q: '세포 호흡에서 포도당이 피루브산으로 분해되는 첫 단계는 {{해당 과정::세포질에서 일어남}}이다.', a: '해당 과정', ex: '해당 과정은 산소 없이도 일어나며 ATP 2개(순)와 NADH를 만든다.' },
+      { id: 'bio-starter-c6', q: '효소에서 기질이 결합하는 특정 부위를 {{활성 부위::active site}}라고 한다.', a: '활성 부위', ex: '기질이 활성 부위에 맞게 결합해 효소-기질 복합체를 이루고 반응 속도를 높인다.' },
+      { id: 'bio-starter-c7', q: '원핵세포와 진핵세포를 가르는 가장 큰 기준은?', a: '핵막으로 둘러싸인 핵의 유무', ex: '원핵세포는 핵막이 없고 막성 소기관도 없다. 진핵세포는 핵과 미토콘드리아·소포체 등을 가진다.' },
+      { id: 'bio-starter-c8', q: '미토콘드리아에서 ATP가 가장 많이 생산되는 단계와 장소는?', a: '산화적 인산화(전자전달계) · 내막(크리스타)', ex: 'NADH·FADH₂의 전자가 전자전달계를 지나며 H⁺ 기울기를 만들고 ATP 합성효소가 ATP를 대량 생산한다.' },
+      { id: 'bio-starter-c9', q: 'DNA 복제가 반보존적이라는 것은 무슨 뜻인가?', a: '새 이중가닥마다 원래 가닥 1개와 새 가닥 1개가 들어간다', ex: '이중가닥이 풀리면 양쪽 가닥이 각각 주형이 되어 상보적 새 가닥이 합성된다.' },
+      { id: 'bio-starter-c10', q: '번역의 시작 코돈과 그 아미노산은?', a: 'AUG — 메티오닌', ex: '종결 코돈 UAA·UAG·UGA는 아미노산을 지정하지 않고 번역을 멈춘다.' },
+      { id: 'bio-starter-c11', q: '경쟁적 저해제와 비경쟁적 저해제의 차이는?', a: '경쟁적: 활성 부위를 다툼 → 기질 농도를 높이면 극복 / 비경쟁적: 다른 부위에 결합해 모양을 바꿈 → 기질 농도로 극복 불가', ex: '경쟁적 저해제는 기질과 모양이 비슷하다. 비경쟁적(알로스테릭) 저해제는 활성 부위 밖에 결합한다.' },
+      { id: 'bio-starter-c12', q: '효소가 온도가 너무 높을 때 활성을 잃는 이유는?', a: '단백질의 3차 구조가 풀리는 변성(비가역)이 일어나기 때문', ex: '사람 효소는 약 37 °C에서 활성이 최대다. 낮은 온도는 변성이 아니라 반응 속도만 느려진다.' }
+    ],
+    quizzes: [
+      { id: 'bio-starter-q1', type: 'mc', q: '진핵세포에는 있고 원핵세포에는 없는 것은?', choices: ['리보솜', '세포막', '핵막으로 둘러싸인 핵', 'DNA'], answer: 2, explain: '원핵세포도 리보솜·세포막·DNA를 가진다. 핵막으로 둘러싸인 진짜 핵은 진핵세포에만 있다.' },
+      { id: 'bio-starter-q2', type: 'mc', q: 'DNA에서 염기 C와 상보적으로 결합하는 염기는?', choices: ['A', 'T', 'G', 'U'], answer: 2, explain: 'A는 T와, G는 C와 상보적으로 결합한다. U는 RNA에만 있다.' },
+      { id: 'bio-starter-q3', type: 'mc', q: '센트럴 도그마의 유전 정보 흐름으로 옳은 것은?', choices: ['DNA → 단백질 → mRNA', 'DNA → mRNA → 단백질', 'mRNA → DNA → 단백질', '단백질 → mRNA → DNA'], answer: 1, explain: '전사(DNA → mRNA) 다음에 번역(mRNA → 단백질)이 온다. DNA → DNA는 복제다.' },
+      { id: 'bio-starter-q4', type: 'mc', q: '세포 호흡에서 산소(O₂)의 역할은?', choices: ['전자전달계의 최종 전자 수용체', '포도당을 직접 분해하는 효소', 'ATP를 ADP로 바꾸는 물질', '해당 과정의 주된 반응물'], answer: 0, explain: 'O₂는 전자전달계의 마지막에서 전자를 받아 H₂O가 된다. 산소가 없으면 전자전달계와 산화적 인산화가 멈춘다.' },
+      { id: 'bio-starter-q5', type: 'mc', q: '효소에 대한 설명으로 옳지 않은 것은?', choices: ['반응의 활성화에너지를 낮춘다', '반응 전후에 변하지 않고 반복 사용된다', '반응의 평형 위치를 바꾼다', '대부분 단백질이다'], answer: 2, explain: '효소는 활성화에너지를 낮춰 반응 속도를 높일 뿐, 반응의 평형 위치(평형 상수)는 바꾸지 않는다.' }
+    ],
+    raw: '입학 전 기초 메모 — 일반생물학\n- 원핵: 핵막 없음, 핵양체, 리보솜 있음 / 진핵: 핵(전사, 인=rRNA), 막성 소기관\n- 미토콘드리아: 이중막, 크리스타, 자체 DNA\n- DNA: 이중 나선, A=T(2개), G≡C(3개) / RNA: 단일 가닥, T 대신 U\n- 센트럴 도그마: 복제 → 전사 → 번역 / 시작 AUG, 종결 UAA·UAG·UGA\n- 세포 호흡: 해당(세포질) → TCA(기질) → 산화적 인산화(내막), 최종 전자 수용체 O₂\n- ATP = 아데노신 3인산, 에너지 화폐\n- 효소: 활성 부위, 최적 37 °C·pH, 변성(비가역), 경쟁적/비경쟁적 저해'
+  },
+  {
     id: 'med-roadmap',
     subject: '의학개론',
     tag: '입학 전',
@@ -2498,7 +2779,137 @@ var BUILTIN_NOTES = [
       }
     ],
     raw: '입학 전 메모 — 바이오의약 1학년 준비\n- 공통과목: 의학개론, 일반화학 1·2, 일반생물학 1·2, AI입문\n- 화학·생물은 고등 과정과 이어짐 → 몰, 주기율, 세포부터\n- 매주 루틴: 클로바노트 → 당일 정리 → 자료 탭에 붙여넣고 정리 → 주말 복습\n- 전공서: 2월 말 강의계획서 확인 후 구매\n- 첫 수업 오리엔테이션에서 평가 비중 확인'
+  },
+  {
+    id: 'toeic-starter',
+    subject: '토익',
+    tag: '입학 전 기초',
+    title: '토익 (영어) — 입학 전 핵심 기초',
+    summary: '토익 RC Part 5·6의 단골 문법 5가지(시제·수일치·관계사·분사구문·전치사 vs 접속사)와 빈출 어휘, LC·RC 파트별 구조와 780점 목표 공부 순서를 한 장에 정리한다.',
+    points: [
+      '① 시제 — 현재완료(have/has + p.p.)는 과거의 일이 지금까지 이어지거나 경험을 말할 때 쓴다. since/for + 기간, over the past ~ years와 자주 나온다. By the time + 주어 + 과거 동사가 오면 주절에는 더 먼저 일어난 일이므로 과거완료(had + p.p.)를 쓴다. when·until·before·if·unless 같은 시간·조건 부사절 안에서는 미래의 일이어도 현재시제를 쓴다(will을 쓰지 않는다). 예: The shipment will arrive as soon as it clears customs.',
+      '② 주어-동사 수일치 — 주어가 길어도 핵심 명사에 동사를 맞춘다. Each / Every / One of + 복수명사는 단수 동사, A number of + 복수명사(~많은)는 복수 동사, The number of + 복수명사(~의 수)는 단수 동사다. 동명사·to부정사 주어도 단수다. Either A or B · Neither A nor B는 동사가 가까운 B에 일치한다.',
+      '③ 관계사 — 선행사가 있으면 who(사람)·which(사물)·that(둘 다)·whose(소유격)를 쓰고, 뒤에는 주어나 목적어가 빠진 불완전한 절이 온다. 뒤에 주어+동사가 완전한 절이면 장소 where · 시간 when · 이유 why 같은 관계부사를 쓴다. 선행사가 없으면 what(= the thing(s) that)을 쓴다.',
+      '④ 분사구문 — 의미상 주어가 주절 주어와 같고 능동 관계면 현재분사(-ing), 수동 관계면 과거분사(p.p.)로 시작한다. 예: Written in plain English, the manual is easy to read.(manual이 written되는 수동 관계) 이유·시간·조건·부대상황을 나타낸다.',
+      '⑤ 전치사 vs 접속사 — 뒤에 명사(구)만 오면 전치사 despite · because of · due to · in spite of · during, 뒤에 주어+동사 절이 오면 접속사 although · because · while · since를 쓴다. However는 부사라서 두 절을 직접 잇지 못하고, 문장 앞이나 세미콜론 뒤에 온다.',
+      '⑥ 빈출 핵심 어휘 — 사무·회의: agenda(의제), minutes(회의록), deadline(마감일), reschedule(일정 변경), postpone(연기); 거래·회계: invoice(청구서), receipt(영수증), refund(환불), reimbursement(비용 상환), revenue(수익), expense(비용); 인사·채용: applicant(지원자), recruit(채용하다), promote(승진시키다), resign(사직하다), vacancy(공석); 준수·담당: comply with(~을 준수하다), be in charge of(~을 담당하다), in advance(미리), on behalf of(~을 대표하여), regarding(~에 관하여), be eligible for(~할 자격이 있다).',
+      '⑦ 시험 구조 — TOEIC Listening & Reading은 총 200문항 990점 만점(LC 100문항 495점 + RC 100문항 495점)이고 약 2시간이다. LC는 Part 1(사진 묘사 6문) · Part 2(응답 25문) · Part 3(대화 39문) · Part 4(담화 30문), RC는 Part 5(단문 공란 30문) · Part 6(장문 공란 16문) · Part 7(독해 54문)이다.',
+      '⑧ LC·RC 스타터 전략 (목표 780+) — LC는 파트별로 10분씩 매일 듣고, Part 2는 의문문의 첫 단어(Who/When/Where/Why/How/Do/Did)로 답의 형태를 먼저 예측한다. Part 3·4는 질문을 미리 읽고 숫자·날짜·이름을 바로 메모한다. RC Part 5는 빈칸 앞뒤로 품사를 먼저 판단하고, Part 6·7은 문제 키워드로 지문을 찾는다. 오답은 문법·어휘·듣기 중 어디서 틀렸는지 태그해 두고 주말에 그 유형만 다시 본다.'
+    ],
+    formulas: [
+      { label: '현재완료', text: 'have/has + p.p. — since/for + 기간, over the past ~ years와 단골' },
+      { label: '과거완료', text: 'By the time + 주어 + 과거 동사, 주어 + had + p.p.' },
+      { label: '시간·조건 부사절', text: 'when · until · before · if · unless + 주어 + 현재시제 (미래의 뜻이어도 will을 쓰지 않는다)' },
+      { label: '수일치', text: 'Each/Every/One of + 복수명사 → 단수 동사 · A number of → 복수 동사 · The number of → 단수 동사' },
+      { label: '관계사', text: '선행사 있음 → who/which/that (뒤는 불완전한 절) · 선행사 없음 → what · 뒤가 완전한 절 → where/when(관계부사)' },
+      { label: '전치사 vs 접속사', text: 'despite · because of · due to + 명사(구) / although · because · while + 주어 + 동사' },
+      { label: 'TOEIC 구성', text: '총 200문항 · 990점 만점 = LC 100문항 495점 + RC 100문항 495점 (약 2시간)' }
+    ],
+    mindmap: [
+      {
+        text: '문법 5대 포인트', children: [
+          { text: '시제', children: [
+            { text: '현재완료: have/has + p.p. (since·for)' },
+            { text: 'By the time + 과거 → 주절 had + p.p.' },
+            { text: '시간·조건 부사절(when·if·until)은 현재시제' }
+          ] },
+          { text: '주어-동사 수일치', children: [
+            { text: 'Each/Every/One of → 단수' },
+            { text: 'A number of → 복수 · The number of → 단수' },
+            { text: 'Either A or B → 가까운 B에 일치' }
+          ] },
+          { text: '관계사', children: [
+            { text: 'who(사람) · which(사물) · that(둘 다)' },
+            { text: '뒤가 불완전 → 관계대명사 / 완전 → where·when' },
+            { text: '선행사 없음 → what' }
+          ] },
+          { text: '분사구문', children: [
+            { text: '능동 → 현재분사(-ing)' },
+            { text: '수동 → 과거분사(p.p.)' }
+          ] },
+          { text: '전치사 vs 접속사', children: [
+            { text: 'despite·because of + 명사(구)' },
+            { text: 'although·because + 주어+동사' },
+            { text: 'However는 부사 — 접속사 아님' }
+          ] }
+        ]
+      },
+      {
+        text: '빈출 어휘 (주제별)', children: [
+          { text: '사무·회의', children: [
+            { text: 'agenda 의제 · minutes 회의록' },
+            { text: 'deadline 마감일 · postpone 연기' }
+          ] },
+          { text: '거래·회계', children: [
+            { text: 'invoice 청구서 · receipt 영수증' },
+            { text: 'refund 환불 · revenue 수익 · expense 비용' }
+          ] },
+          { text: '인사·채용', children: [
+            { text: 'applicant 지원자 · recruit 채용하다' },
+            { text: 'promote 승진 · resign 사직 · vacancy 공석' }
+          ] },
+          { text: '표현', children: [
+            { text: 'comply with ~을 준수하다' },
+            { text: 'in advance 미리 · regarding ~에 관하여' },
+            { text: 'be eligible for ~할 자격이 있다' }
+          ] }
+        ]
+      },
+      {
+        text: '시험 구조와 780+ 전략', children: [
+          { text: '구성', children: [
+            { text: 'LC 100문항 495점 · RC 100문항 495점' },
+            { text: '총 200문항 990점 · 약 2시간' }
+          ] },
+          { text: 'LC', children: [
+            { text: 'Part 1 사진 묘사 6문 · Part 2 응답 25문' },
+            { text: 'Part 3 대화 39문 · Part 4 담화 30문' },
+            { text: '첫 단어로 응답 형태 예측 · 숫자·날짜 메모' }
+          ] },
+          { text: 'RC', children: [
+            { text: 'Part 5 30문 · Part 6 16문 · Part 7 54문' },
+            { text: 'Part 5: 품사 먼저 판단' },
+            { text: 'Part 7: 키워드로 지문 찾기' }
+          ] },
+          { text: '공부 루틴', children: [
+            { text: '매일 LC 10분 + RC Part 5 20문항' },
+            { text: '오답 태그: 문법 / 어휘 / 듣기' }
+          ] }
+        ]
+      }
+    ],
+    checks: [
+      '현재완료는 have/has + p.p., By the time + 과거 뒤 주절은 had + p.p.다.',
+      '시간·조건 부사절(when·until·if) 안에서는 미래의 일이어도 현재시제를 쓴다.',
+      'Each/Every/One of는 단수 동사, A number of는 복수 동사, The number of는 단수 동사다.',
+      '관계대명사 뒤에는 불완전한 절, 관계부사(where·when) 뒤에는 완전한 절이 온다.',
+      'despite·because of는 명사(구) 앞, although·because는 주어+동사 앞에 쓴다.',
+      'TOEIC은 LC 100문항 + RC 100문항, 총 200문항 990점 만점이다.'
+    ],
+    cards: [
+      { id: 'toeic-starter-c1', q: 'The shipment will arrive as soon as it {{clears::통관되다}} customs.', a: 'clears', ex: 'as soon as(~하자마자)는 시간 부사절이라 미래의 일이어도 현재시제를 쓴다. 주절은 will arrive.' },
+      { id: 'toeic-starter-c2', q: 'Each of the applicants {{was::be 동사의 과거형}} interviewed yesterday.', a: 'was', ex: 'Each of + 복수명사는 단수로 취급해 단수 동사 was를 쓴다. A number of는 복수 동사.' },
+      { id: 'toeic-starter-c3', q: 'The report {{which::목적격 관계대명사 (that도 가능)}} the manager submitted was accurate.', a: 'which (또는 that)', ex: 'the manager submitted 뒤에 목적어가 빠져 있으므로 목적격 관계대명사 which/that. 뒤가 완전한 절이면 관계부사.' },
+      { id: 'toeic-starter-c4', q: '{{Despite::~에도 불구하고 — 뒤에 명사구}} the heavy rain, the outdoor event continued.', a: 'Despite', ex: '뒤에 명사구(the heavy rain)가 왔으므로 전치사 Despite. 절(it rained heavily)이 오면 Although/Even though.' },
+      { id: 'toeic-starter-c5', q: '{{Compared::compare의 과거분사}} with last year, sales rose by 12 percent.', a: 'Compared', ex: 'sales가 "비교되는" 수동 관계이므로 과거분사로 시작하는 분사구문. Compared with ~ = ~와 비교하면.' },
+      { id: 'toeic-starter-c6', q: 'All employees must comply {{with::전치사}} the new safety guidelines.', a: 'with', ex: 'comply with ~ = ~을 준수하다. comply는 자동사라 전치사 with가 꼭 필요하다.' },
+      { id: 'toeic-starter-c7', q: 'By the time + 주어 + 과거 동사가 오면 주절에는 어떤 시제를 쓰나?', a: '과거완료(had + p.p.)', ex: 'By the time we arrived, the meeting had already started. 그 전에 이미 일어난 일이므로 과거완료.' },
+      { id: 'toeic-starter-c8', q: 'A number of employees ___ (is/are) satisfied. / The number of employees ___ (is/are) increasing.', a: 'A number of → are (복수) / The number of → is (단수)', ex: 'a number of = 많은(~복수 취급), the number of = ~의 수(단수 취급).' },
+      { id: 'toeic-starter-c9', q: '빈칸 뒤에 "주어 + 동사"가 완전한 절이 오면 관계대명사와 관계부사 중 무엇을 쓰나?', a: '관계부사(where/when/why)', ex: 'The city where I live는 뒤가 완전한 절 → where. The book which I bought는 목적어가 빠져 → which.' },
+      { id: 'toeic-starter-c10', q: '선행사(the thing)를 포함해 선행사 없이 쓰이는 관계대명사는?', a: 'what', ex: 'I do not understand what he said. = the thing that he said. what 뒤에는 불완전한 절이 온다.' },
+      { id: 'toeic-starter-c11', q: '토익 RC Part 5 문법 문제의 기본 풀이 순서는?', a: '빈칸 앞뒤를 보고 품사(명사/동사/형용사/부사/전치사)를 먼저 판단 → 어휘 문제는 문맥과 콜로케이션', ex: '문법 문제는 해석 없이 구조만으로 답이 나오는 경우가 많다. 품사를 정한 뒤 어형(명사형/형용사형/부사형)을 고른다.' },
+      { id: 'toeic-starter-c12', q: '토익 LC Part 2(응답)에서 의문사 의문문(Who/When/Where/Why/How)의 정답은?', a: '의문사에 해당하는 정보를 담은 응답', ex: 'When ~?에는 시간, Who ~?에는 사람이 답이 된다. 질문의 첫 단어를 듣고 답의 형태를 먼저 예측하며 듣는다.' }
+    ],
+    quizzes: [
+      { id: 'toeic-starter-q1', type: 'mc', q: 'The shipment will leave the warehouse as soon as it ___ customs.', choices: ['will clear', 'clears', 'cleared', 'is clearing'], answer: 1, explain: 'as soon as는 시간 부사절이라 미래의 일이어도 현재시제를 쓴다. 주절이 will leave이므로 clears가 정답.' },
+      { id: 'toeic-starter-q2', type: 'mc', q: 'The number of applicants ___ increased significantly this year.', choices: ['have', 'has', 'are', 'were'], answer: 1, explain: 'The number of + 복수명사는 "~의 수"라서 단수 취급 → has. A number of는 "많은"이라 복수 동사를 쓴다.' },
+      { id: 'toeic-starter-q3', type: 'mc', q: 'The city ___ the conference will be held has a new convention center.', choices: ['which', 'that', 'where', 'what'], answer: 2, explain: '뒤에 "the conference will be held"라는 완전한 절이 오고 선행사 the city가 장소이므로 관계부사 where를 쓴다.' },
+      { id: 'toeic-starter-q4', type: 'mc', q: '___ the bad weather, the outdoor ceremony was held as scheduled.', choices: ['Although', 'Despite', 'Because', 'Even though'], answer: 1, explain: '뒤에 명사구(the bad weather)가 왔으므로 전치사 Despite. Although/Even though와 Because는 주어+동사 절 앞에 쓴다.' },
+      { id: 'toeic-starter-q5', type: 'mc', q: 'All visitors must ___ with the safety regulations.', choices: ['comply', 'compliance', 'compliant', 'complying'], answer: 0, explain: '조동사 must 뒤에는 동사원형 comply. comply with ~ = ~을 준수하다.' }
+    ],
+    raw: '입학 전 토익 스타터 메모\n- 문법: 시제(현재완료·과거완료·부사절 현재) · 수일치 · 관계사 · 분사구문 · 전치사 vs 접속사\n- 어휘: agenda, invoice, comply with, in advance, regarding\n- LC: Part 1~4 구성, Part 2는 첫 단어로 응답 예측\n- RC: Part 5는 품사 먼저, Part 7은 키워드로 찾기\n- 목표 780+ : 매일 LC 10분 + RC Part 5 20문항, 오답 태그(문법/어휘/듣기)\n- 시험: LC 100문항 495점 + RC 100문항 495점 = 200문항 990점, 약 2시간'
   }
+
 ];
 
 var PDF_GUIDE = 'PDF는 PC 브라우저에서 ChatGPT·제미나이·Gemini Notebook에 직접 첨부해 프롬프트와 함께 붙여넣어 주세요.';
@@ -3316,6 +3727,10 @@ var state = {
   cardFlipped: false,
   cardShuffled: false,
   resetCardsConfirm: false,
+  ttsAccent: 'US',
+  ttsMsg: '',
+  skim: { know: 0, learn: 0, total: 0 },
+  diag: { active: false, qids: [], idx: 0, answers: {}, answered: false, picked: null, done: false, report: null, aiBusy: false, aiStatus: { text: '', kind: '' } },
   quizSubject: 'all',
   quizNote: 'all',
   quizMode: 'practice',
@@ -3488,7 +3903,7 @@ function sanitizeFilters() {
   if (state.cardSubject !== 'all' && subjects.indexOf(state.cardSubject) < 0) state.cardSubject = 'all';
   if (state.quizSubject !== 'all' && subjects.indexOf(state.quizSubject) < 0) state.quizSubject = 'all';
   if (state.cardNote !== 'all' && !noteById(state.cardNote)) state.cardNote = 'all';
-  if (state.cardQueue !== 'today') state.cardQueue = 'all';
+  if (state.cardQueue !== 'today' && state.cardQueue !== 'skim') state.cardQueue = 'all';
   if (state.quizNote !== 'all' && !noteById(state.quizNote)) state.quizNote = 'all';
   if (state.openNoteId && !noteById(state.openNoteId)) state.openNoteId = null;
   if (state.deleteConfirmNoteId && !noteById(state.deleteConfirmNoteId)) state.deleteConfirmNoteId = null;
@@ -4506,6 +4921,7 @@ function resetDeck() {
   state.cardDeck = cardPoolIds();
   state.cardIdx = 0;
   state.cardFlipped = false;
+  if (state.cardQueue === 'skim') state.skim = { know: 0, learn: 0, total: state.cardDeck.length };
 }
 function syncDeck() {
   var pool = cardPoolIds();
@@ -4628,7 +5044,8 @@ function renderCardsView() {
   var quEl = $('cardQueueChips');
   if (quEl) {
     quEl.innerHTML = chipHtml('card-queue', 'all', '전체 카드', scope.length, state.cardQueue === 'all')
-      + chipHtml('card-queue', 'today', '오늘 복습', todayDue, state.cardQueue === 'today');
+      + chipHtml('card-queue', 'today', '오늘 복습', todayDue, state.cardQueue === 'today')
+      + chipHtml('card-queue', 'skim', '⚡ 스키밍', null, state.cardQueue === 'skim');
   }
 
   // 진행률 (과목·노트 범위 기준)
@@ -4639,16 +5056,30 @@ function renderCardsView() {
   var pp = $('cardProgressPct'); if (pp) pp.textContent = scope.length ? pct + '%' : '';
   var bar = $('cardProgressBar'); if (bar) bar.style.width = pct + '%';
 
-  syncDeck();
+  if (state.cardQueue !== 'skim') syncDeck();
   if (state.cardIdx >= state.cardDeck.length) state.cardIdx = 0;
   if (state.cardIdx < 0) state.cardIdx = 0;
+
+  var skimOn = state.cardQueue === 'skim';
+  var skimBarEl = $('skimBar');
+  if (skimBarEl) {
+    if (skimOn) {
+      var skState = state.skim || { know: 0, learn: 0, total: 0 };
+      skimBarEl.hidden = false;
+      skimBarEl.innerHTML = '<span>⚡ 스키밍</span>'
+        + '<span>알고 있어요 <b class="skim-know-n">' + (skState.know || 0) + '</b> / 학습할게요 <b class="skim-learn-n">' + (skState.learn || 0) + '</b> / 남은 <b class="skim-left-n">' + state.cardDeck.length + '</b></span>';
+    } else { skimBarEl.hidden = true; skimBarEl.innerHTML = ''; }
+  }
+  show($('flashActions'), !skimOn);
+  show($('skimActions'), skimOn && state.cardDeck.length > 0);
 
   var fc = $('flashcard'), wrapEl = $('flashWrap'), emptyEl = $('cardEmpty'), doneEl = $('cardDone'), rateEl = $('srsRate');
   if (rateEl) { rateEl.hidden = true; rateEl.innerHTML = ''; }
   if (!state.cardDeck.length) {
     var todayDone = state.cardQueue === 'today';
+    var skimDone = skimOn && !!state.skim && (state.skim.total || 0) > 0;
     show(wrapEl, false);
-    show(emptyEl, !todayDone);
+    show(emptyEl, !todayDone && !skimDone);
     if (doneEl) {
       if (todayDone) {
         var nextAt = srsNextDueAt(dueIds, nowMs);
@@ -4656,10 +5087,16 @@ function renderCardsView() {
           + '<div class="done-sub">' + (nextAt ? '다음 복습 예정: ' + esc(srsFmtDue(nextAt)) : '다음 복습은 새 카드를 추가하면 다시 나와요.') + '</div>'
           + '<div class="confirm-row"><button type="button" class="btn primary" data-act="card-queue" data-arg="all">전체 카드 보기</button></div>';
         doneEl.hidden = false;
+      } else if (skimDone) {
+        doneEl.innerHTML = '<div class="srs-done-title">⚡ 스키밍 완료!</div>'
+          + '<div class="done-sub">알고 있어요 ' + (state.skim.know || 0) + ' · 학습할게요 ' + (state.skim.learn || 0) + ' · 남은 0</div>'
+          + '<div class="confirm-row"><button type="button" class="btn primary" data-act="card-skim-restart">다시 스키밍</button>'
+          + '<button type="button" class="btn" data-act="card-queue" data-arg="all">전체 카드 보기</button></div>';
+        doneEl.hidden = false;
       } else { doneEl.innerHTML = ''; doneEl.hidden = true; }
     }
     if (emptyEl) {
-      if (todayDone) emptyEl.textContent = '';
+      if (todayDone || skimDone) emptyEl.textContent = '';
       else if (state.cardStatus === 'hard') emptyEl.textContent = '헷갈림으로 표시한 카드가 없어요. 카드를 풀면서 헷갈림을 눌러 표시해 보세요.';
       else if (state.cardStatus === 'new') emptyEl.textContent = '미학습 카드가 없어요. 이 범위는 다 학습했어요.';
       else emptyEl.textContent = '이 조건에 맞는 카드가 없어요. 자료 탭에서 강의 노트를 추가해 보세요.';
@@ -4676,11 +5113,14 @@ function renderCardsView() {
       var isCloze = hasCloze(card.q);
       if (isCloze) badge += '<span class="fc-badge cloze">빈칸</span>';
       var counter = (state.cardIdx + 1) + ' / ' + state.cardDeck.length;
+      var ttsRow = cardTtsRowHtml(card);
+      var skimSuffix = skimOn ? ' · ← 학습할게요 · → 알고 있어요' : '';
       if (!state.cardFlipped) {
         fc.innerHTML = '<div class="fc-top"><span class="fc-side">질문</span>' + badge + '</div>'
           + '<div class="fc-q' + (isCloze ? ' fc-q-cloze' : '') + '">' + clozeCardFrontHtml(card.q) + '</div>'
+          + ttsRow
           + '<div class="fc-meta mono">' + counter + ' · ' + esc(note ? note.title : '') + '</div>'
-          + '<div class="fc-hint">' + (isCloze ? '탭해서 빈칸 답 보기' : '탭해서 답 보기') + '</div>';
+          + '<div class="fc-hint">' + (isCloze ? '탭해서 빈칸 답 보기' : '탭해서 답 보기') + skimSuffix + '</div>';
         fc.classList.remove('back'); fc.classList.add('front');
         fc.setAttribute('aria-label', isCloze ? '빈칸 카드 질문, 탭해서 답 보기' : '카드 질문, 탭해서 답 보기');
       } else {
@@ -4688,14 +5128,15 @@ function renderCardsView() {
           + (isCloze ? '<div class="fc-q fc-q-revealed">' + clozeCardBackHtml(card.q) + '</div>' : '')
           + '<div class="fc-a">' + esc(card.a) + '</div>'
           + (card.ex ? '<div class="fc-ex">' + esc(card.ex) + '</div>' : '')
+          + ttsRow
           + '<div class="fc-meta mono">' + counter + '</div>'
-          + '<div class="fc-hint">탭해서 질문 보기</div>';
+          + '<div class="fc-hint">탭해서 질문 보기' + skimSuffix + '</div>';
         fc.classList.add('back'); fc.classList.remove('front');
         fc.setAttribute('aria-label', '카드 답, 탭해서 질문 보기');
       }
     }
     /* 카드를 뒤집은 뒤에만 SM-2 4단계 평가 버튼(다시·어려움·보통·쉬움) + 다음 복습 간격 미리보기 */
-    if (rateEl && state.cardFlipped && card && cardById(card.id)) {
+    if (rateEl && !skimOn && state.cardFlipped && card && cardById(card.id)) {
       var curSrs = srsGet(card.id);
       var rh = '';
       for (var ri = 0; ri < SRS_RATINGS.length; ri++) {
@@ -4712,6 +5153,8 @@ function renderCardsView() {
   }
   var kh = $('cardKeyHints');
   if (kh) kh.hidden = !state.cardDeck.length;
+  var tmEl = $('ttsMsg');
+  if (tmEl) { tmEl.hidden = !state.ttsMsg; tmEl.textContent = state.ttsMsg || ''; }
 
   var rc = $('cardResetConfirm');
   if (rc) {
@@ -4777,6 +5220,170 @@ function rateCard(rating) {
   renderCardsView();
   var label = rating === 'again' ? '다시로' : (rating === 'hard' ? '어려움으로' : (rating === 'good' ? '보통으로' : '쉬움으로'));
   toast(label + ' 평가했어요 · 다음 복습 ' + srsFmtInterval(next.interval) + ' 뒤');
+}
+/* ================= ⚡ 스키밍 모드 (빠른 한 탭 정렬) =================
+   카드 큐를 'skim'으로 바꾸면 카드 한 장씩 빠르게 훑으면서
+   알고 있어요(→, SM-2 보통 good) / 학습할게요(←, SM-2 다시 again + 세션 큐 맨 뒤로 재배치)로 나눈다.
+   진행 상황(알고 있어요 N / 학습할게요 M / 남은 K)은 #skimBar에 실시간 표시. */
+function skimIsOn() { return state.cardQueue === 'skim'; }
+function skimRate(kind) {
+  if (state.cardQueue !== 'skim') return;
+  var deck = state.cardDeck;
+  if (!deck || !deck.length) return;
+  if (state.cardIdx < 0 || state.cardIdx >= deck.length) state.cardIdx = 0;
+  var id = deck[state.cardIdx];
+  var card = id ? cardById(id) : null;
+  if (!card) return;
+  var now = Date.now();
+  var isKnow = kind === 'know';
+  var rating = isKnow ? 'good' : 'again';
+  var map = srsMap();
+  var next = srsNext(map[id] || null, rating, now);
+  map[id] = next;
+  srsSaveMap(map);
+  lsSet('asn_card_' + id, isKnow ? 'know' : 'hard');
+  var noteObj = noteById(card.noteId);
+  studyLogAddCards(noteObj ? noteObj.subject : '기타', 1, now);
+  if (!state.skim || typeof state.skim !== 'object') state.skim = { know: 0, learn: 0, total: deck.length };
+  if (typeof state.skim.know !== 'number') state.skim.know = 0;
+  if (typeof state.skim.learn !== 'number') state.skim.learn = 0;
+  if (!state.skim.total) state.skim.total = deck.length;
+  deck.splice(state.cardIdx, 1);
+  if (isKnow) state.skim.know++;
+  else { state.skim.learn++; deck.push(id); }
+  state.cardFlipped = false;
+  if (state.cardIdx >= deck.length) state.cardIdx = 0;
+  renderCardsView();
+  if (isKnow) toast('알고 있어요 → · 다음 복습 ' + srsFmtInterval(next.interval) + ' 뒤');
+  else toast('학습할게요 ← · 맨 뒤에 다시 넣었어요');
+}
+function skimRestart() {
+  if (state.cardQueue !== 'skim') return;
+  resetDeck();
+  renderCardsView();
+  toast('스키밍을 처음부터 다시 시작해요');
+}
+/* ================= 🔊 발음(TTS, Web Speech API) =================
+   영어/토익 카드에서만 🔊 발음 버튼을 붙이고, US(en-US) / GB(en-GB) / AU(en-AU) 억양을 돌려 쓴다.
+   speechSynthesis가 없는 브라우저(또는 테스트 환경)에서는 한국어 안내만 띄우고 조용히 넘어간다. */
+var TTS_ACCENTS = [
+  { id: 'US', lang: 'en-US', label: '미국' },
+  { id: 'GB', lang: 'en-GB', label: '영국' },
+  { id: 'AU', lang: 'en-AU', label: '호주' }
+];
+function ttsAccent() {
+  var cur = String(state.ttsAccent || 'US').toUpperCase();
+  for (var i = 0; i < TTS_ACCENTS.length; i++) if (TTS_ACCENTS[i].id === cur) return TTS_ACCENTS[i];
+  return TTS_ACCENTS[0];
+}
+function cycleTtsAccent() {
+  var cur = ttsAccent();
+  var idx = 0;
+  for (var i = 0; i < TTS_ACCENTS.length; i++) if (TTS_ACCENTS[i].id === cur.id) idx = i;
+  var nxt = TTS_ACCENTS[(idx + 1) % TTS_ACCENTS.length];
+  state.ttsAccent = nxt.id;
+  state.ttsMsg = '발음 억양: ' + nxt.id + ' (' + nxt.lang + ')';
+  renderCardsView();
+  toast('발음 억양 ' + nxt.id + ' (' + nxt.lang + ')');
+  return nxt;
+}
+function ttsEnv() {
+  try {
+    if (typeof window !== 'undefined' && window && window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function') {
+      return { synth: window.speechSynthesis, Utter: window.SpeechSynthesisUtterance };
+    }
+  } catch (e) {}
+  try {
+    if (typeof speechSynthesis !== 'undefined' && speechSynthesis && typeof SpeechSynthesisUtterance !== 'undefined') {
+      return { synth: speechSynthesis, Utter: SpeechSynthesisUtterance };
+    }
+  } catch (e2) {}
+  return null;
+}
+/* 빈칸({{정답::힌트}})은 정답을 채워서 문장 전체를 읽는다 */
+function cardSpeakText(card) {
+  if (!card) return '';
+  var segs = parseCloze(String(card.q || ''));
+  var s = '';
+  for (var i = 0; i < segs.length; i++) s += (segs[i].type === 'cloze') ? segs[i].answer : segs[i].value;
+  return s.replace(/\s+/g, ' ').trim();
+}
+function isEnglishCard(card) {
+  if (!card) return false;
+  var note = noteById(card.noteId);
+  var subj = note ? String(note.subject || '') : '';
+  var txt = cardSpeakText(card);
+  var hangul = (txt.match(/[가-힣]/g) || []).length;
+  var latin = (txt.match(/[A-Za-z]/g) || []).length;
+  if (hangul > 0) return false;
+  if (subj === '토익' || subj.indexOf('영어') >= 0 || subj.indexOf('TOEIC') >= 0) return latin >= 4;
+  return latin >= 12;
+}
+function cardTtsRowHtml(card) {
+  if (!isEnglishCard(card)) return '';
+  var acc = ttsAccent();
+  return '<div class="tts-row"><button type="button" class="tts-btn" data-act="card-speak" aria-label="영어 발음 듣기">🔊 발음</button>'
+    + '<button type="button" class="tts-btn tts-accent" data-act="card-speak-accent" aria-label="발음 억양 바꾸기 US / GB / AU">' + esc(acc.id) + '</button></div>';
+}
+function speakTextWithAccent(text, accentId) {
+  var env = ttsEnv();
+  if (!env) return { ok: false, reason: 'unsupported' };
+  var tex = String(text || '').trim();
+  if (!tex) return { ok: false, reason: 'empty' };
+  var acc = TTS_ACCENTS[0];
+  for (var a = 0; a < TTS_ACCENTS.length; a++) if (TTS_ACCENTS[a].id === accentId) acc = TTS_ACCENTS[a];
+  try {
+    var utter = new env.Utter(tex);
+    utter.lang = acc.lang;
+    utter.rate = 0.95;
+    try {
+      var voices = (typeof env.synth.getVoices === 'function') ? (env.synth.getVoices() || []) : [];
+      var pick = null, w;
+      for (w = 0; w < voices.length; w++) {
+        var vl = String(voices[w].lang || '').replace('_', '-').toLowerCase();
+        if (vl === acc.lang.toLowerCase()) { pick = voices[w]; break; }
+      }
+      if (!pick) {
+        var pre = acc.lang.slice(0, 2).toLowerCase();
+        for (w = 0; w < voices.length; w++) {
+          if (String(voices[w].lang || '').toLowerCase().indexOf(pre) === 0) { pick = voices[w]; break; }
+        }
+      }
+      if (pick) utter.voice = pick;
+    } catch (ev) {}
+    if (typeof env.synth.cancel === 'function') env.synth.cancel();
+    env.synth.speak(utter);
+    return { ok: true, accent: acc.id, lang: acc.lang };
+  } catch (e) { return { ok: false, reason: 'error' }; }
+}
+function speakCurrentCard() {
+  var id = (state.cardDeck && state.cardDeck.length) ? state.cardDeck[state.cardIdx] : '';
+  var card = id ? cardById(id) : null;
+  if (!card) return false;
+  if (!isEnglishCard(card)) {
+    state.ttsMsg = '이 카드는 한국어 카드라 발음할 수 없어요 — 영어·토익 카드에서 발음을 들을 수 있어요';
+    renderCardsView();
+    toast('영어 카드에서만 발음할 수 있어요');
+    return false;
+  }
+  var acc = ttsAccent();
+  var res = speakTextWithAccent(cardSpeakText(card), acc.id);
+  if (!res.ok) {
+    if (res.reason === 'unsupported') {
+      state.ttsMsg = '이 브라우저에서는 음성 합성(speechSynthesis)을 지원하지 않아요 — Chrome·Edge·Safari에서 발음을 들을 수 있어요';
+      toast('이 브라우저에서는 발음을 지원하지 않아요');
+    } else {
+      state.ttsMsg = '발음을 재생하지 못했어요 — 잠시 후 다시 시도해 주세요';
+      toast('발음을 재생하지 못했어요');
+    }
+    renderCardsView();
+    return false;
+  }
+  var tex = cardSpeakText(card);
+  state.ttsMsg = '🔊 ' + acc.id + ' (' + acc.lang + ') 발음 재생 · ' + tex.slice(0, 48) + (tex.length > 48 ? '…' : '');
+  toast('🔊 ' + acc.id + ' 발음 재생');
+  renderCardsView();
+  return true;
 }
 function shuffleDeck() {
   if (!state.cardDeck.length) return;
@@ -5096,10 +5703,10 @@ function choicesHtml(q, picked, mode, locked) {
     var isPicked = pickedMatches(q, picked, it.val);
     var extra = '';
     var tag = '';
-    if (mode === 'practice' || mode === 'review') {
+    if (mode === 'practice' || mode === 'review' || mode === 'diag') {
       if (correct) { extra += ' correct'; if (mode === 'review' || isPicked) tag = '<span class="ctag ctag-ok">정답' + (isPicked ? ' · 내 선택' : '') + '</span>'; }
       else if (mode === 'review' && isPicked) { tag = '<span class="ctag ctag-bad">내 답</span>'; }
-      else if (mode === 'practice' && isPicked && !correct) { tag = '<span class="ctag ctag-bad">내 선택</span>'; }
+      else if ((mode === 'practice' || mode === 'diag') && isPicked && !correct) { tag = '<span class="ctag ctag-bad">내 선택</span>'; }
       if (isPicked && !correct) extra += ' wrong';
     } else if (mode === 'exam') {
       if (isPicked) extra += ' picked';
@@ -5108,7 +5715,7 @@ function choicesHtml(q, picked, mode, locked) {
     if (mode === 'review') {
       h += '<div class="choice' + extra + ' ro"><span class="' + cnumCls + '">' + esc(it.num) + '</span><span class="ctext">' + esc(it.label) + '</span>' + tag + '</div>';
     } else {
-      var act = mode === 'exam' ? 'exam-pick' : 'quiz-pick';
+      var act = mode === 'exam' ? 'exam-pick' : (mode === 'diag' ? 'diag-pick' : 'quiz-pick');
       h += '<button type="button" class="choice' + extra + '" data-act="' + act + '" data-arg="' + it.key + '"' + (locked ? ' disabled' : '') + '><span class="' + cnumCls + '">' + esc(it.num) + '</span><span class="ctext">' + esc(it.label) + '</span>' + tag + '</button>';
     }
   }
@@ -5172,6 +5779,7 @@ function renderQuizBody() {
   var el = $('quizBody');
   if (!el) return;
   if (state.quizMode === 'exam') { el.innerHTML = examBodyHtml(); return; }
+  if (state.quizMode === 'diag') { el.innerHTML = diagBodyHtml(); return; }
   if (state.quizMode === 'list') { el.innerHTML = quizListHtml(); return; }
   var pool = currentPracticePool();
   if (!pool.length) {
@@ -5547,6 +6155,7 @@ function nextQuiz() {
 }
 function setQuizFilter(kind, value) {
   if (state.exam.active) return;
+  if (state.quizMode === 'diag') { state.diag.active = false; state.diag.answered = false; state.diag.picked = null; state.quizMode = 'practice'; }
   if (kind === 'subject') { state.quizSubject = value || 'all'; state.quizNote = 'all'; }
   else state.quizNote = value || 'all';
   stopTimer();
@@ -5558,10 +6167,425 @@ function setQuizMode(mode) {
   if (state.exam.active) return;
   if (mode !== 'practice' && mode !== 'wrong' && mode !== 'exam' && mode !== 'list') return;
   if (mode === state.quizMode) return;
+  if (state.quizMode === 'diag') { state.diag.active = false; state.diag.answered = false; state.diag.picked = null; }
   state.quizMode = mode;
   if (mode !== 'exam') { stopTimer(); state.exam = freshExam(state.exam.count); if (mode !== 'list') rebuildQuizPool(); }
   renderQuizView();
 }
+/* ================= 🎯 빠른 진단 테스트 & 약점 분석 (산타 스타일) =================
+   - 내장·저장 문제 전체에서 과목 → 노트 순서로 라운드로빈으로 고르게 최대 12문항을 뽑는다(diagBuildQids).
+   - 결과는 예상 숙련도 점수(0–100%, 내장·저장 문제 기준 진단 — 공식 시험 점수 아님)와 과목별 정답률 막대,
+     가장 약한 파트(과목·노트), 약점 집중 복습(퀴즈 탭 필터 이동), 약점 AI 맞춤 문제 생성으로 이어진다.
+   - 진단 기록은 localStorage.asn_diag_v1(최근 12회)에 저장된다. asn_* 키라서 JSON 백업/복원·Firestore 동기화에 자동 포함. */
+var DIAG_STORE = 'asn_diag_v1';
+var DIAG_HISTORY_MAX = 12;
+var DIAG_MAX_Q = 12;
+function diagFresh() {
+  return { active: false, qids: [], idx: 0, answers: {}, answered: false, picked: null, done: false, report: null, aiBusy: false, aiStatus: { text: '', kind: '' } };
+}
+/* 과목 라운드로빈 + 과목 안에서는 노트 라운드로빈 → 고르게 최대 maxN문항 */
+function diagBuildQids(maxN) {
+  var limit = Number(maxN) > 0 ? Number(maxN) : DIAG_MAX_Q;
+  var all = getAllQuizzes();
+  var subjects = getSubjects();
+  var notes = getNotes();
+  var names = [], idxByName = {};
+  function addName(nm) { if (!nm || hasOwnKey(idxByName, nm)) return; idxByName[nm] = names.length; names.push(nm); }
+  for (var i = 0; i < subjects.length; i++) addName(subjects[i]);
+  for (var j = 0; j < all.length; j++) { var nn = noteById(all[j].noteId); addName(nn ? String(nn.subject || '기타') : '기타'); }
+  var queues = [];
+  for (var s = 0; s < names.length; s++) {
+    var name = names[s];
+    var noteIds = [], byNote = {};
+    for (var k = 0; k < notes.length; k++) if (notes[k].subject === name) { noteIds.push(notes[k].id); byNote[notes[k].id] = []; }
+    for (var q = 0; q < all.length; q++) {
+      var qn = noteById(all[q].noteId);
+      if (!qn || qn.subject !== name) continue;
+      if (!hasOwnKey(byNote, qn.id)) { byNote[qn.id] = []; noteIds.push(qn.id); }
+      byNote[qn.id].push(all[q].id);
+    }
+    var out = [], round = 0, more = true;
+    while (more && round < 200) {
+      more = false;
+      for (var n2 = 0; n2 < noteIds.length; n2++) {
+        var arr = byNote[noteIds[n2]];
+        if (round < arr.length) { out.push(arr[round]); more = true; }
+      }
+      round++;
+    }
+    queues.push(out);
+  }
+  var picked = [], p = 0, guard = 0;
+  while (picked.length < limit && guard < 300) {
+    guard++;
+    var any = false;
+    for (var s2 = 0; s2 < queues.length && picked.length < limit; s2++) {
+      if (p < queues[s2].length) { picked.push(queues[s2][p]); any = true; }
+    }
+    if (!any) break;
+    p++;
+  }
+  return picked;
+}
+function diagFmtDate(at) {
+  var d = new Date(Number(at) || 0);
+  var hh = d.getHours(), mm = d.getMinutes();
+  return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
+}
+function diagCleanHistoryEntry(e) {
+  if (!e || typeof e !== 'object') return null;
+  var at = Number(e.at) || 0;
+  var total = Math.max(0, Math.floor(Number(e.total) || 0));
+  if (!total) return null;
+  var correct = Math.min(total, Math.max(0, Math.floor(Number(e.correct) || 0)));
+  var subs = [];
+  if (Array.isArray(e.subjects)) {
+    for (var i = 0; i < e.subjects.length; i++) {
+      var s = e.subjects[i];
+      if (!s || typeof s !== 'object') continue;
+      var sn = String(s.subject || '').trim();
+      var st = Math.max(0, Math.floor(Number(s.total) || 0));
+      if (!sn || !st) continue;
+      var sc = Math.min(st, Math.max(0, Math.floor(Number(s.correct) || 0)));
+      subs.push({ subject: sn, correct: sc, total: st, pct: Math.round(sc / st * 100) });
+    }
+  }
+  return {
+    id: String(e.id || ('dg_' + at.toString(36))), at: at, total: total, correct: correct, pct: Math.round(correct / total * 100),
+    weakSubject: String(e.weakSubject || ''), weakNoteId: String(e.weakNoteId || ''), weakNoteTitle: String(e.weakNoteTitle || ''),
+    subjects: subs
+  };
+}
+function diagHistoryLoad() {
+  var arr = readJsonArray(DIAG_STORE);
+  var out = [];
+  for (var i = 0; i < arr.length; i++) { var e = diagCleanHistoryEntry(arr[i]); if (e) out.push(e); }
+  out.sort(function (a, b) { return b.at - a.at; });
+  return out.slice(0, DIAG_HISTORY_MAX);
+}
+function diagHistoryPush(rep, now) {
+  now = Number(now) || Date.now();
+  var list = diagHistoryLoad();
+  var subs = [];
+  for (var i = 0; i < (rep.subjects || []).length; i++) {
+    var s = rep.subjects[i];
+    subs.push({ subject: s.subject, correct: s.correct, total: s.total, pct: s.pct });
+  }
+  var entry = {
+    id: 'dg_' + now.toString(36) + Math.floor(Math.random() * 1296).toString(36),
+    at: now, total: rep.total, correct: rep.correct, pct: rep.pct,
+    weakSubject: rep.weak ? (rep.weak.subject || '') : '',
+    weakNoteId: rep.weak ? (rep.weak.noteId || '') : '',
+    weakNoteTitle: rep.weak ? (rep.weak.noteTitle || '') : '',
+    subjects: subs
+  };
+  list.unshift(entry);
+  if (list.length > DIAG_HISTORY_MAX) list = list.slice(0, DIAG_HISTORY_MAX);
+  lsSet(DIAG_STORE, JSON.stringify(list));
+  return entry;
+}
+/* 순수 계산(진단 리포트): qids + answers → 총점·과목별 통계·가장 약한 과목/노트 */
+function diagComputeReport(qids, answers) {
+  answers = answers || {};
+  var total = 0, correct = 0;
+  var subjOrder = [], subjMap = {}, noteMap = {};
+  for (var i = 0; i < (qids || []).length; i++) {
+    var q = quizById(qids[i]);
+    if (!q) continue;
+    var n = noteById(q.noteId);
+    var sName = n ? String(n.subject || '기타') : '기타';
+    var picked = hasOwnKey(answers, q.id) ? answers[q.id] : null;
+    var has = picked !== undefined && picked !== null;
+    var ok = has && isCorrectAnswer(q, picked);
+    total++;
+    if (ok) correct++;
+    if (!hasOwnKey(subjMap, sName)) {
+      subjMap[sName] = { subject: sName, correct: 0, total: 0, pct: 0, notes: [], wrong: 0 };
+      subjOrder.push(sName);
+    }
+    subjMap[sName].total++;
+    if (ok) subjMap[sName].correct++;
+    var nk = q.noteId;
+    if (!hasOwnKey(noteMap, nk)) {
+      noteMap[nk] = { noteId: nk, title: n ? String(n.title || '') : '', subject: sName, correct: 0, total: 0, pct: 0 };
+      subjMap[sName].notes.push(nk);
+    }
+    noteMap[nk].total++;
+    if (ok) noteMap[nk].correct++;
+  }
+  var subjects = [];
+  for (var s = 0; s < subjOrder.length; s++) {
+    var so = subjMap[subjOrder[s]];
+    so.pct = so.total ? Math.round(so.correct / so.total * 100) : 0;
+    so.wrong = so.total - so.correct;
+    var noteOut = [];
+    for (var ni = 0; ni < so.notes.length; ni++) {
+      var nm = noteMap[so.notes[ni]];
+      nm.pct = nm.total ? Math.round(nm.correct / nm.total * 100) : 0;
+      noteOut.push({ noteId: nm.noteId, title: nm.title, correct: nm.correct, total: nm.total, pct: nm.pct });
+    }
+    subjects.push({ subject: so.subject, correct: so.correct, total: so.total, pct: so.pct, wrong: so.wrong, notes: noteOut });
+  }
+  var weak = null;
+  if (subjects.length) {
+    var wi = 0;
+    for (var w = 1; w < subjects.length; w++) {
+      var a = subjects[w], b = subjects[wi];
+      if (a.pct < b.pct || (a.pct === b.pct && a.wrong > b.wrong)) wi = w;
+    }
+    var ws = subjects[wi];
+    var weakNote = null;
+    for (var wn = 0; wn < ws.notes.length; wn++) {
+      if (!weakNote || ws.notes[wn].pct < weakNote.pct) weakNote = ws.notes[wn];
+    }
+    /* 노트 정답률이 과목 평균보다 더 낮을 때만 그 노트를 '약점 노트'로 지목한다(모두 같은 %면 과목 전체가 약점) */
+    if (weakNote && !(weakNote.pct < ws.pct)) weakNote = null;
+    weak = {
+      subject: ws.subject, subjectPct: ws.pct, subjectCorrect: ws.correct, subjectTotal: ws.total, subjectWrong: ws.wrong,
+      noteId: weakNote ? weakNote.noteId : '', noteTitle: weakNote ? weakNote.title : '',
+      notePct: weakNote ? weakNote.pct : ws.pct, noteCorrect: weakNote ? weakNote.correct : ws.correct, noteTotal: weakNote ? weakNote.total : ws.total
+    };
+  }
+  return { total: total, correct: correct, pct: total ? Math.round(correct / total * 100) : 0, subjects: subjects, weak: weak };
+}
+function startDiag() {
+  var qids = diagBuildQids(DIAG_MAX_Q);
+  stopTimer();
+  state.exam = freshExam(state.exam.count);
+  state.quizMode = 'diag';
+  state.diag = diagFresh();
+  if (qids.length) {
+    state.diag.active = true;
+    state.diag.qids = qids;
+    renderQuizView();
+    toast('빠른 진단 테스트 시작 · ' + qids.length + '문항');
+  } else {
+    renderQuizView();
+    toast('진단할 문제가 없어요');
+  }
+}
+function pickDiag(arg) {
+  var d = state.diag;
+  if (!d || !d.active || d.done || d.answered) return;
+  var q = quizById(d.qids[d.idx]);
+  if (!q) return;
+  var val;
+  if (q.type === 'ox') {
+    if (arg !== 'true' && arg !== 'false') return;
+    val = (arg === 'true');
+  } else {
+    val = Number(arg);
+    if (isNaN(val)) return;
+  }
+  d.picked = val;
+  d.answered = true;
+  d.answers[q.id] = val;
+  var ok = isCorrectAnswer(q, val);
+  var qn = noteById(q.noteId);
+  studyLogAddQuiz(qn ? qn.subject : '기타', ok ? 1 : 0, 1, Date.now());
+  if (ok) { if (lsGet('asn_qwrong_' + q.id) === '1') lsDel('asn_qwrong_' + q.id); }
+  else lsSet('asn_qwrong_' + q.id, '1');
+  renderQuizBody();
+}
+function nextDiag() {
+  var d = state.diag;
+  if (!d || !d.active || !d.answered) return;
+  if (d.idx >= d.qids.length - 1) { diagFinish(); return; }
+  d.idx++;
+  d.answered = false;
+  d.picked = null;
+  renderQuizBody();
+}
+function diagFinish() {
+  var d = state.diag;
+  if (!d || !d.active) return;
+  d.qids = d.qids.filter(function (id) { return !!quizById(id); });
+  var rep = diagComputeReport(d.qids, d.answers);
+  d.report = rep;
+  d.done = true;
+  d.active = false;
+  d.answered = false;
+  d.picked = null;
+  d.aiStatus = { text: '', kind: '' };
+  diagHistoryPush(rep, Date.now());
+  renderQuizBody();
+  toast('진단 완료 · 예상 숙련도 ' + rep.pct + '%');
+}
+function diagExit() {
+  if (state.quizMode !== 'diag') return;
+  state.quizMode = 'practice';
+  state.diag.active = false;
+  state.diag.answered = false;
+  state.diag.picked = null;
+  state.exam = freshExam(state.exam.count);
+  rebuildQuizPool();
+  renderQuizView();
+}
+function diagFocusWeak() {
+  var rep = state.diag && state.diag.report;
+  if (!rep || !rep.weak) return;
+  var w = rep.weak;
+  var wn = w.noteId ? noteById(w.noteId) : null;
+  stopTimer();
+  state.exam = freshExam(state.exam.count);
+  state.quizMode = 'practice';
+  state.diag.active = false;
+  state.diag.answered = false;
+  state.diag.picked = null;
+  var subj = wn ? wn.subject : w.subject;
+  state.quizSubject = (subj && getSubjects().indexOf(subj) >= 0) ? subj : 'all';
+  state.quizNote = (wn && wn.subject === state.quizSubject) ? wn.id : 'all';
+  rebuildQuizPool();
+  renderQuizView();
+  var lab = wn ? (subj + ' · ' + wn.title) : (w.subject || '');
+  toast('약점 집중 복습 — ' + lab + ' (' + state.quizPool.length + '문항)');
+}
+function diagGenerateWeakAi() {
+  var rep = state.diag && state.diag.report;
+  if (!rep || !rep.weak) return;
+  if (state.diag.aiBusy || state.aiQuizBusy) return;
+  /* 약점이 과목 전체로 나오면(노트 동률) 그 과목에서 정답률이 가장 낮은 노트를 골라 문제를 만든다 */
+  var targetNoteId = rep.weak.noteId;
+  if (!targetNoteId || !noteById(targetNoteId)) {
+    var subRow = null;
+    for (var si = 0; si < rep.subjects.length; si++) if (rep.subjects[si].subject === rep.weak.subject) subRow = rep.subjects[si];
+    if (subRow && subRow.notes && subRow.notes.length) {
+      var pick = null;
+      for (var ni = 0; ni < subRow.notes.length; ni++) if (!pick || subRow.notes[ni].pct < pick.pct) pick = subRow.notes[ni];
+      if (pick) targetNoteId = pick.noteId;
+    }
+    if (!targetNoteId) {
+      var allNotes = getNotes();
+      for (var ai = 0; ai < allNotes.length; ai++) if (allNotes[ai].subject === rep.weak.subject) { targetNoteId = allNotes[ai].id; break; }
+    }
+  }
+  var n = targetNoteId ? noteById(targetNoteId) : null;
+  if (!n) { state.diag.aiStatus = { text: '약점 노트를 찾을 수 없어요.', kind: 'err' }; renderQuizBody(); return; }
+  var key = activeAiKey();
+  if (!key) {
+    state.diag.aiStatus = { text: '약점 맞춤 문제를 만들려면 먼저 ⚙ AI 설정에서 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.', kind: 'err' };
+    renderQuizBody();
+    openAiSettings('약점 맞춤 문제를 만들려면 먼저 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.');
+    return;
+  }
+  state.aiQuizBusy = true;
+  state.diag.aiBusy = true;
+  state.diag.aiStatus = { text: 'AI가 약점 맞춤 문제를 만들고 있어요…', kind: '' };
+  renderQuizBody();
+  var noteId = n.id;
+  aiQuizRequest(n, '진단 테스트에서 이 노트가 가장 약한 영역으로 나왔어. 틀리기 쉬운 핵심 개념을 골라 보완하는 문제를 만들어 줘.').then(function (norm) {
+    var added = aiQuizSave(noteId, norm);
+    state.aiQuizBusy = false;
+    state.diag.aiBusy = false;
+    state.diag.aiStatus = { text: '약점 맞춤 문제 ' + added + '문항을 퀴즈 탭에 더했어요.', kind: 'ok' };
+    renderHeadMeta();
+    renderQuizBody();
+    toast('약점 맞춤 문제 ' + added + '문항을 더했어요');
+  }).then(null, function (err) {
+    state.aiQuizBusy = false;
+    state.diag.aiBusy = false;
+    state.diag.aiStatus = { text: '약점 맞춤 문제 생성 실패: ' + aiErrMsg(err), kind: 'err' };
+    renderQuizBody();
+    toast('약점 맞춤 문제를 만들지 못했어요 — 기존 문제는 그대로예요');
+  });
+}
+function diagStartHtml() {
+  var qids = diagBuildQids(DIAG_MAX_Q);
+  var hist = diagHistoryLoad();
+  var h = '<div class="diag-start card">';
+  h += '<div class="sec-head">🎯 빠른 진단 테스트</div>';
+  h += '<p class="hint">내장·저장 문제에서 과목과 노트를 고르게 섞어 최대 ' + DIAG_MAX_Q + '문항을 뽑아 지금 실력을 빠르게 진단해요. 끝나면 예상 숙련도 점수, 과목별 정답률 막대, 가장 약한 파트를 보여 주고 약점 복습으로 바로 이어 줘요.</p>';
+  if (!qids.length) {
+    h += '<div class="empty-inline">진단할 문제가 없어요. 자료 탭에서 노트를 만들거나 문제를 추가해 보세요.</div>';
+  } else {
+    h += '<div class="diag-meta">진단 문항 ' + qids.length + '개 · 내장·저장 문제 기준 진단이에요(공식 시험 점수 아님)</div>';
+    h += '<button type="button" class="btn primary wide" id="diagStartBtn" data-act="diag-start">진단 시작</button>';
+  }
+  if (hist.length) {
+    h += '<div class="diag-hist"><div class="sec-head">최근 진단 기록</div>';
+    for (var i = 0; i < hist.length && i < 5; i++) {
+      var e = hist[i];
+      h += '<div class="diag-hist-row"><span>' + esc(diagFmtDate(e.at)) + ' · <b>' + esc(e.pct + '%') + '</b> (' + e.correct + '/' + e.total + ')</span>'
+        + '<span>' + (e.weakSubject ? '약점: ' + esc(e.weakSubject) + (e.weakNoteTitle ? ' · ' + esc(e.weakNoteTitle) : '') : '약점 없음') + '</span></div>';
+    }
+    h += '</div>';
+  }
+  h += '<div class="confirm-row"><button type="button" class="btn ghost" data-act="diag-exit">연습으로 돌아가기</button></div>';
+  h += '</div>';
+  return h;
+}
+function diagQuestionHtml() {
+  var d = state.diag;
+  var q = quizById(d.qids[d.idx]);
+  if (!q) return '';
+  var n = noteById(q.noteId);
+  var last = d.idx >= d.qids.length - 1;
+  var h = '<div class="q-card diag-card">';
+  h += '<div class="q-top"><span class="q-count mono">' + (d.idx + 1) + ' / ' + d.qids.length + '</span><span class="q-type">🎯 진단</span><span class="q-type">' + (q.type === 'ox' ? 'OX' : '객관식') + '</span></div>';
+  h += '<div class="q-note">' + esc(n ? (n.subject + ' · ' + n.title) : '') + '</div>';
+  h += '<h3 class="q-text">' + esc(q.q) + '</h3>';
+  h += choicesHtml(q, d.picked, 'diag', d.answered);
+  if (d.answered) {
+    var ok = isCorrectAnswer(q, d.picked);
+    h += '<div class="explain ' + (ok ? 'ok' : 'bad') + '">';
+    h += '<div class="ex-head">' + (ok ? '정답이에요' : '오답이에요') + ' · 정답: ' + esc(answerText(q)) + '</div>';
+    h += '<div class="ex-body">' + esc(q.explain || '해설이 아직 없어요.') + '</div></div>';
+    h += '<button type="button" class="btn primary wide" data-act="diag-next">' + (last ? '결과 보기 →' : '다음 문제 →') + '</button>';
+  }
+  h += '<button type="button" class="btn ghost wide" data-act="diag-exit">진단 그만두기</button>';
+  h += '</div>';
+  return h;
+}
+function diagReportHtml() {
+  var rep = state.diag.report;
+  if (!rep) return '';
+  var d = state.diag;
+  var h = '<div class="diag-report card">';
+  h += '<div class="sec-head">🎯 빠른 진단 결과</div>';
+  h += '<div class="diag-head"><div class="diag-score mono">' + rep.pct + '<span class="diag-pct-sign">%</span></div>'
+    + '<div class="diag-score-side"><div class="diag-score-title">예상 숙련도 점수</div>'
+    + '<div class="diag-honest">내장·저장 문제 기준 진단 · 공식 시험 점수가 아니에요</div>'
+    + '<div class="diag-sub mono">' + rep.correct + ' / ' + rep.total + ' 정답</div></div></div>';
+  h += '<div class="sec-head">과목·파트별 정답률</div><div class="diag-bars">';
+  for (var i = 0; i < rep.subjects.length; i++) {
+    var s = rep.subjects[i];
+    var isWeak = !!(rep.weak && rep.weak.subject === s.subject);
+    h += '<div class="diag-bar-row' + (isWeak ? ' weak' : '') + '">'
+      + '<div class="diag-bar-top"><span class="diag-bar-name">' + esc(s.subject) + (isWeak ? '<span class="diag-weak-tag">가장 약한 파트</span>' : '') + '</span>'
+      + '<span class="diag-bar-val mono">' + s.correct + '/' + s.total + ' · ' + s.pct + '%</span></div>'
+      + '<div class="diag-bar-track"><i style="width:' + s.pct + '%"></i></div></div>';
+  }
+  h += '</div>';
+  if (rep.weak) {
+    var w = rep.weak;
+    var wname = w.subject + (w.noteTitle ? ' · ' + w.noteTitle : '');
+    h += '<div class="diag-weak-box"><div class="diag-weak-title">가장 약한 파트</div>'
+      + '<div class="diag-weak-main">' + esc(wname) + ' <span class="mono quiet">' + w.noteCorrect + '/' + w.noteTotal + ' · ' + w.notePct + '%</span></div>'
+      + '<div class="diag-actions">'
+      + '<button type="button" class="btn primary wide" id="diagFocusBtn" data-act="diag-focus-weak">약점 집중 복습 →</button>'
+      + '<button type="button" class="btn wide" id="diagAiBtn" data-act="diag-ai-gen"' + (d.aiBusy ? ' disabled' : '') + '>' + (d.aiBusy ? 'AI가 약점 맞춤 문제를 만들고 있어요…' : '✨ 약점 AI 맞춤 문제 생성') + '</button>'
+      + '</div>'
+      + '<p id="diagAiMsg" class="field-hint ' + (d.aiStatus && d.aiStatus.kind === 'ok' ? 'ai-msg-ok' : (d.aiStatus && d.aiStatus.kind === 'err' ? 'ai-msg-bad' : '')) + '"' + (d.aiStatus && d.aiStatus.text ? '' : ' hidden') + '>' + esc((d.aiStatus && d.aiStatus.text) || '') + '</p>'
+      + '</div>';
+  }
+  h += '<div class="confirm-row"><button type="button" class="btn" data-act="diag-start">다시 진단</button>'
+    + '<button type="button" class="btn ghost" data-act="diag-exit">연습으로 돌아가기</button></div>';
+  h += '</div>';
+  return h;
+}
+function diagBodyHtml() {
+  var d = state.diag;
+  if (!d) return '';
+  if (d.done && d.report) return diagReportHtml();
+  if (!d.active) return diagStartHtml();
+  if (d.idx >= d.qids.length || !quizById(d.qids[d.idx])) {
+    d.qids = d.qids.filter(function (id) { return !!quizById(id); });
+    if (!d.qids.length) { d.active = false; return diagStartHtml(); }
+    if (d.idx >= d.qids.length) d.idx = d.qids.length - 1;
+  }
+  return diagQuestionHtml();
+}
+
 
 /* ----- 실전 타이머 ----- */
 function examSetupHtml() {
@@ -8203,9 +9227,10 @@ function matStreamStop() {
 }
 
 /* ----- 노트 상세: AI 추가 문제 ----- */
-function buildNoteQuizPrompt(n) {
+function buildNoteQuizPrompt(n, extraLine) {
   var lines = [];
   lines.push('너는 대학교 1학년 학생의 복습 문제를 만들어 주는 학습 도우미야.');
+  if (extraLine) lines.push(extraLine);
   lines.push('아래 노트의 요약·핵심 포인트·원문을 근거로 새 복습 문제 4문항을 만들어 줘.');
   lines.push('반드시 {"quizzes":[...]} 형태의 JSON 객체 하나만 출력해. 설명 문장이나 코드펜스는 넣지 마.');
   lines.push('각 문항 형식: {"type":"mc","q":"문제","choices":["보기1","보기2","보기3","보기4"],"answer":0,"explain":"해설"} 또는 {"type":"ox","q":"OX 문제","answer":true,"explain":"해설"}');
@@ -8230,10 +9255,45 @@ function buildNoteQuizPrompt(n) {
   if (existing.length) lines.push('기존 문제(겹치지 않게 새 문제를 만들어):\n- ' + existing.join('\n- '));
   return lines.join('\n');
 }
+/* 노트 하나로 AI 추가 문제(최대 8문항)를 요청 → 정규화된 문항 배열을 돌려주는 공용 함수 (노트 상세 · 진단 약점 맞춤 문제가 함께 쓴다) */
+function aiQuizRequest(n, extraLine) {
+  var provider = getAiProvider();
+  var key = activeAiKey();
+  var model = activeAiModel();
+  var body = {
+    contents: [{ role: 'user', parts: [{ text: buildNoteQuizPrompt(n, extraLine) }] }],
+    generationConfig: { responseMimeType: 'application/json', temperature: 0.4 }
+  };
+  return aiGenerate(provider, model, key, body).then(function (data) {
+    if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
+    var txt = geminiText(data);
+    if (txt.error) throw new Error(txt.error);
+    var obj = extractJson(txt.text);
+    if (!obj) throw new Error('AI 응답을 JSON으로 해석하지 못했어요. 다시 시도해 주세요.');
+    var list = Array.isArray(obj) ? obj : (obj.quizzes || obj.questions || []);
+    var norm = normalizeQuizList(list, 8);
+    if (!norm.length) throw new Error('AI가 만든 문제를 해석하지 못했어요. 다시 시도해 주세요.');
+    return norm;
+  });
+}
+function aiQuizSave(noteId, norm) {
+  var store = readJsonArray('asn_quizzes');
+  var stamp = Date.now().toString(36);
+  var added = 0;
+  for (var j = 0; j < norm.length; j++) {
+    var qq = norm[j];
+    var qid = 'aq_' + noteId + '_' + stamp + '_' + j;
+    if (quizById(qid)) qid += 'b';
+    store.push({ id: qid, noteId: noteId, type: qq.type, q: qq.q, choices: qq.choices, answer: qq.answer, explain: qq.explain });
+    added++;
+  }
+  lsSet('asn_quizzes', JSON.stringify(store));
+  invalidateNoteCaches();
+  return added;
+}
 function aiGenerateNoteQuizzes() {
   var n = noteById(state.openNoteId);
   if (!n || state.aiQuizBusy) return;
-  var provider = getAiProvider();
   var key = activeAiKey();
   if (!key) {
     state.noteAiStatus = { text: '추가 문제를 만들려면 먼저 ⚙ AI 설정에서 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.', kind: 'err' };
@@ -8244,32 +9304,9 @@ function aiGenerateNoteQuizzes() {
   state.aiQuizBusy = true;
   state.noteAiStatus = { text: '', kind: '' };
   renderNoteDetail();
-  var model = activeAiModel();
-  var body = {
-    contents: [{ role: 'user', parts: [{ text: buildNoteQuizPrompt(n) }] }],
-    generationConfig: { responseMimeType: 'application/json', temperature: 0.4 }
-  };
   var noteId = n.id;
-  aiGenerate(provider, model, key, body).then(function (data) {
-    if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
-    var txt = geminiText(data);
-    if (txt.error) throw new Error(txt.error);
-    var obj = extractJson(txt.text);
-    if (!obj) throw new Error('AI 응답을 JSON으로 해석하지 못했어요. 다시 시도해 주세요.');
-    var list = Array.isArray(obj) ? obj : (obj.quizzes || obj.questions || []);
-    var norm = normalizeQuizList(list, 8);
-    if (!norm.length) throw new Error('AI가 만든 문제를 해석하지 못했어요. 다시 시도해 주세요.');
-    var store = readJsonArray('asn_quizzes');
-    var stamp = Date.now().toString(36);
-    var added = 0;
-    for (var j = 0; j < norm.length; j++) {
-      var qq = norm[j];
-      var qid = 'aq_' + noteId + '_' + stamp + '_' + j;
-      if (quizById(qid)) qid += 'b';
-      store.push({ id: qid, noteId: noteId, type: qq.type, q: qq.q, choices: qq.choices, answer: qq.answer, explain: qq.explain });
-      added++;
-    }
-    lsSet('asn_quizzes', JSON.stringify(store));
+  aiQuizRequest(n, '').then(function (norm) {
+    var added = aiQuizSave(noteId, norm);
     state.aiQuizBusy = false;
     renderHeadMeta();
     if (state.openNoteId === noteId) {
@@ -10152,7 +11189,7 @@ function cancelBackup() {
   renderDataSection();
 }
 function mergeBackupData(data) {
-  var arrayKeys = ['asn_notes', 'asn_cards', 'asn_quizzes', 'asn_subjects', 'asn_chats', 'asn_trash_v1', 'asn_exams_v1'];
+  var arrayKeys = ['asn_notes', 'asn_cards', 'asn_quizzes', 'asn_subjects', 'asn_chats', 'asn_trash_v1', 'asn_exams_v1', 'asn_diag_v1'];
   var objKeys = ['asn_note_edits', 'asn_card_edits', 'asn_quiz_edits', 'asn_subject_edits', 'asn_study_log_v1', 'asn_pomo_settings_v1', 'asn_pomo_log_v1', 'asn_playlist_v1'];
   for (var k in data) {
     if (!hasOwnKey(data, k)) continue;
@@ -10215,9 +11252,11 @@ function afterDataRestore() {
   state.subjectRename = null; state.subjectRenameErr = ''; state.subjectDelete = null; state.subjectMgrMsg = '';
   state.cardForm = null; state.cardDeleteConfirm = null;
   state.quizForm = null; state.quizDeleteConfirm = null;
-  if (state.quizMode === 'exam') state.quizMode = 'practice';
+  if (state.quizMode === 'exam' || state.quizMode === 'diag') state.quizMode = 'practice';
   stopTimer();
   state.exam = freshExam(state.exam.count);
+  state.diag = diagFresh();
+  state.ttsMsg = '';
   state.cardSubject = 'all'; state.cardNote = 'all'; state.cardStatus = 'all';
   state.quizSubject = 'all'; state.quizNote = 'all';
   state.noteSubject = 'all';
@@ -10293,6 +11332,9 @@ function dataResetProgressYes() {
   }
   lsDel(SRS_STORE);
   lsDel(STUDY_LOG_STORE);
+  lsDel(DIAG_STORE);
+  state.diag = diagFresh();
+  if (state.quizMode === 'diag') state.quizMode = 'practice';
   state.resetProgressAsk = false;
   state.resetCardsConfirm = false;
   state.quizDone = false;
@@ -17507,7 +18549,7 @@ function handleAction(act, arg) {
     case 'card-subject': state.cardSubject = arg || 'all'; state.cardNote = 'all'; state.cardShuffled = false; resetDeck(); renderCardsView(); break;
     case 'card-note': state.cardNote = arg || 'all'; resetDeck(); renderCardsView(); break;
     case 'card-status': state.cardStatus = arg || 'all'; resetDeck(); renderCardsView(); break;
-    case 'card-queue': state.cardQueue = arg === 'today' ? 'today' : 'all'; resetDeck(); renderCardsView(); break;
+    case 'card-queue': state.cardQueue = (arg === 'today' || arg === 'skim') ? arg : 'all'; resetDeck(); renderCardsView(); break;
     case 'card-rate': rateCard(arg || ''); break;
     case 'card-flip': state.cardFlipped = !state.cardFlipped; renderCardsView(); break;
     case 'card-prev': stepCard(-1); break;
@@ -17518,6 +18560,11 @@ function handleAction(act, arg) {
     case 'card-reset-ask': state.resetCardsConfirm = true; renderCardsView(); break;
     case 'card-reset-no': state.resetCardsConfirm = false; renderCardsView(); break;
     case 'card-reset-yes': resetCardRecords(); break;
+    case 'card-skim-learn': skimRate('learn'); break;
+    case 'card-skim-know': skimRate('know'); break;
+    case 'card-skim-restart': skimRestart(); break;
+    case 'card-speak': speakCurrentCard(); break;
+    case 'card-speak-accent': cycleTtsAccent(); break;
 
     case 'quiz-subject': setQuizFilter('subject', arg || 'all'); break;
     case 'quiz-note': setQuizFilter('note', arg || 'all'); break;
@@ -17547,6 +18594,12 @@ function handleAction(act, arg) {
     case 'exam-submit': submitExam(); break;
     case 'exam-abort': abortExam(); break;
     case 'exam-reset': resetExamState(); renderQuizView(); break;
+    case 'diag-start': startDiag(); break;
+    case 'diag-pick': pickDiag(arg); break;
+    case 'diag-next': nextDiag(); break;
+    case 'diag-exit': diagExit(); break;
+    case 'diag-focus-weak': diagFocusWeak(); break;
+    case 'diag-ai-gen': diagGenerateWeakAi(); break;
 
     case 'mat-save': saveMaterial(); break;
     case 'mat-ai-ask': askAI(); break;
@@ -17858,6 +18911,13 @@ function handleShortcutKey(e) {
   if (state.tab === 'cards') {
     if (state.cardForm || state.cardDeleteConfirm) return;
     if (!state.cardDeck || !state.cardDeck.length) return;
+    var skimKeys = state.cardQueue === 'skim';
+    if (key === 's' || key === 'S') {
+      if (onControl && !isTabControl(t)) return;
+      if (e.preventDefault) e.preventDefault();
+      speakCurrentCard();
+      return;
+    }
     if (key === ' ' || key === 'Spacebar' || key === 'Space') {
       if (onControl && !isTabControl(t)) return;
       if (e.preventDefault) e.preventDefault();
@@ -17867,15 +18927,16 @@ function handleShortcutKey(e) {
     }
     if (key === 'ArrowLeft') {
       if (e.preventDefault) e.preventDefault();
-      stepCard(-1);
+      if (skimKeys) skimRate('learn'); else stepCard(-1);
       return;
     }
     if (key === 'ArrowRight') {
       if (e.preventDefault) e.preventDefault();
-      stepCard(1);
+      if (skimKeys) skimRate('know'); else stepCard(1);
       return;
     }
     if (key === '1' || key === '2' || key === '3' || key === '4') {
+      if (skimKeys) return;
       if (!state.cardFlipped) return;
       var rating = SRS_RATINGS[Number(key) - 1];
       if (!rating) return;
@@ -17886,6 +18947,33 @@ function handleShortcutKey(e) {
     return;
   }
   if (state.tab === 'quiz') {
+    if (state.quizMode === 'diag') {
+      if (state.quizForm || state.quizDeleteConfirm) return;
+      var dg = state.diag;
+      if (!dg || !dg.active || dg.done) return;
+      var dgq = quizById(dg.qids[dg.idx]);
+      if (!dgq) return;
+      if (key === '1' || key === '2' || key === '3' || key === '4') {
+        if (dg.answered) return;
+        var dnum = Number(key);
+        if (dgq.type === 'ox') {
+          if (dnum === 1) { if (e.preventDefault) e.preventDefault(); pickDiag('true'); }
+          else if (dnum === 2) { if (e.preventDefault) e.preventDefault(); pickDiag('false'); }
+          return;
+        }
+        if (dnum >= 1 && dnum <= (dgq.choices || []).length) {
+          if (e.preventDefault) e.preventDefault();
+          pickDiag(String(dnum - 1));
+        }
+        return;
+      }
+      if (key === 'Enter') {
+        if (onControl && !isTabControl(t)) return;
+        if (dg.answered) { if (e.preventDefault) e.preventDefault(); nextDiag(); }
+        return;
+      }
+      return;
+    }
     if (state.quizMode !== 'practice' && state.quizMode !== 'wrong') return;
     if (state.quizDone || state.quizForm || state.quizDeleteConfirm) return;
     var pool = currentPracticePool();

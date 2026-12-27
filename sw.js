@@ -22,8 +22,9 @@
  * - 리뷰 3차 마감(빈 h2 정리·패널 버튼 aria-expanded 동기화·설정 드롭다운 라벨 보강) 배포에서 CACHE_NAME을 jaeyunstudy-v21로 올려 이전 앱 셸 캐시(jaeyunstudy-v20)를 활성화 시 정리한다.
  * - 리뷰 최종 마감(사이드바 닫힘 시 좌측 햄버거 버튼을 우측 버튼과 같은 top:12px로 정렬) 배포에서 CACHE_NAME을 jaeyunstudy-v22로 올려 이전 앱 셸 캐시(jaeyunstudy-v21)를 활성화 시 정리한다.
  * - 리뷰 최종 다듬기(텍스트 입력창 aria-label 보강·헤딩 계층 정리) 배포에서 CACHE_NAME을 jaeyunstudy-v23으로 올려 이전 앱 셸 캐시(jaeyunstudy-v22)를 활성화 시 정리한다.
+ * - 마지막 수정(숨겨진 h1 표시·좌우 버튼 너비 통일·스위치 라벨 연결) 배포에서 CACHE_NAME을 jaeyunstudy-v24로 올려 이전 앱 셸 캐시(jaeyunstudy-v23)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v23';
+var CACHE_NAME = 'jaeyunstudy-v24';
 
 var APP_SHELL = [
   './',

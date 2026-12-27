@@ -1051,7 +1051,14 @@
       padding: 24px 32px calc(56px + env(safe-area-inset-bottom));
     }
     /* 접힌 상태: 사이드바 숨김 + 본문 가운데 정렬 유지 + 좌측 상단 ☰ 열기 버튼 */
-    body.sidebar-collapsed .top { display: none; }
+    body.sidebar-collapsed .top { position: fixed; top: 0; left: 0; width: auto; height: auto; padding: 0; overflow: visible; z-index: 65; background: transparent; border: 0; pointer-events: none; }
+    body.sidebar-collapsed .top .tabbar,
+    body.sidebar-collapsed .top .brand-tools,
+    body.sidebar-collapsed .top .sidebar-close-btn,
+    body.sidebar-collapsed .top .drawer-btn,
+    body.sidebar-collapsed .top .brand-sub { display: none; }
+    body.sidebar-collapsed .top .brand-title-wrap { position: fixed; top: 12px; left: 54px; height: 34px; display: flex; align-items: center; pointer-events: none; }
+    body.sidebar-collapsed .top .brand h1 { font-size: 17px; line-height: 34px; }
     body.sidebar-collapsed .wrap { grid-template-columns: minmax(0, 1fr); }
     body.sidebar-collapsed #main { grid-column: 1; }
     /* 우측 스터디 열기 버튼(top:12px·34px)과 같은 높이로 고정 */
@@ -1324,7 +1331,7 @@
     body:not(.study-panel-open) .study-open-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       position: fixed; top: 12px; right: 12px; z-index: 66;
-      min-width: 34px; height: 34px; padding: 0 9px;
+      width: 34px; min-width: 34px; height: 34px; padding: 0;
       appearance: none; cursor: pointer;
       border: 1px solid var(--line); border-radius: 10px;
       background: var(--ground); color: var(--purple);
@@ -1332,6 +1339,7 @@
       transition: background 150ms ease-out, border-color 150ms ease-out;
     }
     body:not(.study-panel-open) .study-open-btn:hover { background: var(--purple-soft); border-color: var(--purple-line); }
+    body:not(.study-panel-open) .study-open-btn:has(#studyOpenTimer:not([hidden])) { width: auto; padding: 0 9px; }
     .study-open-timer { font-size: 12.5px; font-weight: 800; line-height: 1; color: var(--text); }
   }
   @media (min-width: 1100px) and (prefers-reduced-motion: reduce) {
@@ -1879,11 +1887,11 @@
         <details class="sdp-details" id="pomoSettingsBox">
           <summary class="sdp-sum">타이머 설정 (50 / 10 / 30 · 목표 120분)</summary>
           <div class="sdp-form-grid">
-            <label>집중(분)<input id="pomoFocusMin" aria-label="집중 시간(분)" class="input sdp-num" type="number" min="1" max="120" inputmode="numeric" value="50"></label>
-            <label>휴식(분)<input id="pomoRestMin" aria-label="휴식 시간(분)" class="input sdp-num" type="number" min="1" max="60" inputmode="numeric" value="10"></label>
-            <label>긴 휴식(분)<input id="pomoLongMin" aria-label="긴 휴식 시간(분)" class="input sdp-num" type="number" min="1" max="60" inputmode="numeric" value="30"></label>
-            <label>긴 휴식 간격(세션)<input id="pomoIntervalMin" aria-label="긴 휴식 간격(회)" class="input sdp-num" type="number" min="2" max="10" inputmode="numeric" value="10"></label>
-            <label>하루 목표(분)<input id="pomoGoalMin" aria-label="하루 목표 시간(분)" class="input sdp-num" type="number" min="30" max="600" inputmode="numeric" value="120"></label>
+            <label for="pomoFocusMin">집중(분)<input id="pomoFocusMin" aria-label="집중 시간(분)" class="input sdp-num" type="number" min="1" max="120" inputmode="numeric" value="50"></label>
+            <label for="pomoRestMin">휴식(분)<input id="pomoRestMin" aria-label="휴식 시간(분)" class="input sdp-num" type="number" min="1" max="60" inputmode="numeric" value="10"></label>
+            <label for="pomoLongMin">긴 휴식(분)<input id="pomoLongMin" aria-label="긴 휴식 시간(분)" class="input sdp-num" type="number" min="1" max="60" inputmode="numeric" value="30"></label>
+            <label for="pomoIntervalMin">긴 휴식 간격(세션)<input id="pomoIntervalMin" aria-label="긴 휴식 간격(회)" class="input sdp-num" type="number" min="2" max="10" inputmode="numeric" value="10"></label>
+            <label for="pomoGoalMin">하루 목표(분)<input id="pomoGoalMin" aria-label="하루 목표 시간(분)" class="input sdp-num" type="number" min="30" max="600" inputmode="numeric" value="120"></label>
           </div>
           <button type="button" class="btn wide" id="pomoSettingsSaveBtn" data-act="pomo-settings-save">설정 저장</button>
         </details>
@@ -1924,7 +1932,7 @@
         <div id="noiseList" class="sdp-noise-list">
           <div class="sdp-noise-ch" id="noiseRow_rain">
             <div class="sdp-noise-head">
-              <span class="sdp-noise-label"><span aria-hidden="true">🌧</span> 빗소리</span>
+              <label class="sdp-noise-label" for="noiseSw_rain"><span aria-hidden="true">🌧</span> 빗소리</label>
               <span class="sdp-noise-val" id="noiseVal_rain">70%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_rain" data-act="noise-ch-toggle" data-arg="rain" aria-label="빗소리 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
             </div>
@@ -1932,7 +1940,7 @@
           </div>
           <div class="sdp-noise-ch" id="noiseRow_fire">
             <div class="sdp-noise-head">
-              <span class="sdp-noise-label"><span aria-hidden="true">🔥</span> 모닥불</span>
+              <label class="sdp-noise-label" for="noiseSw_fire"><span aria-hidden="true">🔥</span> 모닥불</label>
               <span class="sdp-noise-val" id="noiseVal_fire">70%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_fire" data-act="noise-ch-toggle" data-arg="fire" aria-label="모닥불 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
             </div>
@@ -1940,7 +1948,7 @@
           </div>
           <div class="sdp-noise-ch" id="noiseRow_cafe">
             <div class="sdp-noise-head">
-              <span class="sdp-noise-label"><span aria-hidden="true">☕</span> 카페·백색소음</span>
+              <label class="sdp-noise-label" for="noiseSw_cafe"><span aria-hidden="true">☕</span> 카페·백색소음</label>
               <span class="sdp-noise-val" id="noiseVal_cafe">65%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_cafe" data-act="noise-ch-toggle" data-arg="cafe" aria-label="카페·백색소음 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
             </div>
@@ -1948,7 +1956,7 @@
           </div>
           <div class="sdp-noise-ch" id="noiseRow_waves">
             <div class="sdp-noise-head">
-              <span class="sdp-noise-label"><span aria-hidden="true">🌊</span> 파도·바람</span>
+              <label class="sdp-noise-label" for="noiseSw_waves"><span aria-hidden="true">🌊</span> 파도·바람</label>
               <span class="sdp-noise-val" id="noiseVal_waves">70%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_waves" data-act="noise-ch-toggle" data-arg="waves" aria-label="파도·바람 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
             </div>
@@ -1956,7 +1964,7 @@
           </div>
           <div class="sdp-noise-ch" id="noiseRow_brown">
             <div class="sdp-noise-head">
-              <span class="sdp-noise-label"><span aria-hidden="true">🌙</span> 깊은 집중 (브라운)</span>
+              <label class="sdp-noise-label" for="noiseSw_brown"><span aria-hidden="true">🌙</span> 깊은 집중 (브라운)</label>
               <span class="sdp-noise-val" id="noiseVal_brown">65%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_brown" data-act="noise-ch-toggle" data-arg="brown" aria-label="깊은 집중 브라운 노이즈 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
             </div>
@@ -1978,7 +1986,7 @@
         </details>
         <p id="noiseMsg" class="sdp-hint" hidden></p>
         <div class="sdp-switch-row">
-          <span class="sdp-switch-text">타이머와 함께 켜기·끄기</span>
+          <label class="sdp-switch-text" for="noiseSyncBtn">타이머와 함께 켜기·끄기</label>
           <button type="button" class="switch" id="noiseSyncBtn" role="switch" aria-checked="false" aria-label="타이머와 함께 켜기·끄기" data-act="noise-sync-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
         </div>
         <p id="noiseNote" class="sdp-hint">외부 오디오 파일 없이 기기에서 바로 합성해 재생해요. 고른 채널·볼륨은 자동으로 저장돼요.</p>
@@ -1998,7 +2006,7 @@
         <p id="noiseTrackMsg" class="sdp-hint" hidden></p>
         <div id="noiseTracks" class="sdp-tracks"></div>
         <div class="sdp-switch-row">
-          <span class="sdp-switch-text">반복 재생</span>
+          <label class="sdp-switch-text" for="noiseTrackLoopBtn">반복 재생</label>
           <button type="button" class="switch on" id="noiseTrackLoopBtn" role="switch" aria-checked="true" aria-label="내 오디오 반복 재생" data-act="track-loop-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
         </div>
         <div class="sdp-range-label"><span>내 오디오 볼륨</span><span id="noiseTrackVolVal" class="mono">80%</span></div>
@@ -2279,7 +2287,7 @@
       <div id="syncAuthBox" class="ai-btn-row"></div>
       <div class="sync-key-toggle" id="syncIncludeKeyRow">
         <div class="sync-key-toggle-text">
-          <span class="sync-key-toggle-label" id="syncIncludeKeyLabel">Gemini API 키도 같이 동기화</span>
+          <label class="sync-key-toggle-label" id="syncIncludeKeyLabel" for="syncIncludeKeyToggle">Gemini API 키도 같이 동기화</label>
           <p class="field-hint sync-key-toggle-hint" id="syncIncludeKeyHint">켜 두면 한 기기에서만 넣어도 폰·PC에 같이 적용되고, 로그아웃하면 이 기기에서 API 키가 자동으로 지워져요.</p>
         </div>
         <button type="button" class="switch" id="syncIncludeKeyToggle" role="switch" aria-checked="false" aria-labelledby="syncIncludeKeyLabel" data-act="sync-include-key-toggle"><span class="switch-knob" aria-hidden="true"></span></button>

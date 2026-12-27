@@ -20,8 +20,9 @@
  * - 리뷰 버그 수정(퀴즈 정답 미리보기·키 동기화 기본 OFF·테마 활성 표시·접근성 라벨·오타) 배포에서 CACHE_NAME을 jaeyunstudy-v19로 올려 이전 앱 셸 캐시(jaeyunstudy-v18)를 활성화 시 정리한다.
  * - 리뷰 2차 마감(meta description·스터디 패널 빈 버튼·검색 아이콘 배치·유니코드 기호 SVG 교체) 배포에서 CACHE_NAME을 jaeyunstudy-v20으로 올려 이전 앱 셸 캐시(jaeyunstudy-v19)를 활성화 시 정리한다.
  * - 리뷰 3차 마감(빈 h2 정리·패널 버튼 aria-expanded 동기화·설정 드롭다운 라벨 보강) 배포에서 CACHE_NAME을 jaeyunstudy-v21로 올려 이전 앱 셸 캐시(jaeyunstudy-v20)를 활성화 시 정리한다.
+ * - 리뷰 최종 마감(사이드바 닫힘 시 좌측 햄버거 버튼을 우측 버튼과 같은 top:12px로 정렬) 배포에서 CACHE_NAME을 jaeyunstudy-v22로 올려 이전 앱 셸 캐시(jaeyunstudy-v21)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v21';
+var CACHE_NAME = 'jaeyunstudy-v22';
 
 var APP_SHELL = [
   './',

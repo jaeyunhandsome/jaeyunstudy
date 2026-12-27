@@ -1054,7 +1054,9 @@
     body.sidebar-collapsed .top { display: none; }
     body.sidebar-collapsed .wrap { grid-template-columns: minmax(0, 1fr); }
     body.sidebar-collapsed #main { grid-column: 1; }
-    body.sidebar-collapsed .sidebar-open-btn { display: inline-flex; margin-bottom: 14px; color: var(--text); }
+    /* 우측 스터디 열기 버튼(top:12px·34px)과 같은 높이로 고정 */
+    body.sidebar-collapsed .sidebar-open-btn { display: inline-flex; position: fixed; top: 12px; left: 12px; z-index: 66; color: var(--text); }
+    body.sidebar-collapsed #main { padding-top: 60px; }
     /* PC(≥900px)에서만 보이는 단축키 키캡 힌트 (모바일은 숨김) */
     .key-hints { display: flex; }
   }

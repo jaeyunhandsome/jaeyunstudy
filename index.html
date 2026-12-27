@@ -1379,8 +1379,13 @@
     }
     .top {
       /* 서랍(.tabbar)이 헤더 안에 있어 헤더 stacking context(z30)가 딤(z60)보다
-         아래면 딤이 서랍·햄버거까지 덮는다. 모바일에선 헤더를 딤 위로 올린다. */
+         아래면 딤이 서랍·햄버거까지 덮는다. 모바일에선 헤더를 딤 위로 올린다.
+         또 backdrop-filter는 fixed 자손의 containing block이 돼 서랍 높이가
+         헤더 높이(58px)로 눌리므로 모바일에선 끄고 배경을 불투명하게 한다. */
       z-index: 70;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: rgba(9, 12, 16, .98);
       margin: 0 calc(-1 * var(--pad-r)) 10px calc(-1 * var(--pad-l));
       padding: calc(6px + env(safe-area-inset-top)) var(--pad-r) 8px var(--pad-l);
     }
@@ -1407,6 +1412,7 @@
     body.drawer-open { overflow: hidden; }
     .tabbar {
       position: fixed; top: 0; left: 0; bottom: 0; z-index: 61;
+      height: 100dvh;
       width: min(78vw, 300px); margin: 0;
       display: flex; flex-direction: column; align-items: stretch; gap: 4px;
       padding: calc(18px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));

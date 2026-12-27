@@ -10,8 +10,9 @@
  * - ⏱ 오른쪽 스터디 패널(뽀모도로 · 백색소음 커스텀 · 내 오디오 · 플리) 배포에서 CACHE_NAME을 jaeyunstudy-v6로 올려 이전 앱 셸 캐시(jaeyunstudy-v5)를 활성화 시 정리한다.
  * - 📚 토익 · 일반화학 · 일반생물학 스타터 노트 + ⚡ 스키밍 · 🔊 발음(TTS) + 🎯 빠른 진단 테스트 배포에서 CACHE_NAME을 jaeyunstudy-v7로 올려 이전 앱 셸 캐시(jaeyunstudy-v6)를 활성화 시 정리한다.
  * - ◨ 오른쪽 ⏱ 스터디 패널 접기·열기 토글(헤더 ◨ · PC 상단 우측 ☰ 재열기 + 실행 중 mm:ss · 슬라이드 그리드 전환) 배포에서 CACHE_NAME을 jaeyunstudy-v8로 올려 이전 앱 셸 캐시(jaeyunstudy-v7)를 활성화 시 정리한다.
+ * - 아이콘 플랫화(밝은 연보라 글줄을 본체 보라로 통일) 배포에서 CACHE_NAME을 jaeyunstudy-v9로 올려 이전 앱 셸 캐시(jaeyunstudy-v8)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v8';
+var CACHE_NAME = 'jaeyunstudy-v9';
 
 var APP_SHELL = [
   './',

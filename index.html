@@ -5118,9 +5118,9 @@ function renderCardsView() {
       if (!state.cardFlipped) {
         fc.innerHTML = '<div class="fc-top"><span class="fc-side">질문</span>' + badge + '</div>'
           + '<div class="fc-q' + (isCloze ? ' fc-q-cloze' : '') + '">' + clozeCardFrontHtml(card.q) + '</div>'
-          + ttsRow
           + '<div class="fc-meta mono">' + counter + ' · ' + esc(note ? note.title : '') + '</div>'
-          + '<div class="fc-hint">' + (isCloze ? '탭해서 빈칸 답 보기' : '탭해서 답 보기') + skimSuffix + '</div>';
+          + '<div class="fc-hint">' + (isCloze ? '탭해서 빈칸 답 보기' : '탭해서 답 보기') + skimSuffix + '</div>'
+          + ttsRow;
         fc.classList.remove('back'); fc.classList.add('front');
         fc.setAttribute('aria-label', isCloze ? '빈칸 카드 질문, 탭해서 답 보기' : '카드 질문, 탭해서 답 보기');
       } else {
@@ -5128,9 +5128,9 @@ function renderCardsView() {
           + (isCloze ? '<div class="fc-q fc-q-revealed">' + clozeCardBackHtml(card.q) + '</div>' : '')
           + '<div class="fc-a">' + esc(card.a) + '</div>'
           + (card.ex ? '<div class="fc-ex">' + esc(card.ex) + '</div>' : '')
-          + ttsRow
           + '<div class="fc-meta mono">' + counter + '</div>'
-          + '<div class="fc-hint">탭해서 질문 보기' + skimSuffix + '</div>';
+          + '<div class="fc-hint">탭해서 질문 보기' + skimSuffix + '</div>'
+          + ttsRow;
         fc.classList.add('back'); fc.classList.remove('front');
         fc.setAttribute('aria-label', '카드 답, 탭해서 질문 보기');
       }
@@ -6348,6 +6348,14 @@ function diagComputeReport(qids, answers) {
   }
   return { total: total, correct: correct, pct: total ? Math.round(correct / total * 100) : 0, subjects: subjects, weak: weak };
 }
+function diagOpenIntro() {
+  /* 🎯 빠른 진단 테스트 버튼 → 먼저 안내 화면(문항 수 · 정직한 라벨 · 최근 진단 기록)을 보여 주고, 진단 시작을 누르면 시작 */
+  stopTimer();
+  state.exam = freshExam(state.exam.count);
+  state.quizMode = 'diag';
+  state.diag = diagFresh();
+  renderQuizView();
+}
 function startDiag() {
   var qids = diagBuildQids(DIAG_MAX_Q);
   stopTimer();
@@ -6568,7 +6576,7 @@ function diagReportHtml() {
       + '<p id="diagAiMsg" class="field-hint ' + (d.aiStatus && d.aiStatus.kind === 'ok' ? 'ai-msg-ok' : (d.aiStatus && d.aiStatus.kind === 'err' ? 'ai-msg-bad' : '')) + '"' + (d.aiStatus && d.aiStatus.text ? '' : ' hidden') + '>' + esc((d.aiStatus && d.aiStatus.text) || '') + '</p>'
       + '</div>';
   }
-  h += '<div class="confirm-row"><button type="button" class="btn" data-act="diag-start">다시 진단</button>'
+  h += '<div class="confirm-row"><button type="button" class="btn" data-act="diag-restart">다시 진단</button>'
     + '<button type="button" class="btn ghost" data-act="diag-exit">연습으로 돌아가기</button></div>';
   h += '</div>';
   return h;
@@ -18594,7 +18602,11 @@ function handleAction(act, arg) {
     case 'exam-submit': submitExam(); break;
     case 'exam-abort': abortExam(); break;
     case 'exam-reset': resetExamState(); renderQuizView(); break;
-    case 'diag-start': startDiag(); break;
+    case 'diag-start':
+      if (state.quizMode === 'diag' && !state.diag.active && !state.diag.done) startDiag();
+      else diagOpenIntro();
+      break;
+    case 'diag-restart': startDiag(); break;
     case 'diag-pick': pickDiag(arg); break;
     case 'diag-next': nextDiag(); break;
     case 'diag-exit': diagExit(); break;

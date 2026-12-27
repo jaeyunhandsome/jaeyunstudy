@@ -13,6 +13,8 @@
 ## 기능
 
 - **노트**: 내장 노트 4개(일반화학1 몰·화학양론 / 원자 구조와 주기율, 일반생물학1 세포의 구조와 소기관, 의학개론 바이오의약 1학년 공부 로드맵)와 새 과목·노트 추가. 노트 상세는 요약 · 마인드맵 · 암기 체크 · 원문 메모 4개 서브탭으로 구성됩니다. 요약·핵심·공식에는 마크다운과 `$...$` LaTeX 수식이 렌더링되고, 표는 내부 가로 스크롤 래퍼(`.md-table-wrap`) 안에서만 스크롤됩니다.
+- **📊 학습 현황(5단계 #5)**: 노트 탭 맨 위 접힘 스트립(`오늘 복습 · 연속 N일 · 가장 가까운 시험 D-N`)과 펼침 패널(오늘 통계 · 최근 7일 막대 그래프 · 과목별 진도 · 시험 D-day 관리) — 아래 5단계 섹션 참고. 노트 상세 헤더의 **`공유`** 버튼으로 공유 링크·Markdown·HTML 저장.
+- **카드 CSV(5단계 #7)**: 카드 탭의 `Anki CSV 내보내기` · `CSV 가져오기` — 아래 5단계 섹션 참고.
 - **🖨 PDF / 인쇄 내보내기**: 노트 상세 상단의 `🖨 PDF/인쇄` 버튼 → 포함할 항목(요약·핵심·공식 / 마인드맵 / 암기 체크 / 카드 / 퀴즈 / 원문 메모)을 고르고 `🖨 인쇄 / PDF 저장`을 누르면 `window.print()`가 열려 브라우저의 ‘PDF로 저장’으로 저장할 수 있습니다. `@media print`에서 화이트 배경·검정 글씨 시험지 레이아웃이 적용되고 사이드바·탭바·버튼·설정 시트는 자동으로 빠집니다.
 - **✎ 노트 편집(내장 노트 포함)**: 노트 상세의 `✎ 편집`을 누르면 제목 · 과목 · 주차/태그 · 요약 · 핵심 포인트 · 공식·정의(이름/식/메모) · 마인드맵 트리(대주제/소주제/상세) · 암기 체크 · 원문 메모를 인라인으로 고칠 수 있습니다. 내장 노트는 원본 코드를 두고 오버라이드 맵(`asn_note_edits`, `asn_subject_edits`, `asn_raw_<id>`)에 저장해 새로고침 후에도 유지됩니다.
 - **⚙ 설정(통합 시트)**: 4개 섹션으로 나뉩니다.
@@ -115,9 +117,29 @@ service cloud.firestore {
 - **`⚙ 설정 → 데이터 관리 → 휴지통`**: 개수 배지(`#trashCount`)와 `휴지통 열기 (N)` → 항목별 `복원` · `영구 삭제`(인라인 확인) · `휴지통 비우기`(인라인 확인). `window.confirm()`은 쓰지 않습니다. 영구 삭제는 내장 항목이면 숨김 플래그를 유지하고 수정 오버레이·학습 기록·SRS를 정리하고, 사용자 추가 항목이면 `asn_notes`/`asn_cards`/`asn_quizzes`와 원문·체크·오답·SRS·편집 오버레이에서 완전히 제거합니다(추가 노트를 영구 삭제하면 그 노트의 추가 카드·퀴즈도 함께 정리).
 - `asn_*` 키라서 Firestore 실시간 동기화(`fbSyncIsKey`)와 JSON 백업/복원(덮어쓰기·병합 — 휴지통 항목은 `tid`로 병합)에 함께 포함되며, `전체 데이터 초기화` 때 삭제됩니다.
 
+## 📊 학습 현황(통계 · 연속 · 시험 D-day) · Anki CSV · 노트 공유 (5단계 #5 · #7)
+
+### 학습 활동 기록 `asn_study_log_v1` · 연속 학습 · 시험 `asn_exams_v1`
+- **기록**: 카드를 SM-2로 평가(`rateCard`)하거나 퀴즈에 답하면(연습 `pickQuiz` · 실전 시험 `submitExam`은 제출 시) 오늘 날짜 키로 `localStorage.asn_study_log_v1`에 카운트를 쌓습니다 — `{ "2026-12-27": { cards, quizTotal, quizCorrect, subjects: { 과목: { cards, quizTotal, quizCorrect } } } }`. 저장 시 180일(`STUDY_LOG_RETENTION_DAYS`)이 지난 날짜는 `studyLogPrune`이 정리합니다.
+- **연속 학습(streak)**: 오늘 학습량이 0이면 어제까지 거슬러 올라가 현재 연속을 셉니다(아침에 0일로 보이지 않게). 오늘·어제 모두 0이거나 중간에 빈 날이 있으면 끊깁니다. `studyStreak`이 `{ current, longest }`를 돌려줍니다.
+- **학습 현황 스트립(노트 탭 맨 위)**: 접힘 상태에서도 한 줄 요약 **`📊 학습 현황 · 오늘 복습 N · 연속 N일 · 가장 가까운 시험 D-N`** 을 보여 주고, 누르면(`study-toggle`) 패널이 펼쳐집니다 — 오늘 복습한 카드 · 오늘 퀴즈 정답률(%) · 현재/최고 연속 타일, **최근 7일 학습량 막대 그래프**(외부 차트 라이브러리 없이 순수 HTML/CSS, 카드+퀴즈 합계), **과목별 진도 바**(암기 체크 완료 % · `asn_srs_v1` 기준 카드 익힘 `reps ≥ 1` % · 복습 대기 수), **시험 D-day 목록**.
+- **시험 D-day 관리(`asn_exams_v1`)**: 시험 이름 · 과목(선택) · 날짜(`YYYY-MM-DD`)를 인라인 폼으로 추가/수정/삭제합니다(날짜순 정렬, `D-N` / `D-Day` / `D+N`, 7일 이내는 강조, 삭제는 인라인 확인). `window.prompt`·`window.confirm`을 쓰지 않습니다.
+- **동기화·백업**: 둘 다 `asn_*` 키라서 Firestore 실시간 동기화(`fbSyncIsKey`)와 JSON 백업(API 키 제외)에 자동 포함됩니다. 백업 **병합**은 `asn_exams_v1`을 `id`로, `asn_study_log_v1`을 날짜 키 단위로 합칩니다. `학습 기록 초기화`는 `asn_study_log_v1`도 함께 지웁니다.
+
+### Anki CSV 내보내기 / 가져오기
+- **`Anki CSV 내보내기`**(카드 탭)는 지금 고른 과목·노트 필터의 카드를, `⚙ 설정 → 데이터 관리 → Anki CSV 내보내기 (전체 카드)`는 모든 카드를 내보냅니다. **UTF-8 BOM(`\uFEFF`)** + 헤더 없는 **`Front,Back,Tags`** 3열(Excel·Anki에서 한글 정상 표시), RFC-4180 인용 규칙(쉼표·따옴표·줄바꿈 포함 필드는 따옴표로 감싸고 `"` → `""`), Tags에는 과목 이름(공백은 `_`)과 빈칸 카드면 `cloze` 태그가 붙습니다.
+- **`CSV 가져오기`**(`.csv` · `.tsv` · `.txt`, 최대 2MB): 첫 줄 기준으로 쉼표/탭 구분자를 자동 감지(`detectCsvDelimiter`)하고, 인용된 여러 줄 필드·`""` 이중 따옴표를 처리하는 RFC-4180 파서(`parseCsvRows`)로 읽습니다. `Front,Back` 머리글 행은 건너뛰고, Anki 빈칸 문법 `{{c1::정답::힌트}}`는 이 앱 문법 `{{정답::힌트}}`로 바꿔 가져옵니다. 파일을 고르면 **미리보기**(찾은 카드 수 · 형식 불일치로 건너뛴 줄 · **가져올 새 카드 수 / 이미 있는 카드(중복) 건너뜀**)를 먼저 보여 주고, 과목 칩으로 넣을 과목을 고른 뒤 인라인 `가져오기`로 확정합니다. 중복은 같은 과목의 기존 카드(질문·답 완전 일치)와 CSV 안의 중복을 모두 건너뜁니다. 과목에 노트가 없으면 `과목 · 가져온 카드` 노트를 하나 만들어 그 노트에 카드를 붙입니다.
+
+### 노트 공유 (서버 없음 · 정적)
+- 노트 상세 헤더의 **`공유`** 버튼이 모달을 열고 세 가지를 제공합니다.
+  1. **`공유 링크 복사`**: 노트의 제목·과목·태그·요약·핵심 포인트·공식·마인드맵·암기 체크만 화이트리스트로 추려 JSON으로 만들고(원문 메모·다른 노트·학습 기록·API 키는 **절대 포함하지 않음**), `CompressionStream('deflate-raw')` + base64url 토큰 **`#share=z…`** 로 압축해 `https://jaeyunhandsome.github.io/jaeyunstudy/#share=…` 링크를 복사합니다. `CompressionStream`을 지원하지 않는 브라우저는 `#share=r…`(UTF-8 JSON base64url)로 폴백합니다. 링크가 **12,000자를 넘으면** 복사하지 않고 안내하며 Markdown·HTML 저장을 권합니다.
+  2. **`Markdown (.md) 저장`**: 제목·요약·핵심 포인트·공식·마인드맵(2칸 들여쓰기)·암기 체크(`- [ ]`)를 담은 `.md` 파일.
+  3. **`공유 HTML 저장`**: 스크립트·외부 연결·API 키가 없는 다크 미니멀 **읽기 전용 HTML 한 파일**(모든 사용자 내용은 `esc()`로 이스케이프).
+- 누군가 `#share=…` 링크로 사이트를 열면 `shareHandleLocationHash()`가 토큰을 풀어 **공유된 노트 미리보기** 모달을 띄웁니다. `내 노트에 추가`는 공유 노트의 사본을 `asn_notes`에 저장(없는 과목이면 `asn_subjects`에 추가)하고 그 노트를 열어 주며, `닫기`는 해시를 지웁니다. 잘못되었거나 잘린 링크는 토스트로 안내합니다.
+
 ## 📴 오프라인 PWA (서비스워커 `sw.js`)
 
-- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v2'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리). 4단계 배포에서 `jaeyunstudy-v1` → `jaeyunstudy-v2`로 올렸습니다.
+- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v3'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리). 5단계 배포에서 `jaeyunstudy-v2` → `jaeyunstudy-v3`로 올렸습니다.
 - **네트워크 우선(network-first)**: 온라인이면 HTML을 네트워크에서 먼저 가져와(`cache: 'no-cache'` 재검증) 배포 업데이트가 바로 반영되고, 성공한 응답으로 캐시를 갱신합니다. 오프라인(또는 네트워크 실패)이면 캐시된 `index.html`로 즉시 열립니다.
 - **외부 API는 절대 캐시하지 않음**: `firebaseapp.com`, `firestore.googleapis.com`, `googleapis.com`, `gstatic.com`, `cdnjs.cloudflare.com`, `youtube.com`, `ytimg.com` 등 다른 출처(`url.origin !== self.location.origin`)와 `EXTERNAL_API_HOSTS`, 그리고 GET이 아닌 요청(POST `generateContent`·`streamGenerateContent?alt=sse` 등, 4단계 AI 스트리밍 포함)은 `respondWith` 없이 그대로 통과시켜 절대 캐시하지 않습니다.
 - `index.html`은 `'serviceWorker' in navigator` 이고 `https:` 또는 `localhost`/`127.0.0.1`일 때만 `./sw.js`를 조용히 등록하며, 등록 실패는 삼켜져 앱 동작에 영향이 없습니다.
@@ -126,7 +148,7 @@ service cloud.firestore {
 
 - `index.html` 하나로 동작하며 외부 스크립트·스타일·이미지 리소스를 정적으로 불러오지 않습니다. (같은 폴더의 파비콘·홈 화면 아이콘·`manifest.webmanifest`만 불러오고, 오프라인용 `sw.js`를 HTTPS/localhost에서 조용히 등록합니다. ☁ 동기화는 기본 내장 Firebase 설정으로 시작할 때 Firebase JS SDK v11 모듈 CDN을 동적 `import()`로 불러오고, 큰 PDF 텍스트 추출이 필요할 때만 pdf.js(3.11.174), 수식이 있는 내용을 그릴 때만 KaTeX(0.16.11)를 cdnjs에서 동적 `<script>`/`<link>`로 불러옵니다. 둘 다 실패해도 기존 15MB 이하 `inlineData` 직독과 원문 텍스트 표시로 그대로 동작합니다.)
 - 유튜브 링크를 넣으면 썸네일(`i.ytimg.com`)과 제목(`www.youtube.com/oembed`)만 읽어 미리보기 카드에 보여 줍니다(로딩 실패 시 조용히 생김).
-- 테스트: `python3 tools/test_jaeyunstudy_gemini.py` · `v2` · `sync` · `images` · `phase1` · `phase2` · `phase3`(3단계: SM-2·PWA·유튜브 미리보기·429 폴백·키 발급 가이드) · `phase4`(4단계: SSE 스트리밍·중지·폴백, 휴지통·되돌리기, 빈칸(cloze) 카드, PC 단축키).
+- 테스트: `python3 tools/test_jaeyunstudy_gemini.py` · `v2` · `sync` · `images` · `phase1` · `phase2` · `phase3`(3단계: SM-2·PWA·유튜브 미리보기·429 폴백·키 발급 가이드) · `phase4`(4단계: SSE 스트리밍·중지·폴백, 휴지통·되돌리기, 빈칸(cloze) 카드, PC 단축키) · `phase5`(5단계: 학습 현황·연속·D-day, Anki CSV 내보내기/가져오기, 노트 공유 링크·Markdown·HTML).
 - 입력한 노트·자료·퀴즈 기록과 Gemini API 키는 브라우저의 `localStorage`에 저장됩니다. Gemini API 키는 `☁ 동기화`의 `Gemini API 키도 같이 동기화` 스위치(기본 켜짐)가 켜져 있고 Google 로그인 상태일 때만 본인 계정(uid)의 Firestore 문서로 동기화되고, 스위치를 끄면 기기마다 따로 보관됩니다. 기존에 저장해 둔 `asn_*` 값은 그대로 호환됩니다.
 - AI 기능을 사용할 때만 브라우저가 사용자의 키로 Google Gemini API(`generativelanguage.googleapis.com`)에 직접 요청합니다. 키는 저장소 코드·GitHub·별도 서버·백업 파일에 저장되지 않습니다. 공용 PC에서는 사용 후 `로그아웃`(스위치가 켜져 있으면 이 기기의 키가 자동 삭제)하거나 `키 삭제`를 눌러 주세요. (코드에 내장된 `AIza...` 값 하나는 Firebase 웹 공개 클라이언트 식별자 `DEFAULT_FIREBASE_CONFIG.apiKey`이며 Gemini API 키가 아닙니다. Gemini API 키 하드코딩은 0건입니다.)
 - 첫 방문 시에는 개인 기록 없이 깨끗한 기본 상태로 시작합니다.
@@ -136,7 +158,7 @@ service cloud.firestore {
 ```text
 .
 ├── index.html            # AI 스터디 노트 (단일 HTML 웹앱)
-├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v2 · network-first · 외부 API·스트리밍 POST 통과)
+├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v3 · network-first · 외부 API·스트리밍 POST 통과)
 ├── manifest.webmanifest  # 홈 화면 설치용 웹 앱 매니페스트 (이름·테마 #090c10·아이콘)
 ├── icon.svg              # 앱 아이콘 원본 (다크 차콜 + 보라 펼친 책, 512×512)
 ├── favicon-32.png        # 탭 파비콘 (32×32)

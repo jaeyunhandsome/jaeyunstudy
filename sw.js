@@ -5,9 +5,9 @@
  * - firebaseapp.com · firestore.googleapis.com · googleapis.com · gstatic.com · cdnjs · YouTube(oEmbed·썸네일) 같은
  *   외부 API 요청은 절대 캐시하지 않고 그대로 통과시킨다(respondWith/캐시 저장 없음).
  * - Gemini generateContent · streamGenerateContent?alt=sse(4단계 AI 스트리밍) 같은 POST 요청도 절대 캐시하지 않는다.
- * - 4단계 배포에서 CACHE_NAME을 jaeyunstudy-v2로 올려 이전 앱 셸 캐시(jaeyunstudy-v1)를 활성화 시 정리한다.
+ * - 5단계 배포에서 CACHE_NAME을 jaeyunstudy-v3로 올려 이전 앱 셸 캐시(jaeyunstudy-v2)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v2';
+var CACHE_NAME = 'jaeyunstudy-v3';
 
 var APP_SHELL = [
   './',

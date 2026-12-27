@@ -616,6 +616,71 @@
   .ai-stream-status { font-size: 12.5px; font-weight: 700; color: var(--purple); }
   .ai-stream-preview { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); color: var(--quiet); font-family: var(--mono); font-size: 11.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow-y: auto; }
 
+  /* ---------- 5단계: 학습 현황(통계 · 연속 · D-day) · Anki CSV · 노트 공유 ---------- */
+  .study-strip { min-width: 0; }
+  .study-strip-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .study-strip-head { appearance: none; border: 0; background: transparent; color: var(--text); width: 100%; min-height: 44px; padding: 4px 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; text-align: left; cursor: pointer; }
+  .study-strip-title { font-size: 13px; font-weight: 800; color: var(--purple); flex: 0 0 auto; }
+  .study-strip-sum { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 12.5px; color: var(--quiet); min-width: 0; flex: 1 1 160px; line-height: 1.5; }
+  .study-strip-sum b { color: var(--text); font-weight: 700; }
+  .ss-dot { color: var(--faint); }
+  .study-strip-caret { font-size: 12px; color: var(--purple); margin-left: auto; flex: 0 0 auto; }
+  .study-panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; border-top: 1px solid var(--line); padding-top: 12px; }
+  .study-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+  .study-tile { background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .st-val { font-size: 20px; font-weight: 800; color: var(--purple); line-height: 1.25; }
+  .st-lab { font-size: 11.5px; color: var(--quiet); line-height: 1.4; overflow-wrap: anywhere; }
+  .study-chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; min-width: 0; width: 100%; max-width: 620px; padding: 4px 2px 0; }
+  .sc-col { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+  .sc-cnt { font-size: 10.5px; color: var(--quiet); min-height: 14px; line-height: 14px; }
+  .sc-track { width: 100%; height: 64px; display: flex; align-items: flex-end; border-bottom: 1px solid var(--line); }
+  .sc-bar { width: 100%; max-width: 22px; margin: 0 auto; border-radius: 6px 6px 2px 2px; background: var(--purple); opacity: .72; min-height: 0; }
+  .sc-col.today .sc-bar { opacity: 1; }
+  .sc-col.today .sc-cnt { color: var(--purple); font-weight: 700; }
+  .sc-day { font-size: 11px; color: var(--quiet); white-space: nowrap; }
+  .sc-day.today { color: var(--purple); font-weight: 700; }
+  .study-subjects { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .ss-row { background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .ss-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; min-width: 0; }
+  .ss-name { font-size: 13.5px; font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
+  .ss-meta { font-size: 11.5px; color: var(--quiet); overflow-wrap: anywhere; }
+  .ss-bars { display: flex; flex-direction: column; gap: 4px; }
+  .ss-prog { height: 6px; }
+  .ss-prog.ok i { background: var(--ok); }
+  .ss-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11px; color: var(--quiet); }
+  .study-exams { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .exam-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; min-width: 0; }
+  .exam-dday { flex: 0 0 auto; min-width: 62px; text-align: center; font-size: 13px; font-weight: 800; padding: 5px 8px; border-radius: 10px; background: var(--purple-soft); border: 1px solid var(--purple-line); color: var(--purple); }
+  .exam-dday.today { background: var(--bad-soft); border-color: var(--bad-line); color: var(--bad); }
+  .exam-dday.soon { background: var(--purple); border-color: var(--purple); color: var(--on-purple); }
+  .exam-dday.past { background: var(--panel); border-color: var(--line); color: var(--faint); }
+  .exam-info { flex: 1 1 130px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .exam-title { font-size: 14px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+  .exam-meta { font-size: 11.5px; color: var(--quiet); overflow-wrap: anywhere; }
+  .exam-acts { display: flex; flex-wrap: wrap; gap: 6px; flex: 0 0 auto; }
+  .exam-acts .btn.small { padding: 0 10px; }
+  .exam-del-confirm { flex: 1 1 100%; }
+  .exam-form { display: flex; flex-direction: column; gap: 8px; background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 12px; min-width: 0; }
+  .exam-form.editing { border-color: var(--purple-line); }
+  .exam-form-row { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .exam-form-row .input { flex: 1 1 130px; min-width: 0; }
+  .card-csv-tools { flex-wrap: wrap; }
+  .csv-import-panel { gap: 10px; }
+  .csv-preview-count { font-size: 13.5px; color: var(--text); line-height: 1.5; }
+  .csv-preview-count b { color: var(--purple); }
+  .share-sheet { max-width: 540px; }
+  .share-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .share-opt { background: var(--fill); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .share-opt-title { font-size: 13px; font-weight: 800; color: var(--purple); }
+  .share-link-out { display: flex; flex-direction: column; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; font-size: 11.5px; }
+  .share-link-out .mono { color: var(--purple); overflow-wrap: anywhere; word-break: break-all; max-height: 96px; overflow-y: auto; }
+  .share-preview-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .sp-meta { display: flex; flex-wrap: wrap; gap: 6px 8px; font-size: 12px; }
+  .sp-title { font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; margin: 0; text-wrap: balance; }
+  .sp-summary { font-size: 13.5px; color: var(--quiet); line-height: 1.6; overflow-wrap: anywhere; }
+  .sp-chk { cursor: default; }
+  .share-preview-actions .btn { flex: 1 1 120px; }
+
   @media (min-width: 760px) {
     .wrap { padding-left: 26px; padding-right: 26px; }
     .top { margin-left: -26px; margin-right: -26px; padding-left: 26px; padding-right: 26px; }
@@ -967,6 +1032,7 @@
     body { font-size: 11pt; line-height: 1.55; }
     #wrap, #aiSetOverlay, #toast, #chatMediaOverlay { display: none !important; }
     #undoBar { display: none !important; }
+    #shareOverlay, #sharePreviewOverlay { display: none !important; }
     #printSheet { display: block !important; color: #111111; background: #ffffff; }
     #printSheet .print-sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 9.5pt; color: #444; border-bottom: 1px solid #999; padding-bottom: 2mm; }
     #printSheet .ps-title { font-size: 19pt; font-weight: 800; margin: 2mm 0 1mm; line-height: 1.3; color: #111; }
@@ -1028,6 +1094,7 @@
     <!-- ================= 노트 탭 ================= -->
     <section id="viewNotes" class="view" role="tabpanel" aria-label="노트">
       <div id="noteListWrap" class="view">
+        <div id="studyStrip" class="study-strip" aria-label="학습 현황"></div>
         <div id="noteSubjectChips" class="chiprow" aria-label="과목 필터"></div>
         <div id="subjectManager" class="card subject-manager" hidden>
           <div class="sec-head">과목 관리</div>
@@ -1066,6 +1133,7 @@
         <div class="detail-top-row">
           <button type="button" class="btn ghost back-btn" data-act="note-back">← 목록으로</button>
           <div class="detail-top-tools">
+            <button type="button" class="btn small" id="noteShareBtn" data-act="note-share-open">공유</button>
             <button type="button" class="btn small" id="notePrintBtn" data-act="note-print-open">🖨 PDF/인쇄</button>
             <button type="button" class="btn small" id="noteEditBtn" data-act="note-edit-start">✎ 편집</button>
           </div>
@@ -1174,6 +1242,14 @@
         <button type="button" class="btn small" data-act="card-shuffle">셔플</button>
         <button type="button" class="btn small ghost" data-act="card-reset-ask">기록 초기화</button>
       </div>
+      <div class="row-tools card-csv-tools">
+        <button type="button" class="btn small" id="cardAnkiExportBtn" data-act="anki-export">Anki CSV 내보내기</button>
+        <label class="btn small file-btn" for="csvImportFile">CSV 가져오기</label>
+        <input id="csvImportFile" class="file-input" type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain">
+      </div>
+      <p class="hint">Anki CSV 내보내기는 지금 고른 과목·노트의 카드를 Front·Back·Tags 3열 UTF-8(BOM) CSV로 저장해요. CSV 가져오기는 .csv·.tsv·.txt에서 Front·Back(선택 Tags)을 읽어요.</p>
+      <p id="csvMsg" class="field-hint" hidden></p>
+      <div id="csvImportPanel" class="card csv-import-panel" hidden></div>
       <div id="cardResetConfirm" hidden></div>
       <p class="hint">카드 자체를 탭하면 질문과 답이 뒤집혀요. 답을 본 뒤 다시·어려움·보통·쉬움으로 평가하면 SM-2 간격으로 다음 복습 날짜가 자동 예약되고, 헷갈림·알고 있음은 기존처럼 학습 상태를 저장하고 다음 카드로 넘어가요.</p>
     </section>
@@ -1396,6 +1472,12 @@
       <div id="backupPreview" class="confirm-box" hidden></div>
       <div class="set-divider"></div>
       <div class="set-item">
+        <div class="sec-head">Anki CSV · 카드 내보내기</div>
+        <p class="field-hint">모든 카드를 Anki 호환 CSV(Front·Back·Tags, UTF-8 BOM)로 내보내요. 과목별로 내보내려면 카드 탭에서 과목을 고른 뒤 <b>Anki CSV 내보내기</b>를 누르세요.</p>
+        <button type="button" class="btn wide" id="dataAnkiExportBtn" data-act="anki-export-all">Anki CSV 내보내기 (전체 카드)</button>
+      </div>
+      <div class="set-divider"></div>
+      <div class="set-item">
         <div class="sec-head">로컬 사진·PDF 캐시</div>
         <p id="mediaCacheState" class="field-hint">이 브라우저에만 저장되는 사진·PDF 원본 캐시예요. 클라우드 동기화와 JSON 백업에는 포함되지 않아요.</p>
         <button type="button" class="btn wide" id="mediaCacheClearBtn" data-act="media-cache-clear-ask">로컬 사진·PDF 캐시 비우기</button>
@@ -1489,6 +1571,30 @@ service cloud.firestore {
   </div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="shareOverlay" class="ai-overlay" hidden>
+  <div class="ai-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="ai-sheet-head">
+      <h2 id="shareTitle" class="sec-title">노트 공유</h2>
+      <button type="button" class="btn ghost small" data-act="note-share-close" aria-label="공유 닫기">닫기</button>
+    </div>
+    <div id="shareBody" class="share-body"></div>
+    <p id="shareMsg" class="field-hint" hidden></p>
+  </div>
+</div>
+<div id="sharePreviewOverlay" class="ai-overlay" hidden>
+  <div class="ai-sheet share-sheet" role="dialog" aria-modal="true" aria-labelledby="sharePreviewTitle">
+    <div class="ai-sheet-head">
+      <h2 id="sharePreviewTitle" class="sec-title">공유된 노트 미리보기</h2>
+      <button type="button" class="btn ghost small" data-act="share-preview-close" aria-label="미리보기 닫기">닫기</button>
+    </div>
+    <div id="sharePreviewBody" class="share-preview-body"></div>
+    <p id="sharePreviewMsg" class="field-hint" hidden></p>
+    <div class="confirm-row share-preview-actions">
+      <button type="button" class="btn primary" id="shareAddBtn" data-act="share-preview-add">내 노트에 추가</button>
+      <button type="button" class="btn ghost" data-act="share-preview-close">닫기</button>
+    </div>
+  </div>
+</div>
 <div id="undoBar" class="undo-bar" role="status" aria-live="polite" hidden>
   <span id="undoText" class="undo-text"></span>
   <button type="button" class="btn small primary" id="undoBtn" data-act="trash-undo">되돌리기</button>
@@ -2815,6 +2921,22 @@ var state = {
   matStreamText: '',
   matAbort: null,
   matStopRequested: false,
+  studyOpen: false,
+  examForm: { title: '', subject: '', date: '' },
+  examEditId: '',
+  examErr: '',
+  examDeleteConfirmId: '',
+  csvImport: null,
+  csvMsg: { text: '', kind: '' },
+  shareOpen: false,
+  shareNoteId: '',
+  shareBusy: false,
+  shareLink: '',
+  shareMsg: { text: '', kind: '' },
+  sharePreview: null,
+  sharePreviewMsg: { text: '', kind: '' },
+  lastCsvExport: null,
+  lastNoteExport: null,
   chat: { chats: [], currentId: null, msgs: [], noteIds: [], attachments: [], busy: false, err: '', renameOpen: false, deleteConfirm: false, saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}, mediaView: null, streaming: false, streamText: '', abort: null, abortable: false, stopRequested: false, autoScroll: true },
   fbSync: {
     phase: 'login', email: '', uid: '', user: null,
@@ -2959,6 +3081,7 @@ function noteMatchesQuery(n, query) {
 }
 function renderNotesView() {
   sanitizeFilters();
+  renderStudyStrip();
   var notes = getNotes();
   var subjects = getSubjects();
   var counts = {};
@@ -3057,6 +3180,7 @@ function renderNoteDetail() {
   var editing = !!(state.noteEditing && state.noteEdit && state.noteEdit.id === n.id);
   show($('noteEditBtn'), !editing);
   show($('notePrintBtn'), !editing);
+  show($('noteShareBtn'), !editing);
   show($('noteEditPanel'), editing);
   show($('noteDetailCard'), !editing);
   show($('noteDetailActions'), !editing);
@@ -4099,6 +4223,7 @@ function renderCardsView() {
     }
   }
   renderCardDeleteConfirm();
+  renderCsvImportPanel();
 }
 function stepCard(delta) {
   var len = state.cardDeck.length;
@@ -4136,6 +4261,9 @@ function rateCard(rating) {
   map[id] = next;
   srsSaveMap(map);
   lsSet('asn_card_' + id, rating === 'again' ? 'hard' : 'know');
+  var ratedCard = cardById(id);
+  var ratedNote = ratedCard ? noteById(ratedCard.noteId) : null;
+  studyLogAddCards(ratedNote ? ratedNote.subject : '기타', 1, now);
   var prevLen = deck.length;
   state.cardFlipped = false;
   syncDeck();
@@ -4885,6 +5013,8 @@ function pickQuiz(arg) {
   state.quizAnswered = true;
   state.quizSeen = (state.quizSeen || 0) + 1;
   var ok = isCorrectAnswer(q, val);
+  var quizNoteObj = noteById(q.noteId);
+  studyLogAddQuiz(quizNoteObj ? quizNoteObj.subject : '기타', ok ? 1 : 0, 1, Date.now());
   var wasWrong = lsGet('asn_qwrong_' + q.id) === '1';
   if (ok) {
     state.quizCorrect = (state.quizCorrect || 0) + 1;
@@ -5050,6 +5180,17 @@ function submitExam() {
   }
   var total = items.length;
   ex.report = { items: items, score: score, total: total, pct: total ? Math.round(score / total * 100) : 0, elapsed: ex.elapsed };
+  var examBySubject = {};
+  for (var esi = 0; esi < items.length; esi++) {
+    var sq = quizById(items[esi].id);
+    if (!sq) continue;
+    var sn = noteById(sq.noteId);
+    var sName = sn ? sn.subject : '기타';
+    if (!hasOwnKey(examBySubject, sName)) examBySubject[sName] = { correct: 0, total: 0 };
+    examBySubject[sName].total++;
+    if (items[esi].ok) examBySubject[sName].correct++;
+  }
+  for (var esKey in examBySubject) if (hasOwnKey(examBySubject, esKey)) studyLogAddQuiz(esKey, examBySubject[esKey].correct, examBySubject[esKey].total, Date.now());
   renderQuizView();
   toast('제출 완료 · ' + score + '/' + total);
 }
@@ -8510,8 +8651,8 @@ function cancelBackup() {
   renderDataSection();
 }
 function mergeBackupData(data) {
-  var arrayKeys = ['asn_notes', 'asn_cards', 'asn_quizzes', 'asn_subjects', 'asn_chats', 'asn_trash_v1'];
-  var objKeys = ['asn_note_edits', 'asn_card_edits', 'asn_quiz_edits', 'asn_subject_edits'];
+  var arrayKeys = ['asn_notes', 'asn_cards', 'asn_quizzes', 'asn_subjects', 'asn_chats', 'asn_trash_v1', 'asn_exams_v1'];
+  var objKeys = ['asn_note_edits', 'asn_card_edits', 'asn_quiz_edits', 'asn_subject_edits', 'asn_study_log_v1'];
   for (var k in data) {
     if (!hasOwnKey(data, k)) continue;
     if (k === AI_KEY_STORE) {
@@ -8583,6 +8724,10 @@ function afterDataRestore() {
   state.studyMsg = { text: '', kind: '' };
   state.aiSysMsg = { text: '', kind: '' };
   state.trashOpen = false; state.trashConfirm = null; state.trashClearAsk = false; state.trashMsg = '';
+  state.studyOpen = false; state.examForm = { title: '', subject: '', date: '' }; state.examEditId = ''; state.examErr = ''; state.examDeleteConfirmId = '';
+  state.csvImport = null; state.csvMsg = { text: '', kind: '' };
+  state.shareOpen = false; state.shareBusy = false; state.shareLink = ''; state.shareMsg = { text: '', kind: '' };
+  state.sharePreview = null; state.sharePreviewMsg = { text: '', kind: '' };
   hideUndoBar();
   initChat();
   resetDeck();
@@ -8593,6 +8738,9 @@ function afterDataRestore() {
   if (aiKeyInp) aiKeyInp.value = getApiKey();
   renderCurrentTab();
   renderHeadMeta();
+  renderShareOverlay();
+  renderSharePreview();
+  renderCsvImportPanel();
 }
 function applyBackup(mode) {
   var pb = state.pendingBackup;
@@ -8629,12 +8777,13 @@ function dataResetProgressYes() {
     if (k.indexOf('asn_card_') === 0 && k !== 'asn_card_edits' && k.indexOf('asn_card_del_') !== 0) lsDel(k);
   }
   lsDel(SRS_STORE);
+  lsDel(STUDY_LOG_STORE);
   state.resetProgressAsk = false;
   state.resetCardsConfirm = false;
   state.quizDone = false;
   resetDeck();
   rebuildQuizPool();
-  state.dataMsg = { text: '학습 기록(암기 체크·카드 학습 상태·퀴즈 오답)을 초기화했어요. 노트·카드·퀴즈 내용은 그대로예요.', kind: 'ok' };
+  state.dataMsg = { text: '학습 기록(암기 체크·카드 학습 상태·퀴즈 오답·학습 통계)을 초기화했어요. 노트·카드·퀴즈 내용은 그대로예요.', kind: 'ok' };
   renderDataSection();
   if (state.tab === 'notes' || state.tab === 'cards' || state.tab === 'quiz') renderCurrentTab();
   renderHeadMeta();
@@ -8684,7 +8833,7 @@ function renderDataSection() {
   var rp = $('dataResetProgress');
   if (rp) {
     if (state.resetProgressAsk) {
-      rp.innerHTML = '<div class="confirm-box"><p class="confirm-text">암기 체크·카드 학습 상태(알고 있음·헷갈림)·복습 일정·퀴즈 오답 기록을 모두 지울까요? 노트·카드·퀴즈 내용은 그대로 남아요.</p>'
+      rp.innerHTML = '<div class="confirm-box"><p class="confirm-text">암기 체크·카드 학습 상태(알고 있음·헷갈림)·복습 일정·퀴즈 오답 기록·학습 통계를 모두 지울까요? 노트·카드·퀴즈 내용은 그대로 남아요.</p>'
         + '<div class="confirm-row"><button type="button" class="btn danger" data-act="data-reset-progress-yes">초기화</button>'
         + '<button type="button" class="btn ghost" data-act="data-reset-progress-no">취소</button></div></div>';
       rp.hidden = false;
@@ -11189,6 +11338,1430 @@ function renderChatMediaModal() {
   ov.hidden = false;
 }
 
+/* =====================================================================
+   5단계 #5 — 학습 현황: 일별 학습 기록(asn_study_log_v1) · 연속 학습(streak) · 시험 D-day(asn_exams_v1)
+   - asn_study_log_v1: { "YYYY-MM-DD": { cards, quizTotal, quizCorrect, subjects: { 과목: { cards, quizTotal, quizCorrect } } } }
+     · 카드 SM-2 평가(rateCard)와 퀴즈 답(연습 pickQuiz · 실전 submitExam)을 기록하고 180일 이전 날짜는 저장 시 정리한다.
+   - asn_exams_v1: [{ id, title, subject, date: "YYYY-MM-DD" }] 날짜 오름차순.
+   - 둘 다 asn_* 키라서 Firestore 실시간 동기화·JSON 백업(API 키 제외)에 자동 포함된다.
+   ===================================================================== */
+var STUDY_LOG_STORE = 'asn_study_log_v1';
+var STUDY_LOG_RETENTION_DAYS = 180;
+var EXAMS_STORE = 'asn_exams_v1';
+var EXAM_TITLE_MAX = 60;
+var EXAM_SUBJECT_MAX = 24;
+
+function studyDayKey(ms) {
+  var d = new Date(ms === undefined ? Date.now() : Number(ms));
+  function p(x) { return (x < 10 ? '0' : '') + x; }
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function studyDayNum(key) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key === null || key === undefined ? '' : key));
+  if (!m) return NaN;
+  var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  var t = Date.UTC(y, mo - 1, d);
+  var dt = new Date(t);
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return NaN;
+  return Math.round(t / 86400000);
+}
+function isValidYmd(key) { return !isNaN(studyDayNum(key)); }
+function studyCountNum(x) { var n = Number(x); return (n > 0 && isFinite(n)) ? Math.floor(n) : 0; }
+function studyDayEntryClean(e) {
+  if (!e || typeof e !== 'object' || Array.isArray(e)) return null;
+  var out = { cards: studyCountNum(e.cards), quizTotal: studyCountNum(e.quizTotal), quizCorrect: studyCountNum(e.quizCorrect), subjects: {} };
+  if (out.quizCorrect > out.quizTotal) out.quizCorrect = out.quizTotal;
+  if (e.subjects && typeof e.subjects === 'object' && !Array.isArray(e.subjects)) {
+    for (var k in e.subjects) {
+      if (!hasOwnKey(e.subjects, k)) continue;
+      var s = e.subjects[k];
+      if (!s || typeof s !== 'object') continue;
+      var c = studyCountNum(s.cards), qt = studyCountNum(s.quizTotal), qc = Math.min(qt, studyCountNum(s.quizCorrect));
+      if (c || qt) out.subjects[String(k)] = { cards: c, quizTotal: qt, quizCorrect: qc };
+    }
+  }
+  return out;
+}
+/* 180일 이전 날짜 키와 형식이 잘못된 키는 저장 시 정리한다 */
+function studyLogPrune(log, now) {
+  var today = Math.round(studyDayNum(studyDayKey(now === undefined ? Date.now() : now)));
+  var cutoff = today - STUDY_LOG_RETENTION_DAYS;
+  var out = {};
+  if (!log || typeof log !== 'object' || Array.isArray(log)) return out;
+  for (var k in log) {
+    if (!hasOwnKey(log, k)) continue;
+    var dn = studyDayNum(k);
+    if (isNaN(dn) || dn < cutoff) continue;
+    var e = studyDayEntryClean(log[k]);
+    if (e) out[k] = e;
+  }
+  return out;
+}
+function studyLogLoad(now) {
+  var raw = parseJsonObj(lsGet(STUDY_LOG_STORE));
+  return studyLogPrune(raw || {}, now);
+}
+function studyLogSave(log, now) {
+  var pruned = studyLogPrune(log, now);
+  lsSet(STUDY_LOG_STORE, JSON.stringify(pruned));
+  return pruned;
+}
+function studyLogBump(log, dayKey, subject, cards, quizTotal, quizCorrect) {
+  var e = log[dayKey] || { cards: 0, quizTotal: 0, quizCorrect: 0, subjects: {} };
+  cards = studyCountNum(cards);
+  quizTotal = studyCountNum(quizTotal);
+  quizCorrect = Math.min(quizTotal, studyCountNum(quizCorrect));
+  e.cards += cards;
+  e.quizTotal += quizTotal;
+  e.quizCorrect += quizCorrect;
+  subject = String(subject || '기타');
+  var s = e.subjects[subject] || { cards: 0, quizTotal: 0, quizCorrect: 0 };
+  s.cards += cards;
+  s.quizTotal += quizTotal;
+  s.quizCorrect += quizCorrect;
+  e.subjects[subject] = s;
+  log[dayKey] = e;
+  return log;
+}
+function studyLogAddCards(subject, count, now) {
+  count = studyCountNum(count);
+  if (count <= 0) return;
+  var ms = (now === undefined ? Date.now() : now);
+  var log = studyLogLoad(ms);
+  studyLogBump(log, studyDayKey(ms), subject, count, 0, 0);
+  studyLogSave(log, ms);
+}
+function studyLogAddQuiz(subject, correct, total, now) {
+  total = studyCountNum(total);
+  if (total <= 0) return;
+  correct = Math.min(total, studyCountNum(correct));
+  var ms = (now === undefined ? Date.now() : now);
+  var log = studyLogLoad(ms);
+  studyLogBump(log, studyDayKey(ms), subject, 0, total, correct);
+  studyLogSave(log, ms);
+}
+function studyDayActive(e) { return !!(e && (studyCountNum(e.cards) > 0 || studyCountNum(e.quizTotal) > 0)); }
+function studyDayTotal(e) { return e ? studyCountNum(e.cards) + studyCountNum(e.quizTotal) : 0; }
+/* 연속 학습: 오늘이 0이면 어제까지 거슬러 올라가 현재 연속을 세고(아침에 0으로 보이지 않게), 최고 연속도 함께 계산 */
+function studyStreak(log, now) {
+  now = (now === undefined ? Date.now() : now);
+  var today = Math.round(studyDayNum(studyDayKey(now)));
+  var active = {};
+  if (log && typeof log === 'object') {
+    for (var k in log) {
+      if (!hasOwnKey(log, k)) continue;
+      if (!studyDayActive(log[k])) continue;
+      var dn = studyDayNum(k);
+      if (!isNaN(dn)) active[String(dn)] = 1;
+    }
+  }
+  var cur = 0;
+  var anchor = active[String(today)] ? today : (active[String(today - 1)] ? today - 1 : 0);
+  if (anchor) { var x = anchor; while (active[String(x)]) { cur++; x--; } }
+  var nums = [];
+  for (var key in active) if (hasOwnKey(active, key)) nums.push(Number(key));
+  nums.sort(function (a, b) { return a - b; });
+  var best = 0, run = 0, prev = null;
+  for (var i = 0; i < nums.length; i++) {
+    run = (prev !== null && nums[i] === prev + 1) ? run + 1 : 1;
+    if (run > best) best = run;
+    prev = nums[i];
+  }
+  if (cur > best) best = cur;
+  return { current: cur, longest: best };
+}
+function studyTodayEntry(log, now) {
+  var k = studyDayKey(now === undefined ? Date.now() : now);
+  return (log && log[k]) ? log[k] : { cards: 0, quizTotal: 0, quizCorrect: 0, subjects: {} };
+}
+var STUDY_WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+/* 최근 7일(오늘 포함) 막대 그래프 데이터 */
+function studyLast7Days(log, now) {
+  now = (now === undefined ? Date.now() : now);
+  var out = [];
+  var today = Math.round(studyDayNum(studyDayKey(now)));
+  function p(x) { return (x < 10 ? '0' : '') + x; }
+  for (var i = 6; i >= 0; i--) {
+    var dn = today - i;
+    var d = new Date(dn * 86400000);
+    var key = d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+    var e = (log && log[key]) ? log[key] : null;
+    out.push({ key: key, label: STUDY_WEEKDAYS[d.getUTCDay()], cards: e ? studyCountNum(e.cards) : 0, quizTotal: e ? studyCountNum(e.quizTotal) : 0, quizCorrect: e ? studyCountNum(e.quizCorrect) : 0, total: studyDayTotal(e), today: i === 0 });
+  }
+  return out;
+}
+
+/* ----- 시험 D-day 관리 (asn_exams_v1) ----- */
+function examClean(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  var title = String(raw.title || '').replace(/\s+/g, ' ').trim().slice(0, EXAM_TITLE_MAX);
+  var date = String(raw.date || '').trim();
+  if (!title || !isValidYmd(date)) return null;
+  return {
+    id: String(raw.id || newId('exam')),
+    title: title,
+    subject: String(raw.subject || '').replace(/\s+/g, ' ').trim().slice(0, EXAM_SUBJECT_MAX),
+    date: date
+  };
+}
+function examsSort(list) {
+  return list.sort(function (a, b) {
+    if (a.date < b.date) return -1;
+    if (a.date > b.date) return 1;
+    return a.title < b.title ? -1 : (a.title > b.title ? 1 : 0);
+  });
+}
+function examsLoad() {
+  var raw = readJsonArray(EXAMS_STORE);
+  var out = [], seen = {};
+  for (var i = 0; i < raw.length; i++) {
+    var e = examClean(raw[i]);
+    if (!e || seen[e.id]) continue;
+    seen[e.id] = 1;
+    out.push(e);
+  }
+  return examsSort(out);
+}
+function examsSave(list) {
+  var clean = [];
+  for (var i = 0; i < (list || []).length; i++) {
+    var e = examClean(list[i]);
+    if (e) clean.push({ id: e.id, title: e.title, subject: e.subject, date: e.date });
+  }
+  examsSort(clean);
+  lsSet(EXAMS_STORE, JSON.stringify(clean));
+  return clean;
+}
+function examDaysLeft(date, now) {
+  var dn = studyDayNum(date);
+  if (isNaN(dn)) return null;
+  var today = Math.round(studyDayNum(studyDayKey(now === undefined ? Date.now() : now)));
+  return dn - today;
+}
+function examDdayLabel(date, now) {
+  var d = examDaysLeft(date, now);
+  if (d === null) return '';
+  if (d === 0) return 'D-Day';
+  if (d > 0) return 'D-' + d;
+  return 'D+' + Math.abs(d);
+}
+function examDdayClass(date, now) {
+  var d = examDaysLeft(date, now);
+  if (d === null) return '';
+  if (d < 0) return 'past';
+  if (d === 0) return 'today';
+  if (d <= 7) return 'soon';
+  return 'upcoming';
+}
+/* 가장 가까운 '다가오는' 시험 (오늘 포함). 없으면 null */
+function examNearest(list, now) {
+  var arr = list || examsLoad();
+  for (var i = 0; i < arr.length; i++) {
+    var d = examDaysLeft(arr[i].date, now);
+    if (d !== null && d >= 0) return arr[i];
+  }
+  return null;
+}
+function examFormState() {
+  if (!state.examForm || typeof state.examForm !== 'object') state.examForm = { title: '', subject: '', date: '' };
+  return state.examForm;
+}
+function examSaveForm() {
+  var tEl = $('examTitleInput'), sEl = $('examSubjectInput'), dEl = $('examDateInput');
+  var title = String((tEl && tEl.value) || '').replace(/\s+/g, ' ').trim();
+  var subject = String((sEl && sEl.value) || '').replace(/\s+/g, ' ').trim();
+  var date = String((dEl && dEl.value) || '').trim();
+  state.examForm = { title: title, subject: subject, date: date };
+  if (!title) { state.examErr = '시험 이름을 입력해 주세요.'; renderStudyStrip(); return; }
+  if (!isValidYmd(date)) { state.examErr = '시험 날짜를 골라 주세요 (YYYY-MM-DD).'; renderStudyStrip(); return; }
+  title = title.slice(0, EXAM_TITLE_MAX);
+  subject = subject.slice(0, EXAM_SUBJECT_MAX);
+  var list = examsLoad();
+  if (state.examEditId) {
+    var found = false;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === state.examEditId) { list[i].title = title; list[i].subject = subject; list[i].date = date; found = true; break; }
+    }
+    if (!found) list.push({ id: newId('exam'), title: title, subject: subject, date: date });
+    state.examEditId = '';
+    examsSave(list);
+    toast('시험 일정을 수정했어요');
+  } else {
+    list.push({ id: newId('exam'), title: title, subject: subject, date: date });
+    examsSave(list);
+    toast('시험 일정을 추가했어요');
+  }
+  state.examForm = { title: '', subject: '', date: '' };
+  state.examErr = '';
+  if (tEl) tEl.value = '';
+  if (sEl) sEl.value = '';
+  if (dEl) dEl.value = '';
+  renderStudyStrip();
+}
+function examEditStart(id) {
+  var list = examsLoad();
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].id !== id) continue;
+    state.examEditId = id;
+    state.examForm = { title: list[i].title, subject: list[i].subject, date: list[i].date };
+    state.examErr = '';
+    state.examDeleteConfirmId = '';
+    state.studyOpen = true;
+    renderStudyStrip();
+    var ti = $('examTitleInput'); if (ti && ti.focus) ti.focus();
+    return;
+  }
+}
+function examEditCancel() {
+  state.examEditId = '';
+  state.examForm = { title: '', subject: '', date: '' };
+  state.examErr = '';
+  renderStudyStrip();
+}
+function examDelete(id) {
+  var list = examsLoad();
+  var next = [];
+  for (var i = 0; i < list.length; i++) if (list[i].id !== id) next.push(list[i]);
+  examsSave(next);
+  if (state.examEditId === id) { state.examEditId = ''; state.examForm = { title: '', subject: '', date: '' }; }
+  state.examDeleteConfirmId = '';
+  state.examErr = '';
+  renderStudyStrip();
+  toast('시험 일정을 삭제했어요');
+}
+
+/* ----- 과목별 진도 (암기 체크 · 카드 익힘/복습 대기) ----- */
+function studySubjectStats(now) {
+  now = (now === undefined ? Date.now() : now);
+  var subjects = getSubjects();
+  var notes = getNotes();
+  var cards = getAllCards();
+  var srs = srsMap();
+  var map = {};
+  function ensure(name) {
+    name = String(name || '기타');
+    if (!map[name]) map[name] = { name: name, notes: 0, checksDone: 0, checksTotal: 0, cardsTotal: 0, cardsMastered: 0, cardsDue: 0 };
+    return map[name];
+  }
+  for (var a = 0; a < subjects.length; a++) ensure(subjects[a]);
+  for (var i = 0; i < notes.length; i++) {
+    var n = notes[i], st = ensure(n.subject), cs = checkStats(n);
+    st.notes++;
+    st.checksDone += cs.done;
+    st.checksTotal += cs.total;
+  }
+  for (var k = 0; k < cards.length; k++) {
+    var c = cards[k], nn = noteById(c.noteId);
+    if (!nn) continue;
+    var s = ensure(nn.subject);
+    s.cardsTotal++;
+    var e = srsGet(c.id, srs);
+    if (e && Number(e.reps) >= 1) s.cardsMastered++;
+    if (srsIsDue(c.id, now, srs)) s.cardsDue++;
+  }
+  var out = [];
+  for (var m = 0; m < subjects.length; m++) if (map[subjects[m]]) out.push(map[subjects[m]]);
+  return out;
+}
+function studySubjectsHtml(now) {
+  var list = studySubjectStats(now);
+  var h = '';
+  for (var i = 0; i < list.length; i++) {
+    var s = list[i];
+    var chkPct = s.checksTotal ? Math.round(s.checksDone / s.checksTotal * 100) : 0;
+    var cardPct = s.cardsTotal ? Math.round(s.cardsMastered / s.cardsTotal * 100) : 0;
+    h += '<div class="ss-row">'
+      + '<div class="ss-top"><span class="ss-name">' + esc(s.name) + '</span>'
+      + '<span class="ss-meta mono">노트 ' + s.notes + ' · 암기 ' + s.checksDone + '/' + s.checksTotal + ' · 카드 ' + s.cardsMastered + '/' + s.cardsTotal + (s.cardsTotal ? ' · 복습 대기 ' + s.cardsDue : '') + '</span></div>'
+      + '<div class="ss-bars">'
+      + '<div class="prog ss-prog" title="암기 체크 ' + chkPct + '%"><i style="width:' + chkPct + '%"></i></div>'
+      + '<div class="prog ss-prog ok" title="카드 익힘 ' + cardPct + '%"><i style="width:' + cardPct + '%"></i></div>'
+      + '</div>'
+      + '<div class="ss-legend"><span>암기 체크 ' + chkPct + '%</span><span>카드 익힘 ' + cardPct + '%</span></div>'
+      + '</div>';
+  }
+  if (!h) h = '<div class="empty-inline">아직 과목이 없어요. 자료 탭에서 강의 자료를 저장해 노트를 만들어 보세요.</div>';
+  return h;
+}
+
+/* ----- 시험 목록 · 추가/수정 폼 HTML ----- */
+function studyExamsHtml(exams, now) {
+  if (!exams || !exams.length) return '<div class="empty-inline">아직 등록한 시험이 없어요. 아래에서 시험 이름과 날짜를 넣어 추가해 보세요.</div>';
+  var h = '';
+  for (var i = 0; i < exams.length; i++) {
+    var ex = exams[i];
+    var label = examDdayLabel(ex.date, now);
+    var cls = examDdayClass(ex.date, now);
+    h += '<div class="exam-row">'
+      + '<div class="exam-dday ' + cls + ' mono">' + esc(label) + '</div>'
+      + '<div class="exam-info"><div class="exam-title">' + esc(ex.title) + '</div><div class="exam-meta">' + esc(ex.date) + (ex.subject ? ' · ' + esc(ex.subject) : '') + '</div></div>'
+      + '<div class="exam-acts">'
+      + '<button type="button" class="btn small ghost" data-act="exam-edit" data-arg="' + esc(ex.id) + '">수정</button>'
+      + '<button type="button" class="btn small danger-ghost" data-act="exam-delete-ask" data-arg="' + esc(ex.id) + '">삭제</button>'
+      + '</div></div>';
+    if (state.examDeleteConfirmId === ex.id) {
+      h += '<div class="confirm-box exam-del-confirm"><p class="confirm-text">「' + esc(ex.title) + '」 시험 일정을 삭제할까요?</p>'
+        + '<div class="confirm-row"><button type="button" class="btn danger" data-act="exam-delete-yes" data-arg="' + esc(ex.id) + '">삭제</button>'
+        + '<button type="button" class="btn ghost" data-act="exam-delete-no">취소</button></div></div>';
+    }
+  }
+  return h;
+}
+function studyExamFormHtml() {
+  var f = examFormState();
+  var editing = !!state.examEditId;
+  var h = '<div class="exam-form' + (editing ? ' editing' : '') + '">';
+  h += '<div class="sec-head">' + (editing ? '시험 일정 수정' : '시험 추가') + '</div>';
+  h += '<div class="exam-form-row">'
+    + '<input id="examTitleInput" class="input" type="text" placeholder="시험 이름 (예: 일반화학 기말고사)" autocomplete="off" maxlength="60" data-exam-field="title" value="' + esc(f.title || '') + '">'
+    + '</div>';
+  h += '<div class="exam-form-row two">'
+    + '<input id="examSubjectInput" class="input" type="text" placeholder="과목 (선택)" autocomplete="off" maxlength="24" data-exam-field="subject" value="' + esc(f.subject || '') + '">'
+    + '<input id="examDateInput" class="input" type="date" data-exam-field="date" aria-label="시험 날짜" value="' + esc(f.date || '') + '">'
+    + '</div>';
+  if (state.examErr) h += '<p id="examErr" class="form-err" role="alert">' + esc(state.examErr) + '</p>';
+  h += '<div class="confirm-row">'
+    + '<button type="button" class="btn primary" data-act="exam-save">' + (editing ? '수정 저장' : '시험 추가') + '</button>'
+    + (editing ? '<button type="button" class="btn ghost" data-act="exam-edit-cancel">취소</button>' : '')
+    + '</div></div>';
+  return h;
+}
+
+/* ----- 학습 현황 접힘/펼침 스트립 (노트 탭 맨 위) ----- */
+function studySummaryParts(now) {
+  var log = studyLogLoad(now);
+  var today = studyTodayEntry(log, now);
+  var streak = studyStreak(log, now);
+  var near = examNearest(examsLoad(), now);
+  return {
+    cards: today.cards,
+    streak: streak.current,
+    near: near,
+    nearLabel: near ? examDdayLabel(near.date, now) : ''
+  };
+}
+function studyPanelHtml(now, log, today, streak, exams) {
+  var days = studyLast7Days(log, now);
+  var maxDay = 0;
+  for (var i = 0; i < days.length; i++) if (days[i].total > maxDay) maxDay = days[i].total;
+  var acc = today.quizTotal ? Math.round(today.quizCorrect / today.quizTotal * 100) : null;
+  var h = '<div id="studyPanel" class="study-panel">';
+  h += '<div class="study-tiles">'
+    + '<div class="study-tile"><div class="st-val mono">' + today.cards + '</div><div class="st-lab">오늘 복습한 카드</div></div>'
+    + '<div class="study-tile"><div class="st-val mono">' + (acc === null ? '—' : acc + '%') + '</div><div class="st-lab">오늘 퀴즈 정답률' + (today.quizTotal ? ' (' + today.quizCorrect + '/' + today.quizTotal + ')' : '') + '</div></div>'
+    + '<div class="study-tile"><div class="st-val mono">' + streak.current + '일</div><div class="st-lab">현재 연속 학습</div></div>'
+    + '<div class="study-tile"><div class="st-val mono">' + streak.longest + '일</div><div class="st-lab">최고 연속 기록</div></div>'
+    + '</div>';
+  h += '<div class="sec-head">최근 7일 학습량</div>';
+  h += '<div class="study-chart" role="img" aria-label="최근 7일 학습량 막대 그래프">';
+  for (var d = 0; d < days.length; d++) {
+    var day = days[d];
+    var pct = maxDay ? Math.round(day.total / maxDay * 100) : 0;
+    if (day.total > 0 && pct < 8) pct = 8;
+    h += '<div class="sc-col' + (day.today ? ' today' : '') + '" title="' + esc(day.key + ' · 카드 ' + day.cards + ' · 퀴즈 ' + day.quizTotal) + '">'
+      + '<div class="sc-cnt mono">' + (day.total > 0 ? day.total : '') + '</div>'
+      + '<div class="sc-track"><div class="sc-bar" style="height:' + pct + '%"></div></div>'
+      + '<div class="sc-day' + (day.today ? ' today' : '') + '">' + esc(day.today ? '오늘' : day.label) + '</div>'
+      + '</div>';
+  }
+  h += '</div>';
+  h += '<div class="sec-head">과목별 진도</div>';
+  h += '<div class="study-subjects">' + studySubjectsHtml(now) + '</div>';
+  h += '<div class="sec-head">시험 D-day</div>';
+  h += '<div class="study-exams">' + studyExamsHtml(exams, now) + '</div>';
+  h += studyExamFormHtml();
+  h += '</div>';
+  return h;
+}
+function renderStudyStrip() {
+  var el = $('studyStrip');
+  if (!el) return;
+  var now = Date.now();
+  var log = studyLogLoad(now);
+  var today = studyTodayEntry(log, now);
+  var streak = studyStreak(log, now);
+  var exams = examsLoad();
+  var near = examNearest(exams, now);
+  var open = !!state.studyOpen;
+  el.hidden = false;
+  el.innerHTML = '';
+  var h = '<div class="study-strip-card">'
+    + '<button type="button" class="study-strip-head" data-act="study-toggle" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="studyPanel">'
+    + '<span class="study-strip-title">📊 학습 현황</span>'
+    + '<span class="study-strip-sum"><span class="ss-item">오늘 복습 <b class="mono">' + today.cards + '</b></span>'
+    + '<span class="ss-dot" aria-hidden="true">·</span><span class="ss-item">연속 <b class="mono">' + streak.current + '일</b></span>'
+    + '<span class="ss-dot" aria-hidden="true">·</span><span class="ss-item">' + (near ? ('가장 가까운 시험 <b class="mono">' + esc(examDdayLabel(near.date, now)) + '</b>') : '예정된 시험 없음') + '</span></span>'
+    + '<span class="study-strip-caret" aria-hidden="true">' + (open ? '▾' : '▸') + '</span>'
+    + '</button>';
+  if (open) h += studyPanelHtml(now, log, today, streak, exams);
+  h += '</div>';
+  el.innerHTML = h;
+  if (open) {
+    var f = examFormState();
+    var ti = $('examTitleInput'); if (ti && ti.value !== (f.title || '')) ti.value = f.title || '';
+    var si = $('examSubjectInput'); if (si && si.value !== (f.subject || '')) si.value = f.subject || '';
+    var di = $('examDateInput'); if (di && di.value !== (f.date || '')) di.value = f.date || '';
+  }
+}
+function onDocInput(e) {
+  var t = e && e.target;
+  if (!t || !t.getAttribute) return;
+  var field = t.getAttribute('data-exam-field');
+  if (!field) return;
+  var f = examFormState();
+  if (field === 'title' || field === 'subject' || field === 'date') f[field] = String(t.value === undefined || t.value === null ? '' : t.value);
+}
+
+/* =====================================================================
+   5단계 #7 — Anki CSV 내보내기/가져오기 (UTF-8 BOM · RFC-4180 · Front,Back,Tags)
+   ===================================================================== */
+var CSV_IMPORT_MAX_BYTES = 2 * 1024 * 1024;
+function safeFileNamePart(s, fallback) {
+  var out = String(s === null || s === undefined ? '' : s).replace(/[\\/:*?"<>|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40);
+  return out || (fallback || 'note');
+}
+function downloadTextFile(name, text, mime) {
+  try {
+    if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) return false;
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.style.position = 'fixed';
+    a.style.opacity = '0';
+    document.body.appendChild(a);
+    if (typeof a.click === 'function') a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+    return true;
+  } catch (e) { return false; }
+}
+function csvEscapeField(v) {
+  var s = String(v === null || v === undefined ? '' : v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+function ankiTagName(s) {
+  return String(s === null || s === undefined ? '' : s).trim().replace(/\s+/g, '_').replace(/[",\r\n]/g, '');
+}
+function ankiTagsForCard(card, note) {
+  var tags = [];
+  var subj = ankiTagName(note ? note.subject : '');
+  if (subj) tags.push(subj);
+  if (card && hasCloze(card.q)) tags.push('cloze');
+  return tags.join(' ');
+}
+/* Anki 호환 CSV: UF-8 BOM + 헤더 없음 + Front,Back,Tags (RFC-4180 인용/이중 따옴표) */
+function buildAnkiCsv(cards) {
+  var lines = [];
+  var list = cards || [];
+  for (var i = 0; i < list.length; i++) {
+    var c = list[i] || {};
+    var n = c.noteId ? noteById(c.noteId) : null;
+    lines.push(csvEscapeField(c.q) + ',' + csvEscapeField(c.a) + ',' + csvEscapeField(ankiTagsForCard(c, n)));
+  }
+  return '\uFEFF' + (lines.length ? lines.join('\r\n') + '\r\n' : '');
+}
+function ankiExportCards() {
+  var all = getAllCards();
+  var cards = [];
+  var label = '전체 카드';
+  for (var i = 0; i < all.length; i++) {
+    var n = noteById(all[i].noteId);
+    if (!n) continue;
+    if (state.cardSubject !== 'all' && n.subject !== state.cardSubject) continue;
+    if (state.cardNote !== 'all' && all[i].noteId !== state.cardNote) continue;
+    cards.push(all[i]);
+  }
+  if (state.cardNote !== 'all') { var nn = noteById(state.cardNote); label = nn ? nn.title : '노트'; }
+  else if (state.cardSubject !== 'all') label = state.cardSubject;
+  if (!cards.length) {
+    state.csvMsg = { text: '내보낼 카드가 없어요. 과목·노트 필터를 바꿔 보세요.', kind: 'err' };
+    renderCsvImportPanel();
+    toast('내보낼 카드가 없어요');
+    return;
+  }
+  var csv = buildAnkiCsv(cards);
+  var d = new Date();
+  function p(x) { return (x < 10 ? '0' : '') + x; }
+  var name = 'jaeyunstudy-anki-' + safeFileNamePart(label, 'cards') + '-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.csv';
+  state.lastCsvExport = { filename: name, csv: csv, count: cards.length, label: label };
+  var ok = downloadTextFile(name, csv, 'text/csv;charset=utf-8');
+  state.csvMsg = { text: 'Anki CSV 「' + name + '」에 카드 ' + cards.length + '장(' + label + ')을 ' + (ok ? '내보냈어요' : '만들었어요') + '. UTF-8 BOM · Front,Back,Tags 열이에요.', kind: 'ok' };
+  renderCsvImportPanel();
+  toast('Anki CSV 내보내기 완료 · 카드 ' + cards.length + '장');
+}
+function ankiExportAllCards() {
+  var cards = getAllCards();
+  if (!cards.length) { state.dataMsg = { text: '내보낼 카드가 없어요.', kind: 'err' }; renderDataSection(); return; }
+  var csv = buildAnkiCsv(cards);
+  var d = new Date();
+  function p(x) { return (x < 10 ? '0' : '') + x; }
+  var name = 'jaeyunstudy-anki-all-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '.csv';
+  state.lastCsvExport = { filename: name, csv: csv, count: cards.length, label: '전체 카드' };
+  var ok = downloadTextFile(name, csv, 'text/csv;charset=utf-8');
+  state.dataMsg = { text: 'Anki CSV 「' + name + '」에 전체 카드 ' + cards.length + '장을 ' + (ok ? '내보냈어요' : '만들었어요') + ' (UTF-8 BOM · Front,Back,Tags · API 키 제외).', kind: 'ok' };
+  renderDataSection();
+  toast('Anki CSV 내보내기 완료 · 카드 ' + cards.length + '장');
+}
+function detectCsvDelimiter(text) {
+  var line = '', inQ = false;
+  for (var i = 0; i < text.length && i < 4000; i++) {
+    var ch = text.charAt(i);
+    if (ch === '"') { inQ = !inQ; continue; }
+    if (!inQ && (ch === '\n' || ch === '\r')) break;
+    if (!inQ) line += ch;
+  }
+  var tabs = 0, commas = 0;
+  for (var j = 0; j < line.length; j++) {
+    if (line.charAt(j) === '\t') tabs++;
+    else if (line.charAt(j) === ',') commas++;
+  }
+  return (tabs > 0 && tabs >= commas) ? '\t' : ',';
+}
+/* RFC-4180 파서: 인용 필드 안 쉼표 · 줄바꿈 · "" 이중 따옴표 지원 */
+function parseCsvRows(text, delim) {
+  delim = delim || ',';
+  var rows = [], row = [], field = '', inQuotes = false, i = 0, n = text.length;
+  while (i < n) {
+    var ch = text.charAt(i);
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text.charAt(i + 1) === '"') { field += '"'; i += 2; continue; }
+        inQuotes = false; i++; continue;
+      }
+      field += ch; i++; continue;
+    }
+    if (ch === '"' && field === '') { inQuotes = true; i++; continue; }
+    if (ch === delim) { row.push(field); field = ''; i++; continue; }
+    if (ch === '\r' || ch === '\n') {
+      if (ch === '\r' && text.charAt(i + 1) === '\n') i++;
+      row.push(field); rows.push(row); row = []; field = ''; i++; continue;
+    }
+    field += ch; i++;
+  }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+function isCsvHeaderRow(row) {
+  if (!row || !row.length) return false;
+  var a = String(row[0] === undefined || row[0] === null ? '' : row[0]).trim().toLowerCase();
+  var b = String(row[1] === undefined || row[1] === null ? '' : row[1]).trim().toLowerCase();
+  var aSet = ['front', 'question', '질문', '앞면'];
+  var bSet = ['back', 'answer', '답', '정답', '뒷면'];
+  if (aSet.indexOf(a) < 0) return false;
+  return b === '' || bSet.indexOf(b) >= 0;
+}
+/* Anki 빈칸 문법 {{c1::정답::힌트}} → 이 앱 문법 {{정답::힌트}} 로 바꿔 가져온다 */
+function normalizeImportedCloze(text) {
+  return String(text === null || text === undefined ? '' : text).replace(/\{\{c(\d+)::([^{}]*?)\}\}/g, function (m, num, inner) {
+    return '{{' + inner + '}}';
+  });
+}
+function parseAnkiCsvText(rawText) {
+  var text = String(rawText === null || rawText === undefined ? '' : rawText);
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  if (!text.replace(/\s+/g, '')) return { ok: false, error: 'CSV 파일이 비어 있어요.', delimiter: ',', cards: [], skipped: 0, total: 0, headerSkipped: false };
+  var delim = detectCsvDelimiter(text);
+  var rows = parseCsvRows(text, delim);
+  var cards = [], skipped = 0, headerSkipped = false, first = true;
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    if (!r || !r.length) continue;
+    var allEmpty = true;
+    for (var z = 0; z < r.length; z++) if (String(r[z] === undefined || r[z] === null ? '' : r[z]).trim() !== '') { allEmpty = false; break; }
+    if (allEmpty) continue;
+    if (first) { first = false; if (isCsvHeaderRow(r)) { headerSkipped = true; continue; } }
+    var q = String(r[0] === undefined || r[0] === null ? '' : r[0]).replace(/\r\n?/g, '\n').trim();
+    var a = String(r[1] === undefined || r[1] === null ? '' : r[1]).replace(/\r\n?/g, '\n').trim();
+    var tags = String(r[2] === undefined || r[2] === null ? '' : r[2]).trim();
+    q = normalizeImportedCloze(q);
+    if (!q || !a) { skipped++; continue; }
+    cards.push({ q: q, a: a, tags: tags });
+  }
+  return { ok: true, delimiter: delim, headerSkipped: headerSkipped, cards: cards, skipped: skipped, total: rows.length };
+}
+function csvImportExistingKeys(subject) {
+  var keys = {}, all = getAllCards();
+  for (var i = 0; i < all.length; i++) {
+    var n = noteById(all[i].noteId);
+    if (!n || (subject && n.subject !== subject)) continue;
+    keys[all[i].q + '\u0000' + all[i].a] = 1;
+  }
+  return keys;
+}
+/* 기존 카드와 CSV 안의 중복을 합쳐 중복 장수 계산 */
+function csvImportCountDuplicates(cards, subject) {
+  var keys = csvImportExistingKeys(subject), dup = 0;
+  for (var i = 0; i < (cards || []).length; i++) {
+    var k = cards[i].q + '\u0000' + cards[i].a;
+    if (keys[k]) dup++; else keys[k] = 1;
+  }
+  return dup;
+}
+function csvImportSubjectsForPick() {
+  var list = getSubjects();
+  var ci = state.csvImport;
+  if (ci && ci.subject && list.indexOf(ci.subject) < 0) list.push(ci.subject);
+  if (!list.length) list.push('기타');
+  return list;
+}
+function csvImportCancel() {
+  state.csvImport = null;
+  var f = $('csvImportFile'); if (f) { try { f.value = ''; } catch (e) {} }
+  renderCsvImportPanel();
+}
+function csvImportPickSubject(subject) {
+  var ci = state.csvImport;
+  if (!ci || ci.error) return;
+  subject = String(subject || '').trim();
+  if (!subject) return;
+  ci.subject = subject;
+  renderCsvImportPanel();
+}
+function csvImportLoadText(text, fileName) {
+  var parsed = parseAnkiCsvText(text);
+  if (!parsed.ok) {
+    state.csvImport = { error: parsed.error || 'CSV를 읽지 못했어요.', fileName: fileName };
+    renderCsvImportPanel();
+    return;
+  }
+  if (!parsed.cards.length) {
+    state.csvImport = { error: '가져올 카드를 찾지 못했어요. Front(질문), Back(답) 두 열이 있는 CSV인지 확인해 주세요.', fileName: fileName };
+    renderCsvImportPanel();
+    return;
+  }
+  var subjects = getSubjects();
+  var defSub = (state.cardSubject !== 'all' && subjects.indexOf(state.cardSubject) >= 0) ? state.cardSubject : (subjects[0] || '기타');
+  state.csvImport = {
+    fileName: fileName || 'CSV 파일', delimiter: parsed.delimiter, headerSkipped: parsed.headerSkipped,
+    cards: parsed.cards, skipped: parsed.skipped, subject: defSub, error: '', totalRows: parsed.total,
+    dup: csvImportCountDuplicates(parsed.cards, defSub)
+  };
+  renderCsvImportPanel();
+}
+function onCsvImportFileChange(e) {
+  var input = (e && e.target) || $('csvImportFile');
+  var file = input && input.files && input.files[0];
+  if (!file) return;
+  if (Number(file.size) > CSV_IMPORT_MAX_BYTES) {
+    state.csvImport = { error: 'CSV 파일이 너무 커요 (' + (fmtBytes(file.size) || file.size + ' B') + '). 최대 2MB까지 가져올 수 있어요.', fileName: String(file.name || 'CSV 파일') };
+    renderCsvImportPanel();
+    return;
+  }
+  if (typeof FileReader === 'undefined') {
+    state.csvImport = { error: '이 브라우저에서는 파일을 읽을 수 없어요.', fileName: String(file.name || 'CSV 파일') };
+    renderCsvImportPanel();
+    return;
+  }
+  try {
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var text = '';
+      if (ev && ev.target && typeof ev.target.result === 'string') text = ev.target.result;
+      else if (typeof reader.result === 'string') text = reader.result;
+      csvImportLoadText(text, String(file.name || 'CSV 파일'));
+      if (input) { try { input.value = ''; } catch (e1) {} }
+    };
+    reader.onerror = function () {
+      state.csvImport = { error: 'CSV 파일을 읽지 못했어요. 파일을 다시 선택해 주세요.', fileName: String(file.name || 'CSV 파일') };
+      renderCsvImportPanel();
+    };
+    reader.readAsText(file);
+  } catch (err) {
+    state.csvImport = { error: 'CSV 파일을 읽지 못했어요. 파일을 다시 선택해 주세요.', fileName: String(file.name || 'CSV 파일') };
+    renderCsvImportPanel();
+  }
+}
+function csvImportAnchorNote(subject) {
+  var notes = getNotes();
+  for (var i = 0; i < notes.length; i++) if (notes[i].subject === subject) return notes[i];
+  var added = readJsonArray('asn_notes');
+  var note = { id: newId('note'), subject: subject, tag: 'CSV 가져오기', title: subject + ' · 가져온 카드', summary: '', points: [], formulas: [], mindmap: [], checks: [], raw: '' };
+  added.push(note);
+  lsSet('asn_notes', JSON.stringify(added));
+  invalidateNoteCaches();
+  return noteById(note.id) || note;
+}
+function csvImportConfirm() {
+  var ci = state.csvImport;
+  if (!ci || ci.error || !ci.cards || !ci.cards.length) return;
+  var subject = String(ci.subject || '').trim();
+  if (!subject) { ci.error = '가져올 과목을 먼저 골라 주세요.'; renderCsvImportPanel(); return; }
+  if (ci.cards.length - csvImportCountDuplicates(ci.cards, subject) <= 0) return;
+  if (getSubjects().indexOf(subject) < 0) {
+    var subjAdded = readJsonArray('asn_subjects');
+    subjAdded.push({ id: newId('sub'), name: subject });
+    lsSet('asn_subjects', JSON.stringify(subjAdded));
+  }
+  var anchor = csvImportAnchorNote(subject);
+  var added = readJsonArray('asn_cards');
+  var keys = csvImportExistingKeys(subject);
+  var pushed = 0, dup = 0;
+  for (var i = 0; i < ci.cards.length; i++) {
+    var c = ci.cards[i];
+    var key = c.q + '\u0000' + c.a;
+    if (keys[key]) { dup++; continue; }
+    keys[key] = 1;
+    added.push({ id: newId('card'), noteId: anchor.id, q: c.q, a: c.a, ex: '' });
+    pushed++;
+  }
+  lsSet('asn_cards', JSON.stringify(added));
+  invalidateNoteCaches();
+  state.csvImport = null;
+  state.csvMsg = { text: '카드 ' + pushed + '장을 ' + subject + ' 과목에 가져왔어요' + (dup ? ' (중복 ' + dup + '장 건너뜀)' : '') + '.', kind: 'ok' };
+  var f = $('csvImportFile'); if (f) { try { f.value = ''; } catch (e) {} }
+  resetDeck();
+  renderCardsView();
+  renderHeadMeta();
+  toast('카드 ' + pushed + '장을 가져왔어요');
+}
+function renderCsvImportPanel() {
+  var msgEl = $('csvMsg');
+  if (msgEl) {
+    var m = state.csvMsg || { text: '', kind: '' };
+    msgEl.hidden = !m.text;
+    msgEl.textContent = m.text || '';
+    msgEl.className = 'field-hint ' + (m.kind === 'err' ? 'ai-msg-bad' : (m.kind === 'ok' ? 'ai-msg-ok' : 'ai-msg-info'));
+  }
+  var panel = $('csvImportPanel');
+  if (!panel) return;
+  var ci = state.csvImport;
+  if (!ci) { panel.hidden = true; panel.innerHTML = ''; return; }
+  if (ci.error) {
+    panel.innerHTML = '<div class="sec-head">CSV 가져오기</div><p class="form-err" role="alert">' + esc(ci.error) + '</p>'
+      + '<div class="confirm-row"><button type="button" class="btn ghost" data-act="csv-import-cancel">닫기</button></div>';
+    panel.hidden = false;
+    return;
+  }
+  var subjects = csvImportSubjectsForPick();
+  var dup = csvImportCountDuplicates(ci.cards, ci.subject);
+  ci.dup = dup;
+  var addCount = Math.max(0, ci.cards.length - dup);
+  var ch = '';
+  for (var i = 0; i < subjects.length; i++) {
+    ch += '<button type="button" class="chip' + (ci.subject === subjects[i] ? ' on' : '') + '" data-act="csv-import-subject" data-arg="' + esc(subjects[i]) + '">' + esc(subjects[i]) + '</button>';
+  }
+  var h = '<div class="sec-head">CSV 가져오기 미리보기</div>';
+  h += '<p class="hint">' + esc(ci.fileName || 'CSV 파일') + '에서 카드 ' + ci.cards.length + '장을 찾았어요.'
+    + (ci.headerSkipped ? ' 머리글 행은 건너뛰었어요.' : '')
+    + (ci.skipped ? ' 형식이 맞지 않아 건너뛴 줄 ' + ci.skipped + '개.' : '')
+    + '</p>';
+  h += '<p class="csv-preview-count"><b>가져올 새 카드 ' + addCount + '장</b>' + (dup ? ' · 이미 있는 카드 ' + dup + '장은 건너뜀' : '') + '</p>';
+  h += '<div class="field"><span class="field-label">가져올 과목</span><div class="chiprow">' + ch + '</div></div>';
+  h += '<div class="confirm-row">'
+    + '<button type="button" class="btn primary" data-act="csv-import-confirm"' + (addCount ? '' : ' disabled') + '>' + (addCount ? '카드 ' + addCount + '장 가져오기' : '새 카드 없음') + '</button>'
+    + '<button type="button" class="btn ghost" data-act="csv-import-cancel">취소</button></div>';
+  panel.innerHTML = h;
+  panel.hidden = false;
+}
+
+/* =====================================================================
+   5단계 #7 — 노트 공유 (서버 없음): #share= 압축 링크 · Markdown(.md) · 공유 HTML
+   - 공유 페이로드에는 노트 내용(제목·과목·태그·요약·핵심·공식·마인드맵·암기 체크)만 담는다(API 키·다른 노트·학습 기록·원문은 제외).
+   - 토큰 = 'z' + base64url(deflate-raw) 또는 'r' + base64url(UTF-8 JSON). CompressionStream 미지원이면 raw로 폴백.
+   ===================================================================== */
+var SHARE_TOKEN_MAX = 12000;
+var SHARE_MINDMAP_MAX_NODES = 60;
+var B64_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function utf8Encode(str) {
+  str = String(str === null || str === undefined ? '' : str);
+  var out = [];
+  for (var i = 0; i < str.length; i++) {
+    var c = str.charCodeAt(i);
+    if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+      var c2 = str.charCodeAt(i + 1);
+      if (c2 >= 0xdc00 && c2 <= 0xdfff) { c = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00); i++; }
+    }
+    if (c < 0x80) out.push(c);
+    else if (c < 0x800) { out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f)); }
+    else if (c < 0x10000) { out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f)); }
+    else { out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 0x3f), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f)); }
+  }
+  return out;
+}
+function utf8Decode(bytes) {
+  var out = '', i = 0, n = bytes.length;
+  while (i < n) {
+    var b = bytes[i++];
+    if (b < 0x80) { out += String.fromCharCode(b); continue; }
+    var cp = 0, need = 0;
+    if ((b & 0xe0) === 0xc0) { cp = b & 0x1f; need = 1; }
+    else if ((b & 0xf0) === 0xe0) { cp = b & 0x0f; need = 2; }
+    else if ((b & 0xf8) === 0xf0) { cp = b & 0x07; need = 3; }
+    else throw new Error('bad utf8');
+    if (i + need > n) throw new Error('bad utf8');
+    for (var k = 0; k < need; k++) {
+      var nb = bytes[i++];
+      if ((nb & 0xc0) !== 0x80) throw new Error('bad utf8');
+      cp = (cp << 6) | (nb & 0x3f);
+    }
+    if (cp > 0x10ffff) throw new Error('bad utf8');
+    if (cp <= 0xffff) out += String.fromCharCode(cp);
+    else { cp -= 0x10000; out += String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 0x3ff)); }
+  }
+  return out;
+}
+function b64UrlEncode(bytes) {
+  var out = '', i = 0, n = bytes.length;
+  while (i < n) {
+    var b0 = bytes[i] & 0xff;
+    var b1 = (i + 1 < n) ? (bytes[i + 1] & 0xff) : 0;
+    var b2 = (i + 2 < n) ? (bytes[i + 2] & 0xff) : 0;
+    var rem = n - i;
+    out += B64_ALPHABET.charAt(b0 >> 2);
+    out += B64_ALPHABET.charAt(((b0 & 3) << 4) | (b1 >> 4));
+    if (rem > 1) out += B64_ALPHABET.charAt(((b1 & 15) << 2) | (b2 >> 6));
+    if (rem > 2) out += B64_ALPHABET.charAt(b2 & 63);
+    i += 3;
+  }
+  return out;
+}
+function b64UrlDecode(str) {
+  str = String(str || '').replace(/=+$/, '');
+  var map = {}, out = [];
+  for (var m = 0; m < B64_ALPHABET.length; m++) map[B64_ALPHABET.charAt(m)] = m;
+  var i = 0, n = str.length;
+  while (i < n) {
+    var c0 = map[str.charAt(i)], c1 = map[str.charAt(i + 1)];
+    if (c0 === undefined || c1 === undefined) throw new Error('bad base64url');
+    var c2 = (i + 2 < n) ? map[str.charAt(i + 2)] : undefined;
+    var c3 = (i + 3 < n) ? map[str.charAt(i + 3)] : undefined;
+    out.push((c0 << 2) | (c1 >> 4));
+    if (c2 !== undefined) {
+      out.push(((c1 & 15) << 4) | (c2 >> 2));
+      if (c3 !== undefined) out.push(((c2 & 3) << 6) | c3);
+    }
+    i += 4;
+  }
+  return out;
+}
+function readStreamBytes(readable) {
+  var reader = readable.getReader();
+  var chunks = [], total = 0;
+  function pump() {
+    return reader.read().then(function (r) {
+      if (r.done) {
+        var out = new Uint8Array(total), off = 0;
+        for (var i = 0; i < chunks.length; i++) { out.set(chunks[i], off); off += chunks[i].length; }
+        return out;
+      }
+      var v = r.value;
+      if (typeof v === 'string') v = new Uint8Array(utf8Encode(v));
+      chunks.push(v); total += v.length;
+      return pump();
+    });
+  }
+  return pump();
+}
+function deflateRawBytes(bytes) {
+  return new Promise(function (resolve, reject) {
+    try {
+      if (typeof CompressionStream === 'undefined') { reject(new Error('no CompressionStream')); return; }
+      var cs = new CompressionStream('deflate-raw');
+      var writer = cs.writable.getWriter();
+      Promise.resolve(writer.write(new Uint8Array(bytes))).then(function () { return writer.close(); })
+        .then(function () { return readStreamBytes(cs.readable); })
+        .then(function (u8) { resolve(u8); }, reject);
+    } catch (e) { reject(e); }
+  });
+}
+function inflateRawBytes(bytes) {
+  return new Promise(function (resolve, reject) {
+    try {
+      if (typeof DecompressionStream === 'undefined') { reject(new Error('no DecompressionStream')); return; }
+      var ds = new DecompressionStream('deflate-raw');
+      var writer = ds.writable.getWriter();
+      Promise.resolve(writer.write(new Uint8Array(bytes))).then(function () { return writer.close(); })
+        .then(function () { return readStreamBytes(ds.readable); })
+        .then(function (u8) { resolve(u8); }, reject);
+    } catch (e) { reject(e); }
+  });
+}
+function shareMindmapTrim(list, budget, depth) {
+  var out = [];
+  if (!Array.isArray(list)) return out;
+  depth = depth || 0;
+  for (var i = 0; i < list.length; i++) {
+    if (budget.n <= 0) break;
+    var nd = list[i];
+    if (!nd) continue;
+    var text = (typeof nd === 'string' ? nd : String(nd.text || '')).trim();
+    if (!text) continue;
+    budget.n--;
+    var kids = (depth < 2 && Array.isArray(nd.children)) ? shareMindmapTrim(nd.children, budget, depth + 1) : [];
+    out.push({ text: text, children: kids });
+  }
+  return out;
+}
+function shareTrimList(list, maxItems, maxLen) {
+  var out = [];
+  var arr = cleanTextList(list);
+  for (var i = 0; i < arr.length && i < maxItems; i++) out.push(String(arr[i]).slice(0, maxLen));
+  return out;
+}
+/* 공유 페이로드: 노트 내용만 화이트리스트로 추린다 (API 키 · 다른 노트 · 학습 기록 · 원문 메모 제외) */
+function shareNotePayload(n) {
+  if (!n) return null;
+  var formulas = [];
+  var fs = n.formulas || [];
+  for (var f = 0; f < fs.length && f < 20; f++) {
+    var fm = fs[f] || {};
+    formulas.push({ label: String(fm.label || '').slice(0, 120), text: String(fm.text || '').slice(0, 500) });
+  }
+  return {
+    v: 1,
+    title: String(n.title || '').slice(0, 120),
+    subject: String(n.subject || '').slice(0, 40),
+    tag: String(n.tag || '').slice(0, 60),
+    summary: String(n.summary || '').slice(0, 2000),
+    points: shareTrimList(n.points || [], 30, 600),
+    formulas: formulas,
+    mindmap: shareMindmapTrim(n.mindmap || [], { n: SHARE_MINDMAP_MAX_NODES }, 0),
+    checks: shareTrimList(n.checks || [], 30, 600)
+  };
+}
+function sanitizeSharedPayload(obj) {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
+  var title = String(obj.title === undefined || obj.title === null ? '' : obj.title).replace(/\s+/g, ' ').trim().slice(0, 120);
+  if (!title) return null;
+  var formulas = [];
+  if (Array.isArray(obj.formulas)) {
+    for (var i = 0; i < obj.formulas.length && formulas.length < 20; i++) {
+      var f = obj.formulas[i] || {};
+      var text = String(f.text === undefined || f.text === null ? '' : f.text).slice(0, 500);
+      var label = String(f.label === undefined || f.label === null ? '' : f.label).slice(0, 120);
+      if (text) formulas.push({ label: label, text: text });
+    }
+  }
+  return {
+    v: 1,
+    title: title,
+    subject: String(obj.subject === undefined || obj.subject === null ? '' : obj.subject).replace(/\s+/g, ' ').trim().slice(0, 40) || '기타',
+    tag: String(obj.tag === undefined || obj.tag === null ? '' : obj.tag).replace(/\s+/g, ' ').trim().slice(0, 60),
+    summary: String(obj.summary === undefined || obj.summary === null ? '' : obj.summary).slice(0, 2000),
+    points: shareTrimList(obj.points, 30, 600),
+    formulas: formulas,
+    mindmap: shareMindmapTrim(obj.mindmap || [], { n: SHARE_MINDMAP_MAX_NODES }, 0),
+    checks: shareTrimList(obj.checks, 30, 600)
+  };
+}
+function shareEncode(payload) {
+  var json = JSON.stringify(payload);
+  var rawBytes = utf8Encode(json);
+  var rawToken = 'r' + b64UrlEncode(rawBytes);
+  if (typeof CompressionStream === 'undefined') return Promise.resolve(rawToken);
+  return deflateRawBytes(rawBytes).then(function (z) {
+    var zToken = 'z' + b64UrlEncode(z);
+    return zToken.length < rawToken.length ? zToken : rawToken;
+  }, function () { return rawToken; });
+}
+function shareDecodeToken(token) {
+  return new Promise(function (resolve, reject) {
+    try {
+      var t = String(token === null || token === undefined ? '' : token).trim();
+      if (!t || !/^[A-Za-z0-9_\-]{4,}$/.test(t)) { reject(new Error('bad token')); return; }
+      var mode = t.charAt(0);
+      var body = t.slice(1);
+      if (mode !== 'z' && mode !== 'r') { body = t; mode = 'r'; }
+      var bytes = b64UrlDecode(body);
+      function finish(plain) {
+        var obj = JSON.parse(utf8Decode(plain));
+        var p = sanitizeSharedPayload(obj);
+        if (!p) reject(new Error('bad payload')); else resolve(p);
+      }
+      if (mode === 'z') {
+        inflateRawBytes(bytes).then(function (u8) { try { finish(u8); } catch (e) { reject(e); } }, reject);
+      } else finish(bytes);
+    } catch (e) { reject(e); }
+  });
+}
+function shareBaseUrl() {
+  try {
+    if (typeof location !== 'undefined' && location && typeof location.href === 'string' && location.href) return location.href.replace(/#.*$/, '');
+  } catch (e) {}
+  return '';
+}
+function parseShareHash(hash) {
+  var h = String(hash === null || hash === undefined ? '' : hash);
+  if (h.charAt(0) === '#') h = h.slice(1);
+  if (h.indexOf('share=') !== 0) return '';
+  var tok = h.slice(6);
+  if (!/^[A-Za-z0-9_\-]{4,}$/.test(tok)) return '';
+  return tok;
+}
+function shareClearHash() {
+  try {
+    if (typeof location !== 'undefined' && location && typeof location.hash === 'string' && location.hash.indexOf('#share=') === 0) {
+      if (typeof history !== 'undefined' && history && typeof history.replaceState === 'function') {
+        history.replaceState(null, '', String(location.pathname || '') + String(location.search || ''));
+      }
+    }
+  } catch (e) {}
+}
+function openNoteShare(id) {
+  var n = noteById(id || state.openNoteId);
+  if (!n) return;
+  state.shareOpen = true;
+  state.shareNoteId = n.id;
+  state.shareBusy = false;
+  state.shareLink = '';
+  state.shareMsg = { text: '', kind: '' };
+  renderShareOverlay();
+}
+function closeNoteShare() {
+  state.shareOpen = false;
+  state.shareBusy = false;
+  renderShareOverlay();
+}
+function shareBodyHtml(n) {
+  var size = 0;
+  try { size = utf8Encode(JSON.stringify(shareNotePayload(n))).length; } catch (e) { size = 0; }
+  var h = '<p class="hint">「' + esc(n.title) + '」 노트를 서버 없이 공유해요. 링크·파일에는 이 노트 내용만 담기고 API 키·다른 노트·학습 기록은 절대 포함되지 않아요.</p>';
+  h += '<div class="share-opt">'
+    + '<div class="share-opt-title">1. 공유 링크 복사</div>'
+    + '<p class="hint">노트 내용을 압축해 주소 뒤 #share=… 에 담아요. 받는 사람이 열면 읽기 전용 미리보기가 뜨고 ‘내 노트에 추가’로 자기 노트에 저장할 수 있어요.</p>'
+    + '<button type="button" class="btn primary wide" id="shareCopyLinkBtn" data-act="share-copy-link"' + (state.shareBusy ? ' disabled' : '') + '>' + (state.shareBusy ? '공유 링크 만드는 중…' : '공유 링크 복사') + '</button>'
+    + (state.shareLink ? '<div class="share-link-out"><span class="mono break-all" id="shareLinkText">' + esc(state.shareLink) + '</span><span class="quiet">노트 ' + (fmtBytes(size) || '0 B') + ' · 링크 ' + state.shareLink.length + '자</span></div>' : '')
+    + '</div>';
+  h += '<div class="share-opt">'
+    + '<div class="share-opt-title">2. Markdown (.md) 저장</div>'
+    + '<p class="hint">제목·요약·핵심 포인트·공식·마인드맵·암기 체크를 깔끔한 마크다운 파일로 저장해요.</p>'
+    + '<button type="button" class="btn wide" id="shareMdBtn" data-act="share-save-md">Markdown (.md) 저장</button>'
+    + '</div>';
+  h += '<div class="share-opt">'
+    + '<div class="share-opt-title">3. 공유 HTML 저장</div>'
+    + '<p class="hint">스크립트·외부 연결이 없는 읽기 전용 HTML 한 파일로 저장해요. 어디서나 브라우저로 열어 볼 수 있어요.</p>'
+    + '<button type="button" class="btn wide" id="shareHtmlBtn" data-act="share-save-html">공유 HTML 저장</button>'
+    + '</div>';
+  return h;
+}
+function renderShareOverlay() {
+  var ov = $('shareOverlay');
+  if (!ov) return;
+  ov.hidden = !state.shareOpen;
+  var msgEl = $('shareMsg');
+  if (msgEl) {
+    var m = state.shareMsg || { text: '', kind: '' };
+    msgEl.hidden = !m.text;
+    msgEl.textContent = m.text || '';
+    msgEl.className = 'field-hint ' + (m.kind === 'err' ? 'ai-msg-bad' : (m.kind === 'ok' ? 'ai-msg-ok' : 'ai-msg-info'));
+  }
+  var body = $('shareBody');
+  if (!body) return;
+  if (!state.shareOpen) { body.innerHTML = ''; return; }
+  var n = noteById(state.shareNoteId);
+  if (!n) { body.innerHTML = '<div class="empty-inline">노트를 찾을 수 없어요.</div>'; return; }
+  body.innerHTML = shareBodyHtml(n);
+}
+function copyTextFallback(text) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e2) { return false; }
+}
+function copyTextToClipboard(text) {
+  text = String(text === null || text === undefined ? '' : text);
+  try {
+    if (typeof navigator !== 'undefined' && navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return copyTextFallback(text); });
+    }
+  } catch (e) {}
+  return Promise.resolve(copyTextFallback(text));
+}
+function shareCopyLink() {
+  var n = noteById(state.shareNoteId);
+  if (!n) return;
+  state.shareBusy = true;
+  state.shareMsg = { text: '', kind: '' };
+  renderShareOverlay();
+  var payload = shareNotePayload(n);
+  shareEncode(payload).then(function (token) {
+    state.shareBusy = false;
+    if (token.length > SHARE_TOKEN_MAX) {
+      state.shareLink = '';
+      state.shareMsg = { text: '노트가 커서 공유 링크가 너무 길어져요 (' + token.length + '자 > ' + SHARE_TOKEN_MAX + '자). 대신 Markdown(.md)이나 공유 HTML 파일로 저장해 주세요.', kind: 'err' };
+      renderShareOverlay();
+      return;
+    }
+    var link = shareBaseUrl() + '#share=' + token;
+    state.shareLink = link;
+    state.shareMsg = { text: '공유 링크를 복사했어요. 링크를 받은 사람은 노트 미리보기에서 내 노트에 추가할 수 있어요.', kind: 'ok' };
+    renderShareOverlay();
+    copyTextToClipboard(link).then(function (ok) {
+      if (!ok) {
+        state.shareMsg = { text: '링크를 만들었어요. 클립보드 복사가 막혀 있으면 아래 공유 링크를 길게 눌러 직접 복사해 주세요.', kind: 'info' };
+        renderShareOverlay();
+      }
+      toast(ok ? '공유 링크를 복사했어요' : '공유 링크를 만들었어요');
+    });
+  }, function () {
+    state.shareBusy = false;
+    state.shareMsg = { text: '공유 링크를 만들지 못했어요. Markdown 이나 HTML 파일로 저장해 주세요.', kind: 'err' };
+    renderShareOverlay();
+  });
+}
+function shareFileName(n, ext) {
+  return safeFileNamePart(n && n.title, 'note') + '.' + ext;
+}
+function shareDownloadMd() {
+  var n = noteById(state.shareNoteId);
+  if (!n) return;
+  var md = buildNoteMarkdown(n);
+  var name = shareFileName(n, 'md');
+  state.lastNoteExport = { kind: 'md', filename: name, text: md };
+  var ok = downloadTextFile(name, md, 'text/markdown;charset=utf-8');
+  state.shareMsg = { text: '「' + name + '」 Markdown 파일을 ' + (ok ? '저장했어요' : '만들었어요') + '.', kind: 'ok' };
+  renderShareOverlay();
+  toast(ok ? 'Markdown 파일을 저장했어요' : 'Markdown 파일을 만들었어요');
+}
+function shareDownloadHtml() {
+  var n = noteById(state.shareNoteId);
+  if (!n) return;
+  var html = buildSharedNoteHtml(n);
+  var name = shareFileName(n, 'html');
+  state.lastNoteExport = { kind: 'html', filename: name, text: html };
+  var ok = downloadTextFile(name, html, 'text/html;charset=utf-8');
+  state.shareMsg = { text: '「' + name + '」 공유 HTML 파일을 ' + (ok ? '저장했어요' : '만들었어요') + '.', kind: 'ok' };
+  renderShareOverlay();
+  toast(ok ? '공유 HTML 파일을 저장했어요' : '공유 HTML 파일을 만들었어요');
+}
+function mindmapMarkdown(nodes, depth) {
+  var out = [];
+  var pad = '';
+  for (var d = 0; d < depth; d++) pad += '  ';
+  for (var i = 0; i < (nodes || []).length; i++) {
+    var nd = nodes[i] || {};
+    var text = String(nd.text || '').replace(/\r?\n/g, ' ').trim();
+    if (!text) continue;
+    out.push(pad + '- ' + text);
+    if (nd.children && nd.children.length) out.push(mindmapMarkdown(nd.children, depth + 1));
+  }
+  return out.join('\n');
+}
+function buildNoteMarkdown(n) {
+  var lines = [];
+  lines.push('# ' + String((n && n.title) || '제목 없는 노트').replace(/\s+/g, ' ').trim());
+  lines.push('');
+  var meta = [];
+  if (n.subject) meta.push('- 과목: ' + String(n.subject).replace(/\s+/g, ' ').trim());
+  if (n.tag) meta.push('- 태그: ' + String(n.tag).replace(/\s+/g, ' ').trim());
+  if (meta.length) { for (var mi = 0; mi < meta.length; mi++) lines.push(meta[mi]); lines.push(''); }
+  if (n.summary) { lines.push('## 요약'); lines.push(''); lines.push(String(n.summary).trim()); lines.push(''); }
+  if (n.points && n.points.length) {
+    lines.push('## 핵심 포인트'); lines.push('');
+    for (var i = 0; i < n.points.length; i++) {
+      var pt = String(n.points[i] || '').trim().replace(/\r\n?/g, '\n');
+      if (!pt) continue;
+      lines.push('- ' + pt.split('\n').join('\n  '));
+    }
+    lines.push('');
+  }
+  if (n.formulas && n.formulas.length) {
+    lines.push('## 공식 · 정의'); lines.push('');
+    for (var f = 0; f < n.formulas.length; f++) {
+      var fm = n.formulas[f] || {};
+      if (fm.label) { lines.push('### ' + String(fm.label).replace(/\s+/g, ' ').trim()); lines.push(''); }
+      if (fm.text) { lines.push(String(fm.text).trim()); lines.push(''); }
+    }
+  }
+  if (n.mindmap && n.mindmap.length) {
+    lines.push('## 마인드맵'); lines.push('');
+    lines.push(mindmapMarkdown(n.mindmap, 0));
+    lines.push('');
+  }
+  if (n.checks && n.checks.length) {
+    lines.push('## 암기 체크'); lines.push('');
+    for (var c = 0; c < n.checks.length; c++) {
+      var ck = String(n.checks[c] || '').replace(/\r?\n/g, ' ').trim();
+      if (ck) lines.push('- [ ] ' + ck);
+    }
+    lines.push('');
+  }
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').replace(/\s+$/, '') + '\n';
+}
+function shareMindmapPreviewHtml(nodes) {
+  var h = '<ul class="mm-list mm-root">';
+  for (var i = 0; i < (nodes || []).length; i++) {
+    var nd = nodes[i] || {};
+    h += '<li class="mm-item"><div class="mm-node mm-leaf"><span class="mm-dot"></span><span class="mm-text">' + esc(nd.text || '') + '</span></div>';
+    if (nd.children && nd.children.length) h += shareMindmapPreviewHtml(nd.children);
+    h += '</li>';
+  }
+  return h + '</ul>';
+}
+var SHARED_HTML_CSS = [
+  ':root { color-scheme: dark; }',
+  '* { box-sizing: border-box; }',
+  'body { margin: 0; background: #090c10; color: #eef2f7; font-family: Pretendard, system-ui, -apple-system, \'Apple SD Gothic Neo\', \'Noto Sans KR\', sans-serif; font-size: 15px; line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; }',
+  '.wrap { max-width: 760px; margin: 0 auto; padding: 28px 18px 48px; }',
+  '.top { font-size: 11.5px; font-weight: 700; color: #a78bfa; letter-spacing: .02em; margin-bottom: 14px; }',
+  '.card { background: #11151d; border: 1px solid #232a36; border-radius: 20px; padding: 20px 18px; }',
+  '.meta { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 12px; margin-bottom: 6px; }',
+  '.sub { color: #a78bfa; font-weight: 700; }',
+  '.tag { color: #9aa4b2; }',
+  'h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; margin: 0 0 10px; }',
+  'h2 { font-size: 13px; font-weight: 700; color: #a78bfa; margin: 20px 0 8px; }',
+  '.summary { color: #9aa4b2; font-size: 14px; white-space: pre-wrap; margin: 0; }',
+  'ul { margin: 0; padding-left: 18px; }',
+  'li { margin: 4px 0; }',
+  '.points li::marker { color: #a78bfa; }',
+  '.formula { background: rgba(167, 139, 250, .13); border: 1px solid rgba(167, 139, 250, .28); border-radius: 14px; padding: 12px; margin: 8px 0; }',
+  '.fl { font-size: 12px; color: #9aa4b2; }',
+  '.ft { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; white-space: pre-wrap; }',
+  '.checks { list-style: none; padding-left: 0; }',
+  '.checks li { display: flex; gap: 8px; align-items: flex-start; background: #171c26; border: 1px solid #232a36; border-radius: 12px; padding: 9px 11px; }',
+  '.box { color: #9aa4b2; flex: 0 0 auto; }',
+  '.mind { list-style: none; padding-left: 0; }',
+  '.mind ul { list-style: none; padding-left: 18px; }',
+  '.mind li { position: relative; padding: 3px 0; }',
+  'footer { margin-top: 22px; font-size: 12px; color: #7a8593; line-height: 1.6; }'
+].join('\n');
+/* 자체 완결형 읽기 전용 HTML — 스크립트 0 · 외부 연결 0 · 사용자 내용은 모두 esc() 이스케이프 */
+function buildSharedNoteHtml(n) {
+  var title = String((n && n.title) || '제목 없는 노트');
+  var body = '';
+  var meta = [];
+  if (n.subject) meta.push('<span class="sub">' + esc(n.subject) + '</span>');
+  if (n.tag) meta.push('<span class="tag">' + esc(n.tag) + '</span>');
+  body += '<div class="meta">' + meta.join('') + '</div>';
+  body += '<h1>' + esc(title) + '</h1>';
+  if (n.summary) body += '<p class="summary">' + esc(n.summary) + '</p>';
+  if (n.points && n.points.length) {
+    body += '<section><h2>핵심 포인트</h2><ul class="points">';
+    for (var i = 0; i < n.points.length; i++) body += '<li>' + esc(n.points[i]) + '</li>';
+    body += '</ul></section>';
+  }
+  if (n.formulas && n.formulas.length) {
+    body += '<section><h2>공식 · 정의</h2>';
+    for (var f = 0; f < n.formulas.length; f++) {
+      var fm = n.formulas[f] || {};
+      body += '<div class="formula">' + (fm.label ? '<div class="fl">' + esc(fm.label) + '</div>' : '') + '<div class="ft">' + esc(fm.text || '') + '</div></div>';
+    }
+    body += '</section>';
+  }
+  if (n.checks && n.checks.length) {
+    body += '<section><h2>암기 체크</h2><ul class="checks">';
+    for (var c = 0; c < n.checks.length; c++) body += '<li><span class="box">☐</span><span>' + esc(n.checks[c]) + '</span></li>';
+    body += '</ul></section>';
+  }
+  if (n.mindmap && n.mindmap.length) body += '<section><h2>마인드맵</h2>' + shareMindmapPreviewHtml(n.mindmap) + '</section>';
+  return '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(title) + '</title>\n<style>\n' + SHARED_HTML_CSS + '\n</style>\n</head>\n<body>\n<main class="wrap">\n<div class="card">\n<div class="top">AI 스터디 노트 · 공유된 읽기 전용 노트</div>\n' + body + '\n</div>\n<footer>이 파일은 AI 스터디 노트에서 내보낸 읽기 전용 사본이에요. 스크립트와 외부 연결이 없어요.</footer>\n</main>\n</body>\n</html>\n';
+}
+function renderSharePreview() {
+  var ov = $('sharePreviewOverlay');
+  if (!ov) return;
+  var p = state.sharePreview;
+  ov.hidden = !p;
+  var msgEl = $('sharePreviewMsg');
+  if (msgEl) {
+    var m = state.sharePreviewMsg || { text: '', kind: '' };
+    msgEl.hidden = !m.text;
+    msgEl.textContent = m.text || '';
+    msgEl.className = 'field-hint ' + (m.kind === 'err' ? 'ai-msg-bad' : (m.kind === 'ok' ? 'ai-msg-ok' : 'ai-msg-info'));
+  }
+  var body = $('sharePreviewBody');
+  if (!body) return;
+  if (!p) { body.innerHTML = ''; return; }
+  var h = '<div class="sp-meta">' + (p.subject ? '<span class="nc-sub">' + esc(p.subject) + '</span>' : '') + (p.tag ? '<span class="nc-tag">' + esc(p.tag) + '</span>' : '') + '</div>';
+  h += '<h3 class="sp-title">' + esc(p.title) + '</h3>';
+  if (p.summary) h += '<div class="sp-summary">' + mdRichHtml(p.summary) + '</div>';
+  if (p.points && p.points.length) {
+    h += '<div class="sec-head">핵심 포인트</div><ul class="points">';
+    for (var i = 0; i < p.points.length; i++) h += '<li>' + mdRichHtml(p.points[i]) + '</li>';
+    h += '</ul>';
+  }
+  if (p.formulas && p.formulas.length) {
+    h += '<div class="formula-box"><div class="fb-title">꼭 기억할 공식 · 정의</div>';
+    for (var f = 0; f < p.formulas.length; f++) {
+      var fm = p.formulas[f];
+      h += '<div class="fitem">' + (fm.label ? '<div class="flabel">' + mdRichHtml(fm.label) + '</div>' : '') + '<div class="ftext">' + mdRichHtml(fm.text) + '</div></div>';
+    }
+    h += '</div>';
+  }
+  if (p.checks && p.checks.length) {
+    h += '<div class="sec-head">암기 체크</div><div class="chk-list">';
+    for (var c = 0; c < p.checks.length; c++) h += '<div class="chk-item sp-chk"><span class="chk-box" aria-hidden="true"></span><span class="chk-text">' + mdRichHtml(p.checks[c]) + '</span></div>';
+    h += '</div>';
+  }
+  if (p.mindmap && p.mindmap.length) h += '<div class="sec-head">마인드맵</div><div class="mindmap">' + shareMindmapPreviewHtml(p.mindmap) + '</div>';
+  h += '<p class="hint">공유 링크로 받은 읽기 전용 미리보기예요. ‘내 노트에 추가’를 누르면 내 노트 목록에 사본으로 저장돼요.</p>';
+  body.innerHTML = h;
+  var add = $('shareAddBtn');
+  if (add) add.disabled = false;
+}
+function openSharedNoteFromToken(token) {
+  state.sharePreviewMsg = { text: '', kind: '' };
+  shareDecodeToken(token).then(function (payload) {
+    state.sharePreview = payload;
+    renderSharePreview();
+  }, function () {
+    state.sharePreview = null;
+    renderSharePreview();
+    shareClearHash();
+    toast('공유 링크를 읽지 못했어요 — 링크가 잘렸거나 지원하지 않는 형식이에요');
+  });
+}
+function sharePreviewClose() {
+  state.sharePreview = null;
+  state.sharePreviewMsg = { text: '', kind: '' };
+  renderSharePreview();
+  shareClearHash();
+}
+function sharePreviewAdd() {
+  var p = state.sharePreview;
+  if (!p) return;
+  var subject = String(p.subject || '기타');
+  if (getSubjects().indexOf(subject) < 0) {
+    var subjAdded = readJsonArray('asn_subjects');
+    subjAdded.push({ id: newId('sub'), name: subject });
+    lsSet('asn_subjects', JSON.stringify(subjAdded));
+  }
+  var list = readJsonArray('asn_notes');
+  var id = newId('note');
+  list.push({
+    id: id, subject: subject, tag: p.tag || '', title: p.title, summary: p.summary || '',
+    points: (p.points || []).slice(),
+    formulas: (p.formulas || []).map(function (f) { return { label: f.label || '', text: f.text || '' }; }),
+    mindmap: shareMindmapTrim(p.mindmap || [], { n: SHARE_MINDMAP_MAX_NODES }, 0),
+    checks: (p.checks || []).slice(), raw: ''
+  });
+  lsSet('asn_notes', JSON.stringify(list));
+  invalidateNoteCaches();
+  state.sharePreview = null;
+  state.sharePreviewMsg = { text: '', kind: '' };
+  renderSharePreview();
+  shareClearHash();
+  state.noteSubject = 'all';
+  state.noteQuery = '';
+  var ns = $('noteSearch'); if (ns) ns.value = '';
+  setTab('notes');
+  openNote(id);
+  renderHeadMeta();
+  toast('공유된 노트를 내 노트에 추가했어요');
+}
+function shareHandleLocationHash() {
+  var hash = '';
+  try { hash = (typeof location !== 'undefined' && location && location.hash) ? String(location.hash) : ''; } catch (e) {}
+  var token = parseShareHash(hash);
+  if (!token) return false;
+  openSharedNoteFromToken(token);
+  return true;
+}
+
 /* ================= 동작 처리 ================= */
 function handleAction(act, arg) {
   arg = (arg === null || arg === undefined) ? '' : String(arg);
@@ -11339,6 +12912,31 @@ function handleAction(act, arg) {
     case 'note-print-close': closeNotePrintPanel(); break;
     case 'note-print-go': runNotePrint(); break;
 
+    /* 5단계 #5: 학습 현황 · 시험 D-day */
+    case 'study-toggle': state.studyOpen = !state.studyOpen; renderStudyStrip(); break;
+    case 'exam-save': examSaveForm(); break;
+    case 'exam-edit': examEditStart(arg); break;
+    case 'exam-edit-cancel': examEditCancel(); break;
+    case 'exam-delete-ask': state.examDeleteConfirmId = arg; renderStudyStrip(); break;
+    case 'exam-delete-no': state.examDeleteConfirmId = ''; renderStudyStrip(); break;
+    case 'exam-delete-yes': examDelete(arg); break;
+
+    /* 5단계 #7: Anki CSV 내보내기/가져오기 */
+    case 'anki-export': ankiExportCards(); break;
+    case 'anki-export-all': ankiExportAllCards(); break;
+    case 'csv-import-cancel': csvImportCancel(); break;
+    case 'csv-import-subject': csvImportPickSubject(arg); break;
+    case 'csv-import-confirm': csvImportConfirm(); break;
+
+    /* 5단계 #7: 노트 공유 */
+    case 'note-share-open': openNoteShare(arg || state.openNoteId); break;
+    case 'note-share-close': closeNoteShare(); break;
+    case 'share-copy-link': shareCopyLink(); break;
+    case 'share-save-md': shareDownloadMd(); break;
+    case 'share-save-html': shareDownloadHtml(); break;
+    case 'share-preview-add': sharePreviewAdd(); break;
+    case 'share-preview-close': sharePreviewClose(); break;
+
     /* AI 채팅: 이전 사진·PDF 썸네일 모달 */
     case 'chat-media-open': openChatMedia(arg); break;
     case 'chat-media-close': closeChatMedia(); break;
@@ -11443,6 +13041,8 @@ function onDocClick(e) {
   if (!e) return;
   if (e.target && e.target.id === 'aiSetOverlay') { closeAiSettings(); return; }
   if (e.target && e.target.id === 'chatMediaOverlay') { closeChatMedia(); return; }
+  if (e.target && e.target.id === 'shareOverlay') { closeNoteShare(); return; }
+  if (e.target && e.target.id === 'sharePreviewOverlay') { sharePreviewClose(); return; }
   var el = closestBy(e.target, 'data-act');
   if (!el) return;
   handleAction(el.getAttribute('data-act'), el.getAttribute('data-arg') || '');
@@ -11492,6 +13092,7 @@ function handleShortcutKey(e) {
   if (isTypingTarget(t)) return;
   if (state.aiSetOpen) return;
   if (state.chat && state.chat.mediaView) return;
+  if (state.shareOpen || state.sharePreview) return;
   var tag = (t && t.tagName) ? String(t.tagName).toUpperCase() : '';
   var onControl = (tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY');
   if (state.tab === 'cards') {
@@ -11560,6 +13161,8 @@ function onDocKeydown(e) {
   if (!e) return;
   var key = e.key;
   if (key === 'Escape') {
+    if (state.sharePreview) { sharePreviewClose(); return; }
+    if (state.shareOpen) { closeNoteShare(); return; }
     if (state.aiSetOpen) { closeAiSettings(); return; }
     if (state.chat && state.chat.mediaView) { closeChatMedia(); return; }
     return;
@@ -11584,9 +13187,11 @@ function bindEvents() {
     document.addEventListener('keydown', onDocKeydown);
     document.addEventListener('paste', onDocPaste);
     document.addEventListener('change', onDocChange);
+    document.addEventListener('input', onDocInput);
   }
   if (typeof window !== 'undefined' && window && typeof window.addEventListener === 'function') {
     window.addEventListener('scroll', onWindowScrollForChat, { passive: true });
+    window.addEventListener('hashchange', function () { shareHandleLocationHash(); });
   }
   var ns = $('noteSearch');
   if (ns) ns.addEventListener('input', function () {
@@ -11619,6 +13224,8 @@ function bindEvents() {
   });
   var bf = $('backupFile');
   if (bf) bf.addEventListener('change', onBackupFileChange);
+  var cif = $('csvImportFile');
+  if (cif) cif.addEventListener('change', onCsvImportFileChange);
   var sci = $('syncConfigInput');
   if (sci) sci.addEventListener('input', function () { state.fbSync.configDraft = String(sci.value || ''); });
   var cf = $('chatFile');
@@ -11704,6 +13311,10 @@ function init() {
   renderMatPdfChunkPanel();
   renderMatAudioRow();
   renderRecUi();
+  renderShareOverlay();
+  renderSharePreview();
+  renderCsvImportPanel();
+  shareHandleLocationHash();
   fbSyncInit();
   registerServiceWorker();
 }

@@ -9,9 +9,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>AI 스터디 노트</title>
+<title>JaeyunStudy</title>
 <style>
-  /* AI 스터디 노트 — 밤의 책상 위 스터디 노트:
+  /* JaeyunStudy — 밤의 책상 위 스터디 노트:
      바탕 #090c10(불 끈 방), 카드 #11151d(노트 표지), 안쪽 면 #171c26(줄 있는 속지),
      보라 #a78bfa(형광펜 포인트), 초록 #34d399(정답·진행), 빨강 #f87171(오답·삭제).
      모든 것은 세로로 쌓인 카드 한 장의 흐름 위에 놓는다. */
@@ -335,6 +335,18 @@
   .seg-btn:active { transform: scale(.97); }
   .seg-btn.on { background: var(--purple-soft); color: var(--purple); }
   .seg-btn:disabled { opacity: .4; cursor: default; }
+  .seg.cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* AI 제공사 전환(설정 · AI 채팅 헤더) — 플랫 단색, 그림자·그라데이션 없음 */
+  .prov-seg { margin-top: 2px; }
+  .prov-tag { font-size: 10.5px; font-weight: 700; opacity: .78; margin-left: 2px; }
+  .prov-ico { vertical-align: -2px; margin-right: 3px; }
+  .prov-block { gap: 12px; }
+  .chat-prov { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+  .chat-prov-seg { flex: 1 1 190px; min-width: 0; }
+  .chat-prov-model { flex: 2 1 220px; min-width: 0; }
+  .chat-prov-model .select { width: 100%; min-width: 0; }
+  .chat-prov-hint { margin-top: -4px; }
+  .ai-msg-notice { color: #c4b5fd; }
   .quiz-body { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .q-card {
     background: var(--card); border: 1px solid var(--line); border-radius: 20px;
@@ -1125,7 +1137,7 @@
   <header class="top" id="top">
     <div class="brand">
       <div class="brand-title-wrap">
-        <h1 id="appTitle">AI 스터디 노트</h1>
+        <h1 id="appTitle">JaeyunStudy</h1>
         <p id="appSubtitle" class="brand-sub" hidden></p>
       </div>
       <div class="brand-tools">
@@ -1204,7 +1216,7 @@
         </article>
         <div class="detail-actions" id="noteDetailActions">
           <div id="noteActionTop" class="action-col"></div>
-          <button type="button" class="btn prompt-btn wide" data-copy="AI 스터디 노트에서 방금 열어 본 노트 기준으로 추가 퀴즈 5문제랑 헷갈리는 개념 해설을 업데이트해 줘.">추가 문제·해설 프롬프트 클립보드 복사</button>
+          <button type="button" class="btn prompt-btn wide" data-copy="JaeyunStudy에서 방금 열어 본 노트 기준으로 추가 퀴즈 5문제랑 헷갈리는 개념 해설을 업데이트해 줘.">추가 문제·해설 프롬프트 클립보드 복사</button>
           <div id="noteDeleteArea" class="action-col"></div>
         </div>
         <div id="noteSourcePanel" class="card note-source-panel" hidden></div>
@@ -1219,6 +1231,16 @@
           <button type="button" class="btn small primary" id="chatNewBtn" data-act="chat-new">+ 새 대화</button>
         </div>
         <p class="hint">ChatGPT·Gemini처럼 무엇이든 바로 물어볼 수 있어요. 참고 노트를 고르면 내 노트 내용을 바탕으로 답하고, 고르지 않으면 일반 AI처럼 동작해요.</p>
+        <div class="chat-prov" id="chatProvBox" aria-label="AI 제공사 · 모델">
+          <div class="seg cols2 chat-prov-seg" id="chatProvSeg" role="tablist" aria-label="AI 제공사 전환">
+            <button type="button" class="seg-btn on" id="chatProvGemini" role="tab" aria-selected="true" data-act="ai-provider-set" data-arg="gemini"><svg class="prov-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg> Gemini</button>
+            <button type="button" class="seg-btn" id="chatProvOpenrouter" role="tab" aria-selected="false" data-act="ai-provider-set" data-arg="openrouter"><svg class="prov-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9a4 4 0 0 1 4 4v2"/><path d="M14 10l3 3 3-3"/><circle cx="5" cy="17" r="2"/></svg> OpenRouter 무료</button>
+          </div>
+          <div class="select-wrap chat-prov-model">
+            <select id="chatModelSelect" class="input select" aria-label="AI 모델 선택"></select>
+          </div>
+        </div>
+        <p id="chatProvHint" class="field-hint chat-prov-hint" hidden></p>
         <div id="chatList" class="chiprow" aria-label="대화 목록"></div>
         <div id="chatRenameBox" class="subject-form" hidden>
           <div class="subject-form-row">
@@ -1236,8 +1258,9 @@
       </div>
       <div id="chatMsgs" class="tutor-msgs chat-msgs" aria-live="polite"></div>
       <p id="chatError" class="form-err" hidden></p>
+      <p id="chatNotice" class="field-hint ai-msg-notice" hidden></p>
       <div id="chatKeyBox" class="confirm-box" hidden>
-        <p class="confirm-text">AI 채팅을 쓰려면 먼저 Gemini API 키를 저장해 주세요.</p>
+        <p id="chatKeyBoxText" class="confirm-text">AI 채팅을 쓰려면 먼저 Gemini API 키를 저장해 주세요.</p>
         <button type="button" class="btn prompt-btn" data-act="ai-settings-open" data-arg="ai">설정 → AI 설정 열기</button>
       </div>
       <div class="card chat-compose" id="chatCompose">
@@ -1391,6 +1414,7 @@
           <pre id="matStreamPreview" class="ai-stream-preview"></pre>
         </div>
         <p id="matError" class="form-err" hidden></p>
+        <p id="matNotice" class="field-hint ai-msg-notice" hidden></p>
         <p id="matStatus" class="save-ok" hidden></p>
         <div class="mat-actions">
           <button type="button" class="btn primary wide" data-act="mat-save">브라우저에 바로 저장</button>
@@ -1400,7 +1424,7 @@
         <div id="aiPanel" class="ai-panel" hidden>
           <p class="ai-guide">먼저 <b>브라우저에 바로 저장</b>을 눌러 자료를 앱에 저장해 두세요. 저장한 자료를 바탕으로 AI 챗봇에 요약·마인드맵·암기 체크·플래시카드·퀴즈 정리를 요청할 수 있어요.</p>
           <p id="aiSavedLine" class="ai-saved" hidden></p>
-          <button type="button" class="btn prompt-btn wide" data-copy="AI 스터디 노트 앱의 자료 탭에 새 강의 메모를 저장해 뒀어. 읽어서 요약·마인드맵·암기 체크·플래시카드·퀴즈로 정리해 줘." data-copy-youtube="1">요약·퀴즈 프롬프트 클립보드 복사</button>
+          <button type="button" class="btn prompt-btn wide" data-copy="JaeyunStudy 앱의 자료 탭에 새 강의 메모를 저장해 뒀어. 읽어서 요약·마인드맵·암기 체크·플래시카드·퀴즈로 정리해 줘." data-copy-youtube="1">요약·퀴즈 프롬프트 클립보드 복사</button>
         </div>
       </div>
 
@@ -1416,6 +1440,15 @@
     </div>
     <div id="settingsTabs" class="seg cols4 set-tabs" role="tablist" aria-label="설정 분류"></div>
     <div id="setSecAi" class="set-sec">
+    <div class="set-item">
+      <div class="sec-head">AI 제공사</div>
+      <div class="seg cols2 prov-seg" id="aiProviderSeg" role="tablist" aria-label="AI 제공사 선택">
+        <button type="button" class="seg-btn on" id="aiProvGeminiBtn" role="tab" aria-selected="true" data-act="ai-provider-set" data-arg="gemini"><svg class="prov-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg> Gemini <span class="prov-tag">기본</span></button>
+        <button type="button" class="seg-btn" id="aiProvOpenrouterBtn" role="tab" aria-selected="false" data-act="ai-provider-set" data-arg="openrouter"><svg class="prov-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9a4 4 0 0 1 4 4v2"/><path d="M14 10l3 3 3-3"/><circle cx="5" cy="17" r="2"/></svg> OpenRouter <span class="prov-tag">무료</span></button>
+      </div>
+      <p id="aiProviderHint" class="field-hint">지금은 Gemini로 요청해요. AI 채팅·자료 자동 정리·추가 문제 모두 선택한 제공사와 모델로 보내요.</p>
+    </div>
+    <div id="aiProvGemini" class="set-sec prov-block">
     <p class="field-hint">Google AI Studio에서 발급받은 무료 Gemini API 키를 넣으면 자료 자동 정리·추가 문제 생성·AI 채팅이 이 브라우저에서 바로 동작해요.</p>
     <a class="ai-issue-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio에서 무료 API 키 발급 →</a>
     <div class="field">
@@ -1459,6 +1492,38 @@
       <button type="button" class="btn wide" id="aiTestBtn" data-act="ai-test">연결 테스트</button>
       <p id="aiTestMsg" class="field-hint" hidden></p>
     </div>
+    </div>
+    <div id="aiProvOpenrouter" class="set-sec prov-block" hidden>
+      <p class="field-hint">OpenRouter 키 하나로 무료 모델(:free · openrouter/free)을 크레딧 없이 쓸 수 있어요. 유료 모델은 OpenRouter 크레딧에서 차감돼요.</p>
+      <a class="ai-issue-link" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">OpenRouter에서 무료 API 키 발급 ↗</a>
+      <div class="field">
+        <label class="field-label" for="orKeyInput">OpenRouter API 키</label>
+        <div class="ai-key-row">
+          <input id="orKeyInput" class="input" type="password" placeholder="sk-or-v1-… (키를 붙여넣으세요)" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="button" id="orKeyToggle" class="btn small" data-act="or-key-toggle" aria-pressed="false">보기</button>
+        </div>
+        <p id="orKeyState" class="field-hint"></p>
+        <div class="ai-btn-row">
+          <button type="button" class="btn primary" id="orKeySave" data-act="or-key-save">저장</button>
+          <button type="button" class="btn danger-ghost" id="orKeyDel" data-act="or-key-del">키 삭제</button>
+        </div>
+        <p class="field-hint">키는 이 브라우저의 localStorage(asn_openrouter_key)에만 저장되고 GitHub나 외부 서버로 가지 않아요. 공용 PC에서는 사용 후 키를 삭제하세요.</p>
+      </div>
+      <div class="field">
+        <label class="field-label" for="orModelSelect">OpenRouter 모델</label>
+        <div class="select-wrap">
+          <select id="orModelSelect" class="input select"></select>
+        </div>
+        <input id="orModelCustom" class="input" type="text" placeholder="모델 ID 직접 입력 (예: google/gemma-4-31b-it:free)" autocomplete="off" spellcheck="false" maxlength="120" hidden>
+        <p id="orModelState" class="field-hint" hidden></p>
+        <button type="button" class="btn wide" id="orModelLoadBtn" data-act="or-model-load">내 키로 모델 불러오기</button>
+        <p id="orModelLoadMsg" class="field-hint" hidden></p>
+      </div>
+      <div class="field">
+        <button type="button" class="btn wide" id="orTestBtn" data-act="or-test">연결 테스트</button>
+        <p id="orTestMsg" class="field-hint" hidden></p>
+      </div>
+    </div>
     <div class="set-divider"></div>
     <div class="field">
       <label class="field-label" for="aiSystemPrompt">AI 답변 스타일 (시스템 프롬프트)</label>
@@ -1484,7 +1549,7 @@
       <div class="set-list">
         <div class="set-item">
           <label class="field-label" for="setAppTitle">앱 표시 이름</label>
-          <input id="setAppTitle" class="input" type="text" maxlength="30" placeholder="AI 스터디 노트" autocomplete="off">
+          <input id="setAppTitle" class="input" type="text" maxlength="30" placeholder="JaeyunStudy" autocomplete="off">
         </div>
         <div class="set-item">
           <label class="field-label" for="setAppSubtitle">부제 (선택)</label>
@@ -1527,7 +1592,7 @@
       <p id="setStudyMsg" class="field-hint" hidden></p>
     </div>
     <div id="setSecData" class="set-sec" hidden>
-      <p class="field-hint">노트·카드·퀴즈·채팅·설정을 JSON 파일 하나로 백업하고 다시 불러와요. <b>Gemini API 키는 백업 파일에 절대 포함하지 않아요.</b></p>
+      <p class="field-hint">노트·카드·퀴즈·채팅·설정을 JSON 파일 하나로 백업하고 다시 불러와요. <b>Gemini·OpenRouter API 키는 백업 파일에 절대 포함하지 않아요.</b></p>
       <button type="button" class="btn wide" id="backupExportBtn" data-act="backup-export">JSON 백업 내보내기</button>
       <div class="file-row">
         <label class="btn file-btn" for="backupFile">JSON 백업 불러오기</label>
@@ -1560,7 +1625,7 @@
       <div id="dataResetAll" hidden>
         <div class="confirm-box">
           <p class="confirm-text">노트·카드·퀴즈·채팅·설정 등 이 브라우저에 저장된 모든 데이터를 지울까요? 되돌릴 수 없어요.</p>
-          <label class="set-check-row" for="resetKeepKey"><input type="checkbox" id="resetKeepKey" checked> Gemini API 키는 유지</label>
+          <label class="set-check-row" for="resetKeepKey"><input type="checkbox" id="resetKeepKey" checked> Gemini · OpenRouter API 키는 유지</label>
           <div class="confirm-row">
             <button type="button" class="btn danger" data-act="data-reset-all-yes">전체 초기화</button>
             <button type="button" class="btn ghost" data-act="data-reset-all-no">취소</button>
@@ -1623,7 +1688,8 @@ service cloud.firestore {
           <div class="field">
             <div class="sec-head">보안 · 설정 체크</div>
             <p class="field-hint">· <b>Gemini API 키(asn_gemini_key)는 위의 ‘Gemini API 키도 같이 동기화’ 스위치를 켰을 때만</b> 로그인한 본인 계정(uid)의 클라우드로 동기화돼요. 스위치를 끄면 이 기기의 키는 그대로 두고 동기화에서만 빼요.</p>
-            <p class="field-hint">· <b>JSON 백업 파일에는 스위치 상태와 관계없이 API 키를 절대 넣지 않아요.</b> ‘전체 데이터 초기화’에서 ‘Gemini API 키는 유지’를 체크하면 키는 남아요.</p>
+            <p class="field-hint">· <b>OpenRouter API 키(asn_openrouter_key)도 같은 스위치</b>로 함께 동기화돼요. 스위치가 켜진 상태로 로그아웃하면 이 기기에서 Gemini 키와 OpenRouter 키를 <b>모두</b> 자동으로 지워요.</p>
+            <p class="field-hint">· <b>JSON 백업 파일에는 스위치 상태와 관계없이 API 키를 절대 넣지 않아요.</b> ‘전체 데이터 초기화’에서 ‘API 키는 유지’를 체크하면 Gemini·OpenRouter 키는 남아요.</p>
             <p class="field-hint">· 공용 PC에서는 사용 후 <b>로그아웃</b>하세요. 스위치가 켜진 상태로 로그아웃하면 이 기기에 저장된 API 키가 자동으로 지워지고, 클라우드의 키는 그대로 남아 다음 로그인 때 다시 받아져요. 스위치를 끈 기기는 직접 넣은 키를 로그아웃해도 지우지 않아요.</p>
             <p class="field-hint">· 다른 Firebase 프로젝트를 붙일 때는 Authentication → Settings → <b>승인된 도메인(Authorized domains)</b>에 <span class="mono">jaeyunhandsome.github.io</span>를 추가하고, Sign-in method에서 <b>Google</b>을 사용 설정하세요.</p>
             <p class="field-hint">· 이 기기 화면 설정(사이드바 접기), 이 스위치(<span class="mono">asn_sync_include_key</span>), Firebase 설정 자체는 동기화하지 않아요.</p>
@@ -1670,7 +1736,7 @@ service cloud.firestore {
 
 <script>
 /* =====================================================================
-   AI 스터디 노트 — 단일 HTML 웹앱 (백엔드 없음)
+   JaeyunStudy — 단일 HTML 웹앱 (백엔드 없음)
    localStorage 키:
      asn_subjects           사용자 추가 과목 JSON [{id, name}]
      asn_notes              추가된 노트 JSON 배열
@@ -2955,6 +3021,7 @@ var state = {
   chatCtxOpen: null,
   matErr: '',
   matMsg: '',
+  matNotice: '',
   matSubjectForm: false,
   matSubjectDraft: '',
   matSubjectErr: false,
@@ -2970,6 +3037,14 @@ var state = {
   aiModelLoading: false,
   aiModelLoadMsg: { text: '', kind: '' },
   aiFetchedModels: [],
+  orKeyShow: false,
+  orTestBusy: false,
+  orTestStatus: { text: '', kind: '' },
+  orModelErr: '',
+  orModelCustomMode: false,
+  orModelLoading: false,
+  orModelLoadMsg: { text: '', kind: '' },
+  orFetchedModels: [],
   aiBusy: false,
   aiQuizBusy: false,
   noteAiStatus: { text: '', kind: '' },
@@ -3017,7 +3092,7 @@ var state = {
   sharePreviewMsg: { text: '', kind: '' },
   lastCsvExport: null,
   lastNoteExport: null,
-  chat: { chats: [], currentId: null, msgs: [], noteIds: [], attachments: [], busy: false, err: '', renameOpen: false, deleteConfirm: false, saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}, mediaView: null, streaming: false, streamText: '', abort: null, abortable: false, stopRequested: false, autoScroll: true, ctxInfo: null, ctxOpen: null },
+  chat: { chats: [], currentId: null, msgs: [], noteIds: [], attachments: [], busy: false, err: '', notice: '', renameOpen: false, deleteConfirm: false, saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}, mediaView: null, streaming: false, streamText: '', abort: null, abortable: false, stopRequested: false, autoScroll: true, ctxInfo: null, ctxOpen: null },
   fbSync: {
     phase: 'login', email: '', uid: '', user: null,
     signingIn: false, busy: false, pushing: false, pendingPush: false, connecting: null,
@@ -3029,7 +3104,7 @@ var state = {
     hasMeta: false, localUpdatedAt: 0, localSigAtSync: '',
     lastWrittenAt: 0, pendingWriteAt: 0,
     uploadTimer: null, liveTimer: null, applyingRemote: false,
-    remoteKey: '', keyClearPending: false
+    remoteKey: '', keyClearPending: false, remoteOrKey: '', orKeyClearPending: false
   }
 };
 
@@ -5370,6 +5445,8 @@ function renderMatFeedback() {
   if (err) { err.textContent = state.matErr || ''; err.hidden = !state.matErr; }
   var st = $('matStatus');
   if (st) { st.textContent = state.matMsg || ''; st.hidden = !state.matMsg; }
+  var nt = $('matNotice');
+  if (nt) { nt.textContent = state.matNotice || ''; nt.hidden = !state.matNotice; nt.className = 'field-hint ai-msg-notice'; }
   var panel = $('aiPanel');
   if (panel) panel.hidden = !state.aiPanel;
   var loading = $('matLoading');
@@ -6335,11 +6412,84 @@ var PDF_MAX_BYTES = 15 * 1024 * 1024;
 var _matPdfData = '';
 var AI_SYSTEM_PROMPT_DEFAULT = '친절하고 핵심 위주로 한국어로 설명해 줘.';
 var AI_SYSTEM_PROMPT_STORE = 'asn_ai_system_prompt';
-var APP_TITLE_DEFAULT = 'AI 스터디 노트';
+var APP_TITLE_DEFAULT = 'JaeyunStudy';
+var APP_TITLE_LEGACY_DEFAULT = 'AI 스터디 노트';
 var DEFAULT_TAB_FALLBACK = 'notes';
 var QUIZ_SEC_OPTIONS = [30, 45, 60, 90];
 var QUIZ_SEC_DEFAULT = 45;
 var CHAT_ATTACH_TEXT_MAX = 30000;
+
+/* ================= OpenRouter (무료 :free 모델 · OpenAI 호환 · 키는 이 브라우저 localStorage에만) ================= */
+var AI_PROVIDER_STORE = 'asn_ai_provider';
+var OR_KEY_STORE = 'asn_openrouter_key';
+var OR_MODEL_STORE = 'asn_openrouter_model';
+var OR_API_BASE = 'https://openrouter.ai/api/v1';
+var OR_SITE_URL = 'https://jaeyunhandsome.github.io/jaeyunstudy/';
+var OR_APP_TITLE = 'JaeyunStudy';
+var OR_DEFAULT_MODEL = 'openrouter/free';
+var OR_MODEL_MAX = 300;
+/* jaeyunai에서 2026-12-27 라이브 확인된 OpenRouter 무료(:free) 프리셋 */
+var OR_FREE_PRESETS = [
+  { id: 'openrouter/free', label: 'openrouter/free (무료 자동 라우터 · 추천)' },
+  { id: 'google/gemma-4-31b-it:free', label: 'Gemma 4 31B (무료)' },
+  { id: 'google/gemma-4-26b-a4b-it:free', label: 'Gemma 4 26B A4B (무료)' },
+  { id: 'nvidia/nemotron-3-ultra-550b-a55b:free', label: 'Nemotron 3 Ultra (무료)' },
+  { id: 'nvidia/nemotron-3.5-super-vl:free', label: 'Nemotron 3.5 Super VL (무료)' },
+  { id: 'z-ai/glm-5.3:free', label: 'GLM 5.3 (무료)' }
+];
+var OR_PAID_PRESETS = [
+  { id: 'openrouter/auto', label: 'openrouter/auto (자동 라우팅 · 유료)' },
+  { id: 'openai/gpt-6.3-astra', label: 'OpenAI GPT-6.3 Astra (유료)' },
+  { id: 'anthropic/claude-sonnet-5.6', label: 'Claude Sonnet 5.6 (유료)' },
+  { id: 'google/gemini-4-neon', label: 'Gemini 4 Neon (유료)' },
+  { id: 'deepseek/deepseek-v4.1-flash', label: 'DeepSeek V4.1 Flash (유료)' },
+  { id: 'meta-llama/llama-4-maverick', label: 'Llama 4 Maverick (유료)' },
+  { id: 'upstage/solar-pro4', label: 'Solar Pro 4 (유료)' },
+  { id: 'openai/gpt-4o-mini', label: 'GPT-4o mini (유료)' }
+];
+function getAiProvider() {
+  var p = lsGet(AI_PROVIDER_STORE);
+  p = p ? String(p).trim().toLowerCase() : '';
+  return p === 'openrouter' ? 'openrouter' : 'gemini';
+}
+function aiProviderLabel(p) {
+  return p === 'openrouter' ? 'OpenRouter' : 'Gemini';
+}
+function setAiProvider(p) {
+  p = (String(p || '').toLowerCase() === 'openrouter') ? 'openrouter' : 'gemini';
+  if (p === 'gemini') lsDel(AI_PROVIDER_STORE); else lsSet(AI_PROVIDER_STORE, p);
+  return p;
+}
+function getOpenRouterKey() {
+  var k = lsGet(OR_KEY_STORE);
+  return k ? String(k).trim() : '';
+}
+function getOpenRouterModel() {
+  var m = lsGet(OR_MODEL_STORE);
+  m = m ? String(m).trim() : '';
+  return m || OR_DEFAULT_MODEL;
+}
+function isOpenRouterFreeModel(m) {
+  m = String(m || '');
+  return m === 'openrouter/free' || /:free$/i.test(m);
+}
+function isValidOpenRouterModel(m) {
+  return /^[A-Za-z0-9][A-Za-z0-9._:\/-]{1,119}$/.test(String(m || ''));
+}
+function activeAiKey() {
+  return getAiProvider() === 'openrouter' ? getOpenRouterKey() : getApiKey();
+}
+function activeAiModel() {
+  return getAiProvider() === 'openrouter' ? getOpenRouterModel() : getModel();
+}
+function activeAiKeyMissingText() {
+  return getAiProvider() === 'openrouter'
+    ? 'AI 채팅을 쓰려면 먼저 OpenRouter API 키를 저장해 주세요.'
+    : 'AI 채팅을 쓰려면 먼저 Gemini API 키를 저장해 주세요.';
+}
+function activeAiProviderKeyLabel() {
+  return getAiProvider() === 'openrouter' ? 'OpenRouter API 키' : 'Gemini API 키';
+}
 
 function getSystemPrompt() {
   var s = lsGet(AI_SYSTEM_PROMPT_STORE);
@@ -6349,6 +6499,8 @@ function getSystemPrompt() {
 function getAppTitle() {
   var t = lsGet('asn_app_title');
   t = t ? String(t).trim() : '';
+  /* 예전 기본값 그대로 저장된 경우만 새 기본 이름(JaeyunStudy)으로 옮긴다. 직접 바꾼 이름은 건드리지 않는다. */
+  if (t === APP_TITLE_LEGACY_DEFAULT) { lsDel('asn_app_title'); return APP_TITLE_DEFAULT; }
   return t || APP_TITLE_DEFAULT;
 }
 function getAppSubtitle() {
@@ -6816,6 +6968,465 @@ function geminiText(data) {
   }
   return { text: out };
 }
+/* ================= OpenRouter 호출 — Gemini 요청 본문을 OpenAI 호환 /chat/completions로 변환해 보낸다 ================= */
+function orAuthHeaders(apiKey, json) {
+  var h = { 'Authorization': 'Bearer ' + apiKey, 'HTTP-Referer': OR_SITE_URL, 'X-Title': OR_APP_TITLE };
+  if (json !== false) h['Content-Type'] = 'application/json';
+  return h;
+}
+function orExtractErrorMessage(data) {
+  if (!data) return '';
+  if (typeof data === 'string') return data.replace(/\s+/g, ' ').trim().slice(0, 300);
+  if (typeof data.error === 'string') return data.error.slice(0, 300);
+  if (data.error && typeof data.error === 'object') {
+    return String(data.error.message || data.error.msg || data.error.code || '').slice(0, 300);
+  }
+  if (typeof data.message === 'string') return data.message.slice(0, 300);
+  return '';
+}
+function openRouterErrorInfo(status, apiMessage) {
+  var detail = apiMessage ? ' (' + String(apiMessage).slice(0, 140) + ')' : '';
+  if (status === 400) return 'OpenRouter 요청이 거부됐어요 (400). 모델 ID와 설정을 확인해 주세요.' + detail;
+  if (status === 401) return 'OpenRouter API 키가 거부됐어요 (401). openrouter.ai/keys에서 키를 다시 확인해 주세요.' + detail;
+  if (status === 402) return 'OpenRouter 크레딧이 부족해요 (402). 무료(:free · openrouter/free) 모델을 고르거나 크레딧을 충전해 주세요.' + detail;
+  if (status === 403) return 'OpenRouter 키로는 이 모델을 쓸 수 없어요 (403). 다른 모델을 골라 보세요.' + detail;
+  if (status === 404) return '선택한 OpenRouter 모델을 찾을 수 없어요 (404). 내 키로 모델 불러오기로 목록을 새로 받거나 다른 모델을 골라 보세요.' + detail;
+  if (status === 408 || status === 504) return 'OpenRouter 응답이 늦어졌어요 (' + status + '). 잠시 후 다시 시도해 주세요.' + detail;
+  if (status === 429) return 'OpenRouter 요청 한도를 초과했어요 (429). 무료 모델은 보통 하루 50회(또는 분당 요청 수)까지라 잠시 후 다시 시도하거나, 다른 무료 모델·Gemini로 바꿔 보세요.' + detail;
+  if (status >= 500) return 'OpenRouter 또는 모델 제공사 서버가 일시적으로 응답하지 않아요 (' + status + '). 잠시 후 다른 무료 모델로 다시 시도해 주세요.' + detail;
+  return 'OpenRouter 요청에 실패했어요 (HTTP ' + status + ').' + detail;
+}
+/* 자체 추론 모델(openrouter/auto · gpt-6/5 · o시리즈 · claude 5+ · gemini 3.5+/4+)에는 temperature를 보내지 않는다(거부 방지) */
+function orAllowsTemperature(model) {
+  var m = String(model || '').toLowerCase();
+  if (/^openrouter\//.test(m)) return false;
+  var bare = m.indexOf('/') >= 0 ? m.slice(m.indexOf('/') + 1) : m;
+  if (/^openai\//.test(m) && /^(gpt-6|gpt-5|o[1-9])/.test(bare)) return false;
+  if (/^anthropic\//.test(m) && /claude-(fable|mythos|opus|sonnet|haiku)-[5-9]/.test(bare)) return false;
+  if (/^google\//.test(m) && /gemini-(3\.[5-9]|[4-9])(?![0-9])/.test(bare)) return false;
+  return true;
+}
+/* Gemini 형식 요청 본문(systemInstruction · contents · generationConfig) → OpenRouter(OpenAI 호환) 본문
+   - 이미지 inlineData → image_url(data URL) · PDF/오디오 inlineData → 생략 안내 텍스트(원본 바이너리를 보내지 않음)
+   - responseMimeType은 보내지 않는다(프롬프트로 JSON만 출력하게 하고 extractJson으로 해석) */
+function geminiBodyToOpenRouter(body, model, opts) {
+  opts = opts || {};
+  var out = [];
+  var sys = [];
+  if (body && body.systemInstruction && Array.isArray(body.systemInstruction.parts)) {
+    for (var sp = 0; sp < body.systemInstruction.parts.length; sp++) {
+      var spart = body.systemInstruction.parts[sp];
+      if (spart && typeof spart.text === 'string') sys.push(spart.text);
+    }
+  }
+  var sysText = sys.join('\n').trim();
+  if (sysText) out.push({ role: 'system', content: sysText });
+  var contents = (body && Array.isArray(body.contents)) ? body.contents : [];
+  for (var i = 0; i < contents.length; i++) {
+    var c = contents[i] || {};
+    var role = c.role === 'model' ? 'assistant' : 'user';
+    var parts = Array.isArray(c.parts) ? c.parts : [];
+    var texts = [];
+    var images = [];
+    for (var p = 0; p < parts.length; p++) {
+      var part = parts[p] || {};
+      if (typeof part.text === 'string' && part.text) texts.push(part.text);
+      var inl = part.inlineData || part.inline_data;
+      if (inl && inl.data) {
+        var mime = String(inl.mimeType || inl.mime_type || 'application/octet-stream').toLowerCase();
+        if (mime.indexOf('image/') === 0) {
+          images.push('data:' + mime + ';base64,' + inl.data);
+        } else if (mime === 'application/pdf') {
+          texts.push('(PDF 원본 첨부는 OpenRouter 텍스트·비전 모델이 직접 읽지 못해 생략했어요. PDF 글자가 뽑히면 텍스트로 함께 보내요.)');
+        } else {
+          texts.push('(오디오 원본 첨부는 OpenRouter 텍스트·비전 모델이 직접 듣지 못해 생략했어요.)');
+        }
+      }
+    }
+    var text = texts.join('\n\n');
+    if (!text && !images.length) continue;
+    var content;
+    if (images.length) {
+      content = [];
+      if (text) content.push({ type: 'text', text: text });
+      for (var im = 0; im < images.length; im++) content.push({ type: 'image_url', image_url: { url: images[im] } });
+    } else {
+      content = text;
+    }
+    out.push({ role: role, content: content });
+  }
+  var payload = { model: model, messages: out, stream: !!opts.stream };
+  var gc = (body && body.generationConfig) || {};
+  if (typeof gc.temperature === 'number' && orAllowsTemperature(model)) payload.temperature = gc.temperature;
+  if (Number(gc.maxOutputTokens) > 0) payload.max_tokens = Number(gc.maxOutputTokens);
+  return payload;
+}
+function openRouterMessageText(msg) {
+  if (!msg) return '';
+  var txt = msg.content;
+  if (Array.isArray(txt)) {
+    var j = '';
+    for (var i = 0; i < txt.length; i++) if (txt[i] && typeof txt[i].text === 'string') j += txt[i].text;
+    txt = j;
+  }
+  txt = String(txt === null || txt === undefined ? '' : txt);
+  if (!txt.trim() && typeof msg.reasoning === 'string') txt = msg.reasoning;
+  return txt;
+}
+function openRouterGenerateOnce(model, apiKey, payload) {
+  return fetch(OR_API_BASE + '/chat/completions', {
+    method: 'POST',
+    headers: orAuthHeaders(apiKey),
+    body: JSON.stringify(payload)
+  }).then(function (res) {
+    return readGeminiJson(res).then(function (data) {
+      if (res && res.ok) {
+        var msg = data && data.choices && data.choices[0] && data.choices[0].message;
+        var txt = openRouterMessageText(msg);
+        var errMsg = orExtractErrorMessage(data);
+        if (!txt.trim() && errMsg) {
+          var be = new Error(openRouterErrorInfo((res && res.status) || 500, errMsg));
+          be.status = (res && res.status) || 500;
+          be.apiMessage = errMsg;
+          throw be;
+        }
+        return { candidates: [{ content: { parts: [{ text: txt }] }, finishReason: 'STOP' }], _model: (data && data.model) || model };
+      }
+      var status = (res && res.status) || 0;
+      var apiMsg = orExtractErrorMessage(data);
+      var err = new Error(openRouterErrorInfo(status, apiMsg));
+      err.status = status;
+      err.apiMessage = apiMsg;
+      throw err;
+    });
+  }, function () {
+    throw new Error('네트워크 오류: OpenRouter 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
+  });
+}
+/* 비스트리밍 OpenRouter 호출 — Gemini 형식과 같은 응답 모양(candidates[0].content.parts[0].text)을 돌려준다 */
+function openRouterGenerate(model, apiKey, payload) {
+  if (typeof fetch !== 'function') {
+    return Promise.reject(new Error('이 브라우저는 네트워크 요청(fetch)을 지원하지 않아요.'));
+  }
+  var p = {};
+  for (var k in payload) if (hasOwnKey(payload, k)) p[k] = payload[k];
+  p.stream = false;
+  return openRouterGenerateOnce(model, apiKey, p).then(null, function (err) {
+    /* 일부 모델이 temperature를 거부(400)하면 temperature 없이 한 번 더 시도 */
+    if (Number(err && err.status) === 400 && p.temperature !== undefined && /temperature|top_p|top_k|sampling/i.test(String((err && err.apiMessage) || ''))) {
+      var p2 = {};
+      for (var k2 in p) if (hasOwnKey(p, k2) && k2 !== 'temperature') p2[k2] = p[k2];
+      return openRouterGenerateOnce(model, apiKey, p2);
+    }
+    throw err;
+  });
+}
+/* OpenRouter SSE(OpenAI 호환: choices[0].delta.content · data: [DONE]) 이벤트 한 조각을 해석 */
+function openRouterSseExtract(dataStr) {
+  var t = String(dataStr === null || dataStr === undefined ? '' : dataStr).trim();
+  var res = { text: '', reasoning: '', finishReason: '', valid: false, done: false, error: '' };
+  if (!t) return res;
+  if (t === '[DONE]') { res.valid = true; res.done = true; return res; }
+  var obj;
+  try { obj = JSON.parse(t); } catch (e) { return res; }
+  if (!obj || typeof obj !== 'object') return res;
+  res.valid = true;
+  if (obj.error) { res.error = orExtractErrorMessage(obj) || 'Stream error'; return res; }
+  var ch = obj.choices && obj.choices[0];
+  if (!ch) return res;
+  if (ch.finish_reason) res.finishReason = String(ch.finish_reason);
+  var d = ch.delta || ch.message || {};
+  var c = d.content;
+  if (Array.isArray(c)) {
+    var j = '';
+    for (var i = 0; i < c.length; i++) if (c[i] && typeof c[i].text === 'string') j += c[i].text;
+    res.text = j;
+  } else if (typeof c === 'string') {
+    res.text = c;
+  }
+  if (typeof d.reasoning === 'string' && d.reasoning) res.reasoning = d.reasoning;
+  return res;
+}
+function openRouterStreamOnce(model, apiKey, payload, handlers, signal) {
+  var opts = { method: 'POST', headers: orAuthHeaders(apiKey), body: JSON.stringify(payload) };
+  if (signal) opts.signal = signal;
+  function abortedErr(text) {
+    var ae = new Error('생성을 중지했어요.');
+    ae.aborted = true;
+    ae.partialText = String(text || '');
+    return ae;
+  }
+  function isAbort(e) {
+    if (signal && signal.aborted) return true;
+    var nm = e && e.name ? String(e.name) : '';
+    return nm === 'AbortError';
+  }
+  function processChunk(dataStr, ctxObj) {
+    var ex = openRouterSseExtract(dataStr);
+    if (!ex.valid) return;
+    ctxObj.events++;
+    if (ex.error) ctxObj.error = ex.error;
+    if (ex.done) ctxObj.done = true;
+    if (ex.finishReason) ctxObj.finishReason = ex.finishReason;
+    if (ex.reasoning) ctxObj.reasoning += ex.reasoning;
+    if (ex.text) {
+      ctxObj.text += ex.text;
+      ctxObj.deltaCount++;
+      if (handlers && typeof handlers.onDelta === 'function') {
+        try { handlers.onDelta(ctxObj.text, ex.text, model); } catch (e1) {}
+      }
+    }
+  }
+  return fetch(OR_API_BASE + '/chat/completions', opts).then(function (res) {
+    if (!res || !res.ok) {
+      return readGeminiJson(res).then(function (data) {
+        var status = (res && res.status) || 0;
+        var apiMsg = orExtractErrorMessage(data);
+        var err = new Error(openRouterErrorInfo(status, apiMsg));
+        err.status = status;
+        err.apiMessage = apiMsg;
+        err.preChunk = true;
+        throw err;
+      });
+    }
+    var reader = (res.body && typeof res.body.getReader === 'function') ? res.body.getReader() : null;
+    if (!reader) {
+      var e0 = new Error('스트리밍 응답 본문을 읽을 수 없어요.');
+      e0.streamFallback = true;
+      throw e0;
+    }
+    var decoder = new TextDecoder('utf-8');
+    var ctxObj = { buffer: '', text: '', reasoning: '', events: 0, deltaCount: 0, finishReason: '', error: '', done: false };
+    function finish() {
+      if (ctxObj.buffer && ctxObj.buffer.trim()) {
+        var tail = sseTakeEvents(ctxObj.buffer + '\n\n');
+        for (var q = 0; q < tail.chunks.length; q++) processChunk(tail.chunks[q], ctxObj);
+        ctxObj.buffer = '';
+      }
+      if (ctxObj.error) {
+        var ee = new Error('OpenRouter 스트림 오류: ' + ctxObj.error);
+        ee.status = 502;
+        ee.apiMessage = ctxObj.error;
+        if (ctxObj.deltaCount) { ee.midStream = true; ee.partialText = ctxObj.text; }
+        throw ee;
+      }
+      if (ctxObj.events === 0) {
+        var ne = new Error('SSE 형식이 아닌 응답이에요.');
+        ne.streamFallback = true;
+        throw ne;
+      }
+      if (!ctxObj.text.trim() && ctxObj.reasoning.trim()) ctxObj.text = ctxObj.reasoning;
+      if (!ctxObj.text.trim()) {
+        if (ctxObj.finishReason && ctxObj.finishReason !== 'stop' && ctxObj.finishReason !== 'STOP') throw new Error('AI가 응답을 끝까지 만들지 못했어요 (' + ctxObj.finishReason + '). 다시 시도해 주세요.');
+        throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
+      }
+      return { text: ctxObj.text, model: model, events: ctxObj.events, finishReason: ctxObj.finishReason, aborted: !!(signal && signal.aborted) };
+    }
+    function pump() {
+      return reader.read().then(function (step) {
+        if (isAbort()) throw abortedErr(ctxObj.text);
+        if (!step || step.done) return finish();
+        var piece = step.value;
+        if (typeof piece === 'string') ctxObj.buffer += piece;
+        else if (piece !== undefined && piece !== null) ctxObj.buffer += decoder.decode(piece, { stream: true });
+        var parsed = sseTakeEvents(ctxObj.buffer);
+        ctxObj.buffer = parsed.rest;
+        for (var j = 0; j < parsed.chunks.length; j++) processChunk(parsed.chunks[j], ctxObj);
+        return pump();
+      }, function (readErr) {
+        if (isAbort(readErr)) throw abortedErr(ctxObj.text);
+        var re = new Error('OpenRouter 스트리밍 응답을 읽다가 끊겼어요.');
+        if (ctxObj.text) { re.midStream = true; re.partialText = ctxObj.text; }
+        else re.streamFallback = true;
+        re.cause = readErr;
+        throw re;
+      });
+    }
+    return pump();
+  }, function (netErr) {
+    if (isAbort(netErr)) throw abortedErr('');
+    var fe = new Error('네트워크 오류: OpenRouter 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
+    fe.preChunk = true;
+    fe.cause = netErr;
+    throw fe;
+  });
+}
+/* 스트리밍 진입점(OpenRouter) — SSE 우선, 스트림 본문을 못 읽거나 비-SSE면 stream:false로 한 번 더 시도 */
+function openRouterStreamGenerate(model, apiKey, payload, handlers) {
+  handlers = handlers || {};
+  function nonStreamFallback() {
+    return openRouterGenerate(model, apiKey, payload).then(function (data) {
+      if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
+      var txt = geminiText(data);
+      if (txt.error) throw new Error(txt.error);
+      var usedModel = data._model || model;
+      var full = String(txt.text);
+      if (typeof handlers.onDelta === 'function') { try { handlers.onDelta(full, full, usedModel); } catch (e1) {} }
+      return { text: full, model: usedModel, aborted: false, streamed: false, partial: false };
+    });
+  }
+  if (!geminiStreamSupported()) return nonStreamFallback();
+  var ac = new AbortController();
+  if (typeof handlers.registerAbort === 'function') { try { handlers.registerAbort(ac); } catch (e2) {} }
+  var signal = ac.signal;
+  var reqPayload = {};
+  for (var k in payload) if (hasOwnKey(payload, k)) reqPayload[k] = payload[k];
+  reqPayload.stream = true;
+  function abortResult(err) {
+    if (err && err.partialText) return { text: String(err.partialText), model: model, aborted: true, streamed: true, partial: true };
+    var ae = new Error('생성을 중지했어요.');
+    ae.aborted = true;
+    ae.partialText = '';
+    throw ae;
+  }
+  return openRouterStreamOnce(model, apiKey, reqPayload, handlers, signal).then(function (res) {
+    return { text: res.text, model: model, aborted: !!res.aborted, streamed: true, partial: !!res.aborted };
+  }, function (err) {
+    var aborted = !!(err && err.aborted) || !!(signal && signal.aborted);
+    if (aborted) return abortResult(err);
+    if (err && err.midStream && err.partialText) {
+      return { text: String(err.partialText), model: model, aborted: false, streamed: true, partial: true };
+    }
+    if (err && err.streamFallback) return nonStreamFallback();
+    throw err;
+  });
+}
+function openRouterListModels(apiKey) {
+  if (typeof fetch !== 'function') {
+    return Promise.reject(new Error('이 브라우저는 네트워크 요청(fetch)을 지원하지 않아요.'));
+  }
+  return fetch(OR_API_BASE + '/models', {
+    method: 'GET',
+    headers: orAuthHeaders(apiKey, false)
+  }).then(function (res) {
+    return readGeminiJson(res).then(function (data) {
+      if (res && res.ok) {
+        return (data && Array.isArray(data.data)) ? data.data : [];
+      }
+      var status = (res && res.status) || 0;
+      var apiMsg = orExtractErrorMessage(data);
+      var err = new Error(openRouterErrorInfo(status, apiMsg));
+      err.status = status;
+      err.apiMessage = apiMsg;
+      throw err;
+    });
+  }, function () {
+    throw new Error('네트워크 오류: OpenRouter 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
+  });
+}
+function orIsZeroPrice(v) {
+  if (v === null || v === undefined || typeof v === 'object' || typeof v === 'boolean') return false;
+  if (typeof v === 'number') return v === 0;
+  return /^0+(?:\.0+)?$/.test(String(v).trim());
+}
+function orModelIsFreeMeta(m) {
+  if (!m) return false;
+  var id = String(m.id || '');
+  if (id === 'openrouter/free' || /:free$/i.test(id)) return true;
+  var pr = (m.pricing && typeof m.pricing === 'object') ? m.pricing : null;
+  if (pr && orIsZeroPrice(pr.prompt) && orIsZeroPrice(pr.completion)) return true;
+  return false;
+}
+/* GET /models 응답 → 선택 칸에 넣을 목록 [{id, name, free}] (텍스트 출력 모델만, 최대 OR_MODEL_MAX개) */
+function orFilterModels(list) {
+  var out = [];
+  if (!Array.isArray(list)) return out;
+  for (var i = 0; i < list.length && out.length < OR_MODEL_MAX; i++) {
+    var m = list[i];
+    if (!m || !m.id) continue;
+    var id = String(m.id).trim();
+    if (!isValidOpenRouterModel(id)) continue;
+    var arch = m.architecture || {};
+    if (Array.isArray(arch.output_modalities) && arch.output_modalities.indexOf('text') < 0) continue;
+    out.push({ id: id, name: String(m.name || id).slice(0, 80), free: orModelIsFreeMeta(m) });
+  }
+  return out;
+}
+/* 제공사에 맞춰 요청을 보낸다 — Gemini는 기존 경로 그대로(429 폴백 · PDF/오디오 inlineData), OpenRouter는 OpenAI 호환 경로 */
+function aiStreamGenerate(provider, model, apiKey, geminiBody, handlers) {
+  if (provider === 'openrouter') {
+    return openRouterStreamGenerate(model, apiKey, geminiBodyToOpenRouter(geminiBody, model, { stream: true }), handlers);
+  }
+  return geminiStreamGenerate(model, apiKey, geminiBody, handlers);
+}
+function aiGenerate(provider, model, apiKey, geminiBody) {
+  if (provider === 'openrouter') {
+    return openRouterGenerate(model, apiKey, geminiBodyToOpenRouter(geminiBody, model, { stream: false }));
+  }
+  return geminiGenerate(model, apiKey, geminiBody);
+}
+/* OpenRouter용 PDF 글자 추출(pdf.js) — 실패해도 요청 흐름을 막지 않고 호출한 쪽이 안내한다 */
+function extractPdfTextFromBase64(b64) {
+  return ensurePdfJs().then(function (lib) {
+    return lib.getDocument({ data: b64ToUint8(b64) }).promise;
+  }).then(function (doc) {
+    return extractPdfTextPages(doc);
+  }).then(function (res) {
+    var pages = (res && res.pages) || [];
+    var text = pages.join('\n\n').slice(0, 60000);
+    return { totalPages: Number(res && res.totalPages) || pages.length, text: text };
+  });
+}
+/* 자료 탭 AI 자동 정리용 OpenRouter 준비 — PDF는 텍스트로 풀어 넣고, 오디오는 안내 후 생략한다 */
+function prepareMaterialForOpenRouter(info) {
+  var sendInfo = {
+    subject: info.subject, tag: info.tag, title: info.title, content: String(info.content || ''),
+    youtubeUrl: info.youtubeUrl, pdfName: info.pdfName || '', pdfData: '',
+    images: info.images || [], audioName: info.audioName || '', audioMime: info.audioMime || '', audioData: ''
+  };
+  var notices = [];
+  var chain = Promise.resolve();
+  if (info.pdfData) {
+    chain = chain.then(function () {
+      return extractPdfTextFromBase64(info.pdfData).then(function (res) {
+        var txt = String((res && res.text) || '').trim();
+        if (txt) {
+          sendInfo.content = (sendInfo.content ? sendInfo.content + '\n\n' : '') + '[PDF ' + (info.pdfName || '첨부') + (res.totalPages ? ' · ' + res.totalPages + '쪽' : '') + ' 글자 추출]\n' + txt;
+        } else {
+          notices.push('PDF에서 글자를 뽑지 못해 이번 요청에서는 PDF 첨부를 뺐어요(스캔 이미지 PDF일 수 있어요). Gemini로 바꾸면 PDF를 그대로 보낼 수 있어요.');
+        }
+      }, function () {
+        notices.push('PDF 글자 추출(pdf.js)을 불러오지 못해 이번 요청에서는 PDF 첨부를 뺐어요. Gemini로 바꾸면 PDF를 그대로 보낼 수 있어요.');
+      });
+    });
+  }
+  if (info.audioData) {
+    notices.push('OpenRouter 무료 텍스트·비전 모델은 오디오 원본을 직접 듣지 못해 오디오 첨부를 뺐어요. 녹음은 Gemini를 고르거나 .txt로 옮겨 붙여넣어 주세요.');
+  }
+  return chain.then(function () { return { sendInfo: sendInfo, notices: notices }; });
+}
+/* AI 채팅 첨부용 OpenRouter 준비 — PDF는 텍스트로 변환(성공하면 text 첨부로), 오디오는 안내 후 생략 */
+function prepareChatAttsForOpenRouter(atts) {
+  var list = atts || [];
+  var out = [];
+  var notices = [];
+  var chain = Promise.resolve();
+  for (var i = 0; i < list.length; i++) {
+    (function (at) {
+      if (!at) return;
+      if (at.kind === 'pdf' && at.data) {
+        chain = chain.then(function () {
+          return extractPdfTextFromBase64(at.data).then(function (res) {
+            var txt = String((res && res.text) || '').trim();
+            if (txt) {
+              out.push({ kind: 'text', name: at.name || 'PDF', size: at.size || txt.length, mime: 'text/plain', text: ('[PDF' + (res.totalPages ? ' · ' + res.totalPages + '쪽' : '') + ' 글자 추출]\n' + txt).slice(0, CHAT_ATTACH_TEXT_MAX) });
+              notices.push((at.name || 'PDF') + ': PDF 글자를 뽑아 텍스트로 함께 보내요.');
+            } else {
+              notices.push('OpenRouter 모델은 PDF 원본을 직접 읽지 못하고, 이 PDF에서는 글자도 뽑지 못해 첨부를 뺐어요. Gemini로 바꾸면 PDF를 그대로 보낼 수 있어요.');
+            }
+          }, function () {
+            notices.push('OpenRouter 무료 모델은 PDF 원본을 직접 읽지 못해요(pdf.js 글자 추출도 불러오지 못함). Gemini로 바꾸면 PDF를 그대로 보낼 수 있어요.');
+          });
+        });
+      } else if (at.kind === 'audio') {
+        notices.push('OpenRouter 무료 텍스트·비전 모델은 오디오 원본을 직접 듣지 못해 오디오 첨부를 뺐어요. 필요하면 Gemini로 바꿔 보내 주세요.');
+      } else {
+        out.push(at);
+      }
+    })(list[i]);
+  }
+  return chain.then(function () { return { atts: out, notices: notices }; });
+}
 function extractJson(text) {
   var s = String(text === null || text === undefined ? '' : text).trim();
   if (!s) return null;
@@ -7076,12 +7687,14 @@ function aiGenerateFromMaterial() {
     aiGenerateFromChunks(chunkRange.from, chunkRange.to);
     return;
   }
-  var key = getApiKey();
+  var provider = getAiProvider();
+  var key = activeAiKey();
   if (!key) {
-    state.matErr = 'AI로 자동 정리하려면 먼저 ⚙ AI 설정에서 Gemini API 키를 저장해 주세요.';
+    state.matErr = 'AI로 자동 정리하려면 먼저 ⚙ AI 설정에서 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.';
     state.matMsg = '';
+    state.matNotice = '';
     renderMatFeedback();
-    openAiSettings('자료를 AI로 정리하려면 먼저 Gemini API 키를 저장해 주세요.');
+    openAiSettings('자료를 AI로 정리하려면 먼저 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.');
     return;
   }
   var content = String((($('matContent') && $('matContent').value) || state.matContent || '')).trim();
@@ -7119,17 +7732,19 @@ function aiGenerateFromMaterial() {
   state.aiBusy = true;
   state.matErr = '';
   state.matMsg = '';
+  state.matNotice = '';
   state.matStreaming = false;
   state.matStreamText = '';
   state.matAbort = null;
   state.matStopRequested = false;
   state.aiProgress = '';
   renderMatFeedback();
-  var model = getModel();
+  var model = activeAiModel();
   var info = { subject: subject, tag: tag, title: title, content: content, youtubeUrl: youtubeUrl, pdfName: pdfName, pdfData: pdfData, images: imgList, audioName: audioName, audioMime: audioMime, audioData: audioData };
-  var body = buildMaterialBody(info);
+  function startMaterialStream(sendInfo) {
+  var body = buildMaterialBody(sendInfo);
   /* 4단계 #1: SSE 스트리밍으로 진행 미리보기·중지 버튼을 보여 주고, 완료되면 지금처럼 JSON을 해석해 노트·카드·퀴즈로 저장 */
-  geminiStreamGenerate(model, key, body, {
+  aiStreamGenerate(provider, model, key, body, {
     onDelta: function (full) {
       if (!state.aiBusy) return;
       state.matStreaming = true;
@@ -7190,6 +7805,30 @@ function aiGenerateFromMaterial() {
     renderMatFeedback();
     toast('AI 정리에 실패했어요 — 초안은 그대로 있어요');
   });
+  }
+  if (provider === 'openrouter') {
+    /* OpenRouter: PDF는 pdf.js로 글자를 뽑아 텍스트로 넣고, 오디오는 안내 후 생략 */
+    prepareMaterialForOpenRouter(info).then(function (prep) {
+      if (!state.aiBusy) return;
+      state.matNotice = prep.notices.join(' ');
+      if (!prep.sendInfo.content && !prep.sendInfo.images.length) {
+        state.aiBusy = false;
+        state.matErr = prep.notices.join(' ') || 'OpenRouter 모델에 보낼 자료가 없어요.';
+        state.matMsg = '';
+        renderMatFeedback();
+        return;
+      }
+      renderMatFeedback();
+      startMaterialStream(prep.sendInfo);
+    }, function () {
+      state.aiBusy = false;
+      state.matErr = 'AI 정리를 준비하지 못했어요. 다시 시도해 주세요.';
+      state.matMsg = '';
+      renderMatFeedback();
+    });
+  } else {
+    startMaterialStream(info);
+  }
 }
 /* 자료 탭 AI 자동 정리 — 스트리밍 미리보기(최근 ~480자)와 중지 버튼 */
 function matStreamPreviewText(text) {
@@ -7250,23 +7889,24 @@ function buildNoteQuizPrompt(n) {
 function aiGenerateNoteQuizzes() {
   var n = noteById(state.openNoteId);
   if (!n || state.aiQuizBusy) return;
-  var key = getApiKey();
+  var provider = getAiProvider();
+  var key = activeAiKey();
   if (!key) {
-    state.noteAiStatus = { text: '추가 문제를 만들려면 먼저 ⚙ AI 설정에서 Gemini API 키를 저장해 주세요.', kind: 'err' };
+    state.noteAiStatus = { text: '추가 문제를 만들려면 먼저 ⚙ AI 설정에서 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.', kind: 'err' };
     renderNoteDetail();
-    openAiSettings('노트 추가 문제를 만들려면 먼저 Gemini API 키를 저장해 주세요.');
+    openAiSettings('노트 추가 문제를 만들려면 먼저 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.');
     return;
   }
   state.aiQuizBusy = true;
   state.noteAiStatus = { text: '', kind: '' };
   renderNoteDetail();
-  var model = getModel();
+  var model = activeAiModel();
   var body = {
     contents: [{ role: 'user', parts: [{ text: buildNoteQuizPrompt(n) }] }],
     generationConfig: { responseMimeType: 'application/json', temperature: 0.4 }
   };
   var noteId = n.id;
-  geminiGenerate(model, key, body).then(function (data) {
+  aiGenerate(provider, model, key, body).then(function (data) {
     if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
     var txt = geminiText(data);
     if (txt.error) throw new Error(txt.error);
@@ -7424,7 +8064,7 @@ function initChat() {
   if (chats.length) { cur = chats[0].id; msgs = loadChatMsgs(cur); }
   state.chat = {
     chats: chats, currentId: cur, msgs: msgs, noteIds: [], attachments: [],
-    busy: false, err: '', renameOpen: false, deleteConfirm: false,
+    busy: false, err: '', notice: '', renameOpen: false, deleteConfirm: false,
     saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}, mediaView: null,
     streaming: false, streamText: '', abort: null, abortable: false, stopRequested: false, autoScroll: true,
     ctxInfo: null, ctxOpen: null
@@ -7934,7 +8574,8 @@ function chatSend() {
     else if (hasAudioAtt && hasImageAtt) text = '첨부한 내용을 정리해 설명해 줘.';
     else text = '첨부한 파일의 내용을 읽고 핵심을 정리해 줘.';
   }
-  var key = getApiKey();
+  var provider = getAiProvider();
+  var key = activeAiKey();
   if (!key) { ch.err = ''; renderAiChat(); return; }
   var createdNew = false;
   if (!ch.currentId) {
@@ -7967,6 +8608,7 @@ function chatSend() {
   for (var mr = 0; mr < mediaRecs.length; mr++) { _mediaMem[mediaRecs[mr].id] = mediaRecs[mr]; mediaPut(mediaRecs[mr]); }
   ch.busy = true;
   ch.err = '';
+  ch.notice = '';
   ch.saveIdx = null;
   ch.deleteConfirm = false;
   ch.ctxOpen = null;
@@ -7979,13 +8621,14 @@ function chatSend() {
   if (inp) inp.value = '';
   persistChat();
   renderAiChat();
-  var model = getModel();
+  var model = activeAiModel();
   var chatId = ch.currentId;
   withChatRerefMedia(function () {
     if (ch.currentId !== chatId) return;
-    var body = buildChatBody(atts);
-    /* 4단계 #1: Gemini SSE 스트리밍으로 AI 말풍선에 실시간 토큰 표시 · ■ 중지(AbortController)로 부분 텍스트 보존 */
-    geminiStreamGenerate(model, key, body, {
+    function startChatStream(useAtts) {
+    var body = buildChatBody(useAtts);
+    /* 4단계 #1: SSE 스트리밍(Gemini) · OpenRouter SSE 스트리밍으로 AI 말풍선에 실시간 토큰 표시 · ■ 중지(AbortController)로 부분 텍스트 보존 */
+    aiStreamGenerate(provider, model, key, body, {
       onDelta: function (full) {
         if (ch.currentId !== chatId) return;
         if (!ch.streaming) { ch.streaming = true; renderAiChat(); }
@@ -8079,6 +8722,23 @@ function chatSend() {
       ch.err = 'AI 답변 실패: ' + aiErrMsg(err);
       renderAiChat();
     });
+    }
+    if (provider === 'openrouter') {
+      /* OpenRouter: PDF는 pdf.js로 글자를 뽑아 텍스트 첨부로 바꾸고, 오디오는 안내 후 생략 */
+      prepareChatAttsForOpenRouter(atts).then(function (prep) {
+        if (ch.currentId !== chatId || !ch.busy) return;
+        ch.notice = prep.notices.join(' ');
+        if (ch.currentId === chatId) renderAiChat();
+        startChatStream(prep.atts);
+      }, function () {
+        if (ch.currentId !== chatId || !ch.busy) return;
+        ch.notice = '첨부를 준비하지 못해 원본 첨부 없이 질문만 보내요.';
+        if (ch.currentId === chatId) renderAiChat();
+        startChatStream(atts);
+      });
+    } else {
+      startChatStream(atts);
+    }
   });
 }
 /* ■ 중지 버튼 — AbortController로 스트림을 중단한다. 이미 받은 부분 텍스트는 chatSend가 저장한다. */
@@ -8300,7 +8960,19 @@ function renderAiChat() {
 
   var errEl = $('chatError');
   if (errEl) { errEl.textContent = ch.err || ''; errEl.hidden = !ch.err; }
-  show($('chatKeyBox'), !getApiKey());
+  var ntEl = $('chatNotice');
+  if (ntEl) { ntEl.textContent = ch.notice || ''; ntEl.hidden = !ch.notice; ntEl.className = 'field-hint ai-msg-notice'; }
+  renderAiProviderSegs();
+  var kbText = $('chatKeyBoxText');
+  if (kbText) kbText.textContent = activeAiKeyMissingText();
+  show($('chatKeyBox'), !activeAiKey());
+  var provHint = $('chatProvHint');
+  if (provHint) {
+    var provNow = getAiProvider();
+    if (provNow === 'openrouter' && !getOpenRouterKey()) { provHint.hidden = false; provHint.textContent = 'OpenRouter API 키가 아직 없어요. ⚙ 설정 → AI 설정 → OpenRouter에서 키를 저장하면 바로 대화할 수 있어요.'; }
+    else if (provNow === 'gemini' && !getApiKey()) { provHint.hidden = false; provHint.textContent = 'Gemini API 키가 아직 없어요. ⚙ 설정 → AI 설정에서 키를 저장하면 바로 대화할 수 있어요.'; }
+    else { provHint.hidden = true; provHint.textContent = ''; }
+  }
 
   var ar = $('chatAttachRow');
   if (ar) {
@@ -8353,6 +9025,268 @@ function renderAiModelSelect() {
   html += '<option value="__custom__">직접 입력</option>';
   if (sel.innerHTML !== html) sel.innerHTML = html;
 }
+/* ----- AI 제공사 전환 · OpenRouter 설정 UI ----- */
+function orModelGroups() {
+  var free = [], paid = [], seen = {};
+  for (var i = 0; i < OR_FREE_PRESETS.length; i++) { seen[OR_FREE_PRESETS[i].id] = 1; free.push({ id: OR_FREE_PRESETS[i].id, label: OR_FREE_PRESETS[i].label }); }
+  for (var j = 0; j < OR_PAID_PRESETS.length; j++) { seen[OR_PAID_PRESETS[j].id] = 1; paid.push({ id: OR_PAID_PRESETS[j].id, label: OR_PAID_PRESETS[j].label }); }
+  var fetched = state.orFetchedModels || [];
+  var fFree = [], fPaid = [];
+  for (var k = 0; k < fetched.length; k++) {
+    var m = fetched[k];
+    if (!m || !m.id || seen[m.id]) continue;
+    seen[m.id] = 1;
+    var lbl = (m.name && m.name !== m.id) ? (m.name + ' · ' + m.id) : m.id;
+    if (m.free) fFree.push({ id: m.id, label: lbl }); else fPaid.push({ id: m.id, label: lbl });
+  }
+  var groups = [
+    { label: '무료 (크레딧 0원 · :free)', items: free },
+    { label: '유료 (OpenRouter 크레딧 차감)', items: paid }
+  ];
+  if (fFree.length) groups.push({ label: '불러온 무료 모델 (' + fFree.length + ')', items: fFree });
+  if (fPaid.length) groups.push({ label: '불러온 유료 모델 (' + fPaid.length + ')', items: fPaid });
+  return groups;
+}
+function isOrPresetModel(id) {
+  id = String(id || '');
+  for (var i = 0; i < OR_FREE_PRESETS.length; i++) if (OR_FREE_PRESETS[i].id === id) return true;
+  for (var j = 0; j < OR_PAID_PRESETS.length; j++) if (OR_PAID_PRESETS[j].id === id) return true;
+  var f = state.orFetchedModels || [];
+  for (var k = 0; k < f.length; k++) if (f[k] && f[k].id === id) return true;
+  return false;
+}
+function orModelSelectHtml(includeCustom, currentId) {
+  var groups = orModelGroups();
+  var seen = {};
+  var h = '';
+  for (var g = 0; g < groups.length; g++) {
+    if (!groups[g].items.length) continue;
+    h += '<optgroup label="' + esc(groups[g].label) + '">';
+    for (var i = 0; i < groups[g].items.length; i++) {
+      var it = groups[g].items[i];
+      seen[it.id] = 1;
+      h += '<option value="' + esc(it.id) + '">' + esc(it.label) + '</option>';
+    }
+    h += '</optgroup>';
+  }
+  if (currentId && !seen[currentId]) h += '<option value="' + esc(currentId) + '">' + esc(currentId) + '</option>';
+  if (includeCustom) h += '<option value="__custom__">직접 입력</option>';
+  return h;
+}
+function renderOrModelSelect() {
+  var sel = $('orModelSelect');
+  if (!sel) return;
+  var html = orModelSelectHtml(true, '');
+  if (sel.innerHTML !== html) sel.innerHTML = html;
+}
+function renderChatModelSelect() {
+  var sel = $('chatModelSelect');
+  if (!sel) return;
+  var p = getAiProvider();
+  var cur = activeAiModel();
+  var h;
+  if (p === 'openrouter') {
+    h = orModelSelectHtml(false, cur);
+  } else {
+    h = '';
+    var list = aiPresetModels();
+    var seen = {};
+    for (var i = 0; i < list.length; i++) { seen[list[i]] = 1; h += '<option value="' + esc(list[i]) + '">' + esc(geminiModelOptionLabel(list[i])) + '</option>'; }
+    if (!seen[cur]) h += '<option value="' + esc(cur) + '">' + esc(cur) + '</option>';
+  }
+  if (sel.innerHTML !== h) sel.innerHTML = h;
+  try { sel.value = cur; } catch (e) {}
+}
+function renderAiProviderSegs() {
+  var p = getAiProvider();
+  var pairs = [['aiProvGeminiBtn', 'gemini'], ['aiProvOpenrouterBtn', 'openrouter'], ['chatProvGemini', 'gemini'], ['chatProvOpenrouter', 'openrouter']];
+  for (var i = 0; i < pairs.length; i++) {
+    var el = $(pairs[i][0]);
+    if (!el) continue;
+    var on = pairs[i][1] === p;
+    el.className = on ? 'seg-btn on' : 'seg-btn';
+    try { el.setAttribute('aria-selected', on ? 'true' : 'false'); } catch (e) {}
+  }
+  show($('aiProvGemini'), p === 'gemini');
+  show($('aiProvOpenrouter'), p === 'openrouter');
+  var hint = $('aiProviderHint');
+  if (hint) hint.textContent = p === 'openrouter'
+    ? '지금은 OpenRouter로 요청해요. AI 채팅·자료 자동 정리·추가 문제 모두 OpenRouter의 선택한 모델로 보내요.'
+    : '지금은 Gemini로 요청해요. AI 채팅·자료 자동 정리·추가 문제 모두 Gemini의 선택한 모델로 보내요.';
+  renderChatModelSelect();
+}
+function setAiProviderByAction(arg) {
+  var p = setAiProvider(arg);
+  state.aiSetMsg = '';
+  renderAiSettings();
+  refreshAiViews();
+  toast(p === 'openrouter' ? 'AI 제공사를 OpenRouter로 바꿨어요' : 'AI 제공사를 Gemini로 바꿨어요');
+}
+function onChatModelSelect() {
+  var sel = $('chatModelSelect');
+  var v = String((sel && sel.value) || '').trim();
+  if (!v || v === '__custom__') return;
+  var p = getAiProvider();
+  if (p === 'openrouter') {
+    if (v === getOpenRouterModel()) return;
+    lsSet(OR_MODEL_STORE, v);
+    state.orModelErr = '';
+    state.orModelCustomMode = false;
+    state.aiSetMsg = '';
+    toast('OpenRouter 모델을 ' + v + '로 바꿨어요');
+  } else {
+    if (v === getModel() || !isValidModelName(v)) return;
+    lsSet(AI_MODEL_STORE, v);
+    state.aiModelErr = '';
+    state.aiCustomMode = false;
+    state.aiSetMsg = '';
+    toast('Gemini 모델을 ' + v + '로 바꿨어요');
+  }
+  renderAiSettings();
+  renderAiChat();
+}
+function toggleOrKeyShow() {
+  state.orKeyShow = !state.orKeyShow;
+  renderAiSettings();
+}
+function saveOpenRouterKey() {
+  var inp = $('orKeyInput');
+  var k = String((inp && inp.value) || '').trim();
+  if (!k) { state.aiSetMsg = 'OpenRouter API 키를 입력해 주세요. openrouter.ai/keys에서 발급받은 키를 붙여넣어 주세요.'; renderAiSettings(); return; }
+  if (/\s/.test(k)) { state.aiSetMsg = 'API 키에 공백이 들어 있어요. 키 전체를 다시 복사해 붙여넣어 주세요.'; renderAiSettings(); return; }
+  if (!/^sk-or-/i.test(k)) { state.aiSetMsg = 'OpenRouter 키는 보통 sk-or-로 시작해요. openrouter.ai/keys에서 복사한 키를 다시 확인해 주세요.'; renderAiSettings(); return; }
+  if (state.fbSync) state.fbSync.orKeyClearPending = false;
+  lsSet(OR_KEY_STORE, k);
+  state.aiSetMsg = 'OpenRouter 키를 저장했어요. 이 브라우저에만 보관되고 GitHub에는 올라가지 않아요.';
+  state.orTestStatus = { text: '', kind: '' };
+  state.orModelLoadMsg = { text: '', kind: '' };
+  state.orFetchedModels = [];
+  if (inp) inp.value = k;
+  renderAiSettings();
+  refreshAiViews();
+  toast('OpenRouter API 키를 저장했어요');
+}
+function deleteOpenRouterKey() {
+  if (state.fbSync && includeKeyEnabled()) state.fbSync.orKeyClearPending = true;
+  lsDel(OR_KEY_STORE);
+  var inp = $('orKeyInput');
+  if (inp) inp.value = '';
+  state.aiSetMsg = 'OpenRouter 키를 삭제했어요.';
+  state.orTestStatus = { text: '', kind: '' };
+  state.orModelLoadMsg = { text: '', kind: '' };
+  state.orFetchedModels = [];
+  renderAiSettings();
+  refreshAiViews();
+  toast('저장된 OpenRouter API 키를 삭제했어요');
+}
+function onOrModelSelect() {
+  var sel = $('orModelSelect');
+  var v = String((sel && sel.value) || '');
+  var cus = $('orModelCustom');
+  if (v === '__custom__') {
+    state.orModelErr = '';
+    state.orModelCustomMode = true;
+    if (cus) {
+      cus.hidden = false;
+      var cur = getOpenRouterModel();
+      cus.value = isOrPresetModel(cur) ? '' : cur;
+      if (cus.focus) cus.focus();
+    }
+    renderAiSettings();
+    return;
+  }
+  if (isOrPresetModel(v)) {
+    lsSet(OR_MODEL_STORE, v);
+    state.orModelErr = '';
+    state.orModelCustomMode = false;
+    if (cus) cus.hidden = true;
+    state.aiSetMsg = 'OpenRouter 모델을 ' + v + '로 저장했어요.';
+    renderAiSettings();
+    refreshAiViews();
+  }
+}
+function onOrModelCustomInput() {
+  var cus = $('orModelCustom');
+  var v = String((cus && cus.value) || '').trim();
+  if (!v) {
+    state.orModelErr = '모델 ID를 입력해 주세요.';
+  } else if (!isValidOpenRouterModel(v)) {
+    state.orModelErr = 'OpenRouter 모델 ID는 영문·숫자·점(.)·하이픈(-)·슬래시(/)·콜론(:)만 쓸 수 있어요. 예: google/gemma-4-31b-it:free';
+  } else {
+    state.orModelErr = '';
+    lsSet(OR_MODEL_STORE, v);
+    refreshAiViews();
+  }
+  renderAiSettings();
+}
+function loadOrModels() {
+  if (state.orModelLoading) return;
+  var inp = $('orKeyInput');
+  var key = String((inp && inp.value) || '').trim() || getOpenRouterKey();
+  if (!key) {
+    state.orModelLoadMsg = { text: '먼저 OpenRouter API 키를 입력하고 저장해 주세요.', kind: 'err' };
+    renderAiSettings();
+    return;
+  }
+  state.orModelLoading = true;
+  state.orModelLoadMsg = { text: 'OpenRouter 모델 목록을 불러오고 있어요…', kind: '' };
+  state.aiSetMsg = '';
+  renderAiSettings();
+  openRouterListModels(key).then(function (raw) {
+    state.orModelLoading = false;
+    var list = orFilterModels(raw);
+    if (!list.length) {
+      state.orFetchedModels = [];
+      state.orModelLoadMsg = { text: '이 키로 쓸 수 있는 텍스트 모델을 찾지 못했어요. 키를 확인해 주세요.', kind: 'err' };
+      renderAiSettings();
+      return;
+    }
+    state.orFetchedModels = list;
+    var nFree = 0;
+    for (var i = 0; i < list.length; i++) if (list[i].free) nFree++;
+    state.orModelLoadMsg = { text: 'OpenRouter 모델 ' + list.length + '개를 불러왔어요 (무료 ' + nFree + '개). 위 기본 목록은 그대로 두고 선택 칸에 함께 보여요.', kind: 'ok' };
+    renderAiSettings();
+    refreshAiViews();
+  }).then(null, function (err) {
+    state.orModelLoading = false;
+    state.orModelLoadMsg = { text: '모델 목록을 불러오지 못했어요: ' + aiErrMsg(err), kind: 'err' };
+    renderAiSettings();
+  });
+}
+function testOpenRouterConnection() {
+  if (state.orTestBusy) return;
+  var inp = $('orKeyInput');
+  var key = String((inp && inp.value) || '').trim() || getOpenRouterKey();
+  if (!key) {
+    state.orTestStatus = { text: '먼저 OpenRouter API 키를 입력하고 저장해 주세요.', kind: 'err' };
+    renderAiSettings();
+    return;
+  }
+  var model = getOpenRouterModel();
+  state.orTestBusy = true;
+  state.orTestStatus = { text: 'OpenRouter 연결을 확인하고 있어요…', kind: '' };
+  renderAiSettings();
+  var body = {
+    contents: [{ role: 'user', parts: [{ text: 'OK 한 단어만 답해 줘' }] }],
+    generationConfig: { temperature: 0, maxOutputTokens: 16 }
+  };
+  aiGenerate('openrouter', model, key, body).then(function (data) {
+    state.orTestBusy = false;
+    var txt = geminiText(data);
+    if (txt.error) {
+      state.orTestStatus = { text: txt.error, kind: 'err' };
+    } else {
+      var reply = String(txt.text).trim().replace(/\s+/g, ' ').slice(0, 40);
+      var usedModel = (data && data._model) ? data._model : model;
+      state.orTestStatus = { text: '연결 성공! OpenRouter 모델 ' + usedModel + (isOpenRouterFreeModel(model) ? ' (무료)' : ' (유료)') + ' · 응답: ' + reply, kind: 'ok' };
+    }
+    renderAiSettings();
+  }).then(null, function (err) {
+    state.orTestBusy = false;
+    state.orTestStatus = { text: '연결 실패: ' + aiErrMsg(err), kind: 'err' };
+    renderAiSettings();
+  });
+}
 function openAiSettings(msg) {
   state.aiSetOpen = true;
   state.aiSetMsg = msg || '';
@@ -8370,6 +9304,14 @@ function openAiSettings(msg) {
   if (sel) { try { sel.value = isPreset ? model : '__custom__'; } catch (e) {} }
   var cus = $('aiModelCustom');
   if (cus) { cus.hidden = isPreset; cus.value = isPreset ? '' : model; }
+  var oinp = $('orKeyInput');
+  if (oinp) oinp.value = getOpenRouterKey();
+  state.orTestStatus = { text: '', kind: '' };
+  state.orModelErr = '';
+  state.orModelLoadMsg = { text: '', kind: '' };
+  state.orModelCustomMode = !isOrPresetModel(getOpenRouterModel());
+  var orCus = $('orModelCustom');
+  if (orCus) orCus.value = state.orModelCustomMode ? getOpenRouterModel() : '';
   renderAiSettings();
 }
 function closeAiSettings() {
@@ -8421,6 +9363,47 @@ function renderAiSettings() {
   }
   var sm = $('aiSetMsg');
   if (sm) { sm.hidden = !state.aiSetMsg; sm.textContent = state.aiSetMsg || ''; sm.className = 'field-hint ai-msg-info'; }
+  renderAiProviderSegs();
+  var orSaved = getOpenRouterKey();
+  var oks = $('orKeyState');
+  if (oks) oks.textContent = orSaved ? '저장된 키: ' + maskKey(orSaved) : '저장된 키가 없어요.';
+  var oinp = $('orKeyInput');
+  if (oinp) oinp.type = state.orKeyShow ? 'text' : 'password';
+  var otog = $('orKeyToggle');
+  if (otog) { otog.textContent = state.orKeyShow ? '숨기기' : '보기'; otog.setAttribute('aria-pressed', state.orKeyShow ? 'true' : 'false'); }
+  renderOrModelSelect();
+  var orModel = getOpenRouterModel();
+  var orPreset = isOrPresetModel(orModel);
+  var orShowCustom = !!state.orModelCustomMode || !orPreset;
+  var osel = $('orModelSelect');
+  if (osel) { try { osel.value = orShowCustom ? '__custom__' : orModel; } catch (e) {} }
+  var ocus = $('orModelCustom');
+  if (ocus) ocus.hidden = !orShowCustom;
+  var oms = $('orModelState');
+  if (oms) {
+    if (!orShowCustom && !state.orModelErr) { oms.hidden = true; oms.textContent = ''; }
+    else {
+      oms.hidden = false;
+      oms.textContent = state.orModelErr || ('사용 중인 OpenRouter 모델: ' + orModel + (isOpenRouterFreeModel(orModel) ? ' (무료)' : ' (유료)'));
+      oms.className = 'field-hint ' + (state.orModelErr ? 'ai-msg-bad' : 'ai-msg-info');
+    }
+  }
+  var otm = $('orTestMsg');
+  if (otm) {
+    otm.hidden = !state.orTestStatus.text;
+    otm.textContent = state.orTestStatus.text || '';
+    otm.className = 'field-hint ' + (state.orTestStatus.kind === 'ok' ? 'ai-msg-ok' : (state.orTestStatus.kind === 'err' ? 'ai-msg-bad' : 'ai-msg-info'));
+  }
+  var otb = $('orTestBtn');
+  if (otb) { otb.disabled = !!state.orTestBusy; otb.textContent = state.orTestBusy ? '연결 확인 중…' : '연결 테스트'; }
+  var olb = $('orModelLoadBtn');
+  if (olb) { olb.disabled = !!state.orModelLoading; olb.textContent = state.orModelLoading ? '모델 불러오는 중…' : '내 키로 모델 불러오기'; }
+  var olm = $('orModelLoadMsg');
+  if (olm) {
+    olm.hidden = !state.orModelLoadMsg.text;
+    olm.textContent = state.orModelLoadMsg.text || '';
+    olm.className = 'field-hint ' + (state.orModelLoadMsg.kind === 'ok' ? 'ai-msg-ok' : (state.orModelLoadMsg.kind === 'err' ? 'ai-msg-bad' : 'ai-msg-info'));
+  }
   renderSettingsSections();
 }
 function toggleAiKeyShow() {
@@ -8543,6 +9526,7 @@ function loadAiModels() {
   });
 }
 function testAiConnection() {
+  if (getAiProvider() === 'openrouter') { testOpenRouterConnection(); return; }
   if (state.aiTestBusy) return;
   var inp = $('aiKeyInput');
   var key = String((inp && inp.value) || '').trim() || getApiKey();
@@ -8708,7 +9692,7 @@ function buildBackupObject() {
   for (var i = 0; i < keys.length; i++) {
     var k = keys[i];
     if (k.indexOf('asn_') !== 0) continue;
-    if (k === AI_KEY_STORE) continue;
+    if (k === AI_KEY_STORE || k === OR_KEY_STORE) continue;
     if (k === FB_CONFIG_STORE || k === SYNC_META_STORE || k === SYNC_INCLUDE_KEY_STORE) continue;
     var v = lsGet(k);
     if (v === null || v === undefined) continue;
@@ -8741,12 +9725,12 @@ function exportBackup() {
   var name = 'ai-study-note-backup-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '.json';
   var itemCount = 0;
   for (var k in obj.data) if (hasOwnKey(obj.data, k)) itemCount++;
-  state.lastExport = { filename: name, json: json, itemCount: itemCount, keyIncluded: json.indexOf(AI_KEY_STORE) >= 0 };
+  state.lastExport = { filename: name, json: json, itemCount: itemCount, keyIncluded: (json.indexOf(AI_KEY_STORE) >= 0 || json.indexOf(OR_KEY_STORE) >= 0) };
   var downloaded = downloadJsonFile(name, json);
   state.dataMsg = {
     text: '백업 파일 「' + name + '」 ' + (downloaded ? '을 내보냈어요' : '을 만들었어요')
       + ' (항목 ' + itemCount + '개 · 노트 ' + getNotes().length + ' · 카드 ' + getAllCards().length + ' · 퀴즈 ' + getAllQuizzes().length + ' · 대화 ' + state.chat.chats.length
-      + ' · Gemini API 키는 제외)',
+      + ' · Gemini·OpenRouter API 키는 제외)',
     kind: 'ok'
   };
   renderDataSection();
@@ -8783,7 +9767,7 @@ function applyBackupText(text) {
   state.pendingBackup = null;
   var obj = parseJsonObj(text);
   if (!obj) {
-    state.dataMsg = { text: '백업 파일을 읽지 못했어요. AI 스터디 노트에서 내보낸 JSON 파일인지 확인해 주세요.', kind: 'err' };
+    state.dataMsg = { text: '백업 파일을 읽지 못했어요. JaeyunStudy에서 내보낸 JSON 파일인지 확인해 주세요.', kind: 'err' };
     renderDataSection();
     return;
   }
@@ -8793,7 +9777,7 @@ function applyBackupText(text) {
   for (var k in src) {
     if (!hasOwnKey(src, k)) continue;
     if (k.indexOf('asn_') !== 0) continue;
-    if (k === AI_KEY_STORE) continue;
+    if (k === AI_KEY_STORE || k === OR_KEY_STORE) continue;
     if (k === FB_CONFIG_STORE || k === SYNC_META_STORE || k === SYNC_INCLUDE_KEY_STORE) continue;
     var v = src[k];
     if (v === null || v === undefined) continue;
@@ -8801,7 +9785,7 @@ function applyBackupText(text) {
     count++;
   }
   if (!count) {
-    state.dataMsg = { text: '이 파일은 AI 스터디 노트 백업이 아닌 것 같아요. 백업 항목을 찾지 못했어요.', kind: 'err' };
+    state.dataMsg = { text: '이 파일은 JaeyunStudy 백업이 아닌 것 같아요. 백업 항목을 찾지 못했어요.', kind: 'err' };
     renderDataSection();
     return;
   }
@@ -8833,6 +9817,13 @@ function mergeBackupData(data) {
       if (!includeKeyEnabled()) continue;
       var incKey = (data[k] === null || data[k] === undefined) ? '' : String(data[k]).trim();
       if (!getApiKey() && incKey) lsSet(AI_KEY_STORE, incKey);
+      continue;
+    }
+    if (k === OR_KEY_STORE) {
+      /* OpenRouter 키도 같은 규칙: 스위치 ON이고 로컬에 없을 때만 원격 키를 받는다 */
+      if (!includeKeyEnabled()) continue;
+      var incOrKey = (data[k] === null || data[k] === undefined) ? '' : String(data[k]).trim();
+      if (!getOpenRouterKey() && incOrKey) lsSet(OR_KEY_STORE, incOrKey);
       continue;
     }
     if (arrayKeys.indexOf(k) >= 0) {
@@ -8891,9 +9882,13 @@ function afterDataRestore() {
   state.notePrintOpen = false;
   state.pendingBackup = null;
   state.aiFetchedModels = [];
+  state.orFetchedModels = [];
   state.aiSetMsg = '';
   state.aiTestStatus = { text: '', kind: '' };
   state.aiModelLoadMsg = { text: '', kind: '' };
+  state.orTestStatus = { text: '', kind: '' };
+  state.orModelLoadMsg = { text: '', kind: '' };
+  state.orModelErr = '';
   state.studyMsg = { text: '', kind: '' };
   state.aiSysMsg = { text: '', kind: '' };
   state.trashOpen = false; state.trashConfirm = null; state.trashClearAsk = false; state.trashMsg = '';
@@ -8909,6 +9904,8 @@ function afterDataRestore() {
   renderAiSettings();
   var aiKeyInp = $('aiKeyInput');
   if (aiKeyInp) aiKeyInp.value = getApiKey();
+  var orKeyInp = $('orKeyInput');
+  if (orKeyInp) orKeyInp.value = getOpenRouterKey();
   renderCurrentTab();
   renderHeadMeta();
   renderShareOverlay();
@@ -8922,10 +9919,10 @@ function applyBackup(mode) {
   if (mode === 'overwrite') {
     var keys = lsKeys();
     for (var i = 0; i < keys.length; i++) {
-      if (keys[i].indexOf('asn_') === 0 && keys[i] !== AI_KEY_STORE && keys[i] !== FB_CONFIG_STORE && keys[i] !== SYNC_META_STORE && keys[i] !== SYNC_INCLUDE_KEY_STORE) lsDel(keys[i]);
+      if (keys[i].indexOf('asn_') === 0 && keys[i] !== AI_KEY_STORE && keys[i] !== OR_KEY_STORE && keys[i] !== FB_CONFIG_STORE && keys[i] !== SYNC_META_STORE && keys[i] !== SYNC_INCLUDE_KEY_STORE) lsDel(keys[i]);
     }
-    for (k in data) if (hasOwnKey(data, k) && k !== AI_KEY_STORE && k !== FB_CONFIG_STORE && k !== SYNC_META_STORE && k !== SYNC_INCLUDE_KEY_STORE && k.indexOf('asn_') === 0) lsSet(k, data[k]);
-    state.dataMsg = { text: '백업으로 덮어썼어요.' + (getApiKey() ? ' 저장된 Gemini API 키는 그대로 유지했어요.' : ''), kind: 'ok' };
+    for (k in data) if (hasOwnKey(data, k) && k !== AI_KEY_STORE && k !== OR_KEY_STORE && k !== FB_CONFIG_STORE && k !== SYNC_META_STORE && k !== SYNC_INCLUDE_KEY_STORE && k.indexOf('asn_') === 0) lsSet(k, data[k]);
+    state.dataMsg = { text: '백업으로 덮어썼어요.' + ((getApiKey() || getOpenRouterKey()) ? ' 저장된 Gemini·OpenRouter API 키는 그대로 유지했어요.' : ''), kind: 'ok' };
   } else {
     mergeBackupData(data);
     state.dataMsg = { text: '백업을 지금 데이터에 병합했어요. 겹치지 않는 노트·카드·퀴즈·채팅·설정을 더했어요.', kind: 'ok' };
@@ -8978,14 +9975,14 @@ function dataResetAllYes() {
   for (var i = 0; i < keys.length; i++) {
     var k = keys[i];
     if (k.indexOf('asn_') !== 0) continue;
-    if (keep && k === AI_KEY_STORE) continue;
+    if (keep && (k === AI_KEY_STORE || k === OR_KEY_STORE)) continue;
     if (k === FB_CONFIG_STORE || k === SYNC_META_STORE || k === SYNC_INCLUDE_KEY_STORE) continue;
     lsDel(k);
   }
   state.resetAllAsk = false;
   state.mediaClearAsk = false;
   mediaClearAll();
-  state.dataMsg = { text: '전체 데이터를 초기화했어요.' + ((keep && getApiKey()) ? ' 저장된 Gemini API 키는 유지했어요.' : ''), kind: 'ok' };
+  state.dataMsg = { text: '전체 데이터를 초기화했어요.' + ((keep && (getApiKey() || getOpenRouterKey())) ? ' 저장된 Gemini·OpenRouter API 키는 유지했어요.' : ''), kind: 'ok' };
   afterDataRestore();
   toast('전체 데이터를 초기화했어요');
 }
@@ -9112,12 +10109,19 @@ function fbSyncExtractKey(data) {
   var v = data[AI_KEY_STORE];
   return (typeof v === 'string') ? String(v).trim() : '';
 }
+/* 페이로드/스냅샷 data에서 OpenRouter API 키 문자열만 추출 (없으면 '') */
+function fbSyncExtractOrKey(data) {
+  if (!data || typeof data !== 'object') return '';
+  var v = data[OR_KEY_STORE];
+  return (typeof v === 'string') ? String(v).trim() : '';
+}
 
 /* 동기화 대상 asn_* 키인지 판단 (보안·기기 설정은 제외) */
 function fbSyncIsKey(k) {
   k = String(k === null || k === undefined ? '' : k);
   if (k.indexOf('asn_') !== 0) return false;
   if (k === AI_KEY_STORE) return includeKeyEnabled();
+  if (k === OR_KEY_STORE) return includeKeyEnabled();
   if (k === FB_CONFIG_STORE || k === SYNC_META_STORE || k === SYNC_INCLUDE_KEY_STORE) return false;
   if (k === 'asn_sidebar_collapsed') return false;
   return true;
@@ -9130,7 +10134,7 @@ function fbSyncCollectData() {
     if (!fbSyncIsKey(k)) continue;
     var v = lsGet(k);
     if (v === null || v === undefined) continue;
-    if (k === AI_KEY_STORE && !String(v).trim()) continue;
+    if ((k === AI_KEY_STORE || k === OR_KEY_STORE) && !String(v).trim()) continue;
     data[k] = String(v);
   }
   return data;
@@ -9141,12 +10145,15 @@ function fbSyncCollectData() {
    - 토글 ON + 명시적 ‘키 삭제’(keyClearPending): 보존하지 않아 클라우드 키도 지운다 */
 function fbSyncCarryCloudKey(data) {
   if (!data || typeof data !== 'object') return data;
-  if (hasOwnKey(data, AI_KEY_STORE) && String(data[AI_KEY_STORE] || '').trim()) return data;
   var S = (typeof state !== 'undefined' && state) ? state.fbSync : null;
-  var remoteKey = S ? String(S.remoteKey || '') : '';
-  if (!remoteKey) return data;
-  if (includeKeyEnabled() && S && S.keyClearPending) return data;
-  data[AI_KEY_STORE] = remoteKey;
+  if (!(hasOwnKey(data, AI_KEY_STORE) && String(data[AI_KEY_STORE] || '').trim())) {
+    var remoteKey = S ? String(S.remoteKey || '') : '';
+    if (remoteKey && !(includeKeyEnabled() && S && S.keyClearPending)) data[AI_KEY_STORE] = remoteKey;
+  }
+  if (!(hasOwnKey(data, OR_KEY_STORE) && String(data[OR_KEY_STORE] || '').trim())) {
+    var remoteOrKey = S ? String(S.remoteOrKey || '') : '';
+    if (remoteOrKey && !(includeKeyEnabled() && S && S.orKeyClearPending)) data[OR_KEY_STORE] = remoteOrKey;
+  }
   return data;
 }
 function fbSyncLocalKeyCount() {
@@ -9155,7 +10162,7 @@ function fbSyncLocalKeyCount() {
   for (var i = 0; i < keys.length; i++) {
     if (!fbSyncIsKey(keys[i])) continue;
     var v = lsGet(keys[i]);
-    if (keys[i] === AI_KEY_STORE && !String(v === null || v === undefined ? '' : v).trim()) continue;
+    if ((keys[i] === AI_KEY_STORE || keys[i] === OR_KEY_STORE) && !String(v === null || v === undefined ? '' : v).trim()) continue;
     if (v !== null && v !== undefined) n++;
   }
   return n;
@@ -9458,7 +10465,7 @@ function fbSyncTeardownFirebase(signOutOld) {
   S.initialResolved = false; S.conflict = null; S.dirty = false; S.localDirty = false;
   S.hasMeta = false; S.localUpdatedAt = 0; S.localSigAtSync = '';
   S.pendingWriteAt = 0; S.lastWrittenAt = 0; S.pushing = false; S.pendingPush = false; S.busy = false;
-  S.remoteKey = ''; S.keyClearPending = false;
+  S.remoteKey = ''; S.keyClearPending = false; S.remoteOrKey = ''; S.orKeyClearPending = false;
   S.cloudChunks = 0; S.chunkCountNeeded = 0; S.snapSeq = (S.snapSeq || 0) + 1;
 }
 
@@ -9570,14 +10577,21 @@ function fbSyncSignIn() {
    클라우드 키는 건드리지 않아 다시 로그인하면 곧바로 복원된다. 스위치 OFF면 직접 넣은 키이므로 유지. */
 function fbSyncClearLocalKeyOnSignOut() {
   var S = state.fbSync;
-  if (!includeKeyEnabled() || !getApiKey()) return false;
+  if (!includeKeyEnabled()) return false;
+  var hadGemini = !!getApiKey();
+  var hadOr = !!getOpenRouterKey();
+  if (!hadGemini && !hadOr) return false;
   var meta = fbSyncReadMeta();
   var wasInSync = !!(meta && String(meta.sig || '') === fbSyncLocalSig());
   S.applyingRemote = true;
   try {
+    /* 스위치가 켜져 있으면 Gemini · OpenRouter 두 API 키 모두 이 기기에서 지운다 */
     lsDel(AI_KEY_STORE);
+    lsDel(OR_KEY_STORE);
     S.keyClearPending = false;
+    S.orKeyClearPending = false;
     S.remoteKey = '';
+    S.remoteOrKey = '';
     if (wasInSync) {
       S.localSigAtSync = fbSyncLocalSig();
       S.localDirty = false;
@@ -9590,10 +10604,15 @@ function fbSyncClearLocalKeyOnSignOut() {
   }
   var inp = $('aiKeyInput');
   if (inp) inp.value = '';
+  var oinp = $('orKeyInput');
+  if (oinp) oinp.value = '';
   state.aiFetchedModels = [];
+  state.orFetchedModels = [];
   state.aiSetMsg = '';
   state.aiTestStatus = { text: '', kind: '' };
   state.aiModelLoadMsg = { text: '', kind: '' };
+  state.orTestStatus = { text: '', kind: '' };
+  state.orModelLoadMsg = { text: '', kind: '' };
   renderAiSettings();
   refreshAiViews();
   return true;
@@ -9626,6 +10645,7 @@ function fbSyncToggleIncludeKey() {
   var prevSig = fbSyncLocalSig();
   var wasInSync = !!(meta && String(meta.sig || '') === prevSig);
   S.keyClearPending = false;
+  S.orKeyClearPending = false;
   lsSet(SYNC_INCLUDE_KEY_STORE, next ? '1' : '0');
   if (wasInSync) {
     var nsig = fbSyncLocalSig();
@@ -9645,8 +10665,14 @@ function fbSyncToggleIncludeKey() {
         toast('이제 Gemini API 키도 같이 동기화해요');
       } else if (S.remoteKey && fbSyncAdoptRemoteKey(S.remoteKey)) {
         toast('클라우드의 Gemini API 키를 이 기기에 받았어요');
+      } else if (getOpenRouterKey()) {
+        S.dirty = true; S.localDirty = true;
+        fbSyncScheduleUpload();
+        toast('이제 OpenRouter API 키도 같이 동기화해요');
+      } else if (S.remoteOrKey && fbSyncAdoptRemoteOrKey(S.remoteOrKey)) {
+        toast('클라우드의 OpenRouter API 키를 이 기기에 받았어요');
       } else {
-        toast('이제 Gemini API 키도 같이 동기화해요');
+        toast('이제 Gemini · OpenRouter API 키도 같이 동기화해요');
       }
     } else {
       toast('이제 Gemini API 키도 같이 동기화해요');
@@ -9694,6 +10720,8 @@ function fbSyncAttachSnapshot() {
   S.pendingWriteAt = 0;
   S.remoteKey = '';
   S.keyClearPending = false;
+  S.remoteOrKey = '';
+  S.orKeyClearPending = false;
   S.cloudChunks = 0;
   S.chunkCountNeeded = 0;
   S.snapSeq = (S.snapSeq || 0) + 1;
@@ -9788,6 +10816,30 @@ function fbSyncAdoptRemoteKey(key) {
   refreshAiViews();
   return true;
 }
+/* 원격에 있는 OpenRouter API 키를 이 기기에 반영 (applyingRemote 가드로 업로드 예약 차단) */
+function fbSyncAdoptRemoteOrKey(key) {
+  var S = state.fbSync;
+  key = String(key || '').trim();
+  if (!key || !includeKeyEnabled() || getOpenRouterKey()) return false;
+  S.applyingRemote = true;
+  try {
+    lsSet(OR_KEY_STORE, key);
+    S.remoteOrKey = key;
+    S.localSigAtSync = fbSyncLocalSig();
+    S.localDirty = false;
+    var meta = fbSyncReadMeta();
+    if (S.uid && (S.hasMeta || (meta && String(meta.uid || '') === String(S.uid)))) {
+      fbSyncSaveMeta(S.uid, S.hasMeta ? S.localUpdatedAt : (Number(meta.updatedAt) || 0), S.localSigAtSync);
+    }
+  } finally {
+    S.applyingRemote = false;
+  }
+  var inp = $('orKeyInput');
+  if (inp && !inp.value) inp.value = key;
+  renderAiSettings();
+  refreshAiViews();
+  return true;
+}
 
 /* 원격 데이터를 로컬에 반영 (에코 방지 플래그로 자동 업로드 차단) */
 function fbSyncApplyRemote(data) {
@@ -9797,15 +10849,16 @@ function fbSyncApplyRemote(data) {
   try {
     var keyOn = includeKeyEnabled();
     var remoteKey = fbSyncExtractKey(data);
+    var remoteOrKey = fbSyncExtractOrKey(data);
     var keys = lsKeys();
     for (var i = 0; i < keys.length; i++) {
-      if (keys[i] === AI_KEY_STORE) continue;
+      if (keys[i] === AI_KEY_STORE || keys[i] === OR_KEY_STORE) continue;
       if (fbSyncIsKey(keys[i])) lsDel(keys[i]);
     }
     for (var k in data) {
       if (!hasOwnKey(data, k)) continue;
       if (!fbSyncIsKey(k)) continue;
-      if (k === AI_KEY_STORE) continue;
+      if (k === AI_KEY_STORE || k === OR_KEY_STORE) continue;
       var v = data[k];
       if (v === null || v === undefined) continue;
       lsSet(k, typeof v === 'string' ? v : JSON.stringify(v));
@@ -9813,8 +10866,10 @@ function fbSyncApplyRemote(data) {
     if (keyOn) {
       /* 원격에 키가 있으면 로컬과 달라도 그 값으로 맞춘다. 없으면 로컬 키는 지우지 않고 그대로 둔다(실수 덮어쓰기 방지). */
       if (remoteKey) lsSet(AI_KEY_STORE, remoteKey);
+      if (remoteOrKey) lsSet(OR_KEY_STORE, remoteOrKey);
     }
     S.remoteKey = remoteKey;
+    S.remoteOrKey = remoteOrKey;
     afterDataRestore();
   } finally {
     S.applyingRemote = false;
@@ -9842,6 +10897,10 @@ function fbSyncResolveInitial(cloud, valid, t) {
       var rk = fbSyncExtractKey(cloud.data);
       if (rk && fbSyncAdoptRemoteKey(rk)) toast('클라우드의 Gemini API 키를 이 기기에 받았어요');
     }
+    if (includeKeyEnabled() && !getOpenRouterKey()) {
+      var rkOr = fbSyncExtractOrKey(cloud.data);
+      if (rkOr && fbSyncAdoptRemoteOrKey(rkOr)) toast('클라우드의 OpenRouter API 키를 이 기기에 받았어요');
+    }
     S.initialResolved = true;
     S.phase = 'live';
     fbSyncRender();
@@ -9850,6 +10909,7 @@ function fbSyncResolveInitial(cloud, valid, t) {
   if (S.hasMeta && !S.localDirty && t < S.localUpdatedAt) {
     S.initialResolved = true;
     if (includeKeyEnabled() && !getApiKey() && !S.keyClearPending) fbSyncAdoptRemoteKey(S.remoteKey);
+    if (includeKeyEnabled() && !getOpenRouterKey() && !S.orKeyClearPending) fbSyncAdoptRemoteOrKey(S.remoteOrKey);
     fbSyncPushNow({ auto: true });
     return;
   }
@@ -9919,13 +10979,14 @@ function fbSyncHandleCloud(cloud, valid, t) {
     S.cloudChunks = (isFinite(cc) && cc > 0) ? Math.floor(cc) : 0;
   }
   if (!S.initialResolved) {
-    if (valid) S.remoteKey = fbSyncExtractKey(cloud.data);
+    if (valid) { S.remoteKey = fbSyncExtractKey(cloud.data); S.remoteOrKey = fbSyncExtractOrKey(cloud.data); }
     fbSyncResolveInitial(cloud, valid, t);
     return;
   }
   if (!valid) return;
   if (t === S.pendingWriteAt || t === S.lastWrittenAt) {
     S.remoteKey = fbSyncExtractKey(cloud.data);
+    S.remoteOrKey = fbSyncExtractOrKey(cloud.data);
     if (t > S.localUpdatedAt) S.localUpdatedAt = t;
     return;
   }
@@ -9987,6 +11048,7 @@ function fbSyncPushNow(opts) {
   if (S.pushing) { S.pendingPush = true; return Promise.resolve(false); }
   if (S.uploadTimer !== null) { clearTimeout(S.uploadTimer); S.uploadTimer = null; }
   if (includeKeyEnabled() && !getApiKey() && !S.keyClearPending && S.remoteKey) fbSyncAdoptRemoteKey(S.remoteKey);
+  if (includeKeyEnabled() && !getOpenRouterKey() && !S.orKeyClearPending && S.remoteOrKey) fbSyncAdoptRemoteOrKey(S.remoteOrKey);
   var data = fbSyncCollectData();
   fbSyncCarryCloudKey(data);
   var sig = fbSyncLocalSig();
@@ -10040,7 +11102,9 @@ function fbSyncPushNow(opts) {
     S.docBytes = bytes;
     S.cloudChunks = chunkCount;
     S.remoteKey = fbSyncExtractKey(data);
+    S.remoteOrKey = fbSyncExtractOrKey(data);
     S.keyClearPending = false;
+    S.orKeyClearPending = false;
     fbSyncSaveMeta(S.uid, updatedAt, sig);
     if (!S.conflict) fbSyncMarkSynced();
     fbSyncRender();
@@ -10155,6 +11219,7 @@ function fbSyncConflictChoose(which) {
     S.localUpdatedAt = Math.max(S.localUpdatedAt, c.updatedAt);
     S.dirty = true;
     if (includeKeyEnabled() && !getApiKey() && !S.keyClearPending) fbSyncAdoptRemoteKey(fbSyncExtractKey(c.data));
+    if (includeKeyEnabled() && !getOpenRouterKey() && !S.orKeyClearPending) fbSyncAdoptRemoteOrKey(fbSyncExtractOrKey(c.data));
     fbSyncPushNow({ toastText: '현재 기기 내용을 클라우드에 올렸어요' });
   } else if (which === 'merge') {
     S.conflict = null;
@@ -10665,7 +11730,7 @@ function buildPrintSheetHtml(n, opts) {
   opts = opts || {};
   var h = '';
   var meta = [n.subject || '', n.tag || ''].filter(function (x) { return !!x; }).join(' · ');
-  h += '<div class="print-sheet-head"><span>AI 스터디 노트</span><span>출력일 ' + esc(notePrintDateText()) + '</span></div>';
+  h += '<div class="print-sheet-head"><span>' + esc(getAppTitle()) + '</span><span>출력일 ' + esc(notePrintDateText()) + '</span></div>';
   h += '<h1 class="ps-title">' + esc(n.title || '') + '</h1>';
   if (meta) h += '<div class="ps-meta">' + esc(meta) + '</div>';
   if (n.summary) h += '<div class="ps-summary">' + mdRichHtml(n.summary) + '</div>';
@@ -11051,12 +12116,14 @@ function mergeChunkNotes(list, info, chunks) {
 function aiGenerateFromChunks(fromPage, toPage) {
   if (state.aiBusy || state.matPdfExtracting) return;
   syncMatFieldsFromDom();
-  var key = getApiKey();
+  var provider = getAiProvider();
+  var key = activeAiKey();
   if (!key) {
-    state.matErr = 'AI로 자동 정리하려면 먼저 ⚙ AI 설정에서 Gemini API 키를 저장해 주세요.';
+    state.matErr = 'AI로 자동 정리하려면 먼저 ⚙ AI 설정에서 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.';
     state.matMsg = '';
+    state.matNotice = '';
     renderMatFeedback();
-    openAiSettings('자료를 AI로 정리하려면 먼저 Gemini API 키를 저장해 주세요.');
+    openAiSettings('자료를 AI로 정리하려면 먼저 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.');
     return;
   }
   if (state.matPdfMode !== 'chunks' || !state.matPdfChunks || !state.matPdfChunks.length) {
@@ -11106,7 +12173,7 @@ function aiGenerateFromChunks(fromPage, toPage) {
   state.aiBusy = true;
   state.matErr = '';
   state.matMsg = '';
-  var model = getModel();
+  var model = activeAiModel();
   var cached = state.matChunkDone || (state.matChunkDone = {});
   var results = [];
   var idx = 0;
@@ -11149,7 +12216,7 @@ function aiGenerateFromChunks(fromPage, toPage) {
     state.aiProgress = '청크 ' + (idx + 1) + '/' + total + ' 정리 중… (' + ch.fromPage + '–' + ch.toPage + '쪽)';
     renderMatFeedback();
     var body = buildChunkBody(info, ch, idx, total);
-    geminiGenerate(model, key, body).then(function (data) {
+    aiGenerate(provider, model, key, body).then(function (data) {
       if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
       var txt = geminiText(data);
       if (txt.error) throw new Error(txt.error);
@@ -12838,7 +13905,7 @@ function buildSharedNoteHtml(n) {
     body += '</ul></section>';
   }
   if (n.mindmap && n.mindmap.length) body += '<section><h2>마인드맵</h2>' + shareMindmapPreviewHtml(n.mindmap) + '</section>';
-  return '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(title) + '</title>\n<style>\n' + SHARED_HTML_CSS + '\n</style>\n</head>\n<body>\n<main class="wrap">\n<div class="card">\n<div class="top">AI 스터디 노트 · 공유된 읽기 전용 노트</div>\n' + body + '\n</div>\n<footer>이 파일은 AI 스터디 노트에서 내보낸 읽기 전용 사본이에요. 스크립트와 외부 연결이 없어요.</footer>\n</main>\n</body>\n</html>\n';
+  return '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(title) + '</title>\n<style>\n' + SHARED_HTML_CSS + '\n</style>\n</head>\n<body>\n<main class="wrap">\n<div class="card">\n<div class="top">' + esc(getAppTitle()) + ' · 공유된 읽기 전용 노트</div>\n' + body + '\n</div>\n<footer>이 파일은 ' + esc(getAppTitle()) + '에서 내보낸 읽기 전용 사본이에요. 스크립트와 외부 연결이 없어요.</footer>\n</main>\n</body>\n</html>\n';
 }
 function renderSharePreview() {
   var ov = $('sharePreviewOverlay');
@@ -14287,6 +15354,12 @@ function handleAction(act, arg) {
     case 'ai-key-del': deleteAiKey(); break;
     case 'ai-model-load': loadAiModels(); break;
     case 'ai-test': testAiConnection(); break;
+    case 'ai-provider-set': setAiProviderByAction(arg); break;
+    case 'or-key-toggle': toggleOrKeyShow(); break;
+    case 'or-key-save': saveOpenRouterKey(); break;
+    case 'or-key-del': deleteOpenRouterKey(); break;
+    case 'or-model-load': loadOrModels(); break;
+    case 'or-test': testOpenRouterConnection(); break;
     case 'note-ai-quiz': aiGenerateNoteQuizzes(); break;
 
     /* 설정 */
@@ -14654,6 +15727,16 @@ function bindEvents() {
   if (aki) aki.addEventListener('input', function () {
     if (state.aiSetMsg) { state.aiSetMsg = ''; renderAiSettings(); }
   });
+  var oms = $('orModelSelect');
+  if (oms) oms.addEventListener('change', onOrModelSelect);
+  var omc = $('orModelCustom');
+  if (omc) omc.addEventListener('input', onOrModelCustomInput);
+  var oki = $('orKeyInput');
+  if (oki) oki.addEventListener('input', function () {
+    if (state.aiSetMsg) { state.aiSetMsg = ''; renderAiSettings(); }
+  });
+  var cms = $('chatModelSelect');
+  if (cms) cms.addEventListener('change', onChatModelSelect);
   var bf = $('backupFile');
   if (bf) bf.addEventListener('change', onBackupFileChange);
   var cif = $('csvImportFile');

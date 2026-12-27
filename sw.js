@@ -1,4 +1,4 @@
-/* AI 스터디 노트 — 오프라인 PWA 서비스워커 (jaeyunstudy)
+/* JaeyunStudy — 오프라인 PWA 서비스워커 (jaeyunstudy)
  * - 설치(install) 시 앱 셸(index.html · manifest.webmanifest · 아이콘)을 CACHE_NAME 캐시에 프리캐시
  * - 네트워크 우선(network-first): 온라인이면 항상 최신 배포를 받아 배포 업데이트가 바로 반영되고,
  *   오프라인이면 캐시에서 즉시 연다(내비게이션 요청은 캐시된 index.html로 폴백).
@@ -6,8 +6,9 @@
  *   외부 API 요청은 절대 캐시하지 않고 그대로 통과시킨다(respondWith/캐시 저장 없음).
  * - Gemini generateContent · streamGenerateContent?alt=sse(4단계 AI 스트리밍) 같은 POST 요청도 절대 캐시하지 않는다.
  * - 6단계 배포에서 CACHE_NAME을 jaeyunstudy-v4로 올려 이전 앱 셸 캐시(jaeyunstudy-v3)를 활성화 시 정리한다.
+ * - JaeyunStudy 이름 변경 · OpenRouter 무료 모델 배포에서 CACHE_NAME을 jaeyunstudy-v5로 올려 이전 앱 셸 캐시(jaeyunstudy-v4)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v4';
+var CACHE_NAME = 'jaeyunstudy-v5';
 
 var APP_SHELL = [
   './',

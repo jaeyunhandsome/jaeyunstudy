@@ -1,4 +1,4 @@
-# 📚 AI 스터디 노트
+# 📚 JaeyunStudy
 
 강의 원문·자료를 모아 과목별 노트로 정리하고, 플래시카드·퀴즈로 복습하며, 본인의 무료 Gemini API 키로 요약·카드·퀴즈 자동 생성, 범용 AI 채팅까지 할 수 있는 정적 웹앱입니다. 서버가 없어 모든 입력은 방문자의 브라우저 `localStorage`에 저장되고, Gemini API 키는 기본적으로 같은 Google 계정으로 로그인한 폰·PC 사이에서 함께 동기화됩니다(`⚙ 설정 → ☁ 동기화`의 **`Gemini API 키도 같이 동기화`** 스위치로 끌 수 있으며, **JSON 백업 파일에는 스위치 상태와 관계없이 절대 포함되지 않습니다**). **Firestore + Google 로그인 실시간 자동 동기화는 기본 Firebase 프로젝트(`jaeyunstudy-df3d9`) 설정이 내장돼 있어, 사이트를 열고 `Google 로그인` 한 번만 하면 바로 사용할 수 있습니다.** (원하면 `고급: 다른 Firebase 프로젝트로 바꾸기`에서 다른 프로젝트로 교체할 수 있습니다.)
 
@@ -18,9 +18,12 @@
 - **🖨 PDF / 인쇄 내보내기**: 노트 상세 상단의 `🖨 PDF/인쇄` 버튼 → 포함할 항목(요약·핵심·공식 / 마인드맵 / 암기 체크 / 카드 / 퀴즈 / 원문 메모)을 고르고 `🖨 인쇄 / PDF 저장`을 누르면 `window.print()`가 열려 브라우저의 ‘PDF로 저장’으로 저장할 수 있습니다. `@media print`에서 화이트 배경·검정 글씨 시험지 레이아웃이 적용되고 사이드바·탭바·버튼·설정 시트는 자동으로 빠집니다.
 - **✎ 노트 편집(내장 노트 포함)**: 노트 상세의 `✎ 편집`을 누르면 제목 · 과목 · 주차/태그 · 요약 · 핵심 포인트 · 공식·정의(이름/식/메모) · 마인드맵 트리(대주제/소주제/상세) · 암기 체크 · 원문 메모를 인라인으로 고칠 수 있습니다. 내장 노트는 원본 코드를 두고 오버라이드 맵(`asn_note_edits`, `asn_subject_edits`, `asn_raw_<id>`)에 저장해 새로고침 후에도 유지됩니다.
 - **⚙ 설정(통합 시트)**: 4개 섹션으로 나뉩니다.
-  1. **AI 설정**: Gemini API 키 저장/보기/삭제(브라우저 `localStorage` `asn_gemini_key`), 모델 선택(`gemini-3.5-flash-lite` 기본 · `gemini-3.8-flash` · `gemini-3.6-flash` · `gemini-3.1-flash-lite` · 직접 입력, `asn_gemini_model`), `내 키로 모델 불러오기`, `연결 테스트`, **AI 답변 스타일(시스템 프롬프트, `asn_ai_system_prompt`)** + 기본값 복원. 예전에 저장된 종료 모델(`gemini-2.5-flash`·`gemini-2.0-flash`·`gemini-2.0-flash-lite`)은 자동으로 `gemini-3.5-flash-lite`로 바꿔 줍니다.
+  1. **AI 설정**: 맨 위 **AI 제공사** 전환(`Gemini` 기본 · `OpenRouter`)과 아래 두 블록 — ① **Gemini**(기존 그대로: Gemini API 키 저장/보기/삭제(브라우저 `localStorage` `asn_gemini_key`), 모델 선택(`gemini-3.5-flash-lite` 기본 · `gemini-3.8-flash` · `gemini-3.6-flash` · `gemini-3.1-flash-lite` · 직접 입력, `asn_gemini_model`), `내 키로 모델 불러오기`, `연결 테스트`, **AI 답변 스타일(시스템 프롬프트, `asn_ai_system_prompt`)** + 기본값 복원. 예전에 저장된 종료 모델(`gemini-2.5-flash`·`gemini-2.0-flash`·`gemini-2.0-flash-lite`)은 자동으로 `gemini-3.5-flash-lite`로 바꿔 줍니다.
     - **키가 없나요? 1분 무료 발급 방법**: 키 입력 칸 바로 아래 접힌 `<details>`(`id="aiKeyGuide"`)에 3단계 안내 — ① Google AI Studio 열기(`https://aistudio.google.com/apikey`) ② Google 로그인 → `API 키 만들기` 클릭 ③ 생성된 `AIza...` 키를 복사해 위 칸에 붙여넣기 → `저장`.
     - **⚡ 429 할당량 자동 폴백**: Gemini API가 `HTTP 429` 또는 `RESOURCE_EXHAUSTED`를 돌려주면 현재 모델 외의 폴백 후보 `['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash']`에서 최대 2회 자동으로 다시 시도하고, 성공하면 토스트 **`할당량 제한으로 {모델}로 자동 전환해 응답했어요`** 로 알려 줍니다(연결 테스트·연결 성공 메시지에는 실제로 응답한 모델이 표시됨). 모두 429면 `무료 할당량을 초과했어요 (429). 대체 모델(…)까지 모두 할당량이 가득 차 자동 전환하지 못했어요. 1분 정도 뒤에 다시 시도해 주세요. …` 안내와 함께 초안·입력을 그대로 보존합니다. 400/401/403/404/5xx 같은 다른 오류는 폴백 없이 바로 안내합니다.
+
+    - **🌐 OpenRouter 무료 모델 제공사 (선택)**: `AI 제공사`를 `OpenRouter`로 바꾸면 OpenRouter 키 하나로 무료 모델(`:free` · `openrouter/free`)을 쓸 수 있습니다. 키는 `localStorage.asn_openrouter_key`에만 저장(마스킹·보기/숨기기·`저장`·`키 삭제`·`연결 테스트`, 발급 링크 `https://openrouter.ai/keys`), 모델은 `asn_openrouter_model`(기본 `openrouter/free`). 모델 선택 칸은 **무료 (크레딧 0원 · :free)** 6종(`openrouter/free` · `google/gemma-4-31b-it:free` · `google/gemma-4-26b-a4b-it:free` · `nvidia/nemotron-3-ultra-550b-a55b:free` · `nvidia/nemotron-3.5-super-vl:free` · `z-ai/glm-5.3:free`)과 **유료 (OpenRouter 크레딧 차감)** 프리셋(`openrouter/auto` · `openai/gpt-6.3-astra` · `anthropic/claude-sonnet-5.6` · `google/gemini-4-neon` · `deepseek/deepseek-v4.1-flash` · `meta-llama/llama-4-maverick` · `upstage/solar-pro4` · `openai/gpt-4o-mini`)으로 나뉘고, `직접 입력`으로 모델 ID를 넣을 수 있으며, `내 키로 모델 불러오기`는 `GET https://openrouter.ai/api/v1/models`로 목록을 받아 무료(:free·0원 가격)/유료로 나눠 더합니다. 선택한 제공사는 `asn_ai_provider`(Gemini면 키를 지워 기본값 유지)에 저장되고, **AI 채팅 탭 헤더**의 간단한 제공사/모델 전환 칸으로도 바로 바꿀 수 있습니다. Gemini 키(`asn_gemini_key`)·모델(`asn_gemini_model`)은 전환해도 그대로 유지됩니다.
+    - **OpenRouter 호출 방식**: `POST https://openrouter.ai/api/v1/chat/completions`(`Authorization: Bearer <키>`, `HTTP-Referer: https://jaeyunhandsome.github.io/jaeyunstudy/`, `X-Title: JaeyunStudy`, 대화·자료 정리는 `stream: true` OpenAI 호환 SSE, `AbortController` `■ 중지`). AI 채팅·✨ AI로 자동 정리·AI 추가 문제 생성·`jaeyun-actions` 직접 편집 모두 선택한 제공사로 라우팅됩니다(제공사가 Gemini면 기존 Gemini 경로·429 폴백 그대로). 이미지는 `image_url`(data URL)로 보내고, PDF는 pdf.js로 글자를 뽑아 텍스트로 넣으며(뽑지 못하면 안내), 오디오 원본은 OpenRouter 텍스트·비전 모델이 직접 듣지 못하므로 고지 후 생략합니다. 429(무료 모델 하루 50회 등)·402·401·404는 한국어 안내를 보여 줍니다.
   2. **학습 · 화면**: 앱 표시 이름/부제(`asn_app_title`, `asn_app_subtitle`), 기본 시작 탭(`asn_default_tab`), 실전 퀴즈 기본 시간(문항당 30/45/60/90초, `asn_quiz_sec_per_q`), 내장 샘플 노트 4개 한 번에 숨기기/다시 보이기(`asn_builtin_hidden`).
   3. **데이터 관리**: `JSON 백업 내보내기`(노트·카드·퀴즈·채팅·설정·휴지통 전부, **Gemini API 키는 절대 포함하지 않음**), `JSON 백업 불러오기`(요약 미리보기 → 덮어쓰기/병합, API 키는 유지), `학습 기록 초기화`(체크·카드 상태·오답만), `전체 데이터 초기화`(2단계 확인 + API 키 유지 옵션), **`휴지통`**(개수 배지 + `휴지통 열기` → 항목별 `복원` / `영구 삭제` / `휴지통 비우기`, 모두 인라인 확인), **`로컬 사진·PDF 캐시 비우기`**(IndexedDB `jaeyunstudy_media` 사용량 표시 + 2단계 확인 후 비우기, 채팅 오디오·녹음 캐시도 함께 비워짐).
   4. **☁ 동기화**: 아래 ‘☁ 실시간 동기화’ 참고. 맨 위에 동기화 상태(`로그인 필요` / `실시간 동기화 중` / `방금 동기화됨 (HH:MM)` / `오류`) + 이메일과 큼직한 `Google 로그인` 버튼, 그 바로 아래에 **`Gemini API 키도 같이 동기화`** 토글 스위치(`asn_sync_include_key`, 기본 켜짐 — 켜 두면 한 기기에서만 넣어도 폰·PC에 같이 적용되고, 로그아웃하면 이 기기에서 API 키가 자동으로 지워짐), 로그인 후에는 `로그아웃` · `지금 올리기(PC→클라우드)` · `지금 받기(클라우드→기기)`가 나옵니다. 같은 Google 계정 안내 문구가 한 줄 있고, `고급: 다른 Firebase 프로젝트로 바꾸기` `<details>` 안에 Firebase 설정 붙여넣기(`asn_fb_config`) / `설정 저장` / `설정 초기화`(기본 `jaeyunstudy-df3d9`로 복귀), Firestore 보안 규칙 코드 블록과 `규칙 복사` 버튼, 승인된 도메인 안내가 접혀 있습니다. 데이터가 약 900KB를 넘으면 400KB 청크 분할 안내(개수·최대 20청크 ≈ 8MB)가 표시됩니다.
@@ -96,7 +99,7 @@ service cloud.firestore {
 - **저장 위치**: 본문이 작으면(400KB 이하) 기존처럼 단일 문서 **`users/{uid}/app/state`** — `{ schema: 2, updatedAt, deviceLabel, data }`. 본문이 커지면 **자동으로 schema 3 청크 분할**로 전환합니다: UTF-8 안전 **약 400KB(=409,600B) 단위 조각**을 `users/{uid}/sync_chunks/c_0, c_1, …`에 먼저 쓰고, 마지막에 매니페스트 문서 `users/{uid}/app/state`를 `{ schema: 3, updatedAt, deviceLabel, chunked: true, chunkCount, totalBytes, dataHash }`로 바꿉니다. 보안 규칙 `match /users/{uid}/{document=**}` 하위 경로라 기존 규칙 그대로 동작합니다.
 - **읽기 자동 호환**: `schema: 2`(단일 `data`)는 기존대로 즉시 복원하고, `schema: 3`(`chunked: true`, `chunkCount`)은 `c_0..c_{n-1}`을 병렬 조회(`getDoc`)해 이어 붙인 뒤 `dataHash`로 검증하고 파싱해 복원합니다. 작은 데이터는 계속 schema 2로 쓰므로 구버전 클라이언트도 그대로 읽습니다.
 - **꼬리 청크 정리**: 청크 수가 줄거나(예: 3 → 2) 다시 400KB 이하(schema 2)로 돌아가면 쓰지 않는 `c_n..` 문서를 `deleteDoc`으로 지웁니다. 청크를 먼저 쓰고 매니페스트를 마지막에 바꾸므로 전환 중에도 읽는 쪽이 항상 완전한 한 세대를 보게 되고, 중간에 실패하면 매니페스트가 바뀌지 않아 이전 데이터가 유지됩니다(조각이 섞인 상태는 `dataHash` 불일치로 거부하고 `클라우드의 분할 데이터가 서로 맞지 않아요`라고 안내).
-- **동기화 대상**: `asn_*` 키 전체(JSON 백업과 같은 범위). **`asn_gemini_key`(Gemini API 키)는 `Gemini API 키도 같이 동기화` 스위치가 켜졌을 때만 포함**되고(기본 켜짐), 꺼짐 상태에서는 이 기기의 키를 업로드하지 않고 원격 키로 로컬 키를 덮어쓰지도 않습니다. `asn_fb_config`·`asn_sync_meta`(동기화 설정/기기 메타)·`asn_sync_include_key`(키 동기화 스위치, 기기별 설정)·`asn_sidebar_collapsed`(기기별 화면 설정)는 항상 제외합니다. **대화 사진·PDF·오디오 로컬 캐시(IndexedDB `jaeyunstudy_media`)와 녹음 원본도 동기화·JSON 백업에 포함되지 않습니다**(기기별 캐시).
+- **동기화 대상**: `asn_*` 키 전체(JSON 백업과 같은 범위). **`asn_gemini_key`(Gemini API 키)와 `asn_openrouter_key`(OpenRouter API 키)는 `Gemini API 키도 같이 동기화` 스위치가 켜졌을 때만 포함**되고(기본 켜짐), 꺼짐 상태에서는 이 기기의 키를 업로드하지 않고 원격 키로 로컬 키를 덮어쓰지도 않습니다. `asn_fb_config`·`asn_sync_meta`(동기화 설정/기기 메타)·`asn_sync_include_key`(키 동기화 스위치, 기기별 설정)·`asn_sidebar_collapsed`(기기별 화면 설정)는 항상 제외합니다. **대화 사진·PDF·오디오 로컬 캐시(IndexedDB `jaeyunstudy_media`)와 녹음 원본도 동기화·JSON 백업에 포함되지 않습니다**(기기별 캐시).
 - **API 키 동기화와 보호**:
   - 스위치 켜짐(기본): 한 기기에서만 키를 넣어도 다른 기기로 자동 반영되고, 원격에 키가 있으면 로컬 키가 달라도 그 값으로 맞춥니다. 원격에 키가 없을 때는 로컬 키를 지우지 않습니다.
   - **실수로 원격 키를 지우지 않음**: 로컬 키가 비어 있는 기기가 업로드할 때는 클라우드에 이미 있던 키를 그대로 보존합니다(스위치가 꺼진 기기가 업로드할 때도 이 기기의 키는 절대 올리지 않고 클라우드의 기존 키만 유지). 클라우드 키가 지워지는 경우는 스위치가 켜진 기기에서 명시적으로 `키 삭제`를 누른 뒤 업로드될 때뿐입니다.
@@ -107,7 +110,7 @@ service cloud.firestore {
 - **첫 로그인 안전장치**: 클라우드에 데이터가 있는데 이 기기에도 아직 동기화하지 않은 데이터가 있으면 덮어쓰기 전에 선택 카드(`클라우드에서 받기` / `현재 기기 내용 올리기` / `병합하기`)를 띄웁니다.
 - **Firestore 1MB 한도 대응(청크 분할)**: 예전처럼 1MB를 넘으면 업로드를 막지 않습니다. 본문이 400KB를 넘으면 약 400KB 청크(`sync_chunks/c_i`)로 나눠 저장하고, 안전 상한은 **20청크 ≈ 8MB**입니다(약 900KB를 넘으면 청크 수 안내 표시, 상한을 넘으면 `안전 상한 20개(약 8.0 MB)를 넘어 올리지 않았어요`라고 알려 줍니다). API 키 보호 규칙(스위치 OFF 기기의 클라우드 키 보존·로그아웃 시 로컬 키 삭제·JSON 백업 제외)은 청크 분할에서도 그대로 유지됩니다.
 - **SDK 로드**: 앱을 열면 기본 설정으로 Firebase JS SDK v11 모듈 CDN(`www.gstatic.com/firebasejs/11.10.0/`)을 동적 `import()`로 불러와 초기화합니다. 오프라인 등으로 불러오지 못하면 상태가 `오류`로 바뀌고 노트·카드·퀴즈·AI·자료 기능은 그대로 동작합니다.
-- **백업·초기화**: JSON 백업에는 `asn_gemini_key`·`asn_fb_config`·`asn_sync_meta`·`asn_sync_include_key`가 포함되지 않으며, 백업 덮어쓰기·전체 데이터 초기화에서도 동기화 설정(키 동기화 스위치 포함)은 유지됩니다. `설정 초기화`는 이 기기의 사용자 지정 Firebase 설정만 지워 기본 연결(`jaeyunstudy-df3d9`)로 돌아가며, 클라우드 데이터는 그대로 둡니다.
+- **백업·초기화**: JSON 백업에는 `asn_gemini_key`·`asn_openrouter_key`·`asn_fb_config`·`asn_sync_meta`·`asn_sync_include_key`가 포함되지 않으며, 백업 덮어쓰기·전체 데이터 초기화에서도 동기화 설정(키 동기화 스위치 포함)은 유지됩니다. `설정 초기화`는 이 기기의 사용자 지정 Firebase 설정만 지워 기본 연결(`jaeyunstudy-df3d9`)로 돌아가며, 클라우드 데이터는 그대로 둡니다.
 - **기기별 메타**: 마지막으로 맞춘 시각과 내용 지문을 `localStorage.asn_sync_meta`에 저장해, 다시 열었을 때 “로컬 수정이 있는지”를 판단합니다.
 
 ## 🗑 휴지통 · 되돌리기 (4단계 #6 · `asn_trash_v1`)
@@ -170,7 +173,7 @@ service cloud.firestore {
 
 ## 📴 오프라인 PWA (서비스워커 `sw.js`)
 
-- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v4'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리). 5단계 배포에서 `jaeyunstudy-v2` → `jaeyunstudy-v3`로, 6단계 배포에서 `jaeyunstudy-v3` → `jaeyunstudy-v4`로 올렸습니다.
+- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v5'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리). 5단계 배포에서 `jaeyunstudy-v2` → `jaeyunstudy-v3`로, 6단계 배포에서 `jaeyunstudy-v3` → `jaeyunstudy-v4`로, JaeyunStudy 이름 변경·OpenRouter 무료 모델 배포에서 `jaeyunstudy-v4` → `jaeyunstudy-v5`로 올렸습니다.
 - **네트워크 우선(network-first)**: 온라인이면 HTML을 네트워크에서 먼저 가져와(`cache: 'no-cache'` 재검증) 배포 업데이트가 바로 반영되고, 성공한 응답으로 캐시를 갱신합니다. 오프라인(또는 네트워크 실패)이면 캐시된 `index.html`로 즉시 열립니다.
 - **외부 API는 절대 캐시하지 않음**: `firebaseapp.com`, `firestore.googleapis.com`, `googleapis.com`, `gstatic.com`, `cdnjs.cloudflare.com`, `youtube.com`, `ytimg.com` 등 다른 출처(`url.origin !== self.location.origin`)와 `EXTERNAL_API_HOSTS`, 그리고 GET이 아닌 요청(POST `generateContent`·`streamGenerateContent?alt=sse` 등, 4단계 AI 스트리밍 포함)은 `respondWith` 없이 그대로 통과시켜 절대 캐시하지 않습니다.
 - `index.html`은 `'serviceWorker' in navigator` 이고 `https:` 또는 `localhost`/`127.0.0.1`일 때만 `./sw.js`를 조용히 등록하며, 등록 실패는 삼켜져 앱 동작에 영향이 없습니다.
@@ -179,17 +182,17 @@ service cloud.firestore {
 
 - `index.html` 하나로 동작하며 외부 스크립트·스타일·이미지 리소스를 정적으로 불러오지 않습니다. (같은 폴더의 파비콘·홈 화면 아이콘·`manifest.webmanifest`만 불러오고, 오프라인용 `sw.js`를 HTTPS/localhost에서 조용히 등록합니다. ☁ 동기화는 기본 내장 Firebase 설정으로 시작할 때 Firebase JS SDK v11 모듈 CDN을 동적 `import()`로 불러오고, 큰 PDF 텍스트 추출이 필요할 때만 pdf.js(3.11.174), 수식이 있는 내용을 그릴 때만 KaTeX(0.16.11)를 cdnjs에서 동적 `<script>`/`<link>`로 불러옵니다. 둘 다 실패해도 기존 15MB 이하 `inlineData` 직독과 원문 텍스트 표시로 그대로 동작합니다.)
 - 유튜브 링크를 넣으면 썸네일(`i.ytimg.com`)과 제목(`www.youtube.com/oembed`)만 읽어 미리보기 카드에 보여 줍니다(로딩 실패 시 조용히 생김).
-- 테스트: `python3 tools/test_jaeyunstudy_gemini.py` · `v2` · `sync` · `images` · `phase1` · `phase2` · `phase3`(3단계: SM-2·PWA·유튜브 미리보기·429 폴백·키 발급 가이드) · `phase4`(4단계: SSE 스트리밍·중지·폴백, 휴지통·되돌리기, 빈칸(cloze) 카드, PC 단축키) · `phase5`(5단계: 학습 현황·연속·D-day, Anki CSV 내보내기/가져오기, 노트 공유 링크·Markdown·HTML) · `phase6`(6단계: 자동 참고(RAG)·지식 색인, AI 직접 편집 `jaeyun-actions` 미리보기/자동 적용/휴지통 삭제, `[p.N]`/`[MM:SS]` 인용·원본 나란히 보기, 녹음 Wake Lock·beforeunload).
+- 테스트: `python3 tools/test_jaeyunstudy_gemini.py` · `v2` · `sync` · `images` · `phase1` · `phase2` · `phase3`(3단계: SM-2·PWA·유튜브 미리보기·429 폴백·키 발급 가이드) · `phase4`(4단계: SSE 스트리밍·중지·폴백, 휴지통·되돌리기, 빈칸(cloze) 카드, PC 단축키) · `phase5`(5단계: 학습 현황·연속·D-day, Anki CSV 내보내기/가져오기, 노트 공유 링크·Markdown·HTML) · `phase6`(6단계: 자동 참고(RAG)·지식 색인, AI 직접 편집 `jaeyun-actions` 미리보기/자동 적용/휴지통 삭제, `[p.N]`/`[MM:SS]` 인용·원본 나란히 보기, 녹음 Wake Lock·beforeunload) · `openrouter`(JaeyunStudy 이름 변경, OpenRouter 무료 모델 라우팅·SSE·PDF/오디오 처리·키 동기화/백업 제외).
 - 입력한 노트·자료·퀴즈 기록과 Gemini API 키는 브라우저의 `localStorage`에 저장됩니다. Gemini API 키는 `☁ 동기화`의 `Gemini API 키도 같이 동기화` 스위치(기본 켜짐)가 켜져 있고 Google 로그인 상태일 때만 본인 계정(uid)의 Firestore 문서로 동기화되고, 스위치를 끄면 기기마다 따로 보관됩니다. 기존에 저장해 둔 `asn_*` 값은 그대로 호환됩니다.
-- AI 기능을 사용할 때만 브라우저가 사용자의 키로 Google Gemini API(`generativelanguage.googleapis.com`)에 직접 요청합니다. 키는 저장소 코드·GitHub·별도 서버·백업 파일에 저장되지 않습니다. 공용 PC에서는 사용 후 `로그아웃`(스위치가 켜져 있으면 이 기기의 키가 자동 삭제)하거나 `키 삭제`를 눌러 주세요. (코드에 내장된 `AIza...` 값 하나는 Firebase 웹 공개 클라이언트 식별자 `DEFAULT_FIREBASE_CONFIG.apiKey`이며 Gemini API 키가 아닙니다. Gemini API 키 하드코딩은 0건입니다.)
+- AI 기능을 사용할 때만 브라우저가 사용자의 키로 선택한 제공사 — Google Gemini API(`generativelanguage.googleapis.com`) 또는 OpenRouter(`openrouter.ai/api/v1`) — 에 직접 요청합니다. 키는 저장소 코드·GitHub·별도 서버·백업 파일에 저장되지 않습니다. 공용 PC에서는 사용 후 `로그아웃`(스위치가 켜져 있으면 이 기기의 키가 자동 삭제)하거나 `키 삭제`를 눌러 주세요. (코드에 내장된 `AIza...` 값 하나는 Firebase 웹 공개 클라이언트 식별자 `DEFAULT_FIREBASE_CONFIG.apiKey`이며 Gemini API 키가 아닙니다. Gemini API 키 하드코딩은 0건입니다.)
 - 첫 방문 시에는 개인 기록 없이 깨끗한 기본 상태로 시작합니다.
 
 ## 파일 구조
 
 ```text
 .
-├── index.html            # AI 스터디 노트 (단일 HTML 웹앱)
-├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v4 · network-first · 외부 API·스트리밍 POST 통과)
+├── index.html            # JaeyunStudy (단일 HTML 웹앱)
+├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v5 · network-first · 외부 API·스트리밍 POST 통과)
 ├── manifest.webmanifest  # 홈 화면 설치용 웹 앱 매니페스트 (이름·테마 #090c10·아이콘)
 ├── icon.svg              # 앱 아이콘 원본 (플랫 단색 #090c10 + 보라 펼친 책, 그라데이션·글로우 없음, 512×512)
 ├── favicon-32.png        # 탭 파비콘 (32×32)

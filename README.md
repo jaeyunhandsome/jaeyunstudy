@@ -160,7 +160,7 @@ service cloud.firestore {
 ├── index.html            # AI 스터디 노트 (단일 HTML 웹앱)
 ├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v3 · network-first · 외부 API·스트리밍 POST 통과)
 ├── manifest.webmanifest  # 홈 화면 설치용 웹 앱 매니페스트 (이름·테마 #090c10·아이콘)
-├── icon.svg              # 앱 아이콘 원본 (다크 차콜 + 보라 펼친 책, 512×512)
+├── icon.svg              # 앱 아이콘 원본 (플랫 단색 #090c10 + 보라 펼친 책, 그라데이션·글로우 없음, 512×512)
 ├── favicon-32.png        # 탭 파비콘 (32×32)
 ├── apple-touch-icon.png  # iOS 홈 화면 아이콘 (180×180)
 ├── icon-192.png          # Android·매니페스트 아이콘 (192×192, any + maskable)

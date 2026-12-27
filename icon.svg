@@ -1,23 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="jaeyunstudy">
-  <defs>
-    <radialGradient id="bg" cx="50%" cy="40%" r="78%">
-      <stop offset="0" stop-color="#141a27"/>
-      <stop offset="0.58" stop-color="#0e121a"/>
-      <stop offset="1" stop-color="#090c10"/>
-    </radialGradient>
-    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#a78bfa" stop-opacity=".22"/>
-      <stop offset="0.55" stop-color="#a78bfa" stop-opacity=".07"/>
-      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="512" height="512" fill="url(#bg)"/>
-  <circle cx="256" cy="258" r="206" fill="url(#glow)"/>
-  <g fill="#a78bfa" fill-opacity=".17" stroke="#a78bfa" stroke-width="24" stroke-linejoin="round" stroke-linecap="round">
+  <rect width="512" height="512" fill="#090c10"/>
+  <g fill="none" stroke="#a78bfa" stroke-width="24" stroke-linejoin="round" stroke-linecap="round">
     <path d="M256 182 C222 158 174 150 128 162 L128 342 C174 330 222 338 256 362 Z"/>
     <path d="M256 182 C290 158 338 150 384 162 L384 342 C338 330 290 338 256 362 Z"/>
   </g>
-  <g fill="none" stroke="#c4b5fd" stroke-width="18" stroke-linecap="round" opacity=".82">
+  <g fill="none" stroke="#c4b5fd" stroke-width="18" stroke-linecap="round">
     <path d="M160 228 H222"/>
     <path d="M160 270 H198"/>
     <path d="M290 228 H352"/>

@@ -1153,12 +1153,12 @@
     white-space: nowrap; min-width: 0; overflow: hidden;
   }
   .study-panel-btn:hover { background: var(--purple-soft); }
-  body.study-panel-open .study-panel-btn { background: var(--purple); color: var(--on-purple); border-color: var(--purple); }
-  .study-backdrop { display: none; position: fixed; inset: 0; z-index: 68; background: rgba(4, 6, 10, .72); }
+  body.study-panel-open .study-panel-btn { background: var(--purple); color: var(--on-purple); border-color: var(--purple); z-index: 76; }
+  .study-backdrop { display: none; position: fixed; inset: 0; z-index: 74; background: rgba(4, 6, 10, .72); }
   body.study-panel-open .study-backdrop { display: block; }
   .side-study {
     display: none; flex-direction: column; min-width: 0;
-    position: fixed; top: 0; right: 0; bottom: 0; z-index: 69;
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 75;
     width: min(330px, 92vw); max-width: 100vw;
     background: var(--card); border-left: 1px solid var(--line);
     padding: calc(10px + env(safe-area-inset-top)) 12px calc(62px + env(safe-area-inset-bottom));
@@ -1846,7 +1846,7 @@
     <div class="sdp-head">
       <span class="sdp-title">⏱ 스터디</span>
       <span id="sdpHeadMeta" class="sdp-mini">뽀모도로 · 소음 · 플리</span>
-      <button type="button" id="studyPanelCloseBtn" class="sdp-toggle" data-act="study-panel-close" aria-controls="sideStudyPanel" aria-expanded="true" aria-label="스터디 패널 닫기" title="닫기">◨</button>
+      <button type="button" id="studyPanelCloseBtn" class="sdp-toggle" data-act="study-panel-close" aria-controls="sideStudyPanel" aria-expanded="true" aria-label="스터디 패널 닫기" title="닫기">✕</button>
     </div>
     <div class="sdp-scroll">
       <!-- 뽀모도로 타이머 -->
@@ -19285,6 +19285,7 @@ function onDocKeydown(e) {
     if (state.aiSetOpen) { closeAiSettings(); return; }
     if (state.chat && state.chat.mediaView) { closeChatMedia(); return; }
     if (state.noteSourceOpen && state.tab !== 'notes') { closeNoteSource(true); return; }
+    if (spPanelOpen) { spClosePanel(); return; }
     return;
   }
   if (key === 'Enter' || key === ' ' || key === 'Spacebar') {

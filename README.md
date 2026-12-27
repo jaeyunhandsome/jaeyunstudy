@@ -20,7 +20,7 @@
     - **키가 없나요? 1분 무료 발급 방법**: 키 입력 칸 바로 아래 접힌 `<details>`(`id="aiKeyGuide"`)에 3단계 안내 — ① Google AI Studio 열기(`https://aistudio.google.com/apikey`) ② Google 로그인 → `API 키 만들기` 클릭 ③ 생성된 `AIza...` 키를 복사해 위 칸에 붙여넣기 → `저장`.
     - **⚡ 429 할당량 자동 폴백**: Gemini API가 `HTTP 429` 또는 `RESOURCE_EXHAUSTED`를 돌려주면 현재 모델 외의 폴백 후보 `['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.6-flash']`에서 최대 2회 자동으로 다시 시도하고, 성공하면 토스트 **`할당량 제한으로 {모델}로 자동 전환해 응답했어요`** 로 알려 줍니다(연결 테스트·연결 성공 메시지에는 실제로 응답한 모델이 표시됨). 모두 429면 `무료 할당량을 초과했어요 (429). 대체 모델(…)까지 모두 할당량이 가득 차 자동 전환하지 못했어요. 1분 정도 뒤에 다시 시도해 주세요. …` 안내와 함께 초안·입력을 그대로 보존합니다. 400/401/403/404/5xx 같은 다른 오류는 폴백 없이 바로 안내합니다.
   2. **학습 · 화면**: 앱 표시 이름/부제(`asn_app_title`, `asn_app_subtitle`), 기본 시작 탭(`asn_default_tab`), 실전 퀴즈 기본 시간(문항당 30/45/60/90초, `asn_quiz_sec_per_q`), 내장 샘플 노트 4개 한 번에 숨기기/다시 보이기(`asn_builtin_hidden`).
-  3. **데이터 관리**: `JSON 백업 내보내기`(노트·카드·퀴즈·채팅·설정 전부, **Gemini API 키는 절대 포함하지 않음**), `JSON 백업 불러오기`(요약 미리보기 → 덮어쓰기/병합, API 키는 유지), `학습 기록 초기화`(체크·카드 상태·오답만), `전체 데이터 초기화`(2단계 확인 + API 키 유지 옵션), **`로컬 사진·PDF 캐시 비우기`**(IndexedDB `jaeyunstudy_media` 사용량 표시 + 2단계 확인 후 비우기, 채팅 오디오·녹음 캐시도 함께 비워짐).
+  3. **데이터 관리**: `JSON 백업 내보내기`(노트·카드·퀴즈·채팅·설정·휴지통 전부, **Gemini API 키는 절대 포함하지 않음**), `JSON 백업 불러오기`(요약 미리보기 → 덮어쓰기/병합, API 키는 유지), `학습 기록 초기화`(체크·카드 상태·오답만), `전체 데이터 초기화`(2단계 확인 + API 키 유지 옵션), **`휴지통`**(개수 배지 + `휴지통 열기` → 항목별 `복원` / `영구 삭제` / `휴지통 비우기`, 모두 인라인 확인), **`로컬 사진·PDF 캐시 비우기`**(IndexedDB `jaeyunstudy_media` 사용량 표시 + 2단계 확인 후 비우기, 채팅 오디오·녹음 캐시도 함께 비워짐).
   4. **☁ 동기화**: 아래 ‘☁ 실시간 동기화’ 참고. 맨 위에 동기화 상태(`로그인 필요` / `실시간 동기화 중` / `방금 동기화됨 (HH:MM)` / `오류`) + 이메일과 큼직한 `Google 로그인` 버튼, 그 바로 아래에 **`Gemini API 키도 같이 동기화`** 토글 스위치(`asn_sync_include_key`, 기본 켜짐 — 켜 두면 한 기기에서만 넣어도 폰·PC에 같이 적용되고, 로그아웃하면 이 기기에서 API 키가 자동으로 지워짐), 로그인 후에는 `로그아웃` · `지금 올리기(PC→클라우드)` · `지금 받기(클라우드→기기)`가 나옵니다. 같은 Google 계정 안내 문구가 한 줄 있고, `고급: 다른 Firebase 프로젝트로 바꾸기` `<details>` 안에 Firebase 설정 붙여넣기(`asn_fb_config`) / `설정 저장` / `설정 초기화`(기본 `jaeyunstudy-df3d9`로 복귀), Firestore 보안 규칙 코드 블록과 `규칙 복사` 버튼, 승인된 도메인 안내가 접혀 있습니다. 데이터가 약 900KB를 넘으면 400KB 청크 분할 안내(개수·최대 20청크 ≈ 8MB)가 표시됩니다.
 - **AI 탭(범용 채팅)**: ChatGPT·Gemini처럼 바로 대화하는 멀티턴 채팅.
   - 대화 목록(`asn_chats`, `asn_chat_msgs_<id>`), `+ 새 대화`, 첫 질문 앞부분 자동 제목, 인라인 이름 변경/삭제.
@@ -32,16 +32,20 @@
   - **저장 용량 안전장치**: 채팅 기록(`asn_chat_msgs_<id>`)에는 사진·오디오 원본 base64를 저장하지 않고 `{ name, mimeType, size, isImage: true }` 메타데이터와 `media`(IndexedDB 레코드 id·kind(image/pdf/audio)·name·mimeType·size)만 남깁니다(전송 중인 첨부는 메모리에서 원본 base64 사용, Firestore 동기화는 400KB 청크 분할로 큰 데이터도 동기화).
   - **이전 사진·PDF·오디오 재참조 (IndexedDB 로컬 캐시)**: 채팅에서 보낸 사진·PDF·오디오 원본은 브라우저 `IndexedDB`(`jaeyunstudy_media` 데이터베이스, `blobs` 스토어)에만 보관되고 동기화·백업에는 포함되지 않습니다. 같은 세션에서 후속 질문을 보내면 **최근 2개 유저 메시지의 사진/PDF/오디오를 Gemini 요청에 자동으로 다시 포함**해 `"아까 그 3번 문제 다시 설명해 줘"` 같은 질문이 실제로 동작합니다(합계 15MB 안전 한도, 최신 첨부 우선). 말풍선에는 이전 사진이 작은 썸네일로, 오디오는 `<audio controls>` 플레이어로 계속 보이고 사진을 클릭하면 확대 모달이 열립니다. 새로고침 후에도 같은 브라우저에서는 IndexedDB에서 썸네일·오디오·재참조가 유지됩니다. 대화를 삭제하면 그 대화의 IndexedDB blob도 함께 지워집니다.
   - **마크다운 + LaTeX 수식 렌더링**: AI 답변에서 `$...$`, `$$...$$`, `\(...\)`, `\[...\]` 수식을 KaTeX로 렌더링하고 표(`| a | b |`), 코드 블록, 굵게/기울임/목록/인용을 다크 테마로 표시합니다. HTML은 먼저 이스케이프하고, KaTeX를 불러오지 못하거나 오프라인일 때는 원문 텍스트를 안전하게 그대로 보여 줍니다.
+  - **⚡ AI 응답 스트리밍(4단계 #1)**: Gemini REST SSE(`:streamGenerateContent?alt=sse`)로 답변 토큰을 AI 말풍선에 실시간으로 흘려 보여 줍니다(`chatStreamBubble` · `● 응답 작성 중 · N자`). 생성 중에는 **`■ 중지`** 버튼(`AbortController`)이 나타나 멈출 수 있고, 이미 받은 부분 텍스트는 답변으로 저장됩니다(받은 글이 없으면 질문만 남고 입력은 복원하지 않음). 청크 도착 전 `429`/`503`(또는 `RESOURCE_EXHAUSTED`)이면 폴백 모델로 스트리밍 재시도, 스트림 엔드포인트가 실패하거나 SSE가 아닌 응답이면 기존 `generateContent`(429 폴백 포함)로 조용히 폴백합니다. 스트리밍 중에는 말풍선이 화면 아래로 28px 넘게 내려갈 때만 부드럽게 따라 내려가고, 사용자가 위로 스크롤하면(120px 이상 벗어남) 자동 스크롤을 멈췄다가 맨 아래로 돌아오면 재개합니다.
   - 안전한 렌더링(`esc()` + `pre-wrap` + 마크다운/수식 렌더러), 답변마다 `복사` · `노트로 저장`(제목/과목 인라인 선택 → `asn_notes`에 저장), `답변 생성 중…` 로딩, 실패 시 입력·첨부 복원, 키 미설정 시 `설정 → AI 설정 열기` 안내.
 - **과목 관리**: 과목 필터 줄의 `⚙ 과목 관리`에서 과목 이름 변경 · 삭제(노트는 ‘기타’로 이동) · 순서 이동(↑↓) · 추가. 내장 과목도 이름 변경/삭제 가능(`asn_subject_edits`, `asn_subject_order`).
-- **카드**: 플래시카드 19장 뒤집기, 헷갈림/알고 있음 표시, 섞기. `+ 카드 추가`(과목/노트 선택, 질문/정답/해설), 현재 카드 `✎ 수정`/`삭제`(2단계 확인). 내장 카드 수정은 `asn_card_edits`, 삭제는 `asn_card_del_<id>`.
+- **카드**: 플래시카드 19장 뒤집기, 헷갈림/알고 있음 표시, 섞기. `+ 카드 추가`(과목/노트 선택, 질문/정답/해설), 현재 카드 `✎ 수정`/`삭제`(2단계 확인, 삭제 시 휴지통으로 이동). 내장 카드 수정은 `asn_card_edits`, 삭제는 `asn_card_del_<id>`.
+  - **빈칸(cloze) 카드(4단계 #4)**: 카드 질문(q)에 `{{정답}}` 또는 `{{정답::힌트}}`를 쓰면 자동으로 빈칸 카드가 됩니다(기존 카드는 그대로 일반 카드). 앞면(`fc-q-cloze`)에서는 정답을 HTML에도 넣지 않고 힌트가 있으면 힌트, 없으면 `___` 빈칸 알약(`cloze-blank`)으로 보여 주고 `빈칸` 배지가 붙습니다. 카드를 뒤집으면 문장 안 정답이 보라색 인라인 강조(`cloze-answer`)로 드러나고 아래에 정답(`a`)·한 줄 해설(`ex`)이 이어집니다. 빈칸 정답·힌트·해설은 모두 `esc()`로 이스케이프해 XSS 안전합니다. 카드 편집기의 **`+ 빈칸 예시`** 버튼은 선택한 문구를 `{{...}}`로 감싸고, 선택이 없으면 예시 문장(빈 질문) 또는 `{{정답::힌트}}` 템플릿을 넣습니다. SM-2(`asn_srs_v1`) 4단계 평가는 빈칸 카드에도 그대로 적용됩니다.
+  - **PC 키보드 단축키(4단계 #4, ≥900px에서만 키캡 힌트 표시)**: `input`·`textarea`·`select`·`[contenteditable]` 안에서 입력 중이거나 Ctrl/Meta/Alt·IME 조합 입력 중, 설정/확대 모달이 열려 있거나 카드 편집 폼이 열려 있을 때는 무시합니다. **카드 탭**: `Space` 카드 뒤집기(앞↔뒤), `←`/`→` 이전·다음 카드, `1`~`4` SM-2 평가(`1` 다시 · `2` 어려움 · `3` 보통 · `4` 쉬움, **뒤집은 뒤에만** 동작하며 뒤집기 전에는 무시). **퀴즈 탭(연습·오답 모드)**: `1`~`4` 보기 1~4 선택(객관식은 보기 인덱스, OX는 `1`=O · `2`=X, `3`/`4` 무시), 답한 뒤 `Enter`로 다음 문제(마지막 문제면 결과 보기). 목록·실전 타이머 모드에서는 퀴즈 단축키를 받지 않습니다. 키캡 힌트 줄(`cardKeyHints` · `quizKeyHints`)은 모바일에서 숨겨집니다.
   - **🔁 Anki식 SM-2 간격 반복 복습**: `카드` 탭 맨 위에 복습 범위 칩 **`전체 카드`** / **`오늘 복습 (N)`** 이 있어요(`오늘 복습` = `dueAt ≤ 지금`이거나 한 번도 평가하지 않은 신규 카드, 현재 과목·노트·상태 필터 범위 기준). 카드를 뒤집으면 질문/답 아래에 **4단계 SM-2 평가 버튼 `다시(1분)` / `어려움` / `보통` / `쉬움`** 이 나타나고 각 버튼 아래에 다음 복습 간격 미리보기(`1분`·`10분`·`1일`·`4일` …)가 붙습니다. 평가하면 `localStorage.asn_srs_v1`의 `cardId → { reps, interval, ease, dueAt, lastRatedAt }`(간격 단위는 일, 1분 = 1/1440일)에 다음 복습 일정을 저장하고 기존 학습 상태(`asn_card_<id>`, 다시→헷갈림·나머지→알고 있음)도 함께 갱신하며, `오늘 복습` 큐에서 빠진 카드는 다음 `dueAt`까지 기다립니다. `오늘 복습` 큐를 다 비우면 완료 카드 **`오늘 복습할 카드를 다 봤어요! 🎉`**(다음 복습 예정 시각 + `전체 카드 보기`)가 뜹니다. 기존 `헷갈림`·`알고 있음`·`섞기`·`기록 초기화`(`asn_srs_v1` 까지 함께 삭제)는 그대로이며, `asn_*` 키라서 Firestore 실시간 동기화·JSON 백업에도 자동으로 포함됩니다.
     - SM-2 계산(`srsNext`, 순수 함수): ease `EF' = EF + (0.1 − (5−q)(0.08 + (5−q)·0.02))`(최소 1.3), q는 다시 1 · 어려움 3 · 보통 4 · 쉬움 5. `다시` → reps 0, **1분** 뒤 · `어려움` → 새 카드 **10분**, 이후 `직전 간격 × 1.2`일(최소 1일) · `보통` → 새 카드 **1일**, 두 번째 **6일**, 이후 `round(직전 간격 × EF)`일 · `쉬움` → 새 카드 **4일**, 이후 `round(직전 간격 × EF × 1.3)`일.
 - **퀴즈**: 15문항(객관식·OX) 연습, 오답만 다시 풀기, 실전 타이머(시험 시작을 눌러야 시작, 문항당 기본 시간 기준 권장 시간 표시), 제출 시 문항별 해설 리포트, **목록 보기**.
-  - `+ 문제 추가`(과목/노트, 객관식/OX, 문제·보기·정답·해설), 각 문제 카드의 `✎ 수정`/`삭제`(2단계 확인). 내장 문제 수정은 `asn_quiz_edits`, 삭제는 `asn_quiz_del_<id>`.
+  - `+ 문제 추가`(과목/노트, 객관식/OX, 문제·보기·정답·해설), 각 문제 카드의 `✎ 수정`/`삭제`(2단계 확인, 삭제 시 휴지통으로 이동). 내장 문제 수정은 `asn_quiz_edits`, 삭제는 `asn_quiz_del_<id>`.
+  - **PC 단축키**: 연습·오답 모드에서 `1`~`4` 보기 선택(OX는 `1`=O · `2`=X), 답한 뒤 `Enter` 다음 문제(위 카드 탭 단축키 설명 참고).
 - **자료**:
   - 텍스트·`.txt`/`.md` 파일·유튜브 강의 링크를 저장하고 정리 프롬프트를 클립보드로 복사(키가 없어도 동작).
-  - **✨ AI로 자동 정리**: Gemini API(`generateContent`, `x-goog-api-key` 헤더, JSON 응답 모드)로 노트·요약·마인드맵·암기 체크·플래시카드·퀴즈를 만들어 노트 탭에 저장하고 상세 화면으로 이동합니다.
+  - **✨ AI로 자동 정리**: Gemini API(`x-goog-api-key` 헤더, JSON 응답 모드)로 노트·요약·마인드맵·암기 체크·플래시카드·퀴즈를 만들어 노트 탭에 저장하고 상세 화면으로 이동합니다. **4단계부터 스트리밍(`:streamGenerateContent?alt=sse`)으로 동작**해 생성 중 진행 박스(`matStream`)에 상태(`응답 스트리밍 중… · N자`)·최근 ~480자 미리보기(`matStreamPreview`)·**`■ 중지`** 버튼(`matAiStopBtn`)이 보이고, 끝나면 받은 전체 텍스트를 그대로 JSON으로 해석해 저장합니다(중지하면 JSON이 끝나지 않았으므로 저장하지 않고 초안·입력은 그대로 보존). 스트림 실패·비-SSE 응답은 기존 `generateContent`(+429 자동 폴백)로 폴백하며, 긴 PDF 청크 분할 정리는 기존 `generateContent` 경로를 유지합니다. 카드 생성 프롬프트는 정의·용어·공식에 `{{정답}}`/`{{정답::힌트}}` 빈칸(cloze) 카드도 쓸 수 있도록 안내합니다.
   - **PDF 직접 첨부**: `.pdf`(최대 15MB)는 브라우저 메모리에서 base64로 읽어 Gemini `inlineData`로 그대로 보냅니다(스캔 PDF 포함).
   - **큰 PDF(15MB 초과) · 긴 PDF(15쪽 이상) 분할 정리**:
     - 15MB를 넘는 PDF를 골라도 막지 않고, `pdf.js`(cdnjs 3.11.174, 필요할 때만 동적 `<script>`로 지연 로드)로 페이지별 텍스트를 추출해 청크(최대 15쪽 또는 약 12,000자)로 나눕니다.
@@ -103,18 +107,26 @@ service cloud.firestore {
 - **백업·초기화**: JSON 백업에는 `asn_gemini_key`·`asn_fb_config`·`asn_sync_meta`·`asn_sync_include_key`가 포함되지 않으며, 백업 덮어쓰기·전체 데이터 초기화에서도 동기화 설정(키 동기화 스위치 포함)은 유지됩니다. `설정 초기화`는 이 기기의 사용자 지정 Firebase 설정만 지워 기본 연결(`jaeyunstudy-df3d9`)로 돌아가며, 클라우드 데이터는 그대로 둡니다.
 - **기기별 메타**: 마지막으로 맞춘 시각과 내용 지문을 `localStorage.asn_sync_meta`에 저장해, 다시 열었을 때 “로컬 수정이 있는지”를 판단합니다.
 
+## 🗑 휴지통 · 되돌리기 (4단계 #6 · `asn_trash_v1`)
+
+- 노트·카드·문제를 삭제하면 바로 지우지 않고 `localStorage.asn_trash_v1` 배열에 `{ tid, kind: note|card|quiz, id, title, deletedAt, expiresAt }`로 넣습니다(최대 60개, **30일 보관**). 페이지를 열 때 `trashPruneExpired()`가 `expiresAt`이 지난 항목을 자동으로 정리합니다(바뀐 게 없으면 저장소에 쓰지 않음).
+- 실제 숨김은 기존 소프트 삭제 플래그(`asn_deleted_<id>` · `asn_card_del_<id>` · `asn_quiz_del_<id>`)가 그대로 유지하므로, **복원은 그 플래그만 지워** 편집 오버레이·학습 기록을 보존한 채 되살립니다.
+- 삭제 직후 화면 하단에 **되돌리기 바**(`#undoBar`, ~7초)가 떠서 `되돌리기` 한 번으로 방금 삭제한 항목을 복원합니다(`×`로 닫기). 시간이 지나면 바만 닫히고 항목은 휴지통에 남습니다.
+- **`⚙ 설정 → 데이터 관리 → 휴지통`**: 개수 배지(`#trashCount`)와 `휴지통 열기 (N)` → 항목별 `복원` · `영구 삭제`(인라인 확인) · `휴지통 비우기`(인라인 확인). `window.confirm()`은 쓰지 않습니다. 영구 삭제는 내장 항목이면 숨김 플래그를 유지하고 수정 오버레이·학습 기록·SRS를 정리하고, 사용자 추가 항목이면 `asn_notes`/`asn_cards`/`asn_quizzes`와 원문·체크·오답·SRS·편집 오버레이에서 완전히 제거합니다(추가 노트를 영구 삭제하면 그 노트의 추가 카드·퀴즈도 함께 정리).
+- `asn_*` 키라서 Firestore 실시간 동기화(`fbSyncIsKey`)와 JSON 백업/복원(덮어쓰기·병합 — 휴지통 항목은 `tid`로 병합)에 함께 포함되며, `전체 데이터 초기화` 때 삭제됩니다.
+
 ## 📴 오프라인 PWA (서비스워커 `sw.js`)
 
-- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v1'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리).
+- `sw.js`가 앱 셸(`./`, `index.html`, `manifest.webmanifest`, `icon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`)을 설치 시 `CACHE_NAME = 'jaeyunstudy-v2'` 캐시에 **프리캐시**합니다(`skipWaiting` + `clients.claim`, 활성화 시 이전 버전 캐시 정리). 4단계 배포에서 `jaeyunstudy-v1` → `jaeyunstudy-v2`로 올렸습니다.
 - **네트워크 우선(network-first)**: 온라인이면 HTML을 네트워크에서 먼저 가져와(`cache: 'no-cache'` 재검증) 배포 업데이트가 바로 반영되고, 성공한 응답으로 캐시를 갱신합니다. 오프라인(또는 네트워크 실패)이면 캐시된 `index.html`로 즉시 열립니다.
-- **외부 API는 절대 캐시하지 않음**: `firebaseapp.com`, `firestore.googleapis.com`, `googleapis.com`, `gstatic.com`, `cdnjs.cloudflare.com`, `youtube.com`, `ytimg.com` 등 다른 출처(`url.origin !== self.location.origin`)와 `EXTERNAL_API_HOSTS`, 그리고 GET이 아닌 요청(POST `generateContent` 등)은 `respondWith` 없이 그대로 통과시킵니다.
+- **외부 API는 절대 캐시하지 않음**: `firebaseapp.com`, `firestore.googleapis.com`, `googleapis.com`, `gstatic.com`, `cdnjs.cloudflare.com`, `youtube.com`, `ytimg.com` 등 다른 출처(`url.origin !== self.location.origin`)와 `EXTERNAL_API_HOSTS`, 그리고 GET이 아닌 요청(POST `generateContent`·`streamGenerateContent?alt=sse` 등, 4단계 AI 스트리밍 포함)은 `respondWith` 없이 그대로 통과시켜 절대 캐시하지 않습니다.
 - `index.html`은 `'serviceWorker' in navigator` 이고 `https:` 또는 `localhost`/`127.0.0.1`일 때만 `./sw.js`를 조용히 등록하며, 등록 실패는 삼켜져 앱 동작에 영향이 없습니다.
 
 ## 동작 방식
 
 - `index.html` 하나로 동작하며 외부 스크립트·스타일·이미지 리소스를 정적으로 불러오지 않습니다. (같은 폴더의 파비콘·홈 화면 아이콘·`manifest.webmanifest`만 불러오고, 오프라인용 `sw.js`를 HTTPS/localhost에서 조용히 등록합니다. ☁ 동기화는 기본 내장 Firebase 설정으로 시작할 때 Firebase JS SDK v11 모듈 CDN을 동적 `import()`로 불러오고, 큰 PDF 텍스트 추출이 필요할 때만 pdf.js(3.11.174), 수식이 있는 내용을 그릴 때만 KaTeX(0.16.11)를 cdnjs에서 동적 `<script>`/`<link>`로 불러옵니다. 둘 다 실패해도 기존 15MB 이하 `inlineData` 직독과 원문 텍스트 표시로 그대로 동작합니다.)
 - 유튜브 링크를 넣으면 썸네일(`i.ytimg.com`)과 제목(`www.youtube.com/oembed`)만 읽어 미리보기 카드에 보여 줍니다(로딩 실패 시 조용히 생김).
-- 테스트: `python3 tools/test_jaeyunstudy_gemini.py` · `v2` · `sync` · `images` · `phase1` · `phase2` · `phase3`(3단계: SM-2·PWA·유튜브 미리보기·429 폴백·키 발급 가이드).
+- 테스트: `python3 tools/test_jaeyunstudy_gemini.py` · `v2` · `sync` · `images` · `phase1` · `phase2` · `phase3`(3단계: SM-2·PWA·유튜브 미리보기·429 폴백·키 발급 가이드) · `phase4`(4단계: SSE 스트리밍·중지·폴백, 휴지통·되돌리기, 빈칸(cloze) 카드, PC 단축키).
 - 입력한 노트·자료·퀴즈 기록과 Gemini API 키는 브라우저의 `localStorage`에 저장됩니다. Gemini API 키는 `☁ 동기화`의 `Gemini API 키도 같이 동기화` 스위치(기본 켜짐)가 켜져 있고 Google 로그인 상태일 때만 본인 계정(uid)의 Firestore 문서로 동기화되고, 스위치를 끄면 기기마다 따로 보관됩니다. 기존에 저장해 둔 `asn_*` 값은 그대로 호환됩니다.
 - AI 기능을 사용할 때만 브라우저가 사용자의 키로 Google Gemini API(`generativelanguage.googleapis.com`)에 직접 요청합니다. 키는 저장소 코드·GitHub·별도 서버·백업 파일에 저장되지 않습니다. 공용 PC에서는 사용 후 `로그아웃`(스위치가 켜져 있으면 이 기기의 키가 자동 삭제)하거나 `키 삭제`를 눌러 주세요. (코드에 내장된 `AIza...` 값 하나는 Firebase 웹 공개 클라이언트 식별자 `DEFAULT_FIREBASE_CONFIG.apiKey`이며 Gemini API 키가 아닙니다. Gemini API 키 하드코딩은 0건입니다.)
 - 첫 방문 시에는 개인 기록 없이 깨끗한 기본 상태로 시작합니다.
@@ -124,7 +136,7 @@ service cloud.firestore {
 ```text
 .
 ├── index.html            # AI 스터디 노트 (단일 HTML 웹앱)
-├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v1 · network-first · 외부 API 통과)
+├── sw.js                 # 오프라인 PWA 서비스워커 (프리캐시 jaeyunstudy-v2 · network-first · 외부 API·스트리밍 POST 통과)
 ├── manifest.webmanifest  # 홈 화면 설치용 웹 앱 매니페스트 (이름·테마 #090c10·아이콘)
 ├── icon.svg              # 앱 아이콘 원본 (다크 차콜 + 보라 펼친 책, 512×512)
 ├── favicon-32.png        # 탭 파비콘 (32×32)

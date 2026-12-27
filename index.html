@@ -562,6 +562,60 @@
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  /* ---------- 4단계: 되돌리기 바 · 휴지통 ---------- */
+  .undo-bar {
+    position: fixed; left: 50%; bottom: calc(74px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 8px); z-index: 65;
+    display: flex; align-items: center; gap: 8px;
+    width: max-content; max-width: calc(100vw - 24px);
+    background: #1d2433; color: var(--text); border: 1px solid var(--purple-line);
+    border-radius: 16px; padding: 8px 10px 8px 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
+    font-size: 13px; font-weight: 600;
+  }
+  .undo-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .undo-bar .btn.small { min-height: 36px; padding: 0 10px; flex: 0 0 auto; }
+  .undo-close { appearance: none; border: 0; background: transparent; color: var(--quiet); font-size: 18px; line-height: 1; width: 32px; height: 36px; flex: 0 0 auto; }
+  .trash-count { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; margin-left: 6px; border-radius: 999px; background: var(--purple-soft); border: 1px solid var(--purple-line); color: var(--purple); font-size: 11.5px; font-weight: 700; vertical-align: middle; }
+  .trash-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .trash-row { display: flex; flex-direction: column; gap: 6px; background: var(--fill); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+  .trash-main { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+  .trash-kind { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 8px; border: 1px solid var(--purple-line); background: var(--purple-soft); color: #cfc2ff; flex: 0 0 auto; }
+  .trash-title { font-size: 13px; font-weight: 600; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+  .trash-date { font-size: 11.5px; color: var(--quiet); flex: 1 1 100%; }
+  .trash-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .trash-acts .btn { flex: 1 1 96px; }
+
+  /* ---------- 4단계: 빈칸(cloze) 카드 · 단축키 힌트 · AI 스트리밍 ---------- */
+  .cloze-blank {
+    display: inline-block; min-width: 54px; padding: 0 10px; margin: 0 2px;
+    border-bottom: 2px solid var(--purple-line); border-radius: 8px 8px 4px 4px;
+    background: var(--purple-soft); color: #cfc2ff;
+    font-weight: 700; font-size: .86em; text-align: center; vertical-align: baseline;
+    line-height: 1.35;
+  }
+  .cloze-answer {
+    display: inline; padding: 1px 6px; margin: 0 1px; border-radius: 7px;
+    background: var(--purple-soft); border: 1px solid var(--purple-line);
+    color: var(--purple); font-weight: 800;
+  }
+  .fc-badge.cloze { color: #cfc2ff; border-color: var(--purple-line); background: var(--purple-soft); }
+  .cloze-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .cloze-tools code { font-family: var(--mono); font-size: 11.5px; color: var(--purple); }
+  .key-hints { display: none; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 11.5px; color: var(--quiet); }
+  .key-hints kbd {
+    display: inline-block; min-width: 20px; padding: 1px 6px; margin: 0 2px;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-align: center;
+    color: var(--text); background: var(--panel); border: 1px solid var(--line);
+    border-bottom-width: 2px; border-radius: 6px;
+  }
+  .chat-stream-meta { font-size: 11.5px; font-weight: 600; color: var(--purple); }
+  .tutor-msg.streaming { border-color: var(--purple-line); }
+  .ai-stream { background: var(--fill); border: 1px solid var(--purple-line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .ai-stream-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .ai-stream-status { font-size: 12.5px; font-weight: 700; color: var(--purple); }
+  .ai-stream-preview { margin: 0; padding: 8px 10px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); color: var(--quiet); font-family: var(--mono); font-size: 11.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 180px; overflow-y: auto; }
+
   @media (min-width: 760px) {
     .wrap { padding-left: 26px; padding-right: 26px; }
     .top { margin-left: -26px; margin-right: -26px; padding-left: 26px; padding-right: 26px; }
@@ -853,6 +907,8 @@
     body.sidebar-collapsed .wrap { grid-template-columns: minmax(0, 1fr); }
     body.sidebar-collapsed #main { grid-column: 1; }
     body.sidebar-collapsed .sidebar-open-btn { display: inline-flex; margin-bottom: 14px; color: var(--text); }
+    /* PC(≥900px)에서만 보이는 단축키 키캡 힌트 (모바일은 숨김) */
+    .key-hints { display: flex; }
   }
 
   /* ---------- 마크다운 · 수식(LaTeX) 렌더링 (AI 답변 + 노트 요약/핵심/공식) ---------- */
@@ -910,6 +966,7 @@
     html, body { background: #ffffff !important; color: #111111 !important; overflow: visible !important; }
     body { font-size: 11pt; line-height: 1.55; }
     #wrap, #aiSetOverlay, #toast, #chatMediaOverlay { display: none !important; }
+    #undoBar { display: none !important; }
     #printSheet { display: block !important; color: #111111; background: #ffffff; }
     #printSheet .print-sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 9.5pt; color: #444; border-bottom: 1px solid #999; padding-bottom: 2mm; }
     #printSheet .ps-title { font-size: 19pt; font-weight: 800; margin: 2mm 0 1mm; line-height: 1.3; color: #111; }
@@ -1072,6 +1129,7 @@
         <textarea id="chatInput" class="input tutor-input" rows="3" placeholder="무엇이든 물어보세요. (Enter 전송 · Shift+Enter 줄바꿈)" maxlength="4000"></textarea>
         <div class="confirm-row">
           <button type="button" class="btn primary" id="chatSendBtn" data-act="chat-send">보내기</button>
+          <button type="button" class="btn danger-ghost" id="chatStopBtn" data-act="chat-stop" hidden>■ 중지</button>
           <button type="button" class="btn ghost" id="chatRenameBtn" data-act="chat-rename-ask">이름 변경</button>
           <button type="button" class="btn danger-ghost" id="chatDeleteBtn" data-act="chat-delete-ask">대화 삭제</button>
         </div>
@@ -1097,6 +1155,11 @@
           <button type="button" class="btn know" data-act="card-know">알고 있음</button>
           <button type="button" class="btn" data-act="card-next">다음 →</button>
         </div>
+        <div id="cardKeyHints" class="key-hints" aria-hidden="true">
+          <span><kbd>Space</kbd> 뒤집기</span>
+          <span><kbd>←</kbd><kbd>→</kbd> 카드 이동</span>
+          <span><kbd>1</kbd>–<kbd>4</kbd> 평가 (뒤집은 뒤: 다시·어려움·보통·쉬움)</span>
+        </div>
       </div>
       <div id="cardEmpty" class="empty" hidden></div>
       <div id="cardDone" class="done-card srs-done" role="status" hidden></div>
@@ -1120,6 +1183,10 @@
       <div id="quizSubjectChips" class="chiprow" aria-label="과목 필터"></div>
       <div id="quizNoteChips" class="chiprow" aria-label="노트 필터"></div>
       <div id="quizModes" class="seg" role="tablist" aria-label="퀴즈 모드"></div>
+      <div id="quizKeyHints" class="key-hints" aria-hidden="true">
+        <span><kbd>1</kbd>–<kbd>4</kbd> 보기 선택 (OX: <kbd>1</kbd>=O · <kbd>2</kbd>=X)</span>
+        <span><kbd>Enter</kbd> 다음 문제</span>
+      </div>
       <div class="row-tools quiz-tools">
         <button type="button" class="btn small" id="quizAddBtn" data-act="quiz-add-ask">+ 문제 추가</button>
       </div>
@@ -1184,6 +1251,13 @@
         <div id="matPdfRow" class="file-chip-row" hidden></div>
         <div id="matPdfChunkPanel" class="chunk-panel" hidden></div>
         <p id="matLoading" class="ai-loading" hidden>AI가 자료를 분석해 요약·퀴즈·카드를 만들고 있어요…</p>
+        <div id="matStream" class="ai-stream" hidden>
+          <div class="ai-stream-head">
+            <span id="matStreamStatus" class="ai-stream-status">응답 스트리밍 중…</span>
+            <button type="button" class="btn small danger-ghost" id="matAiStopBtn" data-act="mat-ai-stop">■ 중지</button>
+          </div>
+          <pre id="matStreamPreview" class="ai-stream-preview"></pre>
+        </div>
         <p id="matError" class="form-err" hidden></p>
         <p id="matStatus" class="save-ok" hidden></p>
         <div class="mat-actions">
@@ -1328,6 +1402,14 @@
         <div id="mediaCacheConfirm" hidden></div>
       </div>
       <div class="set-divider"></div>
+      <div class="set-item">
+        <div class="sec-head">휴지통 <span id="trashCount" class="trash-count mono">0</span></div>
+        <p class="field-hint">삭제한 노트·카드·문제를 30일 동안 보관해요. 그 안에 복원하거나 완전히 지울 수 있어요.</p>
+        <button type="button" class="btn wide" id="trashToggleBtn" data-act="trash-toggle">휴지통 열기</button>
+        <div id="trashPanel" class="trash-panel" hidden></div>
+        <p id="trashMsg" class="field-hint" hidden></p>
+      </div>
+      <div class="set-divider"></div>
       <div id="dataResetProgress" hidden></div>
       <div id="dataResetAll" hidden>
         <div class="confirm-box">
@@ -1407,6 +1489,11 @@ service cloud.firestore {
   </div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="undoBar" class="undo-bar" role="status" aria-live="polite" hidden>
+  <span id="undoText" class="undo-text"></span>
+  <button type="button" class="btn small primary" id="undoBtn" data-act="trash-undo">되돌리기</button>
+  <button type="button" class="undo-close" id="undoCloseBtn" data-act="undo-dismiss" aria-label="닫기">×</button>
+</div>
 <div id="chatMediaOverlay" class="chat-media-overlay" hidden></div>
 <div id="printSheet" aria-hidden="true"></div>
 
@@ -2238,6 +2325,390 @@ function countWrong() {
   return c;
 }
 
+/* ================= 휴지통 · 되돌리기 (4단계 #6) =================
+   - 삭제한 노트·카드·문제는 즉시 지우지 않고 localStorage.asn_trash_v1에 30일 동안 보관한다.
+   - 숨김은 기존 소프트 삭제 플래그(asn_deleted_<id> / asn_card_del_<id> / asn_quiz_del_<id>)가 유지하고,
+     복원은 그 플래그만 지운다(수정 오버레이·학습 기록 보존). 영구 삭제 때만 원본 데이터를 지운다.
+   - asn_* 키라서 Firestore 실시간 동기화·JSON 백업에 자동 포함된다. */
+var TRASH_STORE = 'asn_trash_v1';
+var TRASH_RETENTION_MS = 30 * 86400000;
+var TRASH_MAX = 60;
+var UNDO_TOAST_MS = 7000;
+var undoTimer = null;
+
+function trashKindLabel(kind) {
+  if (kind === 'note') return '노트';
+  if (kind === 'card') return '카드';
+  if (kind === 'quiz') return '문제';
+  return '항목';
+}
+function trashShortTitle(s, max) {
+  var t = String(s === null || s === undefined ? '' : s).replace(/\s+/g, ' ').trim();
+  var lim = max || 28;
+  if (!t) return '';
+  if (t.length > lim) t = t.slice(0, lim) + '…';
+  return t;
+}
+function trashLoad() {
+  var arr = readJsonArray(TRASH_STORE);
+  var out = [];
+  for (var i = 0; i < arr.length; i++) {
+    var e = arr[i];
+    if (!e || typeof e !== 'object') continue;
+    var kind = String(e.kind || '');
+    if (kind !== 'note' && kind !== 'card' && kind !== 'quiz') continue;
+    var id = String(e.id || '');
+    if (!id) continue;
+    var deletedAt = Number(e.deletedAt) || 0;
+    var expiresAt = Number(e.expiresAt) || (deletedAt + TRASH_RETENTION_MS);
+    out.push({
+      tid: String(e.tid || ('tr_' + i)), kind: kind, id: id,
+      title: String(e.title || ''), deletedAt: deletedAt, expiresAt: expiresAt
+    });
+  }
+  return out;
+}
+function trashSave(list) { lsSet(TRASH_STORE, JSON.stringify(list || [])); }
+/* 만료(30일)된 항목은 로드 시 자동 정리한다. 바뀐 게 없으면 localStorage에 쓰지 않는다. */
+function trashPruneExpired(now) {
+  var raw = lsGet(TRASH_STORE);
+  if (!raw) return 0;
+  now = Number(now) || Date.now();
+  var list = trashLoad();
+  var kept = [];
+  for (var i = 0; i < list.length; i++) if (list[i].expiresAt > now) kept.push(list[i]);
+  if (kept.length !== list.length) { trashSave(kept); return list.length - kept.length; }
+  return 0;
+}
+function trashCount() {
+  var list = trashLoad();
+  var now = Date.now();
+  var n = 0;
+  for (var i = 0; i < list.length; i++) if (list[i].expiresAt > now) n++;
+  return n;
+}
+function trashFind(tid) {
+  var list = trashLoad();
+  for (var i = 0; i < list.length; i++) if (list[i].tid === tid) return list[i];
+  return null;
+}
+function trashPush(kind, id, title) {
+  var list = trashLoad();
+  var kept = [];
+  for (var i = 0; i < list.length; i++) if (!(list[i].kind === kind && list[i].id === id)) kept.push(list[i]);
+  var now = Date.now();
+  var it = {
+    tid: newId('tr'), kind: kind, id: String(id), title: trashShortTitle(title, 60),
+    deletedAt: now, expiresAt: now + TRASH_RETENTION_MS
+  };
+  kept.unshift(it);
+  if (kept.length > TRASH_MAX) kept = kept.slice(0, TRASH_MAX);
+  trashSave(kept);
+  return it;
+}
+function trashRemoveEntry(tid) {
+  var list = trashLoad();
+  var kept = [];
+  for (var i = 0; i < list.length; i++) if (list[i].tid !== tid) kept.push(list[i]);
+  trashSave(kept);
+}
+function undoBarText(it) {
+  var lab = trashKindLabel(it.kind);
+  var t = trashShortTitle(it.title, 24);
+  return lab + (t ? ' 「' + t + '」' : '') + ' 삭제됨';
+}
+function showUndoBar(it) {
+  if (!it) return;
+  state.undo = { tid: it.tid, kind: it.kind, id: it.id };
+  var tx = $('undoText');
+  if (tx) tx.textContent = undoBarText(it);
+  var bar = $('undoBar');
+  if (bar) bar.hidden = false;
+  if (undoTimer !== null) clearTimeout(undoTimer);
+  undoTimer = setTimeout(function () { hideUndoBar(); }, UNDO_TOAST_MS);
+}
+function hideUndoBar() {
+  state.undo = null;
+  var bar = $('undoBar');
+  if (bar) bar.hidden = true;
+  if (undoTimer !== null) { clearTimeout(undoTimer); undoTimer = null; }
+}
+function undoDismiss() { hideUndoBar(); }
+function trashRestoreItem(it) {
+  if (!it) return false;
+  if (it.kind === 'note') {
+    var exists = false;
+    for (var i = 0; i < BUILTIN_NOTES.length; i++) if (BUILTIN_NOTES[i].id === it.id) { exists = true; break; }
+    if (!exists) {
+      var notes = readJsonArray('asn_notes');
+      for (var j = 0; j < notes.length; j++) if (notes[j] && notes[j].id === it.id) { exists = true; break; }
+    }
+    if (!exists) return false;
+    lsDel('asn_deleted_' + it.id);
+    invalidateNoteCaches();
+    return true;
+  }
+  if (it.kind === 'card') {
+    var hasCard = false;
+    for (var b = 0; b < BUILTIN_NOTES.length && !hasCard; b++) {
+      var cs = BUILTIN_NOTES[b].cards || [];
+      for (var c = 0; c < cs.length; c++) if (cs[c].id === it.id) { hasCard = true; break; }
+    }
+    if (!hasCard) {
+      var store = readJsonArray('asn_cards');
+      for (var k = 0; k < store.length; k++) if (store[k] && String(store[k].id || '') === it.id) { hasCard = true; break; }
+    }
+    if (!hasCard) return false;
+    lsDel('asn_card_del_' + it.id);
+    invalidateNoteCaches();
+    return true;
+  }
+  if (it.kind === 'quiz') {
+    var hasQuiz = false;
+    for (var qb = 0; qb < BUILTIN_NOTES.length && !hasQuiz; qb++) {
+      var qs = BUILTIN_NOTES[qb].quizzes || [];
+      for (var qc = 0; qc < qs.length; qc++) if (qs[qc].id === it.id) { hasQuiz = true; break; }
+    }
+    if (!hasQuiz) {
+      var qstore = readJsonArray('asn_quizzes');
+      for (var qk = 0; qk < qstore.length; qk++) if (qstore[qk] && String(qstore[qk].id || '') === it.id) { hasQuiz = true; break; }
+    }
+    if (!hasQuiz) return false;
+    lsDel('asn_quiz_del_' + it.id);
+    invalidateNoteCaches();
+    return true;
+  }
+  return false;
+}
+function srsRemoveId(id) {
+  var map = srsMap();
+  if (hasOwnKey(map, id)) { delete map[id]; srsSaveMap(map); }
+}
+function trashPurgeCardData(id) {
+  var store = readJsonArray('asn_cards');
+  var kept = [], found = false;
+  for (var i = 0; i < store.length; i++) {
+    if (store[i] && String(store[i].id || '') === id) { found = true; continue; }
+    kept.push(store[i]);
+  }
+  if (found) lsSet('asn_cards', JSON.stringify(kept));
+  var em = cardEditsMap();
+  if (hasOwnKey(em, id)) { delete em[id]; lsSet('asn_card_edits', JSON.stringify(em)); }
+  lsDel('asn_card_' + id);
+  srsRemoveId(id);
+  if (found) lsDel('asn_card_del_' + id); else lsSet('asn_card_del_' + id, '1');
+  invalidateNoteCaches();
+}
+function trashPurgeQuizData(id) {
+  var store = readJsonArray('asn_quizzes');
+  var kept = [], found = false;
+  for (var i = 0; i < store.length; i++) {
+    if (store[i] && String(store[i].id || '') === id) { found = true; continue; }
+    kept.push(store[i]);
+  }
+  if (found) lsSet('asn_quizzes', JSON.stringify(kept));
+  var em = quizEditsMap();
+  if (hasOwnKey(em, id)) { delete em[id]; lsSet('asn_quiz_edits', JSON.stringify(em)); }
+  lsDel('asn_qwrong_' + id);
+  if (found) lsDel('asn_quiz_del_' + id); else lsSet('asn_quiz_del_' + id, '1');
+  invalidateNoteCaches();
+}
+function trashPurgeNoteData(id) {
+  var notes = readJsonArray('asn_notes');
+  var kept = [], addedFound = false;
+  for (var i = 0; i < notes.length; i++) {
+    if (notes[i] && String(notes[i].id || '') === id) { addedFound = true; continue; }
+    kept.push(notes[i]);
+  }
+  if (addedFound) lsSet('asn_notes', JSON.stringify(kept));
+  if (addedFound) {
+    var cards = readJsonArray('asn_cards'), removedCardIds = [], kc = [];
+    for (var c = 0; c < cards.length; c++) {
+      var cd = cards[c];
+      if (cd && String(cd.noteId || cd.note || '') === id) { removedCardIds.push(String(cd.id || '')); continue; }
+      kc.push(cd);
+    }
+    if (removedCardIds.length) lsSet('asn_cards', JSON.stringify(kc));
+    var quizzes = readJsonArray('asn_quizzes'), removedQuizIds = [], kq = [];
+    for (var q = 0; q < quizzes.length; q++) {
+      var qz = quizzes[q];
+      if (qz && String(qz.noteId || qz.note || '') === id) { removedQuizIds.push(String(qz.id || '')); continue; }
+      kq.push(qz);
+    }
+    if (removedQuizIds.length) lsSet('asn_quizzes', JSON.stringify(kq));
+    var ce = cardEditsMap(), ceChanged = false;
+    for (var ci = 0; ci < removedCardIds.length; ci++) {
+      var cid = removedCardIds[ci];
+      if (!cid) continue;
+      if (hasOwnKey(ce, cid)) { delete ce[cid]; ceChanged = true; }
+      lsDel('asn_card_' + cid);
+      lsDel('asn_card_del_' + cid);
+      srsRemoveId(cid);
+    }
+    if (ceChanged) lsSet('asn_card_edits', JSON.stringify(ce));
+    var qe = quizEditsMap(), qeChanged = false;
+    for (var qi = 0; qi < removedQuizIds.length; qi++) {
+      var qid = removedQuizIds[qi];
+      if (!qid) continue;
+      if (hasOwnKey(qe, qid)) { delete qe[qid]; qeChanged = true; }
+      lsDel('asn_qwrong_' + qid);
+      lsDel('asn_quiz_del_' + qid);
+    }
+    if (qeChanged) lsSet('asn_quiz_edits', JSON.stringify(qe));
+  }
+  var em = noteEditsMap();
+  if (hasOwnKey(em, id)) { delete em[id]; lsSet('asn_note_edits', JSON.stringify(em)); }
+  lsDel('asn_raw_' + id);
+  var keys = lsKeys();
+  for (var k = 0; k < keys.length; k++) {
+    if (keys[k].indexOf('asn_chk_' + id + '_') === 0) lsDel(keys[k]);
+  }
+  if (addedFound) lsDel('asn_deleted_' + id); else lsSet('asn_deleted_' + id, '1');
+  invalidateNoteCaches();
+}
+function trashPurgeItem(it) {
+  if (!it) return;
+  if (it.kind === 'note') trashPurgeNoteData(it.id);
+  else if (it.kind === 'card') trashPurgeCardData(it.id);
+  else if (it.kind === 'quiz') trashPurgeQuizData(it.id);
+}
+function refreshAfterTrashChange() {
+  invalidateNoteCaches();
+  sanitizeFilters();
+  resetDeck();
+  if (state.quizMode === 'practice' || state.quizMode === 'wrong') rebuildQuizPool();
+  else if (state.quizMode === 'exam' && !state.exam.active) state.exam = freshExam(state.exam.count);
+  state.cardDeleteConfirm = null;
+  state.quizDeleteConfirm = null;
+  renderHeadMeta();
+  renderCurrentTab();
+  if (state.aiSetOpen) renderAiSettings(); else renderDataSection();
+}
+function trashRestore(tid) {
+  var it = trashFind(tid);
+  if (!it) { state.trashMsg = '이미 복원했거나 없는 항목이에요.'; renderDataSection(); return false; }
+  var ok = trashRestoreItem(it);
+  if (!ok) { state.trashMsg = '원본을 찾을 수 없어 복원하지 못했어요.'; renderDataSection(); return false; }
+  trashRemoveEntry(tid);
+  if (state.undo && state.undo.tid === tid) hideUndoBar();
+  state.trashConfirm = null;
+  state.trashMsg = trashKindLabel(it.kind) + '를 복원했어요.';
+  refreshAfterTrashChange();
+  toast(trashKindLabel(it.kind) + '를 되돌렸어요');
+  return true;
+}
+function trashUndo() {
+  var u = state.undo;
+  if (!u || !u.tid) { hideUndoBar(); return; }
+  var tid = u.tid;
+  hideUndoBar();
+  var it = trashFind(tid);
+  if (!it) { toast('되돌릴 항목을 찾지 못했어요'); renderDataSection(); return; }
+  var ok = trashRestoreItem(it);
+  if (!ok) { toast('원본을 찾을 수 없어 되돌리지 못했어요'); renderDataSection(); return; }
+  trashRemoveEntry(tid);
+  state.trashMsg = trashKindLabel(it.kind) + '를 복원했어요.';
+  refreshAfterTrashChange();
+  toast(trashKindLabel(it.kind) + '를 되돌렸어요');
+}
+function trashToggle() {
+  state.trashOpen = !state.trashOpen;
+  state.trashConfirm = null;
+  state.trashClearAsk = false;
+  state.trashMsg = '';
+  renderDataSection();
+}
+function trashPurgeAsk(tid) {
+  if (!tid) return;
+  state.trashConfirm = String(tid);
+  state.trashClearAsk = false;
+  renderDataSection();
+}
+function trashPurgeNo() { state.trashConfirm = null; renderDataSection(); }
+function trashPurgeYes(tid) {
+  var id = String(tid || state.trashConfirm || '');
+  var it = trashFind(id);
+  state.trashConfirm = null;
+  if (!it) { renderDataSection(); return; }
+  trashPurgeItem(it);
+  trashRemoveEntry(id);
+  state.trashMsg = trashKindLabel(it.kind) + '를 영구 삭제했어요.';
+  refreshAfterTrashChange();
+  toast('영구 삭제했어요');
+}
+function trashClearAsk() {
+  if (!trashCount()) { state.trashMsg = '휴지통이 이미 비어 있어요.'; state.trashClearAsk = false; renderDataSection(); return; }
+  state.trashClearAsk = true;
+  state.trashConfirm = null;
+  renderDataSection();
+}
+function trashClearNo() { state.trashClearAsk = false; renderDataSection(); }
+function trashClearYes() {
+  var list = trashLoad();
+  var count = 0;
+  for (var i = 0; i < list.length; i++) { trashPurgeItem(list[i]); count++; }
+  trashSave([]);
+  state.trashClearAsk = false;
+  state.trashConfirm = null;
+  state.trashMsg = count ? ('휴지통 ' + count + '개를 모두 영구 삭제했어요.') : '휴지통이 이미 비어 있어요.';
+  refreshAfterTrashChange();
+  toast('휴지통을 비웠어요');
+}
+function trashDateLabel(it, now) {
+  now = Number(now) || Date.now();
+  var d = new Date(it.deletedAt || now);
+  var leftDays = Math.max(0, Math.ceil((it.expiresAt - now) / 86400000));
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 삭제 · ' + leftDays + '일 남음';
+}
+function renderTrashSection() {
+  var countEl = $('trashCount');
+  var list = trashLoad();
+  var now = Date.now();
+  var alive = [];
+  for (var i = 0; i < list.length; i++) if (list[i].expiresAt > now) alive.push(list[i]);
+  if (countEl) countEl.textContent = String(alive.length);
+  var btn = $('trashToggleBtn');
+  if (btn) btn.textContent = (state.trashOpen ? '휴지통 닫기' : '휴지통 열기') + ' (' + alive.length + ')';
+  var panel = $('trashPanel');
+  if (panel) {
+    if (!state.trashOpen) { panel.innerHTML = ''; panel.hidden = true; }
+    else {
+      var h = '';
+      if (!alive.length) {
+        h = '<p class="field-hint">휴지통이 비어 있어요. 노트·카드·문제를 삭제하면 여기에 30일 동안 보관돼요.</p>';
+      } else {
+        for (var j = 0; j < alive.length; j++) {
+          var it = alive[j];
+          h += '<div class="trash-row">'
+            + '<div class="trash-main"><span class="trash-kind">' + esc(trashKindLabel(it.kind)) + '</span>'
+            + '<span class="trash-title">' + esc(trashShortTitle(it.title, 60) || '(제목 없음)') + '</span>'
+            + '<span class="trash-date">' + esc(trashDateLabel(it, now)) + '</span></div>'
+            + '<div class="trash-acts">'
+            + '<button type="button" class="btn small primary" data-act="trash-restore" data-arg="' + esc(it.tid) + '">복원</button>'
+            + '<button type="button" class="btn small danger-ghost" data-act="trash-purge-ask" data-arg="' + esc(it.tid) + '">영구 삭제</button>'
+            + '</div>';
+          if (state.trashConfirm === it.tid) {
+            h += '<div class="confirm-box"><p class="confirm-text">이 항목을 영구 삭제할까요? 되돌릴 수 없어요.</p>'
+              + '<div class="confirm-row"><button type="button" class="btn danger" data-act="trash-purge-yes" data-arg="' + esc(it.tid) + '">영구 삭제</button>'
+              + '<button type="button" class="btn ghost" data-act="trash-purge-no">취소</button></div></div>';
+          }
+          h += '</div>';
+        }
+        h += '<button type="button" class="btn small danger-ghost wide" id="trashClearBtn" data-act="trash-clear-ask">휴지통 비우기</button>';
+        if (state.trashClearAsk) {
+          h += '<div class="confirm-box"><p class="confirm-text">휴지통의 항목 ' + alive.length + '개를 모두 영구 삭제할까요? 되돌릴 수 없어요.</p>'
+            + '<div class="confirm-row"><button type="button" class="btn danger" data-act="trash-clear-yes">비우기</button>'
+            + '<button type="button" class="btn ghost" data-act="trash-clear-no">취소</button></div></div>';
+        }
+      }
+      panel.innerHTML = h;
+      panel.hidden = false;
+    }
+  }
+  var msg = $('trashMsg');
+  if (msg) { msg.hidden = !state.trashMsg; msg.textContent = state.trashMsg || ''; }
+}
+
 /* ---------- 상태 ---------- */
 var state = {
   tab: 'notes',
@@ -2335,7 +2806,16 @@ var state = {
   resetProgressAsk: false,
   resetAllAsk: false,
   lastExport: null,
-  chat: { chats: [], currentId: null, msgs: [], noteIds: [], attachments: [], busy: false, err: '', renameOpen: false, deleteConfirm: false, saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}, mediaView: null },
+  trashOpen: false,
+  trashConfirm: null,
+  trashClearAsk: false,
+  trashMsg: '',
+  undo: null,
+  matStreaming: false,
+  matStreamText: '',
+  matAbort: null,
+  matStopRequested: false,
+  chat: { chats: [], currentId: null, msgs: [], noteIds: [], attachments: [], busy: false, err: '', renameOpen: false, deleteConfirm: false, saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}, mediaView: null, streaming: false, streamText: '', abort: null, abortable: false, stopRequested: false, autoScroll: true },
   fbSync: {
     phase: 'login', email: '', uid: '', user: null,
     signingIn: false, busy: false, pushing: false, pendingPush: false, connecting: null,
@@ -3002,8 +3482,10 @@ function saveRaw() {
   toast('원문 메모를 저장했어요');
 }
 function deleteNote(id) {
-  if (!noteById(id)) { state.deleteConfirmNoteId = null; renderNotesView(); return; }
+  var targetNote = noteById(id);
+  if (!targetNote) { state.deleteConfirmNoteId = null; renderNotesView(); return; }
   lsSet('asn_deleted_' + id, '1');
+  var trashedNote = trashPush('note', id, targetNote.title || '');
   state.deleteConfirmNoteId = null;
   state.openNoteId = null;
   ssDel('asn_s_open');
@@ -3015,6 +3497,7 @@ function deleteNote(id) {
   state.exam = freshExam(state.exam.count);
   if (timerId !== null) { clearInterval(timerId); timerId = null; }
   toast('노트를 삭제했어요');
+  showUndoBar(trashedNote);
   renderNotesView();
   renderHeadMeta();
 }
@@ -3411,6 +3894,63 @@ function syncDeck() {
   }
   state.cardDeck = next;
 }
+/* ---------- 빈칸(cloze) 카드 파싱 · 렌더 (4단계 #4) ----------
+   카드 질문(q)에 {{정답}} 또는 {{정답::힌트}}를 쓰면 빈칸 카드로 자동 인식한다.
+   앞면(질문)에는 정답을 HTML에도 넣지 않고 힌트 또는 ___만, 뒤집으면 정답을 보라색으로 인라인 강조한다. */
+function parseCloze(text) {
+  var s = String(text === null || text === undefined ? '' : text);
+  var out = [];
+  var i = 0, n = s.length;
+  while (i < n) {
+    var open = s.indexOf('{{', i);
+    if (open < 0) { out.push({ type: 'text', value: s.slice(i) }); break; }
+    if (open > i) out.push({ type: 'text', value: s.slice(i, open) });
+    var close = s.indexOf('}}', open + 2);
+    if (close < 0) { out.push({ type: 'text', value: s.slice(open) }); break; }
+    var inner = s.slice(open + 2, close);
+    if (!inner.trim() || inner.indexOf('{') >= 0) {
+      out.push({ type: 'text', value: s.slice(open, close + 2) });
+      i = close + 2;
+      continue;
+    }
+    var ans = inner, hint = '';
+    var sep = inner.indexOf('::');
+    if (sep >= 0) { ans = inner.slice(0, sep); hint = inner.slice(sep + 2); }
+    ans = ans.trim(); hint = hint.trim();
+    if (!ans) { out.push({ type: 'text', value: s.slice(open, close + 2) }); i = close + 2; continue; }
+    out.push({ type: 'cloze', answer: ans, hint: hint });
+    i = close + 2;
+  }
+  return out;
+}
+function clozeCount(text) {
+  var segs = parseCloze(text);
+  var n = 0;
+  for (var i = 0; i < segs.length; i++) if (segs[i].type === 'cloze') n++;
+  return n;
+}
+function hasCloze(text) { return clozeCount(text) > 0; }
+/* revealed=false: 빈칸(힌트 또는 ___). revealed=true: 정답을 보라색 강조로 인라인 표시. 모두 esc()로 XSS 안전. */
+function clozeSegmentsHtml(text, revealed) {
+  var segs = parseCloze(text);
+  var h = '';
+  for (var i = 0; i < segs.length; i++) {
+    var seg = segs[i];
+    if (seg.type === 'text') { h += esc(seg.value); continue; }
+    if (revealed) h += '<span class="cloze-answer">' + esc(seg.answer) + '</span>';
+    else h += '<span class="cloze-blank">' + esc(seg.hint || '___') + '</span>';
+  }
+  return h;
+}
+function clozeCardFrontHtml(q) {
+  if (!hasCloze(q)) return esc(q);
+  return clozeSegmentsHtml(q, false);
+}
+function clozeCardBackHtml(q) {
+  if (!hasCloze(q)) return esc(q);
+  return clozeSegmentsHtml(q, true);
+}
+
 function renderCardsView() {
   sanitizeFilters();
   var subjects = getSubjects();
@@ -3506,16 +4046,19 @@ function renderCardsView() {
       var cardSt = lsGet('asn_card_' + card.id);
       var badge = cardSt === 'know' ? '<span class="fc-badge know">알고 있음</span>'
         : (cardSt === 'hard' ? '<span class="fc-badge hard">헷갈림</span>' : '<span class="fc-badge">미학습</span>');
+      var isCloze = hasCloze(card.q);
+      if (isCloze) badge += '<span class="fc-badge cloze">빈칸</span>';
       var counter = (state.cardIdx + 1) + ' / ' + state.cardDeck.length;
       if (!state.cardFlipped) {
         fc.innerHTML = '<div class="fc-top"><span class="fc-side">질문</span>' + badge + '</div>'
-          + '<div class="fc-q">' + esc(card.q) + '</div>'
+          + '<div class="fc-q' + (isCloze ? ' fc-q-cloze' : '') + '">' + clozeCardFrontHtml(card.q) + '</div>'
           + '<div class="fc-meta mono">' + counter + ' · ' + esc(note ? note.title : '') + '</div>'
-          + '<div class="fc-hint">탭해서 답 보기</div>';
+          + '<div class="fc-hint">' + (isCloze ? '탭해서 빈칸 답 보기' : '탭해서 답 보기') + '</div>';
         fc.classList.remove('back'); fc.classList.add('front');
-        fc.setAttribute('aria-label', '카드 질문, 탭해서 답 보기');
+        fc.setAttribute('aria-label', isCloze ? '빈칸 카드 질문, 탭해서 답 보기' : '카드 질문, 탭해서 답 보기');
       } else {
         fc.innerHTML = '<div class="fc-top"><span class="fc-side fc-side-ans">답</span>' + badge + '</div>'
+          + (isCloze ? '<div class="fc-q fc-q-revealed">' + clozeCardBackHtml(card.q) + '</div>' : '')
           + '<div class="fc-a">' + esc(card.a) + '</div>'
           + (card.ex ? '<div class="fc-ex">' + esc(card.ex) + '</div>' : '')
           + '<div class="fc-meta mono">' + counter + '</div>'
@@ -3540,6 +4083,8 @@ function renderCardsView() {
       rateEl.hidden = false;
     }
   }
+  var kh = $('cardKeyHints');
+  if (kh) kh.hidden = !state.cardDeck.length;
 
   var rc = $('cardResetConfirm');
   if (rc) {
@@ -3664,7 +4209,9 @@ function cardFormHtml() {
     var cn = noteById(f.noteId);
     h += '<p class="field-hint">노트: ' + esc(cn ? (cn.subject + ' · ' + cn.title) : '') + '</p>';
   }
-  h += '<div class="field"><label class="field-label" for="cardFormQ">질문</label><textarea id="cardFormQ" class="input" rows="2" data-cf="q" maxlength="300">' + esc(f.q) + '</textarea></div>';
+  h += '<div class="field"><label class="field-label" for="cardFormQ">질문</label><textarea id="cardFormQ" class="input" rows="2" data-cf="q" maxlength="300">' + esc(f.q) + '</textarea>'
+    + '<div class="cloze-tools"><button type="button" class="btn small" id="cardClozeWrapBtn" data-act="card-cloze-wrap">+ 빈칸 예시</button>'
+    + '<span class="field-hint">질문에 <code>{{정답}}</code> 또는 <code>{{정답::힌트}}</code>를 쓰면 빈칸 카드가 돼요.</span></div></div>';
   h += '<div class="field"><label class="field-label" for="cardFormA">정답</label><textarea id="cardFormA" class="input" rows="2" data-cf="a" maxlength="400">' + esc(f.a) + '</textarea></div>';
   h += '<div class="field"><label class="field-label" for="cardFormEx">한 줄 해설 (선택)</label><textarea id="cardFormEx" class="input" rows="2" data-cf="ex" maxlength="400">' + esc(f.ex) + '</textarea></div>';
   if (f.err) h += '<p class="form-err" id="cardFormErr">' + esc(f.err) + '</p>';
@@ -3728,6 +4275,42 @@ function cardFormCancel() {
   state.cardForm = null;
   renderCardForm();
 }
+/* 카드 편집기의 '+ 빈칸 예시' 버튼 — 선택 텍스트가 있으면 {{...}}로 감싸고, 비어 있으면 예시, 아니면 {{정답::힌트}} 템플릿을 붙인다 */
+function cardClozeWrap() {
+  var f = state.cardForm;
+  if (!f) return;
+  var ta = $('cardFormQ');
+  var q = String(f.q || '');
+  var selStart = -1, selEnd = -1;
+  try {
+    if (ta && typeof ta.selectionStart === 'number' && typeof ta.selectionEnd === 'number') {
+      selStart = ta.selectionStart; selEnd = ta.selectionEnd;
+    }
+  } catch (e) { selStart = -1; selEnd = -1; }
+  if (selStart >= 0 && selEnd > selStart && selEnd <= q.length) {
+    var sel = q.slice(selStart, selEnd);
+    if (sel.trim()) {
+      f.q = q.slice(0, selStart) + '{{' + sel + '}}' + q.slice(selEnd);
+      if (ta) { try { ta.value = f.q; } catch (e1) {} }
+      renderCardForm();
+      toast('선택한 문구를 빈칸으로 감쌌어요');
+      return;
+    }
+  }
+  if (!q.trim()) {
+    f.q = '세포 호흡이 일어나는 주요 세포 소기관은 {{미토콘드리아::에너지 공장}}이다.';
+    if (!String(f.a || '').trim()) f.a = '미토콘드리아';
+    if (ta) { try { ta.value = f.q; } catch (e2) {} }
+    renderCardForm();
+    toast('빈칸 예시를 넣었어요 — 정답과 힌트 부분을 바꿔 보세요');
+    return;
+  }
+  if (hasCloze(q)) { toast('질문에 이미 빈칸 표시가 있어요'); return; }
+  f.q = q + ' {{정답::힌트}}';
+  if (ta) { try { ta.value = f.q; } catch (e3) {} }
+  renderCardForm();
+  toast('{{정답::힌트}}를 붙였어요 — 빈칸으로 만들 문구를 안에 넣어 보세요');
+}
 function cardFormSave() {
   var f = state.cardForm;
   if (!f) return;
@@ -3785,9 +4368,11 @@ function cardDeleteNo() {
 }
 function cardDeleteYes(arg) {
   var id = arg || state.cardDeleteConfirm;
-  if (!id || !cardById(id)) { state.cardDeleteConfirm = null; renderCardDeleteConfirm(); return; }
+  var delCard = id ? cardById(id) : null;
+  if (!id || !delCard) { state.cardDeleteConfirm = null; renderCardDeleteConfirm(); return; }
   lsSet('asn_card_del_' + id, '1');
   lsDel('asn_card_' + id);
+  var trashedCard = trashPush('card', id, delCard.q || '');
   state.cardDeleteConfirm = null;
   if (state.cardForm && state.cardForm.id === id) { state.cardForm = null; renderCardForm(); }
   invalidateNoteCaches();
@@ -3796,6 +4381,7 @@ function cardDeleteYes(arg) {
   renderCardsView();
   renderHeadMeta();
   toast('카드를 삭제했어요');
+  showUndoBar(trashedCard);
 }
 
 /* ================= 퀴즈 탭 ================= */
@@ -3947,6 +4533,8 @@ function renderQuizView() {
   if (!state.quizMode || state.quizMode === 'practice' || state.quizMode === 'wrong') {
     if (!state.quizPool || !state.quizPool.length) rebuildQuizPool();
   }
+  var qkh = $('quizKeyHints');
+  if (qkh) qkh.hidden = !(state.quizMode === 'practice' || state.quizMode === 'wrong');
   renderQuizBody();
 }
 function renderQuizBody() {
@@ -4264,9 +4852,11 @@ function quizDeleteNo() {
 }
 function quizDeleteYes(arg) {
   var id = arg || state.quizDeleteConfirm;
-  if (!id || !quizById(id)) { state.quizDeleteConfirm = null; renderQuizBody(); return; }
+  var delQuiz = id ? quizById(id) : null;
+  if (!id || !delQuiz) { state.quizDeleteConfirm = null; renderQuizBody(); return; }
   lsSet('asn_quiz_del_' + id, '1');
   lsDel('asn_qwrong_' + id);
+  var trashedQuiz = trashPush('quiz', id, delQuiz.q || '');
   state.quizDeleteConfirm = null;
   if (state.quizForm && state.quizForm.id === id) { state.quizForm = null; renderQuizForm(); }
   invalidateNoteCaches();
@@ -4275,6 +4865,7 @@ function quizDeleteYes(arg) {
   renderQuizView();
   renderHeadMeta();
   toast('문제를 삭제했어요');
+  showUndoBar(trashedQuiz);
 }
 function pickQuiz(arg) {
   if (state.quizAnswered) return;
@@ -4596,6 +5187,7 @@ function renderMatFeedback() {
   }
   renderMatPdfChunkPanel();
   renderMatAudioRow();
+  renderMatStreamUI();
   renderRecUi();
   renderYoutubePreview();
 }
@@ -5724,6 +6316,226 @@ function geminiGenerate(model, apiKey, body) {
     return attempt(0);
   });
 }
+/* ---------- AI 응답 스트리밍 (4단계 #1 — Gemini REST SSE: :streamGenerateContent?alt=sse) ----------
+   - 실시간 토큰 델타를 onDelta(textSoFar, delta, model)로 전달한다.
+   - AbortController(signal)로 중지하면 받은 부분 텍스트(partialText)를 보존한다.
+   - 429/503(또는 RESOURCE_EXHAUSTED)을 청크 도착 전에 받으면 폴백 모델로 재시도하고,
+     스트림 엔드포인트 실패·비-SSE 응답이면 조용히 기존 generateContent로 폴백한다.
+   - AbortController/TextDecoder가 없는 환경(구형 브라우저·테스트 shim)에서는 처음부터 generateContent 경로만 쓴다. */
+var GEMINI_SSE_SUFFIX = ':streamGenerateContent?alt=sse';
+function geminiStreamSupported() {
+  return typeof fetch === 'function' && typeof AbortController === 'function'
+    && typeof TextDecoder === 'function' && typeof Promise === 'function';
+}
+/* SSE 버퍼에서 완성된 이벤트(빈 줄 구분)의 data 페이로드만 뽑아낸다. */
+function sseTakeEvents(buf) {
+  var chunks = [];
+  var s = String(buf === null || buf === undefined ? '' : buf);
+  var guard = 0;
+  while (guard < 500) {
+    guard++;
+    var m = /(\r?\n\r?\n)/.exec(s);
+    if (!m) break;
+    var idx = m.index;
+    var raw = s.slice(0, idx);
+    s = s.slice(idx + m[0].length);
+    var lines = raw.split(/\r?\n/);
+    var dataLines = [];
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (line.indexOf('data:') === 0) dataLines.push(line.slice(5).replace(/^ /, ''));
+    }
+    if (dataLines.length) chunks.push(dataLines.join('\n'));
+  }
+  return { chunks: chunks, rest: s };
+}
+/* SSE data 한 조각(JSON)에서 텍스트 델타와 상태를 뽑는다. */
+function geminiSseExtract(dataStr) {
+  var t = String(dataStr === null || dataStr === undefined ? '' : dataStr).trim();
+  var res = { text: '', finishReason: '', blocked: '', valid: false };
+  if (!t || t === '[DONE]') { res.valid = true; return res; }
+  var obj;
+  try { obj = JSON.parse(t); } catch (e) { return res; }
+  if (!obj || typeof obj !== 'object') return res;
+  res.valid = true;
+  if (obj.promptFeedback && obj.promptFeedback.blockReason) { res.blocked = String(obj.promptFeedback.blockReason); return res; }
+  var cand = obj.candidates && obj.candidates[0];
+  if (!cand) return res;
+  if (cand.finishReason) res.finishReason = String(cand.finishReason);
+  var parts = (cand.content && cand.content.parts) || [];
+  var out = '';
+  for (var i = 0; i < parts.length; i++) {
+    if (parts[i] && typeof parts[i].text === 'string' && !parts[i].thought) out += parts[i].text;
+  }
+  res.text = out;
+  return res;
+}
+function geminiStreamOnce(model, apiKey, body, handlers, signal) {
+  var url = GEMINI_API_BASE + '/' + encodeURIComponent(model) + GEMINI_SSE_SUFFIX;
+  var opts = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+    body: JSON.stringify(body)
+  };
+  if (signal) opts.signal = signal;
+  function abortedErr(text) {
+    var ae = new Error('생성을 중지했어요.');
+    ae.aborted = true;
+    ae.partialText = String(text || '');
+    return ae;
+  }
+  function isAbort(e) {
+    if (signal && signal.aborted) return true;
+    var nm = e && e.name ? String(e.name) : '';
+    return nm === 'AbortError';
+  }
+  function processChunk(dataStr, ctxObj) {
+    var ex = geminiSseExtract(dataStr);
+    if (!ex.valid) return;
+    ctxObj.events++;
+    if (ex.blocked) ctxObj.blocked = ex.blocked;
+    if (ex.finishReason) ctxObj.finishReason = ex.finishReason;
+    if (ex.text) {
+      ctxObj.text += ex.text;
+      ctxObj.deltaCount++;
+      if (handlers && typeof handlers.onDelta === 'function') {
+        try { handlers.onDelta(ctxObj.text, ex.text, model); } catch (e1) {}
+      }
+    }
+  }
+  return fetch(url, opts).then(function (res) {
+    if (!res || !res.ok) {
+      return readGeminiJson(res).then(function (data) {
+        var status = (res && res.status) || 0;
+        var apiMsg = data && data.error && data.error.message ? data.error.message : '';
+        var err = new Error(geminiErrorInfo(status, apiMsg));
+        err.status = status;
+        err.apiMessage = apiMsg;
+        err.preChunk = true;
+        throw err;
+      });
+    }
+    var reader = (res.body && typeof res.body.getReader === 'function') ? res.body.getReader() : null;
+    if (!reader) {
+      var e0 = new Error('스트리밍 응답 본문을 읽을 수 없어요.');
+      e0.streamFallback = true;
+      throw e0;
+    }
+    var decoder = new TextDecoder('utf-8');
+    var ctxObj = { buffer: '', text: '', events: 0, deltaCount: 0, finishReason: '', blocked: '' };
+    function finish() {
+      /* 마지막 이벤트가 빈 줄 없이 끝난 경우도 처리 */
+      if (ctxObj.buffer && ctxObj.buffer.trim()) {
+        var tail = sseTakeEvents(ctxObj.buffer + '\n\n');
+        for (var q = 0; q < tail.chunks.length; q++) processChunk(tail.chunks[q], ctxObj);
+        ctxObj.buffer = '';
+      }
+      if (ctxObj.blocked) {
+        var be = new Error('AI가 요청을 차단했어요 (' + ctxObj.blocked + '). 자료 내용을 바꿔서 다시 시도해 주세요.');
+        be.blocked = true;
+        if (ctxObj.deltaCount) { be.midStream = true; be.partialText = ctxObj.text; }
+        throw be;
+      }
+      if (ctxObj.events === 0) {
+        /* SSE 이벤트가 하나도 없음 → 비-SSE 응답 등 → generateContent 폴백 */
+        var ne = new Error('SSE 형식이 아닌 응답이에요.');
+        ne.streamFallback = true;
+        throw ne;
+      }
+      if (!ctxObj.text.trim()) {
+        if (ctxObj.finishReason && ctxObj.finishReason !== 'STOP') throw new Error('AI가 응답을 끝까지 만들지 못했어요 (' + ctxObj.finishReason + '). 다시 시도해 주세요.');
+        throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
+      }
+      return { text: ctxObj.text, model: model, events: ctxObj.events, finishReason: ctxObj.finishReason, aborted: !!(signal && signal.aborted) };
+    }
+    function pump() {
+      return reader.read().then(function (step) {
+        if (isAbort()) throw abortedErr(ctxObj.text);
+        if (!step || step.done) return finish();
+        var piece = step.value;
+        if (typeof piece === 'string') ctxObj.buffer += piece;
+        else if (piece !== undefined && piece !== null) ctxObj.buffer += decoder.decode(piece, { stream: true });
+        var parsed = sseTakeEvents(ctxObj.buffer);
+        ctxObj.buffer = parsed.rest;
+        for (var j = 0; j < parsed.chunks.length; j++) processChunk(parsed.chunks[j], ctxObj);
+        return pump();
+      }, function (readErr) {
+        if (isAbort(readErr)) throw abortedErr(ctxObj.text);
+        var re = new Error('스트리밍 응답을 읽다가 끊겼어요.');
+        if (ctxObj.text) { re.midStream = true; re.partialText = ctxObj.text; }
+        else re.streamFallback = true;
+        re.cause = readErr;
+        throw re;
+      });
+    }
+    return pump();
+  }, function (netErr) {
+    if (isAbort(netErr)) throw abortedErr('');
+    var fe = new Error('네트워크 오류: Gemini 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.');
+    fe.preChunk = true;
+    fe.streamFallback = true;
+    fe.cause = netErr;
+    throw fe;
+  });
+}
+/* 스트리밍 진입점 — 지원 환경에서는 SSE, 미지원/실패/비-SSE는 generateContent(기존 429 폴백 포함)로 폴백 */
+function geminiStreamGenerate(model, apiKey, body, handlers) {
+  handlers = handlers || {};
+  function nonStreamFallback() {
+    return geminiGenerate(model, apiKey, body).then(function (data) {
+      if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
+      var txt = geminiText(data);
+      if (txt.error) throw new Error(txt.error);
+      var usedModel = data._model || model;
+      var full = String(txt.text);
+      if (typeof handlers.onDelta === 'function') { try { handlers.onDelta(full, full, usedModel); } catch (e1) {} }
+      return { text: full, model: usedModel, aborted: false, streamed: false, partial: false };
+    });
+  }
+  if (!geminiStreamSupported()) return nonStreamFallback();
+  var ac = new AbortController();
+  if (typeof handlers.registerAbort === 'function') { try { handlers.registerAbort(ac); } catch (e2) {} }
+  var signal = ac.signal;
+  var models = [model].concat(geminiQuotaFallbackModels(model));
+  function abortResult(err, usedModel) {
+    if (err && err.partialText) {
+      return { text: String(err.partialText), model: usedModel, aborted: true, streamed: true, partial: true };
+    }
+    var ae = new Error('생성을 중지했어요.');
+    ae.aborted = true;
+    ae.partialText = '';
+    throw ae;
+  }
+  function attempt(i) {
+    var m = models[i];
+    return geminiStreamOnce(m, apiKey, body, handlers, signal).then(function (res) {
+      if (i > 0) notifyQuotaFallback(m);
+      return { text: res.text, model: m, aborted: !!res.aborted, streamed: true, partial: !!res.aborted };
+    }, function (err) {
+      var aborted = !!(err && err.aborted) || !!(signal && signal.aborted);
+      if (aborted) return abortResult(err, m);
+      var status = err ? Number(err.status) : 0;
+      var retryable = (isGeminiQuotaError(err) || status === 503) && !(err && err.midStream) && !(err && err.streamFallback) && !(err && err.blocked);
+      if (retryable) {
+        if (i < models.length - 1) return attempt(i + 1);
+        if (status === 503 && !isGeminiQuotaError(err)) throw err;
+        var tried = models.slice(1);
+        var allErr = new Error(geminiQuotaExhaustedMessage(tried));
+        allErr.status = 429;
+        allErr.apiMessage = (err && err.apiMessage) || '';
+        allErr.quotaExhausted = true;
+        allErr.triedModels = [model].concat(tried);
+        throw allErr;
+      }
+      if (err && err.midStream && err.partialText) {
+        return { text: String(err.partialText), model: m, aborted: false, streamed: true, partial: true };
+      }
+      /* 스트림 엔드포인트 실패·비-SSE 응답·기타 오류 → 비스트리밍 generateContent 폴백 */
+      return nonStreamFallback();
+    });
+  }
+  return attempt(0);
+}
 function geminiListModels(apiKey) {
   if (typeof fetch !== 'function') {
     return Promise.reject(new Error('이 브라우저는 네트워크 요청(fetch)을 지원하지 않아요.'));
@@ -5925,12 +6737,13 @@ function buildMaterialPrompt(info) {
   lines.push('  "formulas": [{"label": "이름", "expr": "식 또는 정의", "note": "한 줄 메모 (없으면 빈 문자열)"}],');
   lines.push('  "mindmap": [{"label": "대주제", "children": ["소주제 1", "소주제 2"]}],');
   lines.push('  "memoryChecks": ["스스로 점검할 암기 체크 항목"],');
-  lines.push('  "flashcards": [{"q": "질문", "a": "정답", "ex": "한 줄 해설"}],');
+  lines.push('  "flashcards": [{"q": "질문 또는 {{빈칸}} 문장", "a": "정답", "ex": "한 줄 해설"}],');
   lines.push('  "quizzes": [{"type": "mc", "q": "문제", "choices": ["보기1", "보기2", "보기3", "보기4"], "answer": 0, "explain": "해설"}, {"type": "ox", "q": "OX 문제", "answer": true, "explain": "해설"}]');
   lines.push('}');
   lines.push('규칙:');
   lines.push('- keyPoints 4~7개, memoryChecks 4~7개, flashcards 6~12장, quizzes 4~8문항(객관식과 OX를 섞어서).');
   lines.push('- 객관식은 보기 4개와 정답 인덱스(0부터 시작하는 숫자)를 넣어 줘. OX는 answer를 true/false로 넣어 줘.');
+  lines.push('- flashcards는 질문/정답 카드로 만들되, 정의·용어·공식처럼 빈칸 암기에 좋은 내용은 질문(q)에 {{정답}} 또는 {{정답::힌트}} 형식의 빈칸(cloze) 카드로 만들어도 좋아. 빈칸 카드도 a에는 정답을 적어 줘.');
   lines.push('- 공식이나 정의가 자료에 없으면 formulas는 빈 배열 []로 둬.');
   lines.push('- 자료에 없는 내용은 지어내지 말고, 자료에 있는 내용만으로 만들어 줘.');
   lines.push('- 결과의 모든 텍스트는 한국어로 써 줘.');
@@ -6062,16 +6875,50 @@ function aiGenerateFromMaterial() {
   state.aiBusy = true;
   state.matErr = '';
   state.matMsg = '';
+  state.matStreaming = false;
+  state.matStreamText = '';
+  state.matAbort = null;
+  state.matStopRequested = false;
+  state.aiProgress = '';
   renderMatFeedback();
   var model = getModel();
   var info = { subject: subject, tag: tag, title: title, content: content, youtubeUrl: youtubeUrl, pdfName: pdfName, pdfData: pdfData, images: imgList, audioName: audioName, audioMime: audioMime, audioData: audioData };
   var body = buildMaterialBody(info);
-  geminiGenerate(model, key, body).then(function (data) {
-    if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
-    var txt = geminiText(data);
-    if (txt.error) throw new Error(txt.error);
-    var obj = extractJson(txt.text);
+  /* 4단계 #1: SSE 스트리밍으로 진행 미리보기·중지 버튼을 보여 주고, 완료되면 지금처럼 JSON을 해석해 노트·카드·퀴즈로 저장 */
+  geminiStreamGenerate(model, key, body, {
+    onDelta: function (full) {
+      if (!state.aiBusy) return;
+      state.matStreaming = true;
+      state.matStreamText = String(full || '');
+      state.aiProgress = 'AI가 자료를 분석해 요약·퀴즈·카드를 만들고 있어요… (' + state.matStreamText.length + '자)';
+      renderMatStreamUI();
+    },
+    registerAbort: function (ac) {
+      if (state.aiBusy) state.matAbort = ac;
+    }
+  }).then(function (res) {
+    var txt = String((res && res.text) || '');
+    if (res && res.aborted) {
+      state.aiBusy = false;
+      state.matStreaming = false;
+      state.matStreamText = '';
+      state.matAbort = null;
+      state.matStopRequested = false;
+      state.aiProgress = '';
+      state.matErr = 'AI 정리를 중지했어요. 받은 내용이 아직 JSON으로 끝나지 않아 노트로 저장하지 않았어요. (입력한 초안은 그대로 남아 있어요.)';
+      state.matMsg = '';
+      renderMatFeedback();
+      toast('AI 정리를 중지했어요 — 초안은 그대로 있어요');
+      return;
+    }
+    if (!txt.trim()) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
+    var obj = extractJson(txt);
     if (!obj) throw new Error('AI 응답을 JSON으로 해석하지 못했어요. 다시 시도해 주세요.');
+    state.matStreaming = false;
+    state.matStreamText = '';
+    state.matAbort = null;
+    state.matStopRequested = false;
+    state.aiProgress = '';
     var results = saveAiMaterialNote(obj, info);
     state.aiBusy = false;
     state.matErr = '';
@@ -6082,11 +6929,50 @@ function aiGenerateFromMaterial() {
     toast('노트·카드 ' + results.cards + '장·퀴즈 ' + results.quizzes + '문항 생성 완료!');
   }).then(null, function (err) {
     state.aiBusy = false;
+    state.matStreaming = false;
+    state.matStreamText = '';
+    state.matAbort = null;
+    state.matStopRequested = false;
+    state.aiProgress = '';
+    if (err && err.aborted) {
+      state.matErr = 'AI 정리를 중지했어요. 받은 내용이 아직 JSON으로 끝나지 않아 노트로 저장하지 않았어요. (입력한 초안은 그대로 남아 있어요.)';
+      state.matMsg = '';
+      renderMatFeedback();
+      toast('AI 정리를 중지했어요 — 초안은 그대로 있어요');
+      return;
+    }
     state.matErr = 'AI 정리에 실패했어요. ' + aiErrMsg(err) + ' (입력한 초안은 그대로 남아 있어요.)';
     state.matMsg = '';
     renderMatFeedback();
     toast('AI 정리에 실패했어요 — 초안은 그대로 있어요');
   });
+}
+/* 자료 탭 AI 자동 정리 — 스트리밍 미리보기(최근 ~480자)와 중지 버튼 */
+function matStreamPreviewText(text) {
+  var s = String(text || '');
+  if (s.length <= 480) return s;
+  return '…' + s.slice(-480);
+}
+function renderMatStreamUI() {
+  var wrap = $('matStream');
+  var on = !!(state.aiBusy && state.matStreaming);
+  if (wrap) wrap.hidden = !on;
+  if (!on) return;
+  var len = String(state.matStreamText || '').length;
+  var st = $('matStreamStatus');
+  if (st) st.textContent = (state.matStopRequested ? '중지하는 중…' : '응답 스트리밍 중…') + ' · ' + len + '자';
+  var pv = $('matStreamPreview');
+  if (pv) pv.textContent = matStreamPreviewText(state.matStreamText);
+  var sb = $('matAiStopBtn');
+  if (sb) { sb.disabled = !!state.matStopRequested; sb.textContent = state.matStopRequested ? '중지 중…' : '■ 중지'; }
+  var ld = $('matLoading');
+  if (ld) ld.textContent = state.aiProgress || 'AI가 자료를 분석해 요약·퀴즈·카드를 만들고 있어요…';
+}
+function matStreamStop() {
+  if (!state.aiBusy) return;
+  state.matStopRequested = true;
+  if (state.matAbort && typeof state.matAbort.abort === 'function') { try { state.matAbort.abort(); } catch (e) {} }
+  renderMatStreamUI();
 }
 
 /* ----- 노트 상세: AI 추가 문제 ----- */
@@ -6273,7 +7159,8 @@ function initChat() {
   state.chat = {
     chats: chats, currentId: cur, msgs: msgs, noteIds: [], attachments: [],
     busy: false, err: '', renameOpen: false, deleteConfirm: false,
-    saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}, mediaView: null
+    saveIdx: null, saveTitle: '', saveSubject: '', savedNote: {}, mediaView: null,
+    streaming: false, streamText: '', abort: null, abortable: false, stopRequested: false, autoScroll: true
   };
   renderChatMediaModal();
 }
@@ -6792,6 +7679,12 @@ function chatSend() {
   ch.err = '';
   ch.saveIdx = null;
   ch.deleteConfirm = false;
+  ch.streaming = false;
+  ch.streamText = '';
+  ch.abort = null;
+  ch.stopRequested = false;
+  ch.abortable = geminiStreamSupported();
+  ch.autoScroll = true;
   if (inp) inp.value = '';
   persistChat();
   renderAiChat();
@@ -6800,18 +7693,61 @@ function chatSend() {
   withChatRerefMedia(function () {
     if (ch.currentId !== chatId) return;
     var body = buildChatBody(atts);
-    geminiGenerate(model, key, body).then(function (data) {
-      if (!data) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
-      var txt = geminiText(data);
-      if (txt.error) throw new Error(txt.error);
-      ch.msgs.push({ role: 'assistant', text: String(txt.text).trim(), files: [], at: new Date().toISOString() });
+    /* 4단계 #1: Gemini SSE 스트리밍으로 AI 말풍선에 실시간 토큰 표시 · ■ 중지(AbortController)로 부분 텍스트 보존 */
+    geminiStreamGenerate(model, key, body, {
+      onDelta: function (full) {
+        if (ch.currentId !== chatId) return;
+        if (!ch.streaming) { ch.streaming = true; renderAiChat(); }
+        ch.streamText = String(full || '');
+        updateChatStreamBubble();
+      },
+      registerAbort: function (ac) {
+        if (ch.busy && ch.currentId === chatId) ch.abort = ac;
+      }
+    }).then(function (res) {
+      var answer = String((res && res.text) || '').trim();
+      var wasAborted = !!(res && res.aborted);
+      if (wasAborted) {
+        ch.busy = false; ch.streaming = false; ch.streamText = ''; ch.abort = null; ch.abortable = false; ch.stopRequested = false;
+        if (answer) {
+          ch.msgs.push({ role: 'assistant', text: answer, files: [], at: new Date().toISOString() });
+          if (ch.currentId === chatId) { touchChat(chatId); persistChat(); }
+          toast('생성을 중지했어요 — 받은 부분까지 저장했어요');
+        } else {
+          if (ch.currentId === chatId) { touchChat(chatId); persistChat(); }
+          toast('생성을 중지했어요');
+        }
+        ch.attachments = [];
+        ch.err = '';
+        if (ch.currentId === chatId) renderAiChat();
+        return;
+      }
+      if (!answer) throw new Error('AI가 빈 응답을 보냈어요. 잠시 후 다시 시도해 주세요.');
+      ch.msgs.push({ role: 'assistant', text: answer, files: [], at: new Date().toISOString() });
       ch.busy = false;
+      ch.streaming = false;
+      ch.streamText = '';
+      ch.abort = null;
+      ch.abortable = false;
+      ch.stopRequested = false;
       ch.attachments = [];
       ch.err = '';
       if (ch.currentId === chatId) { touchChat(chatId); persistChat(); }
       renderAiChat();
     }).then(null, function (err) {
       ch.busy = false;
+      ch.streaming = false;
+      ch.streamText = '';
+      ch.abort = null;
+      ch.abortable = false;
+      ch.stopRequested = false;
+      if (err && err.aborted) {
+        if (ch.currentId === chatId) { touchChat(chatId); persistChat(); }
+        ch.err = '';
+        if (ch.currentId === chatId) renderAiChat();
+        toast('생성을 중지했어요');
+        return;
+      }
       if (ch.currentId === chatId) {
         var popped = null;
         if (ch.msgs.length && ch.msgs[ch.msgs.length - 1].role === 'user') popped = ch.msgs.pop();
@@ -6834,6 +7770,63 @@ function chatSend() {
       renderAiChat();
     });
   });
+}
+/* ■ 중지 버튼 — AbortController로 스트림을 중단한다. 이미 받은 부분 텍스트는 chatSend가 저장한다. */
+function chatStop() {
+  var ch = state.chat;
+  if (!ch || !ch.busy) return;
+  ch.stopRequested = true;
+  if (ch.abort && typeof ch.abort.abort === 'function') { try { ch.abort.abort(); } catch (e) {} }
+  renderAiChat();
+  if (ch.streaming) updateChatStreamBubble();
+}
+/* 스트리밍 말풍선만 부분 갱신 (전체 채팅 innerHTML 재렌더 없이 토큰을 바로 반영) */
+var _chatScrollAt = 0;
+function chatStreamAutoScroll() {
+  var ch = state.chat;
+  if (!ch || !ch.busy || ch.autoScroll === false) return;
+  var now = Date.now();
+  if (now - _chatScrollAt < 140) return;
+  _chatScrollAt = now;
+  var b = $('chatStreamBubble');
+  if (!b || typeof b.getBoundingClientRect !== 'function') return;
+  try {
+    var rect = b.getBoundingClientRect();
+    var vh = (typeof window !== 'undefined' && window && window.innerHeight) ? window.innerHeight : 0;
+    if (vh && rect.bottom > vh - 28 && typeof b.scrollIntoView === 'function') {
+      b.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    }
+  } catch (e) {}
+}
+/* 사용자가 위로 스크롤해 스트리밍 말풍선이 화면 아래로 120px 넘게 벗어나면 자동 스크롤을 멈추고,
+   다시 맨 아래로 내려오면 자동 스크롤을 재개한다 (사용자 스크롤을 강제로 붙잡지 않는다). */
+function onWindowScrollForChat() {
+  var ch = state.chat;
+  if (!ch || !ch.busy || !ch.streaming) return;
+  var b = $('chatStreamBubble');
+  if (!b || typeof b.getBoundingClientRect !== 'function') return;
+  try {
+    var rect = b.getBoundingClientRect();
+    var vh = (typeof window !== 'undefined' && window && window.innerHeight) ? window.innerHeight : 0;
+    if (!vh) return;
+    if (rect.bottom > vh + 120) ch.autoScroll = false;
+    else if (rect.top < vh && rect.bottom <= vh - 12) ch.autoScroll = true;
+  } catch (e) {}
+}
+function chatStreamMetaText(ch) {
+  if (!ch) return '';
+  if (ch.stopRequested) return '● 중지하는 중…';
+  return '● 응답 작성 중 · ' + String(ch.streamText || '').length + '자';
+}
+function updateChatStreamBubble() {
+  var ch = state.chat;
+  if (!ch) return;
+  var bodyEl = $('chatStreamBody');
+  if (!bodyEl) { renderAiChat(); return; }
+  bodyEl.innerHTML = chatRichHtml(ch.streamText || '');
+  var metaEl = $('chatStreamMeta');
+  if (metaEl) metaEl.textContent = chatStreamMetaText(ch);
+  chatStreamAutoScroll();
 }
 function chatCopy(idx) {
   var ch = state.chat;
@@ -6980,7 +7973,15 @@ function renderAiChat() {
   if (box) {
     var mh = '';
     for (var m = 0; m < ch.msgs.length; m++) mh += chatMsgHtml(ch.msgs[m], m);
-    if (ch.busy) mh += '<div class="tutor-msg ai pending"><div class="tutor-who">AI</div><div class="tutor-body">답변 생성 중…</div></div>';
+    if (ch.busy) {
+      if (ch.streaming) {
+        mh += '<div class="tutor-msg ai streaming" id="chatStreamBubble"><div class="tutor-who">AI</div>'
+          + '<div class="tutor-body chat-msg-body chat-rich" id="chatStreamBody">' + chatRichHtml(ch.streamText || '') + '</div>'
+          + '<div class="chat-stream-meta" id="chatStreamMeta">' + esc(chatStreamMetaText(ch)) + '</div></div>';
+      } else {
+        mh += '<div class="tutor-msg ai pending"><div class="tutor-who">AI</div><div class="tutor-body">답변 생성 중…</div></div>';
+      }
+    }
     if (!ch.msgs.length && !ch.busy) mh = '<div class="empty-inline">아직 대화가 없어요. 궁금한 것을 입력하거나, 참고할 노트를 골라 질문해 보세요.</div>';
     box.innerHTML = mh;
   }
@@ -7014,6 +8015,13 @@ function renderAiChat() {
 
   var send = $('chatSendBtn');
   if (send) { send.disabled = !!ch.busy; send.textContent = ch.busy ? '답변 생성 중…' : '보내기'; }
+  var stopBtn = $('chatStopBtn');
+  if (stopBtn) {
+    var showStop = !!(ch.busy && ch.abortable);
+    stopBtn.hidden = !showStop;
+    stopBtn.disabled = !!ch.stopRequested;
+    stopBtn.textContent = ch.stopRequested ? '중지 중…' : '■ 중지';
+  }
   var rn = $('chatRenameBtn'); if (rn) rn.disabled = !ch.currentId || !!ch.busy;
   var dl = $('chatDeleteBtn'); if (dl) dl.disabled = !ch.currentId || !!ch.busy;
   renderRecUi();
@@ -7502,7 +8510,7 @@ function cancelBackup() {
   renderDataSection();
 }
 function mergeBackupData(data) {
-  var arrayKeys = ['asn_notes', 'asn_cards', 'asn_quizzes', 'asn_subjects', 'asn_chats'];
+  var arrayKeys = ['asn_notes', 'asn_cards', 'asn_quizzes', 'asn_subjects', 'asn_chats', 'asn_trash_v1'];
   var objKeys = ['asn_note_edits', 'asn_card_edits', 'asn_quiz_edits', 'asn_subject_edits'];
   for (var k in data) {
     if (!hasOwnKey(data, k)) continue;
@@ -7518,7 +8526,7 @@ function mergeBackupData(data) {
       var seen = {};
       for (var i = 0; i < cur.length; i++) {
         var c = cur[i];
-        var cid = (c && typeof c === 'object') ? String(c.id || c.name || JSON.stringify(c)) : String(c);
+        var cid = (c && typeof c === 'object') ? String(c.id || c.tid || c.name || JSON.stringify(c)) : String(c);
         seen[cid] = 1;
       }
       var incoming = [];
@@ -7527,7 +8535,7 @@ function mergeBackupData(data) {
       if (Array.isArray(incoming)) {
         for (var j = 0; j < incoming.length; j++) {
           var item = incoming[j];
-          var id = (item && typeof item === 'object') ? String(item.id || item.name || JSON.stringify(item)) : String(item);
+          var id = (item && typeof item === 'object') ? String(item.id || item.tid || item.name || JSON.stringify(item)) : String(item);
           if (seen[id]) continue;
           seen[id] = 1;
           merged.push(item);
@@ -7574,6 +8582,8 @@ function afterDataRestore() {
   state.aiModelLoadMsg = { text: '', kind: '' };
   state.studyMsg = { text: '', kind: '' };
   state.aiSysMsg = { text: '', kind: '' };
+  state.trashOpen = false; state.trashConfirm = null; state.trashClearAsk = false; state.trashMsg = '';
+  hideUndoBar();
   initChat();
   resetDeck();
   rebuildQuizPool();
@@ -7691,6 +8701,7 @@ function renderDataSection() {
     } else { mc.innerHTML = ''; mc.hidden = true; }
   }
   refreshMediaCacheState();
+  renderTrashSection();
   var dm = $('dataMsg');
   if (dm) {
     dm.hidden = !state.dataMsg.text;
@@ -10254,6 +11265,7 @@ function handleAction(act, arg) {
     case 'mat-save': saveMaterial(); break;
     case 'mat-ai-ask': askAI(); break;
     case 'mat-ai-generate': aiGenerateFromMaterial(); break;
+    case 'mat-ai-stop': matStreamStop(); break;
     case 'mat-pdf-clear': clearMaterialPdf(); break;
     case 'mat-pdf-split': convertMaterialPdfToChunks(); break;
     case 'mat-chunk-all': aiGenerateFromChunks(1, Number(state.matPdfPageCount) || 0); break;
@@ -10310,6 +11322,18 @@ function handleAction(act, arg) {
     case 'media-cache-clear-yes': mediaCacheClearYes(); break;
     case 'media-cache-clear-no': mediaCacheClearNo(); break;
 
+    /* 휴지통 · 되돌리기 (4단계 #6) */
+    case 'trash-toggle': trashToggle(); break;
+    case 'trash-restore': trashRestore(arg); break;
+    case 'trash-purge-ask': trashPurgeAsk(arg); break;
+    case 'trash-purge-yes': trashPurgeYes(arg); break;
+    case 'trash-purge-no': trashPurgeNo(); break;
+    case 'trash-clear-ask': trashClearAsk(); break;
+    case 'trash-clear-yes': trashClearYes(); break;
+    case 'trash-clear-no': trashClearNo(); break;
+    case 'trash-undo': trashUndo(); break;
+    case 'undo-dismiss': undoDismiss(); break;
+
     /* 노트 PDF / 인쇄 */
     case 'note-print-open': openNotePrintPanel(); break;
     case 'note-print-close': closeNotePrintPanel(); break;
@@ -10347,6 +11371,7 @@ function handleAction(act, arg) {
     case 'chat-rec-toggle': recToggle('chat'); break;
     case 'chat-rec-stop': recStop(); break;
     case 'chat-send': chatSend(); break;
+    case 'chat-stop': chatStop(); break;
     case 'chat-copy': chatCopy(arg); break;
     case 'chat-save-note-ask': chatSaveNoteAsk(arg); break;
     case 'chat-save-note-yes': chatSaveNoteYes(arg); break;
@@ -10383,6 +11408,7 @@ function handleAction(act, arg) {
     case 'card-edit-start': cardEditStart(); break;
     case 'card-form-save': cardFormSave(); break;
     case 'card-form-cancel': cardFormCancel(); break;
+    case 'card-cloze-wrap': cardClozeWrap(); break;
     case 'card-delete-ask': cardDeleteAsk(); break;
     case 'card-delete-yes': cardDeleteYes(arg); break;
     case 'card-delete-no': cardDeleteNo(); break;
@@ -10428,6 +11454,97 @@ function onDocChange(e) {
   if (!key) return;
   notePrintSetOpt(key, t.checked);
 }
+function isTypingTarget(t) {
+  if (!t) return false;
+  var tag = String(t.tagName || '').toUpperCase();
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return true;
+  if (t.isContentEditable === true) return true;
+  if (t.getAttribute) {
+    try {
+      var ce = t.getAttribute('contenteditable');
+      if (ce !== null && ce !== undefined && String(ce) !== 'false') return true;
+    } catch (e) {}
+  }
+  return false;
+}
+/* PC 키보드 단축키 (4단계 #4) — input/textarea/select/contenteditable 안에서 입력 중일 때는 무시.
+   - 카드 탭: Space 뒤집기, ←/→ 이전·다음 카드, 1~4 SM-2 평가(다시·어려움·보통·쉬움 · 뒤집은 뒤에만)
+   - 퀴즈 탭(연습·오답 모드): 1~4 보기 선택(OX는 1=O, 2=X), 답한 뒤 Enter 다음 문제 */
+function handleShortcutKey(e) {
+  if (!e) return;
+  if (e.__asnHandled || e.defaultPrevented) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.isComposing) return;
+  var key = e.key;
+  if (key === 'Esc') key = 'Escape';
+  var t = e.target;
+  if (isTypingTarget(t)) return;
+  if (state.aiSetOpen) return;
+  if (state.chat && state.chat.mediaView) return;
+  var tag = (t && t.tagName) ? String(t.tagName).toUpperCase() : '';
+  var onControl = (tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY');
+  if (state.tab === 'cards') {
+    if (state.cardForm || state.cardDeleteConfirm) return;
+    if (!state.cardDeck || !state.cardDeck.length) return;
+    if (key === ' ' || key === 'Spacebar' || key === 'Space') {
+      if (onControl) return;
+      if (e.preventDefault) e.preventDefault();
+      state.cardFlipped = !state.cardFlipped;
+      renderCardsView();
+      return;
+    }
+    if (key === 'ArrowLeft') {
+      if (e.preventDefault) e.preventDefault();
+      stepCard(-1);
+      return;
+    }
+    if (key === 'ArrowRight') {
+      if (e.preventDefault) e.preventDefault();
+      stepCard(1);
+      return;
+    }
+    if (key === '1' || key === '2' || key === '3' || key === '4') {
+      if (!state.cardFlipped) return;
+      var rating = SRS_RATINGS[Number(key) - 1];
+      if (!rating) return;
+      if (e.preventDefault) e.preventDefault();
+      rateCard(rating.id);
+      return;
+    }
+    return;
+  }
+  if (state.tab === 'quiz') {
+    if (state.quizMode !== 'practice' && state.quizMode !== 'wrong') return;
+    if (state.quizDone || state.quizForm || state.quizDeleteConfirm) return;
+    var pool = currentPracticePool();
+    if (!pool.length) return;
+    if (state.quizIdx >= pool.length) state.quizIdx = 0;
+    var q = pool[state.quizIdx];
+    if (!q) return;
+    if (key === '1' || key === '2' || key === '3' || key === '4') {
+      if (state.quizAnswered) return;
+      var num = Number(key);
+      if (q.type === 'ox') {
+        if (num === 1) { if (e.preventDefault) e.preventDefault(); pickQuiz('true'); }
+        else if (num === 2) { if (e.preventDefault) e.preventDefault(); pickQuiz('false'); }
+        return;
+      }
+      if (num >= 1 && num <= (q.choices || []).length) {
+        if (e.preventDefault) e.preventDefault();
+        pickQuiz(String(num - 1));
+      }
+      return;
+    }
+    if (key === 'Enter') {
+      if (onControl) return;
+      if (state.quizAnswered) {
+        if (e.preventDefault) e.preventDefault();
+        nextQuiz();
+      }
+      return;
+    }
+  }
+}
 function onDocKeydown(e) {
   if (!e) return;
   var key = e.key;
@@ -10436,13 +11553,19 @@ function onDocKeydown(e) {
     if (state.chat && state.chat.mediaView) { closeChatMedia(); return; }
     return;
   }
-  if (key !== 'Enter' && key !== ' ' && key !== 'Spacebar') return;
-  var el = closestBy(e.target, 'data-act');
-  if (!el) return;
-  var tag = String(el.tagName || '').toUpperCase();
-  if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-  if (e.preventDefault) e.preventDefault();
-  handleAction(el.getAttribute('data-act'), el.getAttribute('data-arg') || '');
+  if (key === 'Enter' || key === ' ' || key === 'Spacebar') {
+    var el = closestBy(e.target, 'data-act');
+    if (el) {
+      var tag = String(el.tagName || '').toUpperCase();
+      if (!(tag === 'BUTTON' || tag === 'A' || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT')) {
+        if (e.preventDefault) e.preventDefault();
+        e.__asnHandled = true;
+        handleAction(el.getAttribute('data-act'), el.getAttribute('data-arg') || '');
+        return;
+      }
+    }
+  }
+  handleShortcutKey(e);
 }
 function bindEvents() {
   if (document.addEventListener) {
@@ -10450,6 +11573,9 @@ function bindEvents() {
     document.addEventListener('keydown', onDocKeydown);
     document.addEventListener('paste', onDocPaste);
     document.addEventListener('change', onDocChange);
+  }
+  if (typeof window !== 'undefined' && window && typeof window.addEventListener === 'function') {
+    window.addEventListener('scroll', onWindowScrollForChat, { passive: true });
   }
   var ns = $('noteSearch');
   if (ns) ns.addEventListener('input', function () {
@@ -10522,6 +11648,8 @@ function init() {
   applyBrand();
   state.sidebarCollapsed = isSidebarCollapsed();
   applySidebarState();
+  hideUndoBar();
+  trashPruneExpired();
   initChat();
   var savedTab = ssGet('asn_s_tab');
   if (savedTab && TAB_IDS.indexOf(savedTab) >= 0) state.tab = savedTab;

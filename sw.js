@@ -4,8 +4,10 @@
  *   오프라인이면 캐시에서 즉시 연다(내비게이션 요청은 캐시된 index.html로 폴백).
  * - firebaseapp.com · firestore.googleapis.com · googleapis.com · gstatic.com · cdnjs · YouTube(oEmbed·썸네일) 같은
  *   외부 API 요청은 절대 캐시하지 않고 그대로 통과시킨다(respondWith/캐시 저장 없음).
+ * - Gemini generateContent · streamGenerateContent?alt=sse(4단계 AI 스트리밍) 같은 POST 요청도 절대 캐시하지 않는다.
+ * - 4단계 배포에서 CACHE_NAME을 jaeyunstudy-v2로 올려 이전 앱 셸 캐시(jaeyunstudy-v1)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v1';
+var CACHE_NAME = 'jaeyunstudy-v2';
 
 var APP_SHELL = [
   './',
@@ -100,7 +102,7 @@ self.addEventListener('activate', function (event) {
 
 self.addEventListener('fetch', function (event) {
   var req = event.request;
-  /* POST(Gemini generateContent 등)를 포함한 GET 외 요청은 캐시하지 않고 그대로 통과 */
+  /* POST(Gemini generateContent · streamGenerateContent?alt=sse 등)를 포함한 GET 외 요청은 캐시하지 않고 그대로 통과 */
   if (!req || req.method !== 'GET') return;
   var url;
   try { url = new URL(req.url); } catch (e) { return; }

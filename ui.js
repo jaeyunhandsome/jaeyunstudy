@@ -261,10 +261,10 @@
   var overlay = $('aiSetOverlay');
   var sheet = overlay ? overlay.querySelector('.ai-sheet') : null;
   var menuRows = [];
-  function openSection(sec) {
+  function openSection(sec, row) {
     var b = document.querySelector('#settingsTabs [data-arg="' + sec + '"]');
     if (b) b.click();
-    menuRows.forEach(function (r) { r.classList.toggle('on', r.getAttribute('data-ui-sec') === sec); });
+    menuRows.forEach(function (r) { r.classList.toggle('on', r === row); });
     var target = { ai: 'setSecAi', study: 'setSecStudy', data: 'setSecData', sync: 'setSecSync' }[sec];
     var t = target && $(target);
     if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
@@ -275,7 +275,7 @@
     setHome.innerHTML =
       '<input class="ui-set-search" id="uiSetSearch" type="search" placeholder="설정 검색" aria-label="설정 검색">' +
       '<button type="button" class="ui-set-card" id="uiProfileCard">' +
-      '<span class="ui-set-avatar"><img src="./icon-192.png?v=41" alt=""></span>' +
+      '<span class="ui-set-avatar"><img src="./icon-192.png?v=42" alt=""></span>' +
       '<span><span class="ui-set-name">익명</span><div class="ui-set-sub" id="uiProfileSub">로그인 안 됨</div></span>' +
       '<span class="ui-set-chev">›</span></button>' +
       '<div class="ui-sub-card"><span style="display:inline-flex">' + ICO.card.replace('<svg', '<svg width="28" height="28"') + '</span>' +
@@ -303,7 +303,7 @@
           });
         } else {
           r.setAttribute('data-ui-sec', item[2]);
-          r.addEventListener('click', function () { openSection(item[2]); });
+          r.addEventListener('click', function () { openSection(item[2], r); });
           menuRows.push(r);
         }
         g.appendChild(r);
@@ -377,5 +377,6 @@
       if (nowOpen !== lastPanelOpen) { lastPanelOpen = nowOpen; syncActive(); }
     }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
+  closePanel();
   syncActive();
 })();

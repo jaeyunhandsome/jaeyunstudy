@@ -420,3 +420,28 @@ html[data-theme="light"] #chatSendBtn:disabled{background:#3a3f4d;color:#e8e8ea;
 #chatSendBtn:disabled svg,#chatSendBtn:disabled svg path{color:#e8e8ea;stroke:#e8e8ea}
 html[data-theme="light"] #chatSendBtn{background:#171b26;color:#ffffff!important}
 html[data-theme="light"] #chatSendBtn:disabled{background:#3a3f4d;color:#e8e8ea!important;opacity:1}
+
+/* ---------- v41: 뽀모도로 전체 화면 탭 + 하단 탭 축소 (모바일 기준) ---------- */
+/* 탭 아이콘 27px→22px, 탭 높이 56px→48px(터치 44px 이상 유지), 탭바 여백 축소.
+   탭바 총높이 = 6 + 48 + 8 = 62px + safe-area */
+.ui-tabbar{padding:6px 10px calc(8px + env(safe-area-inset-bottom));z-index:90;pointer-events:auto}
+.ui-tabbar-in{gap:4px}
+.ui-tab{height:48px;min-height:44px;pointer-events:auto}
+.ui-tab svg{width:22px;height:22px}
+/* AI 화면 하단을 새 탭바 높이에 맞춤 */
+#viewAi{bottom:calc(62px + env(safe-area-inset-bottom))}
+/* 모바일: 뽀모도로는 오버레이 패널이 아니라 본문 전체 화면 탭.
+   백드롭 제거, 패널은 탭바 위 영역 전체를 차지하고 탭바는 그대로 눌린다. */
+@media(max-width:1099.98px){
+  .study-backdrop{display:none!important;pointer-events:none!important}
+  body.study-panel-open .side-study{
+    position:fixed!important;top:0!important;left:0!important;right:0!important;
+    bottom:calc(62px + env(safe-area-inset-bottom))!important;
+    width:100%!important;max-width:100%!important;
+    height:auto!important;max-height:none!important;
+    z-index:60!important;border-left:0;
+    padding:calc(14px + env(safe-area-inset-top)) 16px 12px;
+    background:#000;
+  }
+  html[data-theme="light"] body.study-panel-open .side-study{background:var(--ground)}
+}

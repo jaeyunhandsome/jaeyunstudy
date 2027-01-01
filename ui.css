@@ -317,8 +317,24 @@ html[data-theme="light"] .set-item,html[data-theme="light"] .sync-status-box,htm
   html body .img-chip-thumb.noimg,html body .key-hints kbd{font-size:11px!important}
 }
 
-/* ---------- v34: AI 탭 스터디 버튼이 보내기 버튼을 가리지 않게 상단으로 이동 ---------- */
+/* ---------- v35: 모바일 AI 탭 다듬기 ---------- */
+/* 1) 타이머 버튼: AI 탭 상단 바 안 연필 버튼 왼쪽에 나란히 (플로팅 아님, 제목 안 가림) */
+.ui-ai-top-right{display:inline-flex;gap:8px;align-items:center}
 body.ui-tab-ai .study-panel-btn{
-  top:calc(84px + env(safe-area-inset-top))!important;
-  bottom:auto!important;
+  position:static!important;left:auto!important;right:auto!important;
+  top:auto!important;bottom:auto!important;
+  width:52px;height:52px!important;flex:0 0 auto;
 }
+@media(max-width:420px){body.ui-tab-ai .study-panel-btn{width:48px;height:48px!important}}
+/* 2) 입력창: 기본 1줄 높이, 쓸 때만 확장. 위 안내와 간격 확보 */
+#viewAi .chat-compose{padding:14px 16px;margin-top:auto}
+#viewAi #chatMsgs{padding-bottom:4px}
+#viewAi #chatKeyBox{margin-bottom:16px}
+#chatInput{height:auto;min-height:30px;max-height:160px;overflow-y:auto;line-height:1.45}
+#viewAi .chat-compose .confirm-row{margin-top:6px}
+/* 3) 빈 상태 문구 제거는 index.html에서 (인사말+칩으로 대체) */
+/* 4) 전송 버튼 대비: 비활성에서도 화살표 밝게 */
+#chatSendBtn{background:#3a3a3c;color:#e8e8ea}
+#chatSendBtn:disabled{background:#3a3a3c;color:#c7c7cc;opacity:1}
+html[data-theme="light"] #chatSendBtn{background:#171b26;color:#fff}
+html[data-theme="light"] #chatSendBtn:disabled{background:#3a3f4d;color:#e8e8ea;opacity:1}

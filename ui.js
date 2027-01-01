@@ -159,7 +159,7 @@
     $('uiExamVariant').addEventListener('click', function () {
       goTab('ai');
       var input = $('chatInput');
-      if (input) { input.value = '내 노트·자료를 바탕으로 족보 스타일 변형 문제를 만들어 줘. 정답과 해설은 문제 아래에 따로 정리해 줘.'; input.focus(); }
+      if (input) { input.value = '내 노트·자료를 바탕으로 족보 스타일 변형 문제를 만들어 줘. 정답과 해설은 문제 아래에 따로 정리해 줘.'; input.dispatchEvent(new Event('input', { bubbles: true })); input.focus(); }
     });
     $('uiPlanAdd').addEventListener('click', function () {
       goTab('notes');
@@ -180,7 +180,8 @@
     var aiTop = el('div', 'ui-ai-top');
     aiTop.innerHTML =
       '<button type="button" class="ui-circle" id="uiAiMenu" aria-label="대화·모델 설정 열기">' + ICO.menu + '</button>' +
-      '<button type="button" class="ui-circle" id="uiAiNew" aria-label="새 대화">' + ICO.compose + '</button>';
+      '<span class="ui-ai-top-right" id="uiAiTopRight">' +
+      '<button type="button" class="ui-circle" id="uiAiNew" aria-label="새 대화">' + ICO.compose + '</button></span>';
     viewAi.insertBefore(aiTop, viewAi.firstChild);
     var greet = el('div', 'ui-ai-greet');
     greet.innerHTML = '<h2>익명님, 무엇을 도와드릴까요?</h2><div class="ui-ai-chips">' +
@@ -197,7 +198,7 @@
         var v = b.getAttribute('data-ui-chip');
         if (v === 'photo') { var f = $('chatFile'); if (f) f.click(); return; }
         var input = $('chatInput');
-        if (input) { input.value = v; input.focus(); }
+        if (input) { input.value = v; input.dispatchEvent(new Event('input', { bubbles: true })); input.focus(); }
       });
     });
     function syncGreet() {
@@ -224,7 +225,17 @@
     var send = $('chatSendBtn');
     if (send) { send.textContent = '↑'; send.setAttribute('aria-label', '보내기'); }
     var input2 = $('chatInput');
-    if (input2) input2.placeholder = '무엇이든 물어보세요';
+    if (input2) {
+      input2.placeholder = '무엇이든 물어보세요';
+      /* 기본 1줄 높이, 글 쓸 때만 자동 확장 (최대 160px) */
+      var autoGrow = function () {
+        input2.style.height = 'auto';
+        input2.style.height = Math.min(input2.scrollHeight, 160) + 'px';
+      };
+      input2.addEventListener('input', autoGrow);
+      autoGrow();
+      if (send) send.addEventListener('click', function () { setTimeout(autoGrow, 60); });
+    }
   }
 
   /* ---------- 설정 화면 ---------- */
@@ -245,7 +256,7 @@
     setHome.innerHTML =
       '<input class="ui-set-search" id="uiSetSearch" type="search" placeholder="설정 검색" aria-label="설정 검색">' +
       '<button type="button" class="ui-set-card" id="uiProfileCard">' +
-      '<span class="ui-set-avatar"><img src="./icon-192.png?v=34" alt=""></span>' +
+      '<span class="ui-set-avatar"><img src="./icon-192.png?v=35" alt=""></span>' +
       '<span><span class="ui-set-name">익명</span><div class="ui-set-sub" id="uiProfileSub">로그인 안 됨</div></span>' +
       '<span class="ui-set-chev">›</span></button>' +
       '<div class="ui-sub-card"><span style="display:inline-flex">' + ICO.card.replace('<svg', '<svg width="28" height="28"') + '</span>' +
@@ -319,6 +330,15 @@
     var active = settingsOpen ? 'settings' : (tab === 'quiz' ? 'exam' : tab === 'ai' ? 'ai' : 'home');
     Object.keys(tabBtns).forEach(function (k) { tabBtns[k].classList.toggle('on', k === active); });
     document.body.classList.toggle('ui-tab-ai', tab === 'ai' && !settingsOpen);
+    /* AI 탭에서는 스터디(타이머) 버튼을 상단 바 연필 버튼 왼쪽에 나란히, 그 외에는 원래 자리로 */
+    var studyBtn = $('studyPanelBtn'), aiRight = $('uiAiTopRight'), aiNew = $('uiAiNew');
+    if (studyBtn && aiRight && aiNew) {
+      if (tab === 'ai' && !settingsOpen) {
+        if (studyBtn.parentNode !== aiRight) aiRight.insertBefore(studyBtn, aiNew);
+      } else if (studyBtn.parentNode === aiRight) {
+        document.body.appendChild(studyBtn);
+      }
+    }
     var homeTabs = { notes: '문서', cards: '카드', materials: '자료' };
     homeHead.style.display = homeTabs[tab] ? '' : 'none';
     var ht = $('uiHomeTitle'); if (ht && homeTabs[tab]) ht.textContent = homeTabs[tab];

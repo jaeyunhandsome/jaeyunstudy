@@ -862,3 +862,37 @@ html[data-theme="light"] input[type="range"]{accent-color:#171b26}
 html[data-theme="light"] .note-card .nc-sub{color:#171b26;font-weight:800}
 html[data-theme="light"] .note-card .nc-tag{color:#2b3040;font-weight:600}
 html[data-theme="light"] .nc-sub{color:#171b26}
+
+/* ---------- v61: 뽀모도로 하단 빈 공간 + 집중기록 겹침 근본 수정 ----------
+   원인: v52의 .sdp-scroll{height:auto!important}가 v60 그리드 높이
+   (calc, !important 없음)를 덮어 그리드가 내용 높이로만 잡혔고,
+   하단 탭 위에 약 140px 빈 공간이 남았다.
+   그리드 높이를 !important로 강제해 뷰포트를 채운다:
+   상단 여백 6 + 헤더 38 + 그리드 + 탭바 위 여유 12 + 탭바 62 = 100dvh.
+   겹침: 주간 차트 높이를 고정 flex-basis로 못 박고 요일 라벨·잔디
+   제목이 서로의 영역을 침범하지 않게 각자 고정 높이를 준다. */
+@media(min-width:1100px){
+  body.study-panel-open .wrap{padding-bottom:0!important}
+  body.study-panel-open .side-study{padding-top:6px!important;padding-bottom:calc(62px + env(safe-area-inset-bottom))!important}
+  .side-study .sdp-head{height:38px;min-height:38px;box-sizing:border-box}
+  .side-study .sdp-scroll{
+    height:calc(100dvh - 118px - env(safe-area-inset-bottom))!important;
+    max-height:none!important;
+    grid-template-rows:1fr 1fr!important;
+    align-content:stretch!important;
+    padding-top:0!important;padding-bottom:0!important;
+    margin-bottom:12px;
+  }
+  .sdp-scroll>.sdp-card{overflow-y:auto;overflow-x:hidden}
+}
+/* 집중기록: 차트·라벨·잔디 제목 영역 분리 (PC·모바일 공통) */
+.sdp-scroll>.sdp-card:nth-child(2) .sdp-week{
+  flex:0 0 88px!important;height:88px!important;min-height:88px;
+  align-items:stretch;overflow:visible;
+}
+.sdp-scroll>.sdp-card:nth-child(2) .pw-col{height:100%;min-height:0;overflow:visible}
+.sdp-scroll>.sdp-card:nth-child(2) .pw-val{flex:0 0 auto;line-height:1.3}
+.sdp-scroll>.sdp-card:nth-child(2) .pw-track{flex:1 1 auto;min-height:0}
+.sdp-scroll>.sdp-card:nth-child(2) .pw-lab{flex:0 0 auto;line-height:1.4;padding-top:2px}
+.sdp-scroll>.sdp-card:nth-child(2) .sdp-sub-head{flex:0 0 auto;line-height:1.4;margin-top:4px}
+.sdp-scroll>.sdp-card:nth-child(2) .sdp-heat{flex:0 0 auto}

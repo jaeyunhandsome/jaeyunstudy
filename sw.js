@@ -48,21 +48,22 @@
  * - 뽀모도로 카드 높이 압축 배포에서 CACHE_NAME을 jaeyunstudy-v58으로 올려 이전 앱 셸 캐시(jaeyunstudy-v57)를 활성화 시 정리한다.
  * - 집중 기록 카드 겹침(요일 라벨·잔디 문구) 수정 배포에서 CACHE_NAME을 jaeyunstudy-v59로 올려 이전 앱 셸 캐시(jaeyunstudy-v58)를 활성화 시 정리한다.
  * - 외부 리뷰 지적 수정과 뽀모도로 화면 높이 균형 배포에서 CACHE_NAME을 jaeyunstudy-v60으로 올려 이전 앱 셸 캐시(jaeyunstudy-v59)를 활성화 시 정리한다.
+ * - 뽀모도로 하단 빈 공간·집중기록 겹침 근본 수정 배포에서 CACHE_NAME을 jaeyunstudy-v61으로 올려 이전 앱 셸 캐시(jaeyunstudy-v60)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v60';
+var CACHE_NAME = 'jaeyunstudy-v61';
 
 var APP_SHELL = [
   './',
   './index.html',
-  './plus.js?v=4',
-  './plus.css?v=3',
-  './ui.js?v=60',
-  './ui.css?v=60',
-  './manifest.webmanifest?v=60',
-  './favicon.png?v=60',
-  './apple-touch.png?v=60',
-  './icon-192.png?v=60',
-  './icon-512.png?v=60'
+  './plus.js?v=5',
+  './plus.css?v=4',
+  './ui.js?v=61',
+  './ui.css?v=61',
+  './manifest.webmanifest?v=61',
+  './favicon.png?v=61',
+  './apple-touch.png?v=61',
+  './icon-192.png?v=61',
+  './icon-512.png?v=61'
 ];
 
 /* 절대 캐시하지 않는 외부 API 호스트 */

@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=52">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=52">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=52">
-<link rel="manifest" href="./manifest.webmanifest?v=52">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=53">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=53">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=53">
+<link rel="manifest" href="./manifest.webmanifest?v=53">
 <link rel="stylesheet" href="./plus.css?v=3">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1545,7 +1545,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=52">
+<link rel="stylesheet" href="./ui.css?v=53">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -1936,6 +1936,7 @@
               <label class="sdp-noise-label" for="noiseSw_rain"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18.6 8 3.8 3.8 0 0 1 17.5 15z"/><path d="M8 18l-1 2M12.5 18l-1 2M17 18l-1 2"/></svg> 빗소리</label>
               <span class="sdp-noise-val" id="noiseVal_rain">70%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_rain" data-act="noise-ch-toggle" data-arg="rain" aria-label="빗소리 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
+              <button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="rain" aria-label="빗소리 채널 삭제">삭제</button>
             </div>
             <input type="range" class="sdp-range" id="noiseRange_rain" min="0" max="100" step="1" value="70" aria-label="빗소리 볼륨">
           </div>
@@ -1944,6 +1945,7 @@
               <label class="sdp-noise-label" for="noiseSw_fire"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1.5-4C15 8 14 9 13 9c.5-2 0-4-1-6z"/><path d="M12 21a6 6 0 0 1-6-6c0-2 1-3.5 2-5"/></svg> 모닥불</label>
               <span class="sdp-noise-val" id="noiseVal_fire">70%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_fire" data-act="noise-ch-toggle" data-arg="fire" aria-label="모닥불 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
+              <button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="fire" aria-label="모닥불 채널 삭제">삭제</button>
             </div>
             <input type="range" class="sdp-range" id="noiseRange_fire" min="0" max="100" step="1" value="70" aria-label="모닥불 볼륨">
           </div>
@@ -1952,6 +1954,7 @@
               <label class="sdp-noise-label" for="noiseSw_cafe"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 5c0-1 .8-1 .8-2M11 5c0-1 .8-1 .8-2"/></svg> 카페·백색소음</label>
               <span class="sdp-noise-val" id="noiseVal_cafe">65%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_cafe" data-act="noise-ch-toggle" data-arg="cafe" aria-label="카페·백색소음 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
+              <button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="cafe" aria-label="카페·백색소음 채널 삭제">삭제</button>
             </div>
             <input type="range" class="sdp-range" id="noiseRange_cafe" min="0" max="100" step="1" value="65" aria-label="카페·백색소음 볼륨">
           </div>
@@ -1960,6 +1963,7 @@
               <label class="sdp-noise-label" for="noiseSw_waves"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 14c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></svg> 파도·바람</label>
               <span class="sdp-noise-val" id="noiseVal_waves">70%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_waves" data-act="noise-ch-toggle" data-arg="waves" aria-label="파도·바람 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
+              <button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="waves" aria-label="파도·바람 채널 삭제">삭제</button>
             </div>
             <input type="range" class="sdp-range" id="noiseRange_waves" min="0" max="100" step="1" value="70" aria-label="파도·바람 볼륨">
           </div>
@@ -1968,10 +1972,25 @@
               <label class="sdp-noise-label" for="noiseSw_brown"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> 깊은 집중 (브라운)</label>
               <span class="sdp-noise-val" id="noiseVal_brown">65%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_brown" data-act="noise-ch-toggle" data-arg="brown" aria-label="깊은 집중 브라운 노이즈 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
+              <button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="brown" aria-label="깊은 집중 채널 삭제">삭제</button>
             </div>
             <input type="range" class="sdp-range" id="noiseRange_brown" min="0" max="100" step="1" value="65" aria-label="깊은 집중 볼륨">
           </div>
         </div>
+        <div id="noiseCustomList" class="sdp-noise-list"></div>
+        <div class="sdp-inline-form">
+          <input id="noiseChName" aria-label="새 채널 이름" class="input sdp-input" type="text" maxlength="30" placeholder="채널 이름 (예: 내 빗소리)" autocomplete="off">
+        </div>
+        <div class="sdp-inline-form">
+          <input id="noiseChUrl" aria-label="오디오 URL" class="input sdp-input" type="url" maxlength="600" placeholder="오디오 URL (mp3·ogg 등)" autocomplete="off">
+          <button type="button" class="btn small" data-act="noise-ch-add-url">URL 추가</button>
+        </div>
+        <div class="sdp-row">
+          <label class="btn small file-btn" for="noiseChFile">+ 파일로 채널 추가</label>
+          <input id="noiseChFile" class="file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg">
+          <button type="button" class="btn small ghost" id="noiseChRestore" data-act="noise-ch-restore" hidden>기본 채널 복원</button>
+        </div>
+        <p class="sdp-hint">내 파일이나 URL로 소리 채널을 만들 수 있어요. 파일은 이 기기에 저장돼 새로고침 후에도 남아요. 채널은 삭제 버튼으로 지울 수 있어요.</p>
         <details class="sdp-details" id="noiseTuneBox">
           <summary class="sdp-sum">음색 · 마스터 · 나만의 프리셋</summary>
           <div class="sdp-range-label"><span>마스터 볼륨</span><span id="noiseMasterVal" class="mono">90%</span></div>
@@ -1990,7 +2009,7 @@
           <label class="sdp-switch-text" for="noiseSyncBtn">타이머와 함께 켜기·끄기</label>
           <button type="button" class="switch" id="noiseSyncBtn" role="switch" aria-checked="false" aria-label="타이머와 함께 켜기·끄기" data-act="noise-sync-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
         </div>
-        <p id="noiseNote" class="sdp-hint">외부 오디오 파일 없이 기기에서 바로 합성해 재생해요. 고른 채널·볼륨은 자동으로 저장돼요.</p>
+        <p id="noiseNote" class="sdp-hint">기본 채널은 기기에서 바로 합성해 재생하고, 직접 추가한 파일·URL 채널도 함께 섞어 들을 수 있어요. 고른 채널·볼륨은 자동으로 저장돼요.</p>
       </section>
 
       <!-- 내 오디오 (커스텀 파일 반복 재생) -->
@@ -2401,641 +2420,6 @@ service cloud.firestore {
 
 /* ---------- 기본 내장 학습 데이터 ---------- */
 var BUILTIN_NOTES = [
-  {
-    id: 'chem-mol',
-    subject: '일반화학1',
-    tag: '입학 전 기초',
-    title: '몰(mol)과 화학양론',
-    summary: '몰을 기준으로 질량·입자 수·반응 몰비를 연결하고, 한계반응물과 수득률까지 계산하는 법.',
-    points: [
-      '몰(mol)은 입자 6.022 × 10²³개(아보가드로수)를 한 묶음으로 세는 단위다. 1 mol = 6.022 × 10²³개.',
-      '몰질량 M(g/mol)은 1 mol의 질량으로, 원자량·분자량에 g/mol을 붙인 값이다. 몰 수는 n = m / M.',
-      '화학반응식의 계수비가 곧 몰비다. 반응물과 생성물 사이의 몰 수 관계를 계수에서 그대로 읽는다.',
-      '한계반응물은 (각 반응물의 몰 수 ÷ 반응식 계수)가 가장 작은 반응물이다. 먼저 떨어져 반응을 멈추게 한다.',
-      '이론 수득량은 한계반응물이 전부 반응한다고 가정했을 때 얻어야 하는 생성물의 양이고, 백분율 수득률 = 실제 수득량 ÷ 이론 수득량 × 100(%).'
-    ],
-    formulas: [
-      { label: '몰 수', text: 'n = m / M   (m: 질량 g, M: 몰질량 g/mol)' },
-      { label: '입자 수', text: 'N = n × N_A   (N_A = 6.022 × 10²³ /mol)' },
-      { label: '한계반응물 판별', text: '몰 수 ÷ 반응식 계수가 가장 작은 반응물' },
-      { label: '백분율 수득률', text: '(실제 수득량 ÷ 이론 수득량) × 100 %' }
-    ],
-    mindmap: [
-      {
-        text: '몰(mol)', children: [
-          { text: '정의: 6.022 × 10²³개 입자 묶음', children: [
-            { text: '아보가드로수 N_A = 6.022 × 10²³ /mol' },
-            { text: '¹²C 12 g에 든 원자 수 = 1 mol' }
-          ] },
-          { text: '몰질량 M (g/mol)', children: [
-            { text: '원자량·분자량에 g/mol을 붙인 값' },
-            { text: 'H₂O: 18 g/mol' }
-          ] },
-          { text: '몰 ↔ 질량 ↔ 입자 수', children: [
-            { text: 'n = m / M' },
-            { text: 'N = n × N_A' }
-          ] }
-        ]
-      },
-      {
-        text: '화학양론 계산', children: [
-          { text: '균형 화학반응식', children: [
-            { text: '원자 수를 양쪽 같게 맞춘다' },
-            { text: '예: 2H₂ + O₂ → 2H₂O' }
-          ] },
-          { text: '계수비 = 몰비', children: [
-            { text: '2H₂ : O₂ : 2H₂O = 2 : 1 : 2' },
-            { text: '질량비가 아니라 몰비로 비교' }
-          ] },
-          { text: '한계반응물', children: [
-            { text: '몰 수 ÷ 계수가 가장 작은 반응물' },
-            { text: '나머지 반응물은 과량으로 남는다' }
-          ] },
-          { text: '수득률', children: [
-            { text: '이론 수득량: 한계반응물 기준' },
-            { text: '백분율 수득률 = 실제 ÷ 이론 × 100' }
-          ] }
-        ]
-      }
-    ],
-    checks: [
-      '1 mol에는 입자가 6.022 × 10²³개 들어 있다.',
-      '몰질량 M(g/mol)을 쓰면 n = m / M으로 몰 수를 구한다.',
-      '화학반응식의 계수비는 그대로 몰비다.',
-      '한계반응물은 (몰 수 ÷ 계수)가 가장 작은 반응물이다.',
-      '백분율 수득률 = 실제 수득량 ÷ 이론 수득량 × 100(%)'
-    ],
-    cards: [
-      { id: 'chem-mol-c1', q: '1 mol은 입자 몇 개를 뜻하나?', a: '6.022 × 10²³개 (아보가드로수)', ex: '1 mol은 탄소-12 12 g에 들어 있는 원자 수만큼의 입자 묶음이다.' },
-      { id: 'chem-mol-c2', q: '몰질량 M(g/mol)으로 몰 수 n을 구하는 식은?', a: 'n = m / M', ex: '질량 m(g)을 몰질량 M(g/mol)으로 나누면 몰 수(mol)다. 예) H₂O 36 g ÷ 18 g/mol = 2 mol.' },
-      { id: 'chem-mol-c3', q: '2H₂ + O₂ → 2H₂O 반응에서 H₂ 4 mol, O₂ 1 mol이 반응한다. 한계반응물은?', a: 'O₂', ex: 'H₂는 4 ÷ 2 = 2, O₂는 1 ÷ 1 = 1로 몫이 더 작은 O₂가 한계반응물. H₂O는 2 mol 생기고 H₂는 2 mol 남는다.' },
-      { id: 'chem-mol-c4', q: '백분율 수득률 계산식은?', a: '실제 수득량 ÷ 이론 수득량 × 100', ex: '이론 10 g 중 실제 8 g을 얻으면 8 ÷ 10 × 100 = 80%다.' },
-      { id: 'chem-mol-c5', q: '이론 수득량은 어떤 반응물을 기준으로 계산하나?', a: '한계반응물', ex: '한계반응물이 전부 반응한다고 가정했을 때 나오는 생성물의 양이 이론 수득량이다.' }
-    ],
-    quizzes: [
-      {
-        id: 'chem-mol-q1', type: 'mc',
-        q: '물 36 g은 몇 mol인가? (H₂O 몰질량 = 18 g/mol)',
-        choices: ['0.5 mol', '1 mol', '2 mol', '18 mol'], answer: 2,
-        explain: 'n = m / M = 36 g ÷ 18 g/mol = 2 mol이다.'
-      },
-      {
-        id: 'chem-mol-q2', type: 'mc',
-        q: '2H₂ + O₂ → 2H₂O에서 H₂ 4 mol, O₂ 1 mol이 완전히 반응할 때 한계반응물과 생성되는 H₂O의 몰 수는?',
-        choices: ['H₂, 4 mol', 'O₂, 2 mol', 'O₂, 1 mol', 'H₂, 2 mol'], answer: 1,
-        explain: 'H₂: 4 ÷ 2 = 2, O₂: 1 ÷ 1 = 1 → 몫이 더 작은 O₂가 한계반응물이다. O₂ 1 mol마다 H₂O 2 mol이 생기므로 H₂O 2 mol, H₂는 2 mol 남는다.'
-      },
-      {
-        id: 'chem-mol-q3', type: 'mc',
-        q: '어떤 반응의 이론 수득량이 12.0 g인데 실제로 9.0 g을 얻었다. 백분율 수득률은?',
-        choices: ['33%', '75%', '120%', '133%'], answer: 1,
-        explain: '백분율 수득률 = 실제 ÷ 이론 × 100 = 9.0 ÷ 12.0 × 100 = 75%다.'
-      },
-      {
-        id: 'chem-mol-q4', type: 'ox',
-        q: '1 mol의 질량(g)에 g/mol을 붙인 값이 몰질량이다.',
-        answer: true,
-        explain: '맞다. 몰질량은 1 mol에 해당하는 질량이고 단위는 g/mol이다. 원자량·분자량에 g/mol을 붙인 값과 같다.'
-      }
-    ],
-    raw: '입학 전 기초 특강 메모\n- 몰은 개수를 세는 단위. 1 mol = 6.022 × 10²³개\n- n = m / M, N = n × N_A\n- 화학반응식의 계수 = 몰비\n- 한계반응물: 몰 수 ÷ 계수가 가장 작은 반응물\n- 수득률 = 실제 ÷ 이론 × 100\n- 함정: 질량비가 아니라 몰비로 비교해야 한다!'
-  },
-  {
-    id: 'chem-atom',
-    subject: '일반화학1',
-    tag: '1주차',
-    title: '원자 구조와 주기율',
-    summary: '양자수로 전자 상태를 정하고, 전자 배치 규칙과 유효핵전하로 원자 반지름·이온화 에너지·전기음성도의 주기적 변화를 설명한다.',
-    points: [
-      '전자 상태는 네 양자수로 정해진다: 주양자수 n(껍질·에너지 준위), 각운동량 양자수 l(오비탈 모양, 0=s, 1=p, 2=d), 자기양자수 m_l(오비탈 방향), 스핀 양자수 m_s(±1/2).',
-      '한 오비탈에는 전자가 최대 2개까지 반대 스핀으로 들어간다(파울리 배타 원리). 다전자 원자에서는 같은 n이라도 l이 클수록 에너지가 높다.',
-      '전자 배치는 쌓음 원리(낮은 에너지 오비탈부터), 파울리 배타 원리, 훈트 규칙(같은 에너지 오비탈에 홀전자를 먼저 평행 스핀으로)을 따른다.',
-      '유효핵전하 Z_eff = Z − S(가리움). 같은 주기에서 오른쪽으로 갈수록 Z_eff가 커져 원자 반지름은 작아지고 이온화 에너지·전기음성도는 커진다.',
-      '같은 족에서 아래로 갈수록 주양자수 n이 커져 원자 반지름은 커지고 이온화 에너지는 작아진다.'
-    ],
-    formulas: [
-      { label: '유효핵전하', text: 'Z_eff = Z − S   (Z: 원자번호, S: 가리움)' },
-      { label: '오비탈 수와 전자 수', text: 'l마다 (2l+1)개 오비탈 · 오비탈당 전자 2개 → 최대 2(2l+1)개' },
-      { label: '3d 오비탈', text: 'n = 3, l = 2, m_l = −2, −1, 0, +1, +2  → 5개 오비탈, 최대 10전자' },
-      { label: '주기 경향', text: '오른쪽 →: 반지름 ↓, 이온화 에너지 ↑, 전기음성도 ↑ / 아래 →: 반지름 ↑, 이온화 에너지 ↓' }
-    ],
-    mindmap: [
-      {
-        text: '원자 구조', children: [
-          { text: '원자핵', children: [
-            { text: '양성자 수 = 원자번호 Z' },
-            { text: '질량수 A = 양성자 + 중성자' }
-          ] },
-          { text: '전자의 네 양자수', children: [
-            { text: 'n: 껍질·주에너지 준위 (1, 2, 3 …)' },
-            { text: 'l: 오비탈 모양 (s=0, p=1, d=2)' },
-            { text: 'm_l: 오비탈의 방향' },
-            { text: 'm_s: 스핀 (+1/2, −1/2)' }
-          ] }
-        ]
-      },
-      {
-        text: '전자 배치 규칙', children: [
-          { text: '쌓음 원리', children: [
-            { text: '낮은 에너지 오비탈부터 채운다' },
-            { text: '1s → 2s → 2p → 3s → 3p → 4s → 3d' }
-          ] },
-          { text: '파울리 배타 원리', children: [
-            { text: '한 오비탈에 반대 스핀 전자 2개까지' }
-          ] },
-          { text: '훈트 규칙', children: [
-            { text: '같은 에너지 오비탈엔 홀전자부터 평행 스핀으로' },
-            { text: '예: 2p³은 홀전자 3개' }
-          ] }
-        ]
-      },
-      {
-        text: '주기적 경향', children: [
-          { text: '유효핵전하 Z − S', children: [
-            { text: '주기 오른쪽으로 갈수록 증가' }
-          ] },
-          { text: '원자 반지름', children: [
-            { text: '오른쪽 → 작아짐' },
-            { text: '아래 → 커짐' }
-          ] },
-          { text: '이온화 에너지', children: [
-            { text: '오른쪽 → 커짐' },
-            { text: '아래 → 작아짐' }
-          ] },
-          { text: '전기음성도', children: [
-            { text: 'F가 가장 큼 (오른쪽 위로 갈수록 큼)' }
-          ] }
-        ]
-      }
-    ],
-    checks: [
-      '주양자수 n은 전자 껍질(주에너지 준위)을 정한다.',
-      'l = 0, 1, 2는 각각 s, p, d 오비탈이다.',
-      '파울리 배타 원리: 한 오비탈에는 반대 스핀 전자가 최대 2개 들어간다.',
-      '훈트 규칙: 같은 에너지 오비탈에는 홀전자를 먼저 평행 스핀으로 채운다.',
-      '유효핵전하가 클수록 원자 반지름은 작고 이온화 에너지는 크다.'
-    ],
-    cards: [
-      { id: 'chem-atom-c1', q: 'n = 3, l = 2 오비탈은 무엇이며 최대 몇 개 전자가 들어가나?', a: '3d 오비탈, 최대 10개 전자', ex: 'l = 2는 d 오비탈. m_l이 −2부터 +2까지 5개 오비탈 × 오비탈당 2개 = 10개 전자다.' },
-      { id: 'chem-atom-c2', q: '한 오비탈에 전자가 최대 2개까지 반대 스핀으로 들어가는 원리는?', a: '파울리 배타 원리', ex: '같은 오비탈의 두 전자는 스핀 방향이 반대(+1/2, −1/2)여야 한다.' },
-      { id: 'chem-atom-c3', q: '같은 에너지의 오비탈(예: 2p 3개)에 전자를 채울 때 지켜야 하는 규칙은?', a: '훈트 규칙', ex: '2p³은 세 오비탈에 홀전자 1개씩, 평행 스핀으로 먼저 들어간다.' },
-      { id: 'chem-atom-c4', q: '같은 주기에서 왼쪽에서 오른쪽으로 갈 때 원자 반지름은?', a: '작아진다', ex: '양성자 수가 늘어 유효핵전하가 커지므로 전자를 더 강하게 끌어당긴다.' },
-      { id: 'chem-atom-c5', q: '같은 족에서 아래로 갈수록 이온화 에너지는?', a: '작아진다', ex: '주양자수 n이 커져 바깥 전자가 핵에서 멀어지고 가리움도 커지기 때문이다.' }
-    ],
-    quizzes: [
-      {
-        id: 'chem-atom-q1', type: 'mc',
-        q: '다음 중 l = 1인 오비탈은?',
-        choices: ['s 오비탈', 'p 오비탈', 'd 오비탈', 'f 오비탈'], answer: 1,
-        explain: 'l = 0 → s, l = 1 → p, l = 2 → d, l = 3 → f 오비탈이다.'
-      },
-      {
-        id: 'chem-atom-q2', type: 'mc',
-        q: '바닥 상태 질소 원자(원자번호 7)의 전자 배치로 옳은 것은?',
-        choices: ['1s² 2s² 2p³', '1s² 2s² 2p² 3s¹', '1s² 2s¹ 2p⁴', '1s² 2s² 2p⁶'], answer: 0,
-        explain: '전자 7개는 1s²(2) → 2s²(2) → 2p³(3) 순서로 채운다. 훈트 규칙에 따라 2p³은 홀전자 3개다.'
-      },
-      {
-        id: 'chem-atom-q3', type: 'mc',
-        q: '같은 주기에서 원자번호가 커질 때 일반적으로 나타나는 변화는?',
-        choices: ['원자 반지름 증가, 이온화 에너지 감소', '원자 반지름 감소, 이온화 에너지 증가', '원자 반지름·이온화 에너지 모두 증가', '원자 반지름·이온화 에너지 모두 감소'], answer: 1,
-        explain: '유효핵전하가 커져 핵의 인력이 세지므로 원자 반지름은 작아지고 이온화 에너지는 커진다. (2족→13족, 15족→16족처럼 예외도 있다.)'
-      },
-      {
-        id: 'chem-atom-q4', type: 'ox',
-        q: '같은 족에서 아래로 갈수록 원자 반지름은 커진다.',
-        answer: true,
-        explain: '맞다. 주양자수 n이 증가해 바깥 전자 껍질이 추가되므로 원자 반지름이 커진다.'
-      }
-    ],
-    raw: '1주차 강의 메모 — 원자 구조와 주기율\n- 양자수: n(껍질), l(s=0, p=1, d=2), m_l(방향), m_s(스핀 ±1/2)\n- 한 오비탈 전자 2개 (파울리)\n- 채우는 순서: 1s 2s 2p 3s 3p 4s 3d\n- 훈트: 같은 오비탈은 홀전자 먼저\n- Z_eff = Z − S\n- 주기 오른쪽: 반지름 ↓, IE ↑, EN ↑\n- 같은 족 아래: 반지름 ↑, IE ↓'
-  },
-  {
-    id: 'chem-starter',
-    subject: '일반화학1',
-    tag: '입학 전 기초',
-    title: '일반화학 기초 — 고1~2 핵심 리부트',
-    summary: '고등 화학의 뼈대 4가지 — 몰(mol)과 화학식량, 주기율표·전자배치·화학결합, 산-염기와 pH, 산화-환원과 화학반응식 균형 — 를 공식과 예시로 처음부터 다시 정리한다.',
-    points: [
-      '① 몰(mol)과 화학식량 — 1 mol은 입자 $6.022 \\times 10^{23}$개(아보가드로수 $N_A$)를 한 묶음으로 센 것이다. 원자량·분자량에 g/mol을 붙이면 몰질량 $M$이고, 몰 수는 $n = m / M$ (m: 질량 g)이다. 입자 수는 $N = n \\times N_A$, 몰 농도는 $c = n / V$ (mol/L, M)다. 예: H₂O의 몰질량은 $2 \\times 1.0 + 16.0 = 18.0$ g/mol이므로 물 18 g은 1 mol이다.',
-      '② 주기율표·전자배치 — 주기율표는 18족 7주기다. 같은 족(세로줄)은 원자가 전자 수가 같아 성질이 비슷하고, 같은 주기(가로줄)는 전자 껍질 수가 같다. 전자는 에너지가 낮은 오비탈부터 1s → 2s → 2p → 3s → 3p → 4s → 3d 순서로 채우며(쌓음 원리), 한 오비탈에 반대 스핀 전자가 최대 2개(파울리 배타 원리), 같은 에너지 오비탈에는 홀전자부터 평행 스핀으로(훈트 규칙) 들어간다. 예: 산소(원자번호 8)는 $1s^2\\,2s^2\\,2p^4$.',
-      '③ 화학결합 — 이온결합은 금속 양이온과 비금속 음이온 사이의 정전기적 인력이다(NaCl: Na⁺ + Cl⁻). 공유결합은 비금속 원자가 전자쌍을 공유하는 결합이다(H₂O, CO₂). 수소결합은 H가 F·O·N처럼 전기음성도가 큰 원자와 공유결합할 때 생기는 분자 사이의 약한 인력으로, 물의 끓는점이 높고 얼음이 물에 뜨는 이유다. 수소결합은 공유결합보다 훨씬 약하다.',
-      '④ 산-염기와 pH — 아레니우스 산은 물에 녹아 H⁺(실제로는 H₃O⁺)를 내놓고(HCl), 염기는 OH⁻를 내놓는다(NaOH). 브뢴스테드-로리로 보면 산은 양성자(H⁺) 주개, 염기는 양성자 받개다. 25 °C에서 $\\text{pH} = -\\log[\\text{H}^+]$이고, 중성은 pH 7([H⁺] = 10⁻⁷ M), pH 7 미만은 산성, 7 초과는 염기성이다. $\\text{pOH} = -\\log[\\text{OH}^-]$, $\\text{pH} + \\text{pOH} = 14$다. 예: 0.01 M HCl은 pH 2, 0.01 M NaOH는 pH 12.',
-      '⑤ 강산·약산과 중화 — HCl·HNO₃·H₂SO₄·NaOH·KOH는 물에서 거의 모두 이온화하는 강산·강염기이고, CH₃COOH(아세트산)와 NH₃는 일부만 이온화하는 약산·약염기다. 중화 반응은 $\\text{H}^+ + \\text{OH}^- \\rightarrow \\text{H}_2\\text{O}$로, 산의 H⁺와 염기의 OH⁻가 1 : 1로 만나 물이 된다.',
-      '⑥ 산화-환원 — 산화는 전자를 잃는 것(산화수 증가), 환원은 전자를 얻는 것(산화수 감소)이고 두 일은 항상 함께 일어난다. 산화제는 자신이 환원되면서 남을 산화시키는 물질, 환원제는 자신이 산화되면서 남을 환원시키는 물질이다. 산화수 규칙: 홑원소 물질은 0, 중성 화합물의 합은 0, 이온은 그 전하이고, H는 보통 +1, O는 보통 −2, F는 −1이다(단, 금속 수소화물의 H는 −1, 과산화물의 O는 −1).',
-      '⑦ 화학반응식 균형 — 질량 보존 법칙에 따라 원자 종류와 수를 양쪽에서 똑같이 맞춘다. 복잡한 화합물부터 계수를 정하고 H → O → 나머지 순서로 맞추면 쉽다. 예: CH₄ + 2O₂ → CO₂ + 2H₂O, 2H₂ + O₂ → 2H₂O, Fe₂O₃ + 3CO → 2Fe + 3CO₂. 계수비가 곧 몰비다. 2Mg + O₂ → 2MgO에서 Mg는 0 → +2로 산화(환원제), O₂의 O는 0 → −2로 환원(산화제)된다.'
-    ],
-    formulas: [
-      { label: '몰 수', text: '$n = \\dfrac{m}{M}$  (m: 질량 g, M: 몰질량 g/mol)' },
-      { label: '입자 수', text: '$N = n \\times N_A$  ($N_A = 6.022 \\times 10^{23}$ /mol)' },
-      { label: '몰 농도', text: '$c = \\dfrac{n}{V}$  (mol/L, M)' },
-      { label: '기체의 몰 부피', text: '0 °C, 1 atm에서 기체 1 mol의 부피 = 22.4 L' },
-      { label: 'pH', text: '$\\text{pH} = -\\log[\\text{H}^+]$  (25 °C)' },
-      { label: 'pH와 pOH', text: '$\\text{pOH} = -\\log[\\text{OH}^-]$,  $\\text{pH} + \\text{pOH} = 14$  (25 °C)' },
-      { label: '중화 반응', text: '$\\text{H}^+ + \\text{OH}^- \\rightarrow \\text{H}_2\\text{O}$' },
-      { label: '전자 배치 순서', text: '1s → 2s → 2p → 3s → 3p → 4s → 3d' }
-    ],
-    mindmap: [
-      {
-        text: '① 몰과 화학식량', children: [
-          { text: '1 mol = 6.022 × 10²³개 (아보가드로수)' },
-          { text: '몰질량 M: 원자량·분자량 + g/mol', children: [
-            { text: 'H₂O: 18 g/mol' },
-            { text: 'CO₂: 44 g/mol' }
-          ] },
-          { text: 'n = m / M', children: [
-            { text: 'm: 질량 g, M: 몰질량 g/mol' },
-            { text: 'N = n × N_A' },
-            { text: 'c = n / V (mol/L)' }
-          ] }
-        ]
-      },
-      {
-        text: '② 주기율표와 결합', children: [
-          { text: '주기율표: 18족 7주기', children: [
-            { text: '같은 족: 원자가 전자 수 같음' },
-            { text: '같은 주기: 전자 껍질 수 같음' }
-          ] },
-          { text: '전자 배치', children: [
-            { text: '1s → 2s → 2p → 3s → 3p → 4s → 3d' },
-            { text: '오비탈당 전자 2개 (파울리)' },
-            { text: '홀전자 먼저 평행 스핀 (훈트)' }
-          ] },
-          { text: '화학결합', children: [
-            { text: '이온결합: 금속 양이온 + 비금속 음이온 (NaCl)' },
-            { text: '공유결합: 비금속 전자쌍 공유 (H₂O)' },
-            { text: '수소결합: F·O·N에 붙은 H와 분자 사이 인력' }
-          ] }
-        ]
-      },
-      {
-        text: '③ 산-염기와 pH', children: [
-          { text: '산: H⁺(H₃O⁺) 내놓음 / 염기: OH⁻ 내놓음' },
-          { text: 'pH = −log[H⁺] (25 °C)', children: [
-            { text: '중성 pH 7 · 산성 < 7 · 염기성 > 7' },
-            { text: 'pH + pOH = 14' }
-          ] },
-          { text: '강산·강염기 vs 약산·약염기', children: [
-            { text: '강: HCl · HNO₃ · H₂SO₄ · NaOH · KOH' },
-            { text: '약: CH₃COOH · NH₃' }
-          ] }
-        ]
-      },
-      {
-        text: '④ 산화-환원과 균형', children: [
-          { text: '산화: 전자 잃음 (산화수 ↑)' },
-          { text: '환원: 전자 얻음 (산화수 ↓)' },
-          { text: '산화제는 환원되고, 환원제는 산화된다' },
-          { text: '반응식 균형', children: [
-            { text: '원자 수를 양쪽 같게' },
-            { text: 'CH₄ + 2O₂ → CO₂ + 2H₂O' },
-            { text: '계수비 = 몰비' }
-          ] }
-        ]
-      }
-    ],
-    checks: [
-      '1 mol은 $6.022 \\times 10^{23}$개(아보가드로수)다.',
-      '몰 수는 $n = m / M$, 몰 농도는 $c = n / V$다.',
-      '전자 배치 순서는 1s → 2s → 2p → 3s → 3p → 4s → 3d다.',
-      '수소결합은 H가 F·O·N에 공유결합할 때 분자 사이에 생기는 약한 인력이다.',
-      '25 °C에서 $\\text{pH} = -\\log[\\text{H}^+]$, 중성은 pH 7, $\\text{pH} + \\text{pOH} = 14$다.',
-      '산화는 전자를 잃는 것, 환원은 전자를 얻는 것이다.',
-      '화학반응식은 원자 수를 양쪽 같게 맞추고, 계수비가 곧 몰비다.'
-    ],
-    cards: [
-      { id: 'chem-starter-c1', q: '몰 수 n을 질량 m과 몰질량 M으로 구하는 식은 {{n = m / M::질량 ÷ 몰질량}}이다.', a: 'n = m / M', ex: '질량 m(g)을 몰질량 M(g/mol)으로 나누면 몰 수(mol)다. 물 18 g ÷ 18 g/mol = 1 mol.' },
-      { id: 'chem-starter-c2', q: '물(H₂O)의 몰질량은 {{18::H 2개 + O 1개}} g/mol이다.', a: '18 g/mol', ex: 'H 2 × 1.0 + O 16.0 = 18.0 g/mol. 따라서 물 18 g은 1 mol이다.' },
-      { id: 'chem-starter-c3', q: '0.01 M HCl 수용액(25 °C)의 pH는 {{2::[H⁺] = 10⁻² M}}이다.', a: 'pH 2', ex: 'HCl은 강산이라 [H⁺] = 10⁻² M. pH = −log(10⁻²) = 2.' },
-      { id: 'chem-starter-c4', q: '산화는 전자를 {{잃는 것::산화수 증가}}이고, 환원은 전자를 얻는 것이다.', a: '잃는 것', ex: '산화와 환원은 항상 함께 일어난다. 전자를 잃으면 산화수가 커진다.' },
-      { id: 'chem-starter-c5', q: 'NaCl은 {{이온 결합::금속 양이온 + 비금속 음이온}}으로, H₂O는 공유 결합으로 이루어져 있다.', a: '이온 결합', ex: 'Na은 전자를 잃어 Na⁺, Cl은 얻어 Cl⁻가 되고 정전기적 인력으로 결합한다.' },
-      { id: 'chem-starter-c6', q: '물의 끓는점이 높은 이유는 분자 사이에 {{수소 결합::F·O·N에 붙은 H}}이 있기 때문이다.', a: '수소 결합', ex: 'H가 O·N·F처럼 전기음성도가 큰 원자와 공유결합할 때 생기는 분자 간 약한 인력이다.' },
-      { id: 'chem-starter-c7', q: '아보가드로수(N_A)는?', a: '6.022 × 10²³ /mol', ex: '1 mol은 입자 6.022 × 10²³개를 한 묶음으로 센 것이다.' },
-      { id: 'chem-starter-c8', q: '바닥 상태 원자의 전자 배치 순서(쌓음 원리)를 4s와 3d까지 써 보자.', a: '1s → 2s → 2p → 3s → 3p → 4s → 3d', ex: '에너지가 낮은 오비탈부터 채운다. 4s가 3d보다 에너지가 낮아 4s를 먼저 채운다.' },
-      { id: 'chem-starter-c9', q: '25 °C에서 중성인 수용액의 pH와 [H⁺]는?', a: 'pH 7, [H⁺] = 10⁻⁷ M', ex: 'pH 7 미만이면 산성, 7 초과면 염기성. pH + pOH = 14다.' },
-      { id: 'chem-starter-c10', q: '0.01 M NaOH 수용액(25 °C)의 pH는?', a: 'pH 12', ex: '[OH⁻] = 10⁻² M → pOH = 2 → pH = 14 − 2 = 12.' },
-      { id: 'chem-starter-c11', q: 'CH₄ + 2O₂ → CO₂ + 2H₂O에서 산화되는 원소와 환원되는 원소는?', a: 'C는 산화(−4 → +4), O는 환원(0 → −2)', ex: 'CH₄의 C 산화수는 −4, CO₂에서는 +4로 커진다(산화). O₂의 O는 0에서 −2로 작아진다(환원).' },
-      { id: 'chem-starter-c12', q: '화학반응식의 계수를 맞추는 까닭은?', a: '질량 보존 법칙 — 원자의 종류와 수가 양쪽에서 같아야 한다', ex: '2H₂ + O₂ → 2H₂O처럼 계수를 맞추면 원자 수가 같아지고, 계수비가 곧 몰비가 된다.' }
-    ],
-    quizzes: [
-      { id: 'chem-starter-q1', type: 'mc', q: '이산화탄소(CO₂) 22 g은 몇 mol인가? (CO₂ 몰질량 = 44 g/mol)', choices: ['0.25 mol', '0.5 mol', '1 mol', '2 mol'], answer: 1, explain: 'n = m / M = 22 g ÷ 44 g/mol = 0.5 mol이다.' },
-      { id: 'chem-starter-q2', type: 'mc', q: '25 °C에서 [H⁺] = 1 × 10⁻³ M인 수용액의 pH는?', choices: ['2', '3', '11', '12'], answer: 1, explain: 'pH = −log[H⁺] = −log(10⁻³) = 3이다. pH 7 미만이므로 산성이다.' },
-      { id: 'chem-starter-q3', type: 'mc', q: '다음 중 분자 사이에 수소 결합이 나타나는 것은?', choices: ['H₂O 분자 사이', 'Na⁺과 Cl⁻ 사이', 'CH₄ 분자 사이', 'H₂ 분자 사이'], answer: 0, explain: 'H₂O는 O(전기음성도 큰 원자)에 H가 공유결합해 수소 결합을 한다. Na⁺–Cl⁻는 이온결합, CH₄와 H₂는 수소 결합이 없다.' },
-      { id: 'chem-starter-q4', type: 'mc', q: 'Zn + Cu²⁺ → Zn²⁺ + Cu 반응에서 산화되는 물질은?', choices: ['Zn', 'Cu²⁺', 'Zn²⁺', 'Cu'], answer: 0, explain: 'Zn의 산화수는 0에서 +2로 커진다(전자 2개 잃음 → 산화, 환원제). Cu²⁺는 +2에서 0으로 작아진다(환원).' },
-      { id: 'chem-starter-q5', type: 'mc', q: 'aC₂H₆ + 7O₂ → 4CO₂ + 6H₂O에서 a는?', choices: ['1', '2', '3', '4'], answer: 1, explain: 'C가 오른쪽에 4개, H가 12개이므로 C₂H₆는 2개(a = 2). O는 양쪽 14개(4CO₂의 8개 + 6H₂O의 6개)로 맞는다.' }
-    ],
-    raw: '입학 전 기초 리부트 메모 — 일반화학\n- 몰: 1 mol = 6.022×10²³개, n = m/M, N = n×N_A, c = n/V\n- 주기율표: 18족 7주기, 같은 족=원자가 전자 수 같음\n- 전자 배치: 1s 2s 2p 3s 3p 4s 3d, 파울리·훈트\n- 결합: 이온결합(NaCl), 공유결합(H₂O), 수소결합(F·O·N–H)\n- pH = −log[H⁺], 중성 pH 7, pH + pOH = 14\n- 산화=전자 잃음(산화수↑), 환원=전자 얻음(산화수↓)\n- 반응식 균형은 원자 수를 양쪽 같게 — 계수비 = 몰비\n- 예: CH₄ + 2O₂ → CO₂ + 2H₂O, Zn + Cu²⁺ → Zn²⁺ + Cu'
-  },
-  {
-    id: 'bio-cell',
-    subject: '일반생물학1',
-    tag: '1주차',
-    title: '세포의 구조와 소기관',
-    summary: '원핵세포와 진핵세포의 차이를 알고, 핵·내막계 소기관·미토콘드리아의 역할과 세포막의 유동 모자이크 모델을 이해한다.',
-    points: [
-      '원핵세포는 핵막으로 둘러싸인 진짜 핵이 없다. DNA는 핵양체에 있고, 리보솜·세포막·세포벽(세균은 펩티도글리칸)을 가진다.',
-      '진핵세포는 핵막이 있는 핵과 여러 막성 소기관을 가진다. 핵은 DNA를 보관하고 전사를 담당하며, 인에서 rRNA를 만들어 리보솜을 조립한다.',
-      '내막계: 조면 소포체(리보솜이 붙어 단백질 합성·가공), 활면 소포체(지질 합성·해독), 골지체(단백질 수정·분류·포장), 리소좀(가수분해 효소로 소화).',
-      '분비 단백질은 소낭을 타고 조면 소포체 → 골지체 → 분비 소낭 → 세포막(외포작용) 순서로 이동한다.',
-      '미토콘드리아는 이중막이며 내막이 접혀 크리스타를 이룬다. 세포 호흡으로 ATP를 만든다(피루브산 산화·크렙스 회로는 기질, 산화적 인산화는 내막).',
-      '세포막은 유동 모자이크 모델: 인지질 이중층(친수성 머리 바깥, 소수성 꼬리 안쪽)에 막단백질이 유동적으로 박혀 있다. 콜레스테롤이 유동성을 조절한다.'
-    ],
-    formulas: [
-      { label: '유동 모자이크 모델', text: '인지질 이중층(친수성 머리 바깥 · 소수성 꼬리 안쪽) + 유동적인 막단백질 + 콜레스테롤(유동성 조절)' },
-      { label: '분비 단백질 경로', text: '조면 소포체 → 골지체 → 분비 소낭 → 세포막(외포작용)' },
-      { label: '세포 호흡', text: 'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP' },
-      { label: 'ATP 생산 위치', text: '해당 과정(세포질) → 피루브산 산화·크렙스 회로(미토콘드리아 기질) → 산화적 인산화(내막·크리스타)' }
-    ],
-    mindmap: [
-      {
-        text: '세포의 두 갈래', children: [
-          { text: '원핵세포', children: [
-            { text: '핵막 없음 · DNA는 핵양체에' },
-            { text: '리보솜은 있다' },
-            { text: '세포벽(세균: 펩티도글리칸)' }
-          ] },
-          { text: '진핵세포', children: [
-            { text: '핵막으로 둘러싸인 핵' },
-            { text: '막성 소기관이 여럿' }
-          ] }
-        ]
-      },
-      {
-        text: '진핵세포 소기관', children: [
-          { text: '핵', children: [
-            { text: 'DNA 저장 · 전사' },
-            { text: '인: rRNA 생성·리보솜 조립' }
-          ] },
-          { text: '내막계', children: [
-            { text: '조면 소포체: 단백질 합성·가공' },
-            { text: '활면 소포체: 지질 합성·해독' },
-            { text: '골지체: 수정·분류·포장' },
-            { text: '리소좀: 가수분해 효소로 소화' }
-          ] },
-          { text: '에너지·단백질', children: [
-            { text: '미토콘드리아: ATP 생산, 크리스타' },
-            { text: '리보솜: 번역(막 없음)' }
-          ] }
-        ]
-      },
-      {
-        text: '세포막', children: [
-          { text: '유동 모자이크 모델', children: [
-            { text: '인지질 이중층 (머리 바깥 · 꼬리 안쪽)' },
-            { text: '막단백질: 유동적으로 배치' },
-            { text: '콜레스테롤: 유동성 조절' }
-          ] }
-        ]
-      }
-    ],
-    checks: [
-      '원핵세포에는 핵막으로 둘러싸인 핵이 없다.',
-      '조면 소포체에는 리보솜이 붙어 있어 단백질을 합성·가공한다.',
-      '골지체는 단백질을 수정·분류·포장하는 소기관이다.',
-      '미토콘드리아 내막은 접혀 크리스타를 이루며 ATP를 생산한다.',
-      '세포막 인지질 이중층은 친수성 머리를 바깥, 소수성 꼬리를 안쪽에 둔다.'
-    ],
-    cards: [
-      { id: 'bio-cell-c1', q: '원핵세포와 진핵세포를 가르는 가장 큰 기준은?', a: '핵막으로 둘러싸인 핵의 유무', ex: '원핵세포는 핵막이 없어 DNA가 핵양체에 있고, 진핵세포는 핵막이 있는 핵과 막성 소기관을 가진다.' },
-      { id: 'bio-cell-c2', q: '리보솜이 붙어 단백질을 합성·가공하는 소포체는?', a: '조면 소포체', ex: '리보솜이 붙은 쪽이 조면(거친) 소포체, 리보솜이 없는 쪽은 활면 소포체로 지질 합성·해독을 맡는다.' },
-      { id: 'bio-cell-c3', q: '골지체의 주된 역할은?', a: '단백질 수정·분류·포장', ex: '소포체에서 온 단백질을 수정해 세포 안 각 곳이나 세포 밖으로 보낼 곳을 정해 포장한다.' },
-      { id: 'bio-cell-c4', q: '미토콘드리아에서 ATP가 만들어지는 구조와 주요 과정은?', a: '내막(크리스타) · 산화적 인산화', ex: '내막이 접혀 표면적을 넓힌 크리스타에서 ATP 합성효소가 ATP를 만든다.' },
-      { id: 'bio-cell-c5', q: '세포막의 인지질 이중층에서 소수성인 지방산 꼬리는 어느 쪽을 향하나?', a: '막 안쪽', ex: '친수성 머리는 물과 닿는 바깥쪽, 소수성 꼬리는 안쪽을 향해 이중층을 이룬다. 이 구조가 유동 모자이크 모델의 바탕이다.' }
-    ],
-    quizzes: [
-      {
-        id: 'bio-cell-q1', type: 'mc',
-        q: '다음 중 막으로 둘러싸이지 않은 소기관은?',
-        choices: ['골지체', '리소좀', '리보솜', '미토콘드리아'], answer: 2,
-        explain: '리보솜은 막이 없는 소기관으로 rRNA와 단백질로 이루어져 번역을 담당한다. 골지체·리소좀·미토콘드리아는 모두 막성 소기관이다.'
-      },
-      {
-        id: 'bio-cell-q2', type: 'mc',
-        q: '분비 단백질이 합성된 뒤 이동하는 경로로 옳은 것은?',
-        choices: ['조면 소포체 → 골지체 → 분비 소낭 → 세포막', '활면 소포체 → 리소좀 → 골지체 → 세포막', '골지체 → 조면 소포체 → 세포막', '미토콘드리아 → 골지체 → 세포막'], answer: 0,
-        explain: '조면 소포체에서 합성·접힘 → 소낭으로 골지체 → 수정·포장 → 분비 소낭 → 세포막과 융합(외포작용) 순서다.'
-      },
-      {
-        id: 'bio-cell-q3', type: 'mc',
-        q: '세포막의 유동 모자이크 모델에 대한 설명으로 옳은 것은?',
-        choices: ['인지질 이중층은 고정되어 움직이지 않는다', '막단백질이 인지질 이중층 사이를 따라 이동할 수 있다', '인지질의 머리는 소수성, 꼬리는 친수성이다', '세포막에는 콜레스테롤이 전혀 없다'], answer: 1,
-        explain: '인지질과 막단백질이 유동적으로 움직일 수 있어 유동 모자이크 모델이라 한다. 머리는 친수성, 꼬리는 소수성이며 동물세포 막의 콜레스테롤은 유동성을 조절한다.'
-      },
-      {
-        id: 'bio-cell-q4', type: 'ox',
-        q: '미토콘드리아는 이중막을 가지며 내막이 접혀 크리스타를 이룬다.',
-        answer: true,
-        explain: '맞다. 외막과 내막의 이중막이며, 내막의 접힌 주름(크리스타)이 ATP 생산 효소가 붙을 면적을 넓힌다.'
-      }
-    ],
-    raw: '1주차 일반생물학 강의 메모\n- 원핵: 핵막 X, 핵양체, 리보솜 O, 세포벽\n- 진핵: 핵(전사, 인=rRNA), 내막계\n- 조면 ER 단백질 / 활면 ER 지질·해독\n- 골지체 수정·분류·포장, 리소좀 소화\n- 분비 경로: 조면 ER → 골지체 → 소낭 → 세포막\n- 미토콘드리아: 이중막, 크리스타, ATP\n- 세포막 유동 모자이크: 인지질 이중층 + 막단백질 + 콜레스테롤'
-  },
-  {
-    id: 'bio-starter',
-    subject: '일반생물학1',
-    tag: '입학 전 기초',
-    title: '일반생물학 기초 — 세포에서 DNA까지',
-    summary: '일반생물학 1학년의 출발점 4가지 — 세포 구조와 소기관, DNA·RNA와 센트럴 도그마, 세포 호흡과 ATP, 효소의 원리 — 를 기초부터 차근차근 정리한다.',
-    points: [
-      '① 세포 구조·소기관 — 세포설: 모든 생물은 세포로 이루어지고 모든 세포는 기존 세포에서 온다. 원핵세포(세균)는 핵막으로 둘러싸인 핵이 없어 DNA가 핵양체에 있으며, 막성 소기관이 없고 세포벽(펩티도글리칸)을 가진다. 진핵세포는 핵막이 있는 핵과 미토콘드리아·소포체·골지체·리소좀 같은 막성 소기관을 가진다. 핵은 DNA를 보관하고 전사를 담당하며, 안의 인에서 rRNA를 만들어 리보솜을 조립한다. 리보솜은 막이 없는 소기관으로 단백질 합성(번역) 장소다. 미토콘드리아는 이중막이며 안쪽 막이 접힌 크리스타를 이루고, 자체 DNA와 리보솜을 가진다.',
-      '② DNA·RNA 구조 — DNA는 뉴클레오타이드(디옥시리보스 + 인산 + 염기)가 이중 나선으로 쌓인 구조다. 염기 A는 T와 수소결합 2개로, G는 C와 수소결합 3개로 상보적 결합을 한다. RNA는 보통 단일 가닥이고 리보스를 가지며 T 대신 U를 쓴다. mRNA는 유전 정보를 리보솜으로 가져가고, tRNA는 아미노산을 운반하며, rRNA는 리보솜의 구성 성분이다.',
-      '③ 센트럴 도그마 — 유전 정보는 DNA →(복제) DNA, DNA →(전사) mRNA →(번역) 단백질 순으로 흐른다. DNA 복제는 반보존적이라 새 이중가닥마다 원래 가닥 1개와 새 가닥 1개가 들어가고, 양쪽 가닥이 각각 주형이 된다. 전사는 RNA 중합효소가 DNA 주형 가닥을 읽어 mRNA를 만드는 과정이고(진핵세포는 핵 안), 번역은 리보솜에서 mRNA의 코돈(3염기)과 tRNA의 안티코돈을 짝지어 아미노산을 연결하는 과정이다. 시작 코돈은 AUG(메티오닌), 종결 코돈은 UAA·UAG·UGA다.',
-      '④ 세포 호흡과 ATP — 총반응식은 $\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\rightarrow 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{ATP}$다. ① 해당 과정: 세포질에서 포도당(6탄소)이 피루브산 2개(3탄소)로 분해되고 ATP 2개(순생산)와 NADH가 나온다(산소 불필요). ② 피루브산 산화·TCA 회로: 미토콘드리아 기질에서 CO₂와 NADH·FADH₂·ATP가 나온다. ③ 산화적 인산화: 내막(크리스타)의 전자전달계에서 NADH·FADH₂의 전자가 O₂(최종 전자 수용체)에게 전달되고, 그 에너지로 H⁺를 펌핑해 만든 기울기로 ATP 합성효소가 ATP를 대량 생산한다.',
-      '⑤ ATP와 발효 — ATP(아데노신 3인산)는 말단 인산 결합이 끊어져 ADP + Pi가 될 때 에너지를 내놓는 세포의 에너지 화폐다. 산소가 없으면 전자전달계와 산화적 인산화가 멈추고, 세포는 해당 과정까지만 마친 뒤 젖산 발효(근육·젖산균)나 알코올 발효(효모)로 적은 ATP만 얻는다.',
-      '⑥ 효소의 원리 — 효소는 반응의 활성화에너지를 낮춰 반응 속도를 높이는 생물 촉매로 대부분 단백질이다. 기질은 효소의 특정 부위인 활성 부위에 결합해 효소-기질 복합체를 만들고 생성물이 된다. 효소는 반응 전후 변하지 않아 반복 사용되며, 반응의 평형 위치는 바꾸지 않는다.',
-      '⑦ 효소와 온도·pH·저해제 — 효소는 최적 온도(사람은 약 37 °C)와 최적 pH에서 활성이 가장 크다. 온도가 너무 높거나 pH가 극단으로 벗어나면 단백질의 3차 구조가 풀리는 변성(비가역)이 일어나 활성을 잃는다(낮은 온도는 변성이 아니라 반응 속도만 느려짐). 경쟁적 저해제는 기질과 모양이 비슷해 활성 부위를 다투므로 기질 농도를 높이면 극복되고, 비경쟁적 저해제는 다른 부위에 결합해 효소 모양을 바꾸므로 기질 농도를 높여도 극복되지 않는다.'
-    ],
-    formulas: [
-      { label: '센트럴 도그마', text: '$\\text{DNA} \\xrightarrow{\\text{replication}} \\text{DNA} \\xrightarrow{\\text{transcription}} \\text{mRNA} \\xrightarrow{\\text{translation}} \\text{protein}$  (복제 → 전사 → 번역)' },
-      { label: '염기쌍', text: '$\\text{A} = \\text{T}$ (수소결합 2개) · $\\text{G} \\equiv \\text{C}$ (수소결합 3개) · RNA는 T 대신 U' },
-      { label: '유전 암호', text: '코돈 = 3염기 · 시작 AUG(메티오닌) · 종결 UAA, UAG, UGA' },
-      { label: '세포 호흡 총반응식', text: '$\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\rightarrow 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{ATP}$' },
-      { label: '세포 호흡 3단계', text: '해당 과정(세포질) → 피루브산 산화·TCA 회로(미토콘드리아 기질) → 산화적 인산화(내막·크리스타)' },
-      { label: 'ATP ↔ ADP', text: '$\\text{ATP} \\rightarrow \\text{ADP} + \\text{P}_i + \\text{energy}$  (에너지 방출)' },
-      { label: '효소', text: '활성화에너지를 낮춰 반응 속도를 높인다 — 활성 부위에 기질 결합, 반응 전후 변하지 않음' }
-    ],
-    mindmap: [
-      {
-        text: '① 세포 구조와 소기관', children: [
-          { text: '원핵세포', children: [
-            { text: '핵막 없음 · DNA는 핵양체' },
-            { text: '막성 소기관 없음 · 리보솜은 있음' },
-            { text: '세포벽(펩티도글리칸)' }
-          ] },
-          { text: '진핵세포', children: [
-            { text: '핵막 있는 핵 · DNA 보관, 전사' },
-            { text: '인: rRNA 생성 · 리보솜 조립' },
-            { text: '미토콘드리아: 이중막, 크리스타, ATP' },
-            { text: '리보솜: 막 없음, 번역 장소' }
-          ] }
-        ]
-      },
-      {
-        text: '② DNA·RNA와 센트럴 도그마', children: [
-          { text: 'DNA: 이중 나선, 디옥시리보스' },
-          { text: '염기쌍: A=T(2개) · G≡C(3개)' },
-          { text: 'RNA: 단일 가닥, 리보스, T 대신 U', children: [
-            { text: 'mRNA 유전 정보 운반' },
-            { text: 'tRNA 아미노산 운반' },
-            { text: 'rRNA 리보솜 구성' }
-          ] },
-          { text: '복제 → 전사 → 번역', children: [
-            { text: '복제: 반보존적' },
-            { text: '전사: RNA 중합효소 (핵)' },
-            { text: '번역: 리보솜 · 코돈 3염기' }
-          ] },
-          { text: '시작 AUG(메티오닌) · 종결 UAA·UAG·UGA' }
-        ]
-      },
-      {
-        text: '③ 세포 호흡', children: [
-          { text: 'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP' },
-          { text: '해당 과정: 세포질, 피루브산 2개, ATP 순 2개' },
-          { text: 'TCA 회로: 미토콘드리아 기질, CO₂·NADH' },
-          { text: '산화적 인산화', children: [
-            { text: '전자전달계: 내막(크리스타)' },
-            { text: '최종 전자 수용체 O₂ → H₂O' },
-            { text: 'ATP 합성효소가 ATP 대량 생산' }
-          ] }
-        ]
-      },
-      {
-        text: '④ 효소', children: [
-          { text: '생물 촉매 · 대부분 단백질' },
-          { text: '활성 부위에 기질 결합' },
-          { text: '온도·pH: 최적 37 °C 부근', children: [
-            { text: '높은 온도·극단 pH → 변성(비가역)' },
-            { text: '낮은 온도 → 속도만 느려짐' }
-          ] },
-          { text: '저해제', children: [
-            { text: '경쟁적: 활성 부위 다툼 → 기질 농도로 극복' },
-            { text: '비경쟁적: 다른 부위 결합 → 극복 불가' }
-          ] }
-        ]
-      }
-    ],
-    checks: [
-      '원핵세포에는 핵막으로 둘러싸인 핵이 없고 DNA는 핵양체에 있다.',
-      'DNA에서 A는 T와, G는 C와 상보적으로 결합한다(A=T 2개, G≡C 3개 수소결합).',
-      '센트럴 도그마: DNA →(전사) mRNA →(번역) 단백질, DNA는 반보존적으로 복제된다.',
-      '시작 코돈은 AUG(메티오닌), 종결 코돈은 UAA·UAG·UGA다.',
-      '세포 호흡은 해당 과정(세포질) → TCA 회로(미토콘드리아 기질) → 산화적 인산화(내막) 순이다.',
-      '산화적 인산화의 최종 전자 수용체는 O₂다.',
-      '효소는 활성화에너지를 낮추고 반응 전후 변하지 않으며, 높은 온도나 극단 pH에서 변성된다.',
-      '경쟁적 저해제는 기질 농도를 높이면 극복되지만 비경쟁적 저해제는 극복되지 않는다.'
-    ],
-    cards: [
-      { id: 'bio-starter-c1', q: '원핵세포에는 핵막으로 둘러싸인 핵이 없고 DNA는 {{핵양체::원핵세포의 DNA가 모여 있는 곳}}에 있다.', a: '핵양체', ex: '원핵세포(세균)는 핵막이 없어 DNA가 핵양체에 있다. 리보솜과 세포막은 있다.' },
-      { id: 'bio-starter-c2', q: 'DNA에서 A는 T와, G는 {{C::염기 하나}}와 상보적으로 결합한다.', a: 'C (사이토신)', ex: 'A = T(수소결합 2개), G ≡ C(수소결합 3개). RNA에서는 T 대신 U를 쓴다.' },
-      { id: 'bio-starter-c3', q: 'DNA를 주형으로 mRNA를 만드는 과정을 {{전사::transcription}}라고 한다.', a: '전사', ex: '진핵세포에서는 핵 안에서 일어나고 RNA 중합효소가 담당한다.' },
-      { id: 'bio-starter-c4', q: '리보솜에서 mRNA의 코돈을 읽어 단백질을 합성하는 과정은 {{번역::translation}}이다.', a: '번역', ex: 'tRNA의 안티코돈이 mRNA의 코돈과 짝을 이뤄 아미노산을 연결한다.' },
-      { id: 'bio-starter-c5', q: '세포 호흡에서 포도당이 피루브산으로 분해되는 첫 단계는 {{해당 과정::세포질에서 일어남}}이다.', a: '해당 과정', ex: '해당 과정은 산소 없이도 일어나며 ATP 2개(순)와 NADH를 만든다.' },
-      { id: 'bio-starter-c6', q: '효소에서 기질이 결합하는 특정 부위를 {{활성 부위::active site}}라고 한다.', a: '활성 부위', ex: '기질이 활성 부위에 맞게 결합해 효소-기질 복합체를 이루고 반응 속도를 높인다.' },
-      { id: 'bio-starter-c7', q: '원핵세포와 진핵세포를 가르는 가장 큰 기준은?', a: '핵막으로 둘러싸인 핵의 유무', ex: '원핵세포는 핵막이 없고 막성 소기관도 없다. 진핵세포는 핵과 미토콘드리아·소포체 등을 가진다.' },
-      { id: 'bio-starter-c8', q: '미토콘드리아에서 ATP가 가장 많이 생산되는 단계와 장소는?', a: '산화적 인산화(전자전달계) · 내막(크리스타)', ex: 'NADH·FADH₂의 전자가 전자전달계를 지나며 H⁺ 기울기를 만들고 ATP 합성효소가 ATP를 대량 생산한다.' },
-      { id: 'bio-starter-c9', q: 'DNA 복제가 반보존적이라는 것은 무슨 뜻인가?', a: '새 이중가닥마다 원래 가닥 1개와 새 가닥 1개가 들어간다', ex: '이중가닥이 풀리면 양쪽 가닥이 각각 주형이 되어 상보적 새 가닥이 합성된다.' },
-      { id: 'bio-starter-c10', q: '번역의 시작 코돈과 그 아미노산은?', a: 'AUG — 메티오닌', ex: '종결 코돈 UAA·UAG·UGA는 아미노산을 지정하지 않고 번역을 멈춘다.' },
-      { id: 'bio-starter-c11', q: '경쟁적 저해제와 비경쟁적 저해제의 차이는?', a: '경쟁적: 활성 부위를 다툼 → 기질 농도를 높이면 극복 / 비경쟁적: 다른 부위에 결합해 모양을 바꿈 → 기질 농도로 극복 불가', ex: '경쟁적 저해제는 기질과 모양이 비슷하다. 비경쟁적(알로스테릭) 저해제는 활성 부위 밖에 결합한다.' },
-      { id: 'bio-starter-c12', q: '효소가 온도가 너무 높을 때 활성을 잃는 이유는?', a: '단백질의 3차 구조가 풀리는 변성(비가역)이 일어나기 때문', ex: '사람 효소는 약 37 °C에서 활성이 최대다. 낮은 온도는 변성이 아니라 반응 속도만 느려진다.' }
-    ],
-    quizzes: [
-      { id: 'bio-starter-q1', type: 'mc', q: '진핵세포에는 있고 원핵세포에는 없는 것은?', choices: ['리보솜', '세포막', '핵막으로 둘러싸인 핵', 'DNA'], answer: 2, explain: '원핵세포도 리보솜·세포막·DNA를 가진다. 핵막으로 둘러싸인 진짜 핵은 진핵세포에만 있다.' },
-      { id: 'bio-starter-q2', type: 'mc', q: 'DNA에서 염기 C와 상보적으로 결합하는 염기는?', choices: ['A', 'T', 'G', 'U'], answer: 2, explain: 'A는 T와, G는 C와 상보적으로 결합한다. U는 RNA에만 있다.' },
-      { id: 'bio-starter-q3', type: 'mc', q: '센트럴 도그마의 유전 정보 흐름으로 옳은 것은?', choices: ['DNA → 단백질 → mRNA', 'DNA → mRNA → 단백질', 'mRNA → DNA → 단백질', '단백질 → mRNA → DNA'], answer: 1, explain: '전사(DNA → mRNA) 다음에 번역(mRNA → 단백질)이 온다. DNA → DNA는 복제다.' },
-      { id: 'bio-starter-q4', type: 'mc', q: '세포 호흡에서 산소(O₂)의 역할은?', choices: ['전자전달계의 최종 전자 수용체', '포도당을 직접 분해하는 효소', 'ATP를 ADP로 바꾸는 물질', '해당 과정의 주된 반응물'], answer: 0, explain: 'O₂는 전자전달계의 마지막에서 전자를 받아 H₂O가 된다. 산소가 없으면 전자전달계와 산화적 인산화가 멈춘다.' },
-      { id: 'bio-starter-q5', type: 'mc', q: '효소에 대한 설명으로 옳지 않은 것은?', choices: ['반응의 활성화에너지를 낮춘다', '반응 전후에 변하지 않고 반복 사용된다', '반응의 평형 위치를 바꾼다', '대부분 단백질이다'], answer: 2, explain: '효소는 활성화에너지를 낮춰 반응 속도를 높일 뿐, 반응의 평형 위치(평형 상수)는 바꾸지 않는다.' }
-    ],
-    raw: '입학 전 기초 메모 — 일반생물학\n- 원핵: 핵막 없음, 핵양체, 리보솜 있음 / 진핵: 핵(전사, 인=rRNA), 막성 소기관\n- 미토콘드리아: 이중막, 크리스타, 자체 DNA\n- DNA: 이중 나선, A=T(2개), G≡C(3개) / RNA: 단일 가닥, T 대신 U\n- 센트럴 도그마: 복제 → 전사 → 번역 / 시작 AUG, 종결 UAA·UAG·UGA\n- 세포 호흡: 해당(세포질) → TCA(기질) → 산화적 인산화(내막), 최종 전자 수용체 O₂\n- ATP = 아데노신 3인산, 에너지 화폐\n- 효소: 활성 부위, 최적 37 °C·pH, 변성(비가역), 경쟁적/비경쟁적 저해'
-  },
-  {
-    id: 'med-roadmap',
-    subject: '의학개론',
-    tag: '입학 전',
-    title: '바이오의약 1학년 공부 로드맵',
-    summary: '1학년 공통과목의 성격을 미리 파악하고, 매주 강의 자료를 정리하는 루틴과 전공서 구매 시점을 정해 두면 학기 초가 수월해진다.',
-    points: [
-      '1학년 공통과목은 의학개론 · 일반화학 1·2 · 일반생물학 1·2 · AI입문. 기초 과학(화학·생물)과 기초 의학, 디지털 도구를 함께 다진다.',
-      '일반화학·일반생물학은 고등학교 과정과 바로 이어지므로 몰 계산·화학양론·주기율·세포 구조 같은 기초 개념을 입학 전에 한 번 정리해 두면 강의 속도가 빨라도 따라가기 쉽다.',
-      'AI입문은 이론보다 실습·과제 비중이 크니, 수업 시간에 직접 써 보며 익히는 것이 빠르다.',
-      '자료 정리 루틴: 수업은 클로바노트 등으로 글로 남기고 → 그날 안에 노트북에 정리 → 이 앱의 자료 탭에 원문을 붙여넣어 요약·마인드맵·플래시카드·퀴즈로 바꾸기 → 주말에 헷갈림 카드와 오답만 풀기.',
-      '전공서는 2월 말 강의계획서를 확인해 지정도서·참고도서와 개정판 여부를 본 뒤 구매한다. 같은 과목도 담당 교수에 따라 교재가 다를 수 있다.',
-      '출석·과제·중간·기말 비중은 과목과 교수마다 다르므로 첫 수업의 오리엔테이션 자료를 꼭 확인한다.'
-    ],
-    formulas: [
-      { label: '1학년 공통과목', text: '의학개론 · 일반화학 1·2 · 일반생물학 1·2 · AI입문' },
-      { label: '주간 정리 루틴', text: '수업(클로바노트) → 당일 노트북 정리 → 자료 탭에 붙여넣고 AI 정리 요청 → 주말 헷갈림 카드·오답 복습' },
-      { label: '전공서 구매 순서', text: '2월 말 강의계획서 확인 → 지정도서·개정판 확인 → 새 책 / 중고 선택' }
-    ],
-    mindmap: [
-      {
-        text: '1학년 공통과목', children: [
-          { text: '기초 과학', children: [
-            { text: '일반화학 1·2: 몰·주기율 → 반응·평형' },
-            { text: '일반생물학 1·2: 세포 → 유전·생리' }
-          ] },
-          { text: '기초 의학·도구', children: [
-            { text: '의학개론: 전공 지도·학습법' },
-            { text: 'AI입문: 실습·과제 중심' }
-          ] }
-        ]
-      },
-      {
-        text: '자료 정리 루틴', children: [
-          { text: '수업 중', children: [
-            { text: '클로바노트로 글로 남기기' }
-          ] },
-          { text: '수업 직후', children: [
-            { text: '노트북에 옮겨 적기' },
-            { text: '자료 탭에 붙여넣고 AI 정리 요청' }
-          ] },
-          { text: '주말', children: [
-            { text: '헷갈림 카드·오답만 풀기' }
-          ] }
-        ]
-      },
-      {
-        text: '전공서 구매', children: [
-          { text: '2월 말 강의계획서 확인', children: [
-            { text: '지정도서·개정판 확인' },
-            { text: '교수에 따라 교재가 다름' }
-          ] }
-        ]
-      }
-    ],
-    checks: [
-      '1학년 공통과목은 의학개론 · 일반화학 1·2 · 일반생물학 1·2 · AI입문이다.',
-      '일반화학·일반생물학은 몰 계산·주기율·세포 구조 같은 기초 개념을 먼저 정리해 둔다.',
-      '수업 직후 그날 안에 노트북에 정리하고 자료 탭에서 요약·카드·퀴즈로 바꾼다.',
-      '전공서는 2월 말 강의계획서를 확인한 뒤 구매한다.'
-    ],
-    cards: [
-      { id: 'med-roadmap-c1', q: '1학년 공통과목 6가지를 말해 보자.', a: '의학개론 · 일반화학 1·2 · 일반생물학 1·2 · AI입문', ex: '기초 과학(화학·생물) + 기초 의학(의학개론) + 디지털 도구(AI입문) 조합이다.' },
-      { id: 'med-roadmap-c2', q: '입학 전에 미리 정리해 두면 좋은 일반화학·일반생물학 기초 개념은?', a: '몰과 화학양론, 원자 구조와 주기율, 세포의 구조와 소기관', ex: '고등학교 과정과 바로 이어지는 부분이라 한 번 정리해 두면 학기 초 강의 속도를 따라가기 쉽다.' },
-      { id: 'med-roadmap-c3', q: '수업 직후 자료 정리 루틴의 순서는?', a: '클로바노트 → 노트북 정리 → 자료 탭에 붙여넣고 AI 정리 요청 → 주말 복습', ex: '기록(수업 중) → 정리(당일) → 변환(요약·카드·퀴즈) → 복습(주말) 순서다.' },
-      { id: 'med-roadmap-c4', q: '전공서는 언제, 무엇을 확인하고 사나?', a: '2월 말 강의계획서를 보고 지정도서·개정판을 확인한 뒤', ex: '같은 과목도 담당 교수에 따라 교재가 다르므로 강의계획서 확인이 먼저다.' }
-    ],
-    quizzes: [
-      {
-        id: 'med-roadmap-q1', type: 'mc',
-        q: '1학년 공통과목에 해당하지 않는 것은?',
-        choices: ['의학개론', '일반화학1', '유기화학2', 'AI입문'], answer: 2,
-        explain: '1학년 공통과목은 의학개론 · 일반화학 1·2 · 일반생물학 1·2 · AI입문이다. 유기화학2는 여기 없다.'
-      },
-      {
-        id: 'med-roadmap-q2', type: 'mc',
-        q: '전공서를 가장 합리적으로 구매하는 시점과 방법은?',
-        choices: ['개강 전에 무조건 새 책으로 산다', '2월 말 강의계획서를 확인한 뒤 지정도서·개정판을 보고 산다', '선배가 쓴 책이면 무조건 산다', '학기 중간고사 뒤에 산다'], answer: 1,
-        explain: '교수에 따라 교재가 다르고 개정판 여부도 달라, 2월 말 강의계획서를 확인한 뒤 구매하는 것이 안전하다.'
-      },
-      {
-        id: 'med-roadmap-q3', type: 'ox',
-        q: 'AI입문은 이론 암기보다 수업 시간에 직접 실습해 보는 것이 효과적이다.',
-        answer: true,
-        explain: '맞다. 도구 활용 과목은 실습·과제 비중이 커서 직접 써 보며 익히는 편이 빠르다.'
-      }
-    ],
-    raw: '입학 전 메모 — 바이오의약 1학년 준비\n- 공통과목: 의학개론, 일반화학 1·2, 일반생물학 1·2, AI입문\n- 화학·생물은 고등 과정과 이어짐 → 몰, 주기율, 세포부터\n- 매주 루틴: 클로바노트 → 당일 정리 → 자료 탭에 붙여넣고 정리 → 주말 복습\n- 전공서: 2월 말 강의계획서 확인 후 구매\n- 첫 수업 오리엔테이션에서 평가 비중 확인'
-  },
   {
     id: 'toeic-starter',
     subject: '토익',
@@ -17022,6 +16406,7 @@ var SP_NOISE_PRESETS = {
   deep:  { brown: 70, cafe: 25 }
 };
 var SP_CUSTOM_PRESET_MAX = 12;
+var SP_CUSTOM_CHANNEL_MAX = 12;
 var SP_TRACK_MAX_BYTES = 20 * 1024 * 1024;
 var SP_TRACK_MAX_COUNT = 12;
 var SP_PL_MAX = 60;
@@ -17070,14 +16455,45 @@ function spShowMsg(el, text, kind) {
 /* =====================================================================
    설정 · 기록 (asn_pomo_settings_v1 · asn_pomo_log_v1)
    ===================================================================== */
-function spNoiseMeta(id) {
-  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) if (SP_NOISE_CHANNELS[i].id === id) return SP_NOISE_CHANNELS[i];
+function spNoiseCustomMeta(id) {
+  var list = (state.spSettings && state.spSettings.customChannels) || [];
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return { id: list[i].id, name: list[i].name, base: 0.8, defVol: 70, custom: true, kind: list[i].kind, url: list[i].url || '' };
   return null;
 }
-function spCleanChannels(src, fallbackOn, fallbackVol) {
+function spNoiseMeta(id) {
+  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) if (SP_NOISE_CHANNELS[i].id === id) return SP_NOISE_CHANNELS[i];
+  return spNoiseCustomMeta(id);
+}
+function spAllChannels() {
+  var s = state.spSettings || {};
+  var deleted = s.noiseDeleted || [];
+  var out = [];
+  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) if (deleted.indexOf(SP_NOISE_CHANNELS[i].id) < 0) out.push(SP_NOISE_CHANNELS[i]);
+  var list = s.customChannels || [];
+  for (var j = 0; j < list.length; j++) out.push({ id: list[j].id, name: list[j].name, base: 0.8, defVol: 70, custom: true, kind: list[j].kind, url: list[j].url || '' });
+  return out;
+}
+function spCleanCustomChannels(raw) {
+  var out = [];
+  if (!Array.isArray(raw)) return out;
+  for (var i = 0; i < raw.length && out.length < SP_CUSTOM_CHANNEL_MAX; i++) {
+    var c = raw[i];
+    if (!c || typeof c !== 'object') continue;
+    var name = spCleanLabel(c.name, 30);
+    var id = String(c.id || '');
+    if (!name || !/^nc[A-Za-z0-9]+$/.test(id)) continue;
+    var kind = c.kind === 'url' ? 'url' : 'file';
+    var url = kind === 'url' ? String(c.url || '').trim().slice(0, 600) : '';
+    if (kind === 'url' && !/^https?:\/\/[^\s<>"']+$/.test(url)) continue;
+    out.push({ id: id, name: name, kind: kind, url: url, mime: String(c.mime || ''), size: Math.max(0, Math.round(Number(c.size) || 0)), addedAt: Number(c.addedAt) || 0 });
+  }
+  return out;
+}
+function spCleanChannels(src, fallbackOn, fallbackVol, channels) {
   var on = {}, vol = {};
-  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) {
-    var ch = SP_NOISE_CHANNELS[i], id = ch.id;
+  var list = channels || SP_NOISE_CHANNELS;
+  for (var i = 0; i < list.length; i++) {
+    var ch = list[i], id = ch.id;
     var o = (src && src.on && typeof src.on === 'object') ? src.on[id] : undefined;
     var v = (src && src.vol && typeof src.vol === 'object') ? src.vol[id] : undefined;
     on[id] = (o === undefined ? !!fallbackOn : !!o);
@@ -17091,7 +16507,7 @@ function spSettingsDefaults() {
     focus: SP_DEFAULTS.focus, rest: SP_DEFAULTS.rest, longBreak: SP_DEFAULTS.longBreak,
     longInterval: SP_DEFAULTS.longInterval, goal: SP_DEFAULTS.goal, subject: '기타',
     noiseOn: ch.on, noiseVol: ch.vol, noisePreset: '', master: 90, tone: 50, syncTimer: false,
-    customPresets: [], customTracks: [], trackVol: 80, trackLoop: true
+    customPresets: [], customTracks: [], trackVol: 80, trackLoop: true, noiseDeleted: [], customChannels: []
   };
 }
 function spNormalizeSettings(raw) {
@@ -17103,7 +16519,19 @@ function spNormalizeSettings(raw) {
   d.longInterval = spClampInt(raw.longInterval, 2, 10, SP_DEFAULTS.longInterval);
   d.goal = spClampInt(raw.goal, 30, 600, SP_DEFAULTS.goal);
   d.subject = spCleanSubject(raw.subject);
-  var ch = spCleanChannels({ on: raw.noiseOn, vol: raw.noiseVol }, false, null);
+  d.noiseDeleted = [];
+  if (Array.isArray(raw.noiseDeleted)) {
+    for (var di = 0; di < raw.noiseDeleted.length; di++) {
+      var did = String(raw.noiseDeleted[di] || '');
+      if (spNoiseMeta(did) && !spNoiseCustomMeta(did) && d.noiseDeleted.indexOf(did) < 0) d.noiseDeleted.push(did);
+    }
+  }
+  d.customChannels = spCleanCustomChannels(raw.customChannels);
+  var allCh = [];
+  for (var ai = 0; ai < SP_NOISE_CHANNELS.length; ai++) if (d.noiseDeleted.indexOf(SP_NOISE_CHANNELS[ai].id) < 0) allCh.push(SP_NOISE_CHANNELS[ai]);
+  for (var aj = 0; aj < d.customChannels.length; aj++) allCh.push({ id: d.customChannels[aj].id, name: d.customChannels[aj].name, base: 0.8, defVol: 70, custom: true });
+  d._allCh = allCh;
+  var ch = spCleanChannels({ on: raw.noiseOn, vol: raw.noiseVol }, false, null, allCh);
   d.noiseOn = ch.on; d.noiseVol = ch.vol;
   d.noisePreset = (raw.noisePreset && hasOwnKey(SP_NOISE_PRESETS, String(raw.noisePreset))) ? String(raw.noisePreset) : '';
   d.master = spClampInt(raw.master, 0, 100, 90);
@@ -17118,7 +16546,7 @@ function spNormalizeSettings(raw) {
       if (!p || typeof p !== 'object') continue;
       var name = spCleanLabel(p.name, 24);
       if (!name) continue;
-      var pc = spCleanChannels(p, false, d.noiseVol);
+      var pc = spCleanChannels(p, false, d.noiseVol, d._allCh || SP_NOISE_CHANNELS);
       d.customPresets.push({
         id: String(p.id || ('np_' + i)), name: name, on: pc.on, vol: pc.vol,
         master: spClampInt(p.master, 0, 100, d.master), tone: spClampInt(p.tone, 0, 100, d.tone)
@@ -17138,6 +16566,7 @@ function spNormalizeSettings(raw) {
       });
     }
   }
+  delete d._allCh;
   return d;
 }
 function spLoadSettings() {
@@ -17609,6 +17038,10 @@ function spNoiseMakeImpulse(ctx) {
   return buf;
 }
 function spNoiseApplyMaster() {
+  for (var cid in spNoiseCustomAudio) {
+    var rec = spNoiseCustomAudio[cid];
+    if (rec && rec.el) { try { rec.el.volume = spNoiseCustomVol(cid); } catch (e) {} }
+  }
   if (!spNoiseMasterGain || !spNoiseCtx) return;
   try { spNoiseMasterGain.gain.setTargetAtTime((state.spSettings.master / 100) * 0.95, spNoiseCtx.currentTime, 0.04); } catch (e) {}
 }
@@ -17890,6 +17323,8 @@ function spNoiseStopChannel(id) {
   }
 }
 function spNoiseSetChannelVol(id) {
+  var crec = spNoiseCustomAudio[id];
+  if (crec && crec.el) { try { crec.el.volume = spNoiseCustomVol(id); } catch (e) {} }
   var rec = spNoiseNodes[id];
   if (rec && spNoiseCtx) {
     try { rec.gain.gain.setTargetAtTime(Math.max(0, spNoiseTarget(id)), spNoiseCtx.currentTime, 0.05); } catch (e) {}
@@ -17903,6 +17338,7 @@ function spNoiseSyncChannels() {
     else if (!on && spNoiseNodes[id]) spNoiseStopChannel(id);
     else if (on) spNoiseSetChannelVol(id);
   }
+  spNoiseSyncCustom();
 }
 function spNoiseApplyPreset(presetId) {
   var mix = SP_NOISE_PRESETS[presetId];
@@ -17914,6 +17350,8 @@ function spNoiseApplyPreset(presetId) {
     s.noiseOn[ch.id] = has;
     if (has) s.noiseVol[ch.id] = spClampInt(mix[ch.id], 0, 100, ch.defVol);
   }
+  var customs = s.customChannels || [];
+  for (var c = 0; c < customs.length; c++) s.noiseOn[customs[c].id] = false;
   s.noisePreset = presetId;
   spSaveSettings();
   return true;
@@ -17925,12 +17363,16 @@ function spNoiseClearPreset() {
 function spNoiseStart(quiet) {
   var s = state.spSettings;
   var anyOn = false;
-  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) if (s.noiseOn[SP_NOISE_CHANNELS[i].id]) anyOn = true;
+  var allCh = spAllChannels();
+  for (var i = 0; i < allCh.length; i++) if (s.noiseOn[allCh[i].id]) anyOn = true;
   if (!anyOn) {
     spNoiseApplyPreset(hasOwnKey(SP_NOISE_PRESETS, s.noisePreset) ? s.noisePreset : 'rainy');
   }
   var ctx = spNoiseEnsureCtx();
-  if (!ctx) {
+  var customOn = false;
+  var customs2 = s.customChannels || [];
+  for (var ci = 0; ci < customs2.length; ci++) if (s.noiseOn[customs2[ci].id]) customOn = true;
+  if (!ctx && !customOn) {
     if (!quiet) toast('이 기기에서는 소리를 재생할 수 없어요');
     spNoisePaint();
     return false;
@@ -17947,6 +17389,8 @@ function spNoiseStop(quiet) {
     var id = SP_NOISE_CHANNELS[i].id;
     if (spNoiseNodes[id]) spNoiseStopChannel(id);
   }
+  var customs3 = state.spSettings.customChannels || [];
+  for (var c3 = 0; c3 < customs3.length; c3++) spNoiseStopCustom(customs3[c3].id);
   spNoisePaint();
   if (!quiet) toast('백색소음을 멈췄어요');
 }
@@ -17979,13 +17423,17 @@ function spNoiseToggleChannel(id) {
   if (next) {
     if (!spNoisePlaying) {
       if (!spNoiseStart(true)) toast('이 기기에서는 소리를 재생할 수 없어요');
+    } else if (meta.custom) {
+      spNoiseStartCustom(id);
     } else {
       spNoiseStartChannel(id);
     }
   } else {
     spNoiseStopChannel(id);
+    spNoiseStopCustom(id);
     var anyOn = false;
-    for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) if (s.noiseOn[SP_NOISE_CHANNELS[i].id]) anyOn = true;
+    var allCh2 = spAllChannels();
+    for (var i = 0; i < allCh2.length; i++) if (s.noiseOn[allCh2[i].id]) anyOn = true;
     if (spNoisePlaying && !anyOn) spNoisePlaying = false;
   }
   spNoisePaint();
@@ -17996,10 +17444,218 @@ function spNoiseToggleSync() {
   spNoisePaint();
   toast(state.spSettings.syncTimer ? '타이머와 함께 켜고 끌게요' : '타이머와 따로 재생할게요');
 }
+var spNoiseCustomAudio = {};
+function spNoiseCustomVol(id) {
+  var s = state.spSettings;
+  return Math.min(1, Math.max(0, (spClampInt(s.noiseVol[id], 0, 100, 70) / 100) * 0.8 * (spClampInt(s.master, 0, 100, 90) / 100)));
+}
+function spNoiseStartCustom(id) {
+  var meta = spNoiseCustomMeta(id);
+  if (!meta) return;
+  var rec = spNoiseCustomAudio[id];
+  if (rec && rec.el) {
+    try { rec.el.volume = spNoiseCustomVol(id); var pp = rec.el.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {}
+    return;
+  }
+  rec = { el: null, url: '' };
+  spNoiseCustomAudio[id] = rec;
+  var startWith = function (src) {
+    if (spNoiseCustomAudio[id] !== rec) return;
+    try {
+      var el = new Audio(src);
+      el.loop = true;
+      el.preload = 'auto';
+      el.volume = spNoiseCustomVol(id);
+      rec.el = el;
+      var pr = el.play();
+      if (pr && pr.catch) pr.catch(function () { spShowMsg($('noiseMsg'), '「' + meta.name + '」 채널을 재생하지 못했어요. 파일이나 URL을 확인해 주세요.', 'err'); });
+    } catch (e) { spShowMsg($('noiseMsg'), '「' + meta.name + '」 채널을 재생하지 못했어요.', 'err'); }
+  };
+  if (meta.kind === 'url') { startWith(meta.url); return; }
+  Promise.resolve(spTrackStoreGet(id)).then(function (got) {
+    if (!got || !got.data) { spShowMsg($('noiseMsg'), '「' + meta.name + '」 파일이 이 기기에 없어요. 이 기기에서 다시 추가해 주세요.', 'err'); return; }
+    try { rec.url = URL.createObjectURL(new Blob([got.data], { type: got.mime || 'audio/mpeg' })); } catch (e) { rec.url = ''; }
+    if (rec.url) startWith(rec.url);
+  }, function () { spShowMsg($('noiseMsg'), '「' + meta.name + '」 파일을 불러오지 못했어요.', 'err'); });
+}
+function spNoiseStopCustom(id) {
+  var rec = spNoiseCustomAudio[id];
+  if (!rec) return;
+  delete spNoiseCustomAudio[id];
+  if (rec.el) { try { rec.el.pause(); rec.el.removeAttribute('src'); } catch (e) {} }
+  if (rec.url) { try { URL.revokeObjectURL(rec.url); } catch (e2) {} }
+}
+function spNoiseSyncCustom() {
+  var s = state.spSettings;
+  var list = s.customChannels || [];
+  for (var i = 0; i < list.length; i++) {
+    var id = list[i].id;
+    if (spNoisePlaying && s.noiseOn[id]) spNoiseStartCustom(id);
+    else spNoiseStopCustom(id);
+  }
+}
+function spNoiseRenderChannels() {
+  var box = $('noiseCustomList');
+  if (!box) return;
+  var s = state.spSettings;
+  var list = s.customChannels || [];
+  var h = '';
+  for (var i = 0; i < list.length; i++) {
+    var c = list[i];
+    var on = !!s.noiseOn[c.id];
+    var vol = spClampInt(s.noiseVol[c.id], 0, 100, 70);
+    h += '<div class="sdp-noise-ch' + (on ? ' on' : '') + '" id="noiseRow_' + esc(c.id) + '">'
+      + '<div class="sdp-noise-head"><span class="sdp-noise-label">' + esc(c.name) + ' <span class="sdp-mini">' + (c.kind === 'url' ? 'URL' : '파일') + '</span></span>'
+      + '<span class="sdp-noise-val" id="noiseVal_' + esc(c.id) + '">' + vol + '%</span>'
+      + '<button type="button" class="switch' + (on ? ' on' : '') + '" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" id="noiseSw_' + esc(c.id) + '" data-act="noise-ch-toggle" data-arg="' + esc(c.id) + '" aria-label="' + esc(c.name + ' 켜기·끄기') + '"><span class="switch-knob" aria-hidden="true"></span></button>'
+      + '<button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="' + esc(c.id) + '" aria-label="' + esc(c.name + ' 채널 삭제') + '">삭제</button></div>'
+      + '<input type="range" class="sdp-range" id="noiseRange_' + esc(c.id) + '" min="0" max="100" step="1" value="' + vol + '" aria-label="' + esc(c.name + ' 볼륨') + '">'
+      + '</div>';
+  }
+  box.innerHTML = h;
+  for (var j = 0; j < list.length; j++) {
+    (function (cid) {
+      var rg = $('noiseRange_' + cid);
+      if (!rg) return;
+      rg.addEventListener('input', function () {
+        var v = spClampInt(rg.value, 0, 100, state.spSettings.noiseVol[cid]);
+        state.spSettings.noiseVol[cid] = v;
+        var val = $('noiseVal_' + cid); if (val) val.textContent = v + '%';
+        spNoiseSetChannelVol(cid);
+      });
+      rg.addEventListener('change', function () {
+        state.spSettings.noiseVol[cid] = spClampInt(rg.value, 0, 100, state.spSettings.noiseVol[cid]);
+        spNoiseClearPreset();
+        spSaveSettings();
+        spNoisePaint();
+      });
+    })(list[j].id);
+  }
+}
+function spNoiseAddChannel(rec) {
+  var s = state.spSettings;
+  if ((s.customChannels || []).length >= SP_CUSTOM_CHANNEL_MAX) {
+    spShowMsg($('noiseMsg'), '직접 추가한 채널은 최대 ' + SP_CUSTOM_CHANNEL_MAX + '개까지 만들 수 있어요.', 'err');
+    return false;
+  }
+  s.customChannels.push(rec);
+  s.noiseOn[rec.id] = true;
+  s.noiseVol[rec.id] = 70;
+  spNoiseClearPreset();
+  spSaveSettings();
+  spNoiseRenderChannels();
+  if (!spNoisePlaying) spNoiseStart(true); else spNoiseSyncCustom();
+  spNoisePaint();
+  spShowMsg($('noiseMsg'), '「' + rec.name + '」 채널을 추가했어요.', 'ok');
+  toast('채널을 추가했어요');
+  return true;
+}
+function spNoiseAddUrlChannel() {
+  var nameInp = $('noiseChName'), urlInp = $('noiseChUrl');
+  var url = String(urlInp ? urlInp.value : '').trim();
+  if (!/^https?:\/\/[^\s<>"']+$/.test(url) || url.length > 600) {
+    spShowMsg($('noiseMsg'), 'http(s)로 시작하는 오디오 URL을 입력해 주세요.', 'err');
+    if (urlInp && urlInp.focus) urlInp.focus();
+    return;
+  }
+  var name = spCleanLabel(nameInp ? nameInp.value : '', 30) || '내 채널';
+  var id = 'nc' + Date.now().toString(36) + Math.floor(Math.random() * 100000).toString(36);
+  if (spNoiseAddChannel({ id: id, name: name, kind: 'url', url: url, mime: '', size: 0, addedAt: Date.now() })) {
+    if (nameInp) nameInp.value = '';
+    if (urlInp) urlInp.value = '';
+  }
+}
+function spNoiseOnChannelFile(e) {
+  var input = (e && e.target) || $('noiseChFile');
+  var files = input && input.files ? input.files : [];
+  if (!files || !files.length) return;
+  var f = files[0];
+  try { input.value = ''; } catch (e1) {}
+  var nameInp = $('noiseChName');
+  var name = spCleanLabel(nameInp ? nameInp.value : '', 30) || spCleanLabel(String(f.name || '내 채널').replace(/\.[A-Za-z0-9]{2,5}$/, ''), 30) || '내 채널';
+  var extM = /\.([A-Za-z0-9]{2,5})$/.exec(String(f.name || ''));
+  var ext = extM ? extM[1].toLowerCase() : '';
+  var mime = String(f.type || '');
+  if (['mp3', 'wav', 'm4a', 'ogg', 'aac', 'flac', 'webm'].indexOf(ext) < 0 && mime.indexOf('audio/') !== 0) {
+    spShowMsg($('noiseMsg'), 'mp3·wav·m4a·ogg 오디오 파일만 추가할 수 있어요.', 'err');
+    return;
+  }
+  var size = Number(f.size) || 0;
+  if (size <= 0 || size > SP_TRACK_MAX_BYTES) {
+    spShowMsg($('noiseMsg'), '파일은 20MB 이하만 추가할 수 있어요.', 'err');
+    return;
+  }
+  if ((state.spSettings.customChannels || []).length >= SP_CUSTOM_CHANNEL_MAX) {
+    spShowMsg($('noiseMsg'), '직접 추가한 채널은 최대 ' + SP_CUSTOM_CHANNEL_MAX + '개까지 만들 수 있어요.', 'err');
+    return;
+  }
+  var id = 'nc' + Date.now().toString(36) + Math.floor(Math.random() * 100000).toString(36);
+  spShowMsg($('noiseMsg'), '채널 파일을 저장하는 중…', 'info');
+  var readP;
+  try {
+    if (typeof f.arrayBuffer === 'function') readP = f.arrayBuffer();
+    else readP = new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(fr.result); };
+      fr.onerror = function () { reject(new Error('read-failed')); };
+      fr.readAsArrayBuffer(f);
+    });
+  } catch (e2) { spShowMsg($('noiseMsg'), '파일을 읽지 못했어요.', 'err'); return; }
+  Promise.resolve(readP).then(function (buf) {
+    return spTrackStorePut({ id: id, name: name, mime: mime || ('audio/' + (ext || 'mpeg')), size: size, data: buf, addedAt: Date.now() });
+  }).then(function () {
+    if (spNoiseAddChannel({ id: id, name: name, kind: 'file', url: '', mime: mime || ('audio/' + (ext || 'mpeg')), size: size, addedAt: Date.now() }) && nameInp) nameInp.value = '';
+  }, function () {
+    spShowMsg($('noiseMsg'), '이 브라우저에서는 채널 파일을 저장하지 못했어요 (IndexedDB 사용 불가).', 'err');
+  });
+}
+function spNoiseDeleteChannel(id) {
+  var s = state.spSettings;
+  var meta = spNoiseMeta(id);
+  if (!meta) return;
+  spNoiseStopChannel(id);
+  spNoiseStopCustom(id);
+  if (meta.custom) {
+    var kept = [];
+    for (var i = 0; i < s.customChannels.length; i++) if (s.customChannels[i].id !== id) kept.push(s.customChannels[i]);
+    s.customChannels = kept;
+    if (meta.kind === 'file') spTrackStoreDelete(id).then(null, function () {});
+  } else {
+    if (!s.noiseDeleted) s.noiseDeleted = [];
+    if (s.noiseDeleted.indexOf(id) < 0) s.noiseDeleted.push(id);
+  }
+  delete s.noiseOn[id];
+  delete s.noiseVol[id];
+  spNoiseClearPreset();
+  var anyOn = false;
+  var all = spAllChannels();
+  for (var j = 0; j < all.length; j++) if (s.noiseOn[all[j].id]) anyOn = true;
+  if (spNoisePlaying && !anyOn) spNoisePlaying = false;
+  spSaveSettings();
+  spNoiseRenderChannels();
+  spNoisePaint();
+  spShowMsg($('noiseMsg'), '「' + meta.name + '」 채널을 삭제했어요.', 'ok');
+  toast('채널을 삭제했어요');
+}
+function spNoiseRestoreChannels() {
+  var s = state.spSettings;
+  s.noiseDeleted = [];
+  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) {
+    var id = SP_NOISE_CHANNELS[i].id;
+    if (s.noiseOn[id] === undefined) s.noiseOn[id] = false;
+    if (s.noiseVol[id] === undefined) s.noiseVol[id] = SP_NOISE_CHANNELS[i].defVol;
+  }
+  spSaveSettings();
+  spNoisePaint();
+  spShowMsg($('noiseMsg'), '기본 채널을 복원했어요.', 'ok');
+}
 function spNoisePaint() {
   var s = state.spSettings;
   var onCount = 0;
-  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) if (s.noiseOn[SP_NOISE_CHANNELS[i].id]) onCount++;
+  var allPaint = spAllChannels();
+  for (var i = 0; i < allPaint.length; i++) if (s.noiseOn[allPaint[i].id]) onCount++;
+  var restoreBtn = $('noiseChRestore');
+  if (restoreBtn) restoreBtn.hidden = !(s.noiseDeleted && s.noiseDeleted.length);
   var playBtn = $('noisePlayBtn');
   var status = $('noiseStatus');
   if (playBtn) {
@@ -18013,10 +17669,21 @@ function spNoisePaint() {
     var on = !!s.noiseOn[id];
     var vol = spClampInt(s.noiseVol[id], 0, 100, ch.defVol);
     var row = $('noiseRow_' + id), sw = $('noiseSw_' + id), rg = $('noiseRange_' + id), val = $('noiseVal_' + id);
-    if (row) row.classList.toggle('on', on);
+    if (row) { row.classList.toggle('on', on); row.style.display = (s.noiseDeleted && s.noiseDeleted.indexOf(id) >= 0) ? 'none' : ''; }
     if (sw) { sw.classList.toggle('on', on); sw.setAttribute('aria-checked', on ? 'true' : 'false'); }
     if (rg && String(rg.value) !== String(vol)) rg.value = String(vol);
     if (val) val.textContent = vol + '%';
+  }
+  var customsP = s.customChannels || [];
+  for (var cp = 0; cp < customsP.length; cp++) {
+    var cid2 = customsP[cp].id;
+    var con = !!s.noiseOn[cid2];
+    var cvol = spClampInt(s.noiseVol[cid2], 0, 100, 70);
+    var crow = $('noiseRow_' + cid2), csw = $('noiseSw_' + cid2), crg = $('noiseRange_' + cid2), cval = $('noiseVal_' + cid2);
+    if (crow) crow.classList.toggle('on', con);
+    if (csw) { csw.classList.toggle('on', con); csw.setAttribute('aria-checked', con ? 'true' : 'false'); }
+    if (crg && String(crg.value) !== String(cvol)) crg.value = String(cvol);
+    if (cval) cval.textContent = cvol + '%';
   }
   var presetIds = ['rainy', 'fire', 'deep'];
   var presetEls = ['noisePresetRainy', 'noisePresetFire', 'noisePresetDeep'];
@@ -18043,7 +17710,8 @@ function spNoiseRenderCustomPresets() {
   for (var i = 0; i < list.length; i++) {
     var p = list[i];
     var live = 0;
-    for (var k = 0; k < SP_NOISE_CHANNELS.length; k++) if (p.on[SP_NOISE_CHANNELS[k].id]) live++;
+    var allLive = spAllChannels();
+    for (var k = 0; k < allLive.length; k++) if (p.on[allLive[k].id]) live++;
     h += '<div class="ncp-row" id="ncpRow_' + esc(p.id) + '">'
       + '<span class="ncp-name">' + esc(p.name) + ' <span class="sdp-mini">' + live + '채널 · 마스터 ' + p.master + '% · 톤 ' + p.tone + '</span></span>'
       + '<button type="button" class="ncp-btn" data-act="noise-preset-apply" data-arg="' + esc(p.id) + '">적용</button>'
@@ -18062,12 +17730,13 @@ function spNoiseSaveCustomPreset() {
   }
   var s = state.spSettings;
   var anyOn = false;
-  for (var i = 0; i < SP_NOISE_CHANNELS.length; i++) if (s.noiseOn[SP_NOISE_CHANNELS[i].id]) anyOn = true;
+  var allSave = spAllChannels();
+  for (var i = 0; i < allSave.length; i++) if (s.noiseOn[allSave[i].id]) anyOn = true;
   if (!anyOn) {
     spShowMsg($('noiseMsg'), '먼저 켤 채널을 하나 이상 골라 주세요.', 'err');
     return;
   }
-  var ch = spCleanChannels({ on: s.noiseOn, vol: s.noiseVol }, false, s.noiseVol);
+  var ch = spCleanChannels({ on: s.noiseOn, vol: s.noiseVol }, false, s.noiseVol, spAllChannels());
   var existing = null;
   for (var j = 0; j < s.customPresets.length; j++) if (s.customPresets[j].name === name) existing = s.customPresets[j];
   var rec = {
@@ -18095,8 +17764,9 @@ function spNoiseApplyCustomPreset(id) {
   var p = null;
   for (var i = 0; i < s.customPresets.length; i++) if (s.customPresets[i].id === id) p = s.customPresets[i];
   if (!p) return;
-  for (var k = 0; k < SP_NOISE_CHANNELS.length; k++) {
-    var ch = SP_NOISE_CHANNELS[k];
+  var allApply = spAllChannels();
+  for (var k = 0; k < allApply.length; k++) {
+    var ch = allApply[k];
     s.noiseOn[ch.id] = !!p.on[ch.id];
     s.noiseVol[ch.id] = spClampInt(p.vol[ch.id], 0, 100, ch.defVol);
   }
@@ -18107,7 +17777,10 @@ function spNoiseApplyCustomPreset(id) {
   spNoiseApplyMaster();
   spNoiseApplyTone();
   var ctx = spNoiseEnsureCtx();
-  if (!ctx) {
+  var customOnP = false;
+  var customsP2 = s.customChannels || [];
+  for (var cp2 = 0; cp2 < customsP2.length; cp2++) if (s.noiseOn[customsP2[cp2].id]) customOnP = true;
+  if (!ctx && !customOnP) {
     spNoisePaint();
     spShowMsg($('noiseMsg'), '이 기기에서는 소리를 재생할 수 없어요.', 'err');
     return;
@@ -18877,6 +18550,7 @@ function spRenderSideStudy() {
   spSyncPomoForm();
   spPomoPaint();
   spRenderPomoStats();
+  spNoiseRenderChannels();
   spNoisePaint();
   spNoiseRenderCustomPresets();
   spRenderTracks();
@@ -18984,6 +18658,8 @@ function spInitSideStudy() {
   }
   var tf = $('noiseTrackFile');
   if (tf) tf.addEventListener('change', spTrackOnFile);
+  var cf = $('noiseChFile');
+  if (cf) cf.addEventListener('change', spNoiseOnChannelFile);
   spRenderSideStudy();
 }
 
@@ -19295,6 +18971,9 @@ function handleAction(act, arg) {
     case 'noise-toggle': if (spNoisePlaying) spNoiseStop(false); else spNoiseStart(false); break;
     case 'noise-preset': spNoiseUseBuiltinPreset(arg); break;
     case 'noise-ch-toggle': spNoiseToggleChannel(arg); break;
+    case 'noise-ch-delete': spNoiseDeleteChannel(arg); break;
+    case 'noise-ch-add-url': spNoiseAddUrlChannel(); break;
+    case 'noise-ch-restore': spNoiseRestoreChannels(); break;
     case 'noise-sync-toggle': spNoiseToggleSync(); break;
     case 'noise-preset-save': spNoiseSaveCustomPreset(); break;
     case 'noise-preset-apply': spNoiseApplyCustomPreset(arg); break;
@@ -19603,6 +19282,24 @@ function registerServiceWorker() {
     if (p && typeof p.then === 'function') p.then(null, function () {});
   } catch (e) {}
 }
+function cleanupDocsToeicOnly() {
+  try {
+    if (lsGet('asn_doc_cleanup_toeic_v53') === '1') return;
+    var notes = readJsonArray('asn_notes');
+    var kept = [];
+    for (var i = 0; i < notes.length; i++) {
+      var n = notes[i] || {};
+      var title = String(n.title || '');
+      var subject = String(n.subject || '');
+      if (title.indexOf('토익') >= 0 || subject.indexOf('토익') >= 0) kept.push(n);
+    }
+    if (kept.length !== notes.length) lsSet('asn_notes', JSON.stringify(kept));
+    lsDel('asn_builtin_hidden');
+    lsDel('asn_deleted_toeic-starter');
+    lsSet('asn_doc_cleanup_toeic_v53', '1');
+    invalidateNoteCaches();
+  } catch (e) {}
+}
 function init() {
   // sessionStorage 복원 (localStorage에는 아무것도 쓰지 않는다)
   applyBrand();
@@ -19611,6 +19308,7 @@ function init() {
   applySidebarState();
   setDrawerOpen(false);
   hideUndoBar();
+  cleanupDocsToeicOnly();
   trashPruneExpired();
   initChat();
   var savedTab = ssGet('asn_s_tab');
@@ -19738,6 +19436,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=3"></script>
-<script src="./ui.js?v=52"></script>
+<script src="./ui.js?v=53"></script>
 </body>
 </html>

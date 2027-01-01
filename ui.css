@@ -316,3 +316,9 @@ html[data-theme="light"] .set-item,html[data-theme="light"] .sync-status-box,htm
   html body .pl-kind,html body .diag-weak-tag,
   html body .img-chip-thumb.noimg,html body .key-hints kbd{font-size:11px!important}
 }
+
+/* ---------- v34: AI 탭 스터디 버튼이 보내기 버튼을 가리지 않게 상단으로 이동 ---------- */
+body.ui-tab-ai .study-panel-btn{
+  top:calc(84px + env(safe-area-inset-top))!important;
+  bottom:auto!important;
+}

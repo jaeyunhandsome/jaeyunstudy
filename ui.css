@@ -571,3 +571,32 @@ body.study-panel-open .side-study{pointer-events:auto!important}
 @media(min-width:1100px){
   .side-study .sdp-scroll{grid-auto-rows:min-content;align-content:start}
 }
+
+/* ---------- v48: 뽀모도로 스크롤 근본 수정 ----------
+   v47까지는 내부 .sdp-scroll이 스크롤 컨테이너였으나, flex/grid 높이 계산에서
+   컨테이너 높이가 내용 높이로 잡혀 scrollHeight==clientHeight가 되고 넘친 카드가
+   패널 overflow:hidden에 잘린 채 휠/PageDown/End가 전혀 먹지 않았다.
+   내부 컨테이너를 폐지하고 패널(.side-study) 자체를 유일한 스크롤 컨테이너로 만든다:
+   패널은 fixed top:0/bottom:탭바 높이로 뷰포트에 묶여 있어 반드시 넘치고,
+   .sdp-scroll은 내용 높이 그대로 펼쳐진다. PC·모바일 공통. */
+body.study-panel-open .side-study{
+  display:block!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  pointer-events:auto!important;
+  scrollbar-gutter:stable;
+}
+.side-study .sdp-head{position:sticky;top:0;z-index:2;background:#000}
+html[data-theme="light"] .side-study .sdp-head{background:var(--ground)}
+.side-study .sdp-scroll{
+  flex:none!important;height:auto!important;max-height:none!important;
+  min-height:0!important;overflow:visible!important;
+}
+@media(max-width:1099.98px){
+  .side-study .sdp-scroll{display:flex;flex-direction:column;gap:10px}
+}
+@media(min-width:1100px){
+  .side-study .sdp-scroll{grid-auto-rows:min-content;align-content:start}
+}
+.sdp-scroll>.sdp-card{flex:0 0 auto;min-height:min-content}

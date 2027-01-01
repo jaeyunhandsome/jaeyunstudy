@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=62">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=62">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=62">
-<link rel="manifest" href="./manifest.webmanifest?v=62">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=63">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=63">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=63">
+<link rel="manifest" href="./manifest.webmanifest?v=63">
 <link rel="stylesheet" href="./plus.css?v=4">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1545,7 +1545,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=62">
+<link rel="stylesheet" href="./ui.css?v=63">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -1763,7 +1763,7 @@
       <div id="quizNoteChips" class="chiprow" aria-label="노트 필터"></div>
       <div id="quizModes" class="seg" role="tablist" aria-label="퀴즈 모드"></div>
       <div id="quizKeyHints" class="key-hints" aria-hidden="true">
-        <span><kbd>1</kbd>–<kbd>4</kbd> 보기 선택 (OX: <kbd>1</kbd>=O · <kbd>2</kbd>=X)</span>
+        <span><kbd>1</kbd>–<kbd>4</kbd> 보기 선택 (OX: <kbd>1</kbd> = O · <kbd>2</kbd> = X)</span>
         <span><kbd>Enter</kbd> 다음 문제</span>
       </div>
       <div class="row-tools quiz-tools">
@@ -1936,7 +1936,7 @@
               <label class="sdp-noise-label" for="noiseSw_rain"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18.6 8 3.8 3.8 0 0 1 17.5 15z"/><path d="M8 18l-1 2M12.5 18l-1 2M17 18l-1 2"/></svg> 빗소리</label>
               <span class="sdp-noise-val" id="noiseVal_rain">70%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_rain" data-act="noise-ch-toggle" data-arg="rain" aria-label="빗소리 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
-              <button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="rain" aria-label="빗소리 채널 삭제">삭제</button>
+              <details class="noise-menu"><summary aria-label="채널 메뉴">⋯</summary><button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="rain" aria-label="빗소리 채널 삭제">채널 삭제</button></details>
             </div>
             <input type="range" class="sdp-range" id="noiseRange_rain" min="0" max="100" step="1" value="70" aria-label="빗소리 볼륨">
           </div>
@@ -1945,7 +1945,7 @@
               <label class="sdp-noise-label" for="noiseSw_fire"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1.5-4C15 8 14 9 13 9c.5-2 0-4-1-6z"/><path d="M12 21a6 6 0 0 1-6-6c0-2 1-3.5 2-5"/></svg> 모닥불</label>
               <span class="sdp-noise-val" id="noiseVal_fire">70%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_fire" data-act="noise-ch-toggle" data-arg="fire" aria-label="모닥불 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
-              <button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="fire" aria-label="모닥불 채널 삭제">삭제</button>
+              <details class="noise-menu"><summary aria-label="채널 메뉴">⋯</summary><button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="fire" aria-label="모닥불 채널 삭제">채널 삭제</button></details>
             </div>
             <input type="range" class="sdp-range" id="noiseRange_fire" min="0" max="100" step="1" value="70" aria-label="모닥불 볼륨">
           </div>
@@ -1954,7 +1954,7 @@
               <label class="sdp-noise-label" for="noiseSw_cafe"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 5c0-1 .8-1 .8-2M11 5c0-1 .8-1 .8-2"/></svg> 카페·백색소음</label>
               <span class="sdp-noise-val" id="noiseVal_cafe">65%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_cafe" data-act="noise-ch-toggle" data-arg="cafe" aria-label="카페·백색소음 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
-              <button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="cafe" aria-label="카페·백색소음 채널 삭제">삭제</button>
+              <details class="noise-menu"><summary aria-label="채널 메뉴">⋯</summary><button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="cafe" aria-label="카페·백색소음 채널 삭제">채널 삭제</button></details>
             </div>
             <input type="range" class="sdp-range" id="noiseRange_cafe" min="0" max="100" step="1" value="65" aria-label="카페·백색소음 볼륨">
           </div>
@@ -1963,7 +1963,7 @@
               <label class="sdp-noise-label" for="noiseSw_waves"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 14c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></svg> 파도·바람</label>
               <span class="sdp-noise-val" id="noiseVal_waves">70%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_waves" data-act="noise-ch-toggle" data-arg="waves" aria-label="파도·바람 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
-              <button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="waves" aria-label="파도·바람 채널 삭제">삭제</button>
+              <details class="noise-menu"><summary aria-label="채널 메뉴">⋯</summary><button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="waves" aria-label="파도·바람 채널 삭제">채널 삭제</button></details>
             </div>
             <input type="range" class="sdp-range" id="noiseRange_waves" min="0" max="100" step="1" value="70" aria-label="파도·바람 볼륨">
           </div>
@@ -1972,7 +1972,7 @@
               <label class="sdp-noise-label" for="noiseSw_brown"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> 깊은 집중 (브라운)</label>
               <span class="sdp-noise-val" id="noiseVal_brown">65%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_brown" data-act="noise-ch-toggle" data-arg="brown" aria-label="깊은 집중 브라운 노이즈 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
-              <button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="brown" aria-label="깊은 집중 채널 삭제">삭제</button>
+              <details class="noise-menu"><summary aria-label="채널 메뉴">⋯</summary><button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="brown" aria-label="깊은 집중 채널 삭제">채널 삭제</button></details>
             </div>
             <input type="range" class="sdp-range" id="noiseRange_brown" min="0" max="100" step="1" value="65" aria-label="깊은 집중 볼륨">
           </div>
@@ -2425,8 +2425,8 @@ var BUILTIN_NOTES = [
     points: [
       '① 시제 — 현재완료(have/has + p.p.)는 과거의 일이 지금까지 이어지거나 경험을 말할 때 쓴다. since/for + 기간, over the past ~ years와 자주 나온다. By the time + 주어 + 과거 동사가 오면 주절에는 더 먼저 일어난 일이므로 과거완료(had + p.p.)를 쓴다. when·until·before·if·unless 같은 시간·조건 부사절 안에서는 미래의 일이어도 현재시제를 쓴다(will을 쓰지 않는다). 예: The shipment will arrive as soon as it clears customs.',
       '② 주어-동사 수일치 — 주어가 길어도 핵심 명사에 동사를 맞춘다. Each / Every / One of + 복수명사는 단수 동사, A number of + 복수명사(~많은)는 복수 동사, The number of + 복수명사(~의 수)는 단수 동사다. 동명사·to부정사 주어도 단수다. Either A or B · Neither A nor B는 동사가 가까운 B에 일치한다.',
-      '③ 관계사 — 선행사가 있으면 who(사람)·which(사물)·that(둘 다)·whose(소유격)를 쓰고, 뒤에는 주어나 목적어가 빠진 불완전한 절이 온다. 뒤에 주어+동사가 완전한 절이면 장소 where · 시간 when · 이유 why 같은 관계부사를 쓴다. 선행사가 없으면 what(= the thing(s) that)을 쓴다.',
-      '④ 분사구문 — 의미상 주어가 주절 주어와 같고 능동 관계면 현재분사(-ing), 수동 관계면 과거분사(p.p.)로 시작한다. 예: Written in plain English, the manual is easy to read.(manual이 written되는 수동 관계) 이유·시간·조건·부대상황을 나타낸다.',
+      '③ 관계사 — 선행사가 있으면 who(사람)·which(사물)·that(둘 다)·whose(소유격)를 쓰고, 뒤에는 주어나 목적어가 빠진 불완전한 절이 온다. 뒤에 주어+동사가 완전한 절이면 장소 where · 시간 when · 이유 why 같은 관계부사를 쓴다. 선행사가 없으면 what (= the thing(s) that)을 쓴다.',
+      '④ 분사구문 — 의미상 주어가 주절 주어와 같고 능동 관계면 현재분사(-ing), 수동 관계면 과거분사(p.p.)로 시작한다. 예: Written in plain English, the manual is easy to read. (manual이 written되는 수동 관계) 이유·시간·조건·부대상황을 나타낸다.',
       '⑤ 전치사 vs 접속사 — 뒤에 명사(구)만 오면 전치사 despite · because of · due to · in spite of · during, 뒤에 주어+동사 절이 오면 접속사 although · because · while · since를 쓴다. However는 부사라서 두 절을 직접 잇지 못하고, 문장 앞이나 세미콜론 뒤에 온다.',
       '⑥ 빈출 핵심 어휘 — 사무·회의: agenda(의제), minutes(회의록), deadline(마감일), reschedule(일정 변경), postpone(연기); 거래·회계: invoice(청구서), receipt(영수증), refund(환불), reimbursement(비용 상환), revenue(수익), expense(비용); 인사·채용: applicant(지원자), recruit(채용하다), promote(승진시키다), resign(사직하다), vacancy(공석); 준수·담당: comply with(~을 준수하다), be in charge of(~을 담당하다), in advance(미리), on behalf of(~을 대표하여), regarding(~에 관하여), be eligible for(~할 자격이 있다).',
       '⑦ 시험 구조 — TOEIC Listening & Reading은 총 200문항 990점 만점(LC 100문항 495점 + RC 100문항 495점)이고 약 2시간이다. LC는 Part 1(사진 묘사 6문) · Part 2(응답 25문) · Part 3(대화 39문) · Part 4(담화 30문), RC는 Part 5(단문 공란 30문) · Part 6(장문 공란 16문) · Part 7(독해 54문)이다.',
@@ -3560,7 +3560,10 @@ function renderHeadMeta() {
 }
 function chipHtml(act, arg, label, count, on) {
   var c = (count === null || count === undefined) ? '' : ' <span class="q">' + count + '</span>';
-  return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-arg="' + esc(arg) + '">' + esc(label) + c + '</button>';
+  var lab = String(label);
+  if (lab.indexOf('<svg') === 0) { var e = lab.indexOf('</svg>'); if (e >= 0) lab = lab.slice(0, e + 6) + esc(lab.slice(e + 6)); else lab = esc(lab); }
+  else lab = esc(lab);
+  return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-arg="' + esc(arg) + '">' + lab + c + '</button>';
 }
 function setTab(tab) {
   if (TAB_IDS.indexOf(tab) < 0) tab = 'notes';
@@ -6550,7 +6553,7 @@ function renderMatFeedback() {
   var genBtn = $('aiGenBtn');
   if (genBtn) {
     genBtn.disabled = !!(state.aiBusy || state.matPdfExtracting);
-    genBtn.textContent = state.aiBusy ? 'AI가 분석 중…' : '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg> AI로 자동 정리';
+    genBtn.innerHTML = state.aiBusy ? 'AI가 분석 중…' : '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg> AI로 자동 정리';
   }
   var saved = $('aiSavedLine');
   if (saved) { saved.textContent = state.aiSavedText || ''; saved.hidden = !state.aiSavedText; }
@@ -7227,7 +7230,7 @@ function renderRecUi() {
     var onThis = !!st.active && st.target === tg;
     var pendingThis = !st.active && !!(st.pending) && st.pending === tg;
     if (btn) {
-      btn.textContent = onThis ? '■ 녹음 중지' : '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> 녹음';
+      btn.innerHTML = onThis ? '■ 녹음 중지' : '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> 녹음';
       btn.setAttribute('aria-pressed', onThis ? 'true' : 'false');
       if (btn.classList && typeof btn.classList.toggle === 'function') btn.classList.toggle('rec-on', onThis);
     }
@@ -10080,8 +10083,8 @@ function renderAiChat() {
   var provHint = $('chatProvHint');
   if (provHint) {
     var provNow = getAiProvider();
-    if (provNow === 'openrouter' && !getOpenRouterKey()) { provHint.hidden = false; provHint.textContent = 'OpenRouter API 키가 아직 없어요. <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg> 설정 → AI 설정 → OpenRouter에서 키를 저장하면 바로 대화할 수 있어요.'; }
-    else if (provNow === 'gemini' && !getApiKey()) { provHint.hidden = false; provHint.textContent = 'Gemini API 키가 아직 없어요. <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg> 설정 → AI 설정에서 키를 저장하면 바로 대화할 수 있어요.'; }
+    if (provNow === 'openrouter' && !getOpenRouterKey()) { provHint.hidden = false; provHint.innerHTML = 'OpenRouter API 키가 아직 없어요. <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg> 설정 → AI 설정 → OpenRouter에서 키를 저장하면 바로 대화할 수 있어요.'; }
+    else if (provNow === 'gemini' && !getApiKey()) { provHint.hidden = false; provHint.innerHTML = 'Gemini API 키가 아직 없어요. <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg> 설정 → AI 설정에서 키를 저장하면 바로 대화할 수 있어요.'; }
     else { provHint.hidden = true; provHint.textContent = ''; }
   }
 
@@ -14081,7 +14084,7 @@ function studyExamFormHtml() {
     + '</div>';
   h += '<div class="exam-form-row two">'
     + '<input id="examSubjectInput" aria-label="시험 과목" class="input" type="text" placeholder="과목 (선택)" autocomplete="off" maxlength="24" data-exam-field="subject" value="' + esc(f.subject || '') + '">'
-    + '<input id="examDateInput" class="input" type="date" lang="ko-KR" data-exam-field="date" aria-label="시험 날짜 (연-월-일)" title="연-월-일 형식으로 골라 주세요" value="' + esc(f.date || '') + '">'
+    + '<input id="examDateInput" class="input" type="text" inputmode="numeric" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" placeholder="연-월-일 (예: 2027-03-02)" lang="ko-KR" data-exam-field="date" aria-label="시험 날짜 (연-월-일)" title="연-월-일 형식으로 입력해 주세요" value="' + esc(f.date || '') + '">'
     + '</div>';
   if (state.examErr) h += '<p id="examErr" class="form-err" role="alert">' + esc(state.examErr) + '</p>';
   h += '<div class="confirm-row">'
@@ -17504,7 +17507,7 @@ function spNoiseRenderChannels() {
       + '<div class="sdp-noise-head"><span class="sdp-noise-label">' + esc(c.name) + ' <span class="sdp-mini">' + (c.kind === 'url' ? 'URL' : '파일') + '</span></span>'
       + '<span class="sdp-noise-val" id="noiseVal_' + esc(c.id) + '">' + vol + '%</span>'
       + '<button type="button" class="switch' + (on ? ' on' : '') + '" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" id="noiseSw_' + esc(c.id) + '" data-act="noise-ch-toggle" data-arg="' + esc(c.id) + '" aria-label="' + esc(c.name + ' 켜기·끄기') + '"><span class="switch-knob" aria-hidden="true"></span></button>'
-      + '<button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="' + esc(c.id) + '" aria-label="' + esc(c.name + ' 채널 삭제') + '">삭제</button></div>'
+      + '<details class="noise-menu"><summary aria-label="채널 메뉴">⋯</summary><button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="' + esc(c.id) + '" aria-label="' + esc(c.name + ' 채널 삭제') + '">채널 삭제</button></details></div>'
       + '<input type="range" class="sdp-range" id="noiseRange_' + esc(c.id) + '" min="0" max="100" step="1" value="' + vol + '" aria-label="' + esc(c.name + ' 볼륨') + '">'
       + '</div>';
   }
@@ -19506,6 +19509,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=5"></script>
-<script src="./ui.js?v=62"></script>
+<script src="./ui.js?v=63"></script>
 </body>
 </html>

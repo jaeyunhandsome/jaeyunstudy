@@ -896,3 +896,38 @@ html[data-theme="light"] .nc-sub{color:#171b26}
 .sdp-scroll>.sdp-card:nth-child(2) .pw-lab{flex:0 0 auto;line-height:1.4;padding-top:2px}
 .sdp-scroll>.sdp-card:nth-child(2) .sdp-sub-head{flex:0 0 auto;line-height:1.4;margin-top:4px}
 .sdp-scroll>.sdp-card:nth-child(2) .sdp-heat{flex:0 0 auto}
+
+/* ---------- v63: 리뷰 2차 ---------- */
+html[data-theme="light"] .fc-badge.cloze{color:#171b26;background:#e9e9ee;border-color:#c9ccd4}
+html[data-theme="light"] .ai-issue-link{color:#171b26;background:#e9e9ee;border-color:#c9ccd4}
+html[data-theme="light"] .ai-key-guide-steps b,html[data-theme="light"] .ai-guide b{color:#171b26}
+html[data-theme="light"] .cite-pill,html[data-theme="light"] .ctx-chip.open,html[data-theme="light"] .trash-kind,html[data-theme="light"] .chat-media-pdf{color:#171b26;background:#e9e9ee;border-color:#c9ccd4}
+/* 노트 첫 화면 86px 초과 해소 + 새로 만들기 높이 일치 */
+.ui-home-head{padding:2px 2px 0}
+.ui-subnav button{min-height:38px;padding:7px 16px}
+.ui-viewtoggle{font-size:16px;padding:4px 2px}
+.note-grid{gap:16px 18px!important;align-items:stretch}
+.note-card .nc-summary{min-height:96px;-webkit-line-clamp:5}
+.ui-create-card{height:100%!important;min-height:0!important;align-self:stretch}
+.note-grid.ui-list .ui-create-card{height:56px!important;min-height:56px!important}
+.wrap{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+/* 설정 중앙 스크롤바 정리 */
+#aiSetOverlay .ai-sheet{scrollbar-width:none!important}
+#aiSetOverlay .ai-sheet::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+/* 카드·시험 하단 고정 바 여백 */
+#viewCards,#viewQuiz{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.flash-actions,.skim-actions{margin-bottom:12px}
+/* 카드 필터 4줄 -> 2줄: queue+status / subject+note 한 줄씩 */
+#viewCards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px}
+#viewCards>*{grid-column:1/-1;min-width:0}
+#viewCards #cardQueueChips{grid-column:1}
+#viewCards #cardStatusChips{grid-column:2}
+#viewCards #cardSubjectChips{grid-column:1}
+#viewCards #cardNoteChips{grid-column:2}
+#viewCards .chiprow{margin:0 0 8px}
+/* 백색소음 삭제 메뉴 격리 */
+.noise-menu{position:relative;flex:0 0 auto;margin-left:10px}
+.noise-menu summary{list-style:none;cursor:pointer;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:var(--quiet);font-size:18px}
+.noise-menu summary::-webkit-details-marker{display:none}
+.noise-menu .ncp-btn.danger{position:absolute;right:0;top:34px;z-index:30;white-space:nowrap;background:#2c2c2e;border:1px solid var(--bad-line);color:var(--bad);border-radius:10px;padding:8px 12px;margin:0!important;font-size:12.5px}
+html[data-theme="light"] .noise-menu .ncp-btn.danger{background:#fff}

@@ -39,21 +39,22 @@
   * - 백색소음 자연스러움 개선(긴 스테레오 루프·공간 울림·제목에 맞는 질감) 배포에서 CACHE_NAME을 jaeyunstudy-v45로 올려 이전 앱 셸 캐시(jaeyunstudy-v44)를 활성화 시 정리한다.
   * - 플리 유튜브 연관검색어 4개 선택지(suggestqueries JSONP, API 키 없음) 배포에서 CACHE_NAME을 jaeyunstudy-v48으로 올려 이전 앱 셸 캐시(jaeyunstudy-v45)를 활성화 시 정리한다.
  * - 뽀모도로 스크롤 끝 여백 확대(마지막 카드 하단이 탭바에 잘리지 않게) 배포에서 CACHE_NAME을 jaeyunstudy-v49로 올려 이전 앱 셸 캐시(jaeyunstudy-v48)를 활성화 시 정리한다.
+ * - 뽀모도로 카드 칸 정렬(열 너비·행 높이·간격·내부 여백 통일) 배포에서 CACHE_NAME을 jaeyunstudy-v50으로 올려 이전 앱 셸 캐시(jaeyunstudy-v49)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v49';
+var CACHE_NAME = 'jaeyunstudy-v50';
 
 var APP_SHELL = [
   './',
   './index.html',
   './plus.js?v=3',
   './plus.css?v=3',
-  './ui.js?v=49',
-  './ui.css?v=49',
-  './manifest.webmanifest?v=49',
-  './favicon.png?v=49',
-  './apple-touch.png?v=49',
-  './icon-192.png?v=49',
-  './icon-512.png?v=49'
+  './ui.js?v=50',
+  './ui.css?v=50',
+  './manifest.webmanifest?v=50',
+  './favicon.png?v=50',
+  './apple-touch.png?v=50',
+  './icon-192.png?v=50',
+  './icon-512.png?v=50'
 ];
 
 /* 절대 캐시하지 않는 외부 API 호스트 */

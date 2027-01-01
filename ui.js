@@ -224,14 +224,12 @@
     }
     if (msgs && window.MutationObserver) new MutationObserver(syncGreet).observe(msgs, { childList: true });
     syncGreet();
-    /* 입력창: + 첨부 토글 · 빠른 답변 · 원형 전송 */
+    /* 입력창: + 첨부 토글 · 원형 전송 */
     var compose = $('chatCompose');
     var row = compose ? compose.querySelector('.confirm-row') : null;
     if (row) {
       var attach = el('button', 'ui-attach-btn', '+'); attach.type = 'button'; attach.setAttribute('aria-label', '첨부 열기');
       attach.addEventListener('click', function () { viewAi.classList.toggle('ui-ai-attach'); });
-      var fast = el('span', 'ui-fast', '빠른 답변');
-      row.insertBefore(fast, row.firstChild);
       row.insertBefore(attach, row.firstChild);
     }
     var send = $('chatSendBtn');

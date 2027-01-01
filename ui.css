@@ -374,3 +374,24 @@ body.ui-tab-ai .wrap{padding-bottom:0}
 #chatInput{font-size:17px}
 #chatSendBtn{width:44px;height:44px;min-height:44px}
 .ui-fast{font-size:15px}
+
+/* ---------- v37: AI 입력창 탭바 잘림 수정 ---------- */
+/* dvh 높이 계산 대신 AI 화면을 탭바 위 영역에 고정: 탭바 높이(8+56+10+safe-area)만큼 띄워
+   입력창 전체가 탭바 바로 위 12px 간격으로 온전히 보이게 한다 (아래 빈칸 없음) */
+#viewAi{
+  position:fixed;top:0;left:0;right:0;
+  bottom:calc(74px + env(safe-area-inset-bottom));
+  height:auto;min-height:0;
+  width:100%;max-width:880px;margin:0 auto;
+  padding:calc(14px + env(safe-area-inset-top)) 18px 12px;
+  box-sizing:border-box;z-index:30;background:#000;overflow:hidden;
+}
+html[data-theme="light"] #viewAi{background:var(--ground)}
+#viewAi[hidden]{display:none!important}
+.ui-ai-greet{padding-top:clamp(20px,9vh,84px)}
+#viewAi .chat-top{flex:0 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#viewAi #chatMsgs{flex:1 1 auto;min-height:0;overflow-y:auto}
+#viewAi .chat-compose{flex:0 0 auto;margin-top:0}
+@media(min-width:1100px){
+  body.study-panel-open #viewAi{left:12px;right:calc(min(480px,42vw) + 12px);margin:0}
+}

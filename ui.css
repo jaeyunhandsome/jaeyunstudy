@@ -784,3 +784,13 @@ body.study-panel-open .side-study{padding-top:8px!important;padding-bottom:calc(
   .side-study .sdp-noise-head{min-height:32px}
   .side-study .sdp-noise-ch .sdp-range{height:18px}
 }
+
+/* ---------- v59: 집중 기록 카드 겹침 수정 ----------
+   반반 높이로 카드가 압축될 때 flex 자식이 내용보다 작게 줄어
+   이번 주 막대 아래 요일 라벨이 '최근 4주 잔디' 문구와 겹쳤다.
+   집중 기록 카드 자식은 줄지 않게 고정하고, 늘어난 만큼 막대·잔디
+   크기를 살짝 줄여 전체 한 화면 압축과 반반 정렬을 유지한다. */
+.sdp-scroll>.sdp-card:nth-child(2)>*{flex:0 0 auto}
+.side-study .sdp-week{height:60px}
+.side-study .pw-lab{line-height:1.3}
+.side-study .sdp-heat{max-width:152px}

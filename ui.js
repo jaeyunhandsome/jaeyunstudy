@@ -28,7 +28,15 @@
     compose: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/><path d="M14 6l4 4"/></svg>',
     cal: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
   };
+  function closeSettings() {
+    var ov = $('aiSetOverlay');
+    if (ov && !ov.hidden) {
+      var c = ov.querySelector('[data-act="ai-settings-close"]');
+      if (c) c.click(); else ov.hidden = true;
+    }
+  }
   function goTab(name) {
+    closeSettings();
     var b = document.querySelector('#tabbar [data-arg="' + name + '"]');
     if (b) b.click();
     window.scrollTo({ top: 0 });

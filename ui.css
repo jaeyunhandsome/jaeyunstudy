@@ -129,6 +129,8 @@ body{background:#000;color:#fff;padding-bottom:calc(86px + env(safe-area-inset-b
 #viewAi.ui-ai-tools #chatRenameBtn,#viewAi.ui-ai-tools #chatDeleteBtn{display:inline-flex}
 
 /* ---------- 설정 ---------- */
+/* 설정 오버레이는 하단 탭바(z80) 아래에 둬서 탭바로 다른 화면 이동 가능 */
+#aiSetOverlay{z-index:70}
 .ai-overlay{background:#000!important;padding:0!important;align-items:stretch!important;justify-content:center}
 .ai-sheet{background:#000!important;border:0!important;border-radius:0!important;width:min(680px,100%)!important;max-height:none!important;height:100dvh;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom))!important}
 .ai-sheet-head{justify-content:center;position:relative}

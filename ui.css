@@ -161,8 +161,12 @@ details,.confirm-box{background:#1c1c1e;border-radius:20px}
 
 /* 토스트가 탭바에 가리지 않게 */
 .toast{bottom:calc(100px + env(safe-area-inset-bottom))!important}
+@media(max-width:700px){
+  .ui-exam-kicker{font-size:16px}
+  .ui-exam-title{font-size:24px;margin-top:10px}
+  .ui-exam-desc{font-size:16px}
+}
 @media(max-width:420px){
-  .ui-exam-title{font-size:30px}
   .ui-answer-card{padding:16px}
   .ui-answer-grid{gap:14px 12px}
   .ui-answer-row{gap:5px;font-size:15px}

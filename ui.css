@@ -717,3 +717,26 @@ body{scrollbar-gutter:stable}
 .ai-sheet .set-item,.ai-sheet .sync-status-box{font-size:14.5px;padding:14px}
 .ai-sheet .sec-title{font-size:16px}
 .ai-sheet h3{font-size:15px}
+
+/* ---------- v57: 뽀모도로 카드 반반 배치 (백색소음 전체 높이와 맞춤) ----------
+   PC 3열: 1열 뽀모도로(위 반)+내 오디오(아래 반),
+   2열 집중 기록(위 반)+플리(아래 반), 3열 백색소음 전체 높이.
+   두 행을 1fr 1fr로 나눠 반반 높이를 맞추고, 백색소음은 두 행을 스팬해
+   전체 높이가 나머지 두 열과 같아진다. 컨테이너는 문서 흐름(v52)이라
+   높이가 내용 기준으로 잡혀 휠 스크롤이 유지된다.
+   모바일(<1100px)은 기존 세로 배치 그대로. */
+@media(min-width:1100px){
+  .side-study .sdp-scroll{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-template-areas:"pomo record noise" "audio playlist noise"!important;
+    grid-template-rows:1fr 1fr!important;
+    grid-auto-rows:auto!important;
+    align-items:stretch!important;align-content:start!important;
+  }
+  .sdp-scroll>.sdp-card:nth-child(1){grid-area:pomo}
+  .sdp-scroll>.sdp-card:nth-child(2){grid-area:record}
+  .sdp-scroll>.sdp-card:nth-child(3){grid-area:noise}
+  .sdp-scroll>.sdp-card:nth-child(4){grid-area:audio}
+  .sdp-scroll>.sdp-card:nth-child(5){grid-area:playlist;grid-column:auto}
+  .sdp-scroll>.sdp-card{height:auto;align-self:stretch;min-height:0}
+}

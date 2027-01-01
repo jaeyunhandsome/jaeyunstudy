@@ -1,0 +1,156 @@
+/* JaeyunStudy UI 개편 — 첨부 스크린샷(검정 배경·회색 카드·흰 글자·하단 아이콘 탭바) 구조
+   기존 기능·데이터·동기화는 그대로 두고 화면 구조만 바꾼다. */
+:root{
+  --ground:#000; --card:#1c1c1e; --fill:#2c2c2e; --panel:#2c2c2e; --line:#2a2a2c;
+  --text:#fff; --quiet:#aeaeb2; --faint:#8e8e93;
+  --purple:#fff; --purple-soft:rgba(255,255,255,.14); --purple-line:rgba(255,255,255,.38);
+  --on-purple:#000;
+}
+html{background:#000}
+body{background:#000;color:#fff;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+/* 기존 상단 헤더/사이드바/서랍은 하단 탭바로 대체 */
+.top,#drawerDim,#sidebarOpenBtn{display:none!important}
+.wrap{display:block!important;width:100%;max-width:880px;margin:0 auto;padding:0 18px calc(30px + env(safe-area-inset-bottom))}
+#main{display:block;padding-top:calc(14px + env(safe-area-inset-top))!important;min-width:0}
+.view{gap:14px}
+.card{background:#1c1c1e;border:0;border-radius:24px;padding:18px}
+.btn{background:#2c2c2e;border:0;border-radius:999px;color:#fff;min-height:46px}
+.btn.primary{background:#fff;color:#000;font-weight:700}
+.btn.ghost{background:transparent;color:var(--quiet)}
+.btn.danger-ghost{background:rgba(255,69,58,.14);color:#ff6961}
+.input{background:#1c1c1e;border:1px solid #2c2c2e;border-radius:16px;color:#fff;min-height:48px}
+.chip,.seg-btn{background:#1c1c1e;border:0;color:var(--quiet);border-radius:999px}
+.chip.on,.seg-btn.on{background:#fff;color:#000;font-weight:700}
+.seg{background:#1c1c1e;border:0;border-radius:999px;padding:4px}
+.empty{background:#1c1c1e;border:0;border-radius:24px;color:var(--quiet)}
+.hint,.field-hint{color:var(--quiet)}
+.sec-title{color:#fff}
+.prog{background:#2c2c2e}.prog i{background:#fff}
+
+/* ---------- 하단 탭바 (아이콘만, 활성 알약) ---------- */
+.ui-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:rgba(0,0,0,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+.ui-tabbar-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ui-tab{appearance:none;border:0;background:transparent;color:#fff;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ui-tab svg{width:27px;height:27px}
+.ui-tab.on{background:#2c2c2e}
+.ui-tab:active{transform:scale(.96)}
+
+/* 스터디 패널 버튼은 탭바 위 오른쪽 원형으로 */
+.study-panel-btn{left:auto!important;right:16px!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;width:52px;height:52px!important;border-radius:50%!important;background:#2c2c2e!important;color:#fff!important;border:0!important;padding:0!important;font-size:0!important;z-index:79!important}
+.study-panel-btn svg{width:22px;height:22px}
+.study-open-btn{display:none!important}
+.side-study{z-index:85}
+
+/* ---------- 홈(문서) ---------- */
+.ui-home-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 2px}
+.ui-home-title{font-size:27px;font-weight:700;letter-spacing:-.02em}
+.ui-circle-row{display:flex;gap:8px}
+.ui-circle{appearance:none;border:0;width:52px;height:52px;border-radius:50%;background:#2c2c2e;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+.ui-circle svg{width:24px;height:24px}
+.ui-circle:active{transform:scale(.95)}
+.ui-subnav{display:flex;gap:8px;flex-wrap:wrap}
+.ui-subnav button{appearance:none;border:0;background:#1c1c1e;color:var(--quiet);border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.ui-subnav button.on{background:#fff;color:#000}
+.ui-viewrow{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.ui-viewtoggle{appearance:none;border:0;background:transparent;color:#fff;font-size:19px;font-weight:600;cursor:pointer;padding:8px 2px;display:inline-flex;gap:6px;align-items:center}
+.ui-viewtoggle svg{width:18px;height:18px;color:var(--quiet)}
+#noteSearch{display:none}
+#noteSearch.ui-show{display:block;border-radius:999px;padding:0 20px}
+.note-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 18px!important}
+.note-grid.ui-list{grid-template-columns:minmax(0,1fr)!important}
+.ui-create-card{appearance:none;border:0;background:#2c2c2e;color:#fff;border-radius:24px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:20px;font-weight:600;cursor:pointer;width:100%}
+.ui-create-card .ui-plus{font-size:34px;font-weight:300;line-height:1}
+.note-card{position:relative;background:transparent!important;border:0!important;border-radius:0;padding:0!important;display:flex;flex-direction:column;gap:8px;cursor:pointer;min-width:0}
+.note-card .nc-summary{order:1;background:#fff;color:#111;border-radius:18px;padding:16px 14px;font-size:12.5px;line-height:1.55;min-height:118px;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.note-card .nc-title{order:2;font-size:20px;font-weight:700;line-height:1.3;padding-right:26px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note-card .nc-meta{order:3;display:flex;gap:8px;align-items:center;font-size:15px}
+.note-card .nc-sub{color:#64a8ff;font-weight:600}
+.note-card .nc-tag{color:var(--quiet)}
+.note-card .nc-foot{order:4;color:var(--quiet);font-size:13px}
+.ui-note-menu{position:absolute;right:-6px;bottom:34px;width:40px;height:40px;border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer;z-index:3}
+.plus-star{top:6px;right:6px}
+.study-strip{background:transparent}
+@media(min-width:700px){.note-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.note-grid.ui-list{grid-template-columns:minmax(0,1fr)!important}}
+
+/* ---------- 시험 ---------- */
+.ui-exam-hero{display:flex;flex-direction:column;gap:14px;padding-top:4px}
+.ui-exam-kicker{font-size:19px;font-weight:600}
+.ui-exam-title{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin-top:22px}
+.ui-exam-desc{font-size:19px;color:#d8d8dc;line-height:1.5}
+.ui-answer-card{border:1px solid #2c2c2e;border-radius:24px;padding:20px;margin-top:10px}
+.ui-answer-head{display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:600;padding-bottom:16px;border-bottom:1px solid #2c2c2e}
+.ui-timer{background:#2c2c2e;border-radius:999px;padding:5px 14px;font-size:15px}
+.ui-answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;padding-top:20px}
+.ui-answer-row{display:flex;align-items:center;gap:12px;font-size:17px}
+.ui-answer-row b{width:16px;font-weight:600}
+.ui-dot{width:34px;height:34px;border-radius:50%;border:1.5px solid #48484a;display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:#d8d8dc}
+.ui-dot.fill{background:#fff;color:#000;border-color:#fff;font-weight:700}
+.ui-big-btn{appearance:none;border:0;width:100%;min-height:68px;border-radius:999px;font-size:20px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.ui-big-btn.white{background:#f2f2f4;color:#000}
+.ui-big-btn.dark{background:#1c1c1e;color:#fff}
+.ui-plan-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2c2c2e;padding-top:22px;margin-top:8px;font-size:19px;font-weight:600}
+.ui-plan-add{appearance:none;border:0;background:transparent;color:#d8d8dc;font-size:18px;cursor:pointer;padding:8px}
+#viewQuiz .quiz-tools .btn{flex:1}
+
+/* ---------- AI ---------- */
+.ui-ai-top{display:flex;justify-content:space-between;align-items:center}
+#viewAi .chat-top{display:none}
+#viewAi.ui-ai-tools .chat-top{display:flex}
+.ui-ai-greet{text-align:center;padding:16vh 6px 8px}
+.ui-ai-greet h2{font-size:27px;font-weight:700;letter-spacing:-.02em}
+.ui-ai-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.ui-ai-chips button{appearance:none;border:0;background:#1c1c1e;color:#fff;border-radius:999px;padding:14px 20px;font-size:16px;cursor:pointer;min-height:50px}
+.chat-msgs{display:flex;flex-direction:column;gap:12px}
+#viewAi .chat-compose{background:#2c2c2e;border:0;border-radius:30px;padding:18px;position:sticky;bottom:calc(92px + env(safe-area-inset-bottom));z-index:20}
+#viewAi .chat-compose .hint{display:none}
+#viewAi .chat-compose .row-tools{display:none}
+#viewAi.ui-ai-attach .chat-compose .row-tools{display:flex}
+#chatInput{background:transparent;border:0;font-size:19px;min-height:34px;resize:none;padding:2px 4px}
+#chatInput::placeholder{color:#aeaeb2;font-weight:600}
+#viewAi .chat-compose .confirm-row{align-items:center;gap:10px;margin-top:8px}
+.ui-attach-btn{appearance:none;border:0;background:transparent;color:#fff;font-size:30px;font-weight:300;width:44px;height:44px;cursor:pointer;line-height:1}
+.ui-fast{font-weight:700;font-size:16px;margin-right:auto}
+#chatSendBtn{width:48px;height:48px;min-height:48px;border-radius:50%;background:#48484a;color:#000;font-size:0;padding:0;margin-left:auto;flex:0 0 auto}
+#chatSendBtn::after{content:"↑";font-size:22px;font-weight:700}
+#chatRenameBtn,#chatDeleteBtn{display:none}
+#viewAi.ui-ai-tools #chatRenameBtn,#viewAi.ui-ai-tools #chatDeleteBtn{display:inline-flex}
+
+/* ---------- 설정 ---------- */
+.ai-overlay{background:#000!important;padding:0!important;align-items:stretch!important;justify-content:center}
+.ai-sheet{background:#000!important;border:0!important;border-radius:0!important;width:min(680px,100%)!important;max-height:none!important;height:100dvh;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom))!important}
+.ai-sheet-head{justify-content:center;position:relative}
+.ai-sheet-head .sec-title{font-size:19px}
+.ai-sheet-head .btn{position:absolute;right:0}
+#settingsTabs{display:none!important}
+.ui-set-search{width:100%;background:#000;border:1.5px solid #2c2c2e;border-radius:999px;min-height:56px;padding:0 22px 0 52px;color:#fff;font-size:18px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23aeaeb2' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:18px center;background-size:22px}
+.ui-set-card{background:#1c1c1e;border-radius:28px;padding:20px;margin-top:22px;display:flex;align-items:center;gap:16px;width:100%;border:0;color:#fff;text-align:left;cursor:pointer}
+.ui-set-avatar{width:62px;height:62px;border-radius:50%;background:#2c2c2e;display:flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden}
+.ui-set-avatar img{width:44px;height:44px}
+.ui-set-name{font-size:21px;font-weight:700}
+.ui-set-sub{color:#c7c7cc;font-size:16px;margin-top:3px;word-break:break-all}
+.ui-set-chev{margin-left:auto;color:var(--quiet);font-size:24px}
+.ui-sub-card{background:#1c1c1e;border-radius:28px;padding:22px;margin-top:18px;display:flex;align-items:center;gap:16px}
+.ui-sub-card .ui-set-name{font-size:20px}
+.ui-upgrade{margin-left:auto;appearance:none;border:0;background:#f2f2f4;color:#000;border-radius:999px;padding:13px 24px;font-size:17px;font-weight:600;cursor:pointer}
+.ui-menu-group{background:#1c1c1e;border-radius:28px;margin-top:22px;overflow:hidden}
+.ui-menu-row{appearance:none;border:0;background:transparent;color:#fff;width:100%;display:flex;align-items:center;gap:18px;padding:22px;font-size:19px;font-weight:600;cursor:pointer;text-align:left;position:relative}
+.ui-menu-row+.ui-menu-row::before{content:"";position:absolute;left:66px;right:0;top:0;border-top:1px solid #2c2c2e}
+.ui-menu-row svg{width:26px;height:26px;flex:0 0 auto}
+.ui-menu-row .ui-set-chev{font-size:22px}
+.ui-menu-row.on{background:#2c2c2e}
+.ui-logout{background:#1c1c1e;border:0;border-radius:28px;width:100%;margin-top:22px;padding:24px;color:#ff6961;font-size:19px;font-weight:700;display:flex;gap:16px;align-items:center;cursor:pointer}
+.ui-logout svg{width:26px;height:26px}
+.ui-set-info{color:var(--quiet);font-size:15px;line-height:1.6;padding:4px 8px 0}
+.set-sec{margin-top:22px}
+.set-item,.sync-status-box{background:#1c1c1e;border-radius:20px;padding:16px}
+details,.confirm-box{background:#1c1c1e;border-radius:20px}
+
+/* 토스트가 탭바에 가리지 않게 */
+.toast{bottom:calc(100px + env(safe-area-inset-bottom))!important}
+@media(max-width:420px){
+  .ui-exam-title{font-size:30px}
+  .ui-answer-grid{gap:16px 14px}
+  .ui-dot{width:30px;height:30px}
+  .ui-answer-row{gap:8px}
+  .ui-circle{width:48px;height:48px}
+}

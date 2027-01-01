@@ -94,7 +94,7 @@ body{background:#000;color:#fff;padding-bottom:calc(86px + env(safe-area-inset-b
 
 /* ---------- AI ---------- */
 /* 화면 높이를 채우는 한 칸 레이아웃: 인사말은 가운데, 입력창은 하단 탭바 바로 위 */
-#viewAi{min-height:calc(100dvh - 150px - env(safe-area-inset-bottom))}
+#viewAi{min-height:calc(100dvh - 166px - env(safe-area-inset-bottom));padding-bottom:calc(18px + env(safe-area-inset-bottom))}
 #viewAi .ui-ai-top{order:0}
 #viewAi .chat-top{order:1}
 #viewAi .ui-ai-greet{order:2}
@@ -104,17 +104,17 @@ body{background:#000;color:#fff;padding-bottom:calc(86px + env(safe-area-inset-b
 .ui-ai-top{display:flex;justify-content:space-between;align-items:center}
 #viewAi:not(.ui-ai-tools) .chat-top{display:none!important}
 #viewAi.ui-ai-tools .chat-top{display:flex}
-.ui-ai-greet{text-align:center;padding:10vh 6px 8px}
+.ui-ai-greet{text-align:center;padding:6vh 6px 8px}
 /* 빈 상태·API 키 안내는 인사말/칩 아래 작게 */
 #viewAi .empty-inline{background:transparent;border:0;color:var(--quiet);font-size:14px;line-height:1.55;text-align:center;padding:2px 10px}
-#viewAi #chatKeyBox{background:#1c1c1e;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+#viewAi #chatKeyBox{background:#1c1c1e;border-radius:20px;padding:14px 16px;margin-bottom:10px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
 #viewAi #chatKeyBox[hidden]{display:none}
 #viewAi #chatKeyBox .confirm-text{font-size:14px;color:var(--quiet);margin:0}
 .ui-ai-greet h2{font-size:27px;font-weight:700;letter-spacing:-.02em}
 .ui-ai-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
 .ui-ai-chips button{appearance:none;border:0;background:#1c1c1e;color:#fff;border-radius:999px;padding:14px 20px;font-size:16px;cursor:pointer;min-height:50px}
 .chat-msgs{display:flex;flex-direction:column;gap:12px}
-#viewAi .chat-compose{background:#2c2c2e;border:0;border-radius:30px;padding:18px;position:sticky;bottom:calc(92px + env(safe-area-inset-bottom));z-index:20}
+#viewAi .chat-compose{background:#2c2c2e;border:0;border-radius:30px;padding:18px;position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:20}
 #viewAi .chat-compose .hint{display:none}
 #viewAi .chat-compose .row-tools{display:none}
 #viewAi.ui-ai-attach .chat-compose .row-tools{display:flex}

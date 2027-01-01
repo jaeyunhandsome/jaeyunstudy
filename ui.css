@@ -171,3 +171,81 @@ details,.confirm-box{background:#1c1c1e;border-radius:20px}
   .ui-dot{font-size:13px}
   .ui-circle{width:48px;height:48px}
 }
+
+/* ---------- v31 리뷰 수정 ---------- */
+/* 1) 학습 패널 레이어: 도크(z80)·설정 모달(z70)보다 아래, 닫힌 상태 클릭 가로채기 금지 */
+.side-study{z-index:65!important;pointer-events:none;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+body.study-panel-open .side-study{pointer-events:auto}
+.study-backdrop{z-index:64!important;pointer-events:none}
+body.study-panel-open .study-backdrop{pointer-events:auto}
+
+/* 3) 별 아이콘·배지 가독성 */
+.note-card .nc-summary{padding-right:56px}
+.plus-star{top:10px;right:10px;width:38px;height:38px;min-width:38px;min-height:38px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.plus-star.on{color:#f5b301;background:rgba(0,0,0,.65)}
+.chip.on .q,.seg-btn.on .q{color:#000;background:rgba(0,0,0,.14);border-radius:999px;padding:1px 7px;font-weight:700}
+
+/* 5) 뽀모도로 터치 영역 44px */
+.sdp-modes .seg-btn{min-height:44px}
+.sdp-toggle{width:44px;height:44px}
+.sdp-row .btn,.sdp-select,.sdp-input,.sdp-inline-form .btn,.sdp-presets .chip{min-height:44px}
+@media(max-width:359px){
+  .srs-btn .srs-next,.prov-tag,.sc-cnt,.act-tag,.head-meta,.chat-media-ph,.pw-val,.pw-lab,.pl-kind,.diag-weak-tag,.seg.cols4 .seg-btn{font-size:11px}
+}
+
+/* 2) 라이트 테마: 배경·텍스트 토큰 같이 전환 */
+html[data-theme="light"]{background:var(--ground)}
+html[data-theme="light"] body{background:var(--ground);color:var(--text)}
+html[data-theme="light"] .card,html[data-theme="light"] .empty{background:var(--card);color:var(--text)}
+html[data-theme="light"] .btn{background:var(--fill);color:var(--text)}
+html[data-theme="light"] .btn.primary{background:#171b26;color:#fff}
+html[data-theme="light"] .btn.ghost{background:transparent;color:var(--quiet)}
+html[data-theme="light"] .input{background:var(--card);border-color:var(--line);color:var(--text)}
+html[data-theme="light"] .chip,html[data-theme="light"] .seg-btn{background:var(--fill);color:var(--quiet)}
+html[data-theme="light"] .chip.on,html[data-theme="light"] .seg-btn.on{background:#171b26;color:#fff}
+html[data-theme="light"] .chip.on .q,html[data-theme="light"] .seg-btn.on .q{color:#fff;background:rgba(255,255,255,.24)}
+html[data-theme="light"] .seg{background:var(--fill)}
+html[data-theme="light"] .sec-title{color:var(--text)}
+html[data-theme="light"] .prog{background:var(--fill)}
+html[data-theme="light"] .prog i{background:#171b26}
+html[data-theme="light"] .ui-tabbar{background:rgba(244,245,249,.92)}
+html[data-theme="light"] .ui-tab{color:var(--text)}
+html[data-theme="light"] .ui-tab.on{background:var(--panel)}
+html[data-theme="light"] .study-panel-btn{background:var(--panel)!important;color:var(--text)!important}
+html[data-theme="light"] .side-study{background:var(--card);color:var(--text)}
+html[data-theme="light"] .ui-circle{background:var(--panel);color:var(--text)}
+html[data-theme="light"] .ui-subnav button{background:var(--fill);color:var(--quiet)}
+html[data-theme="light"] .ui-subnav button.on{background:#171b26;color:#fff}
+html[data-theme="light"] .ui-viewtoggle{color:var(--text)}
+html[data-theme="light"] .ui-create-card{background:var(--panel);color:var(--text)}
+html[data-theme="light"] .note-card .nc-summary{background:var(--card);color:var(--text);border:1px solid var(--line)}
+html[data-theme="light"] .ui-note-menu{color:var(--text)}
+html[data-theme="light"] .ui-exam-desc{color:var(--quiet)}
+html[data-theme="light"] .ui-answer-card{border-color:var(--line)}
+html[data-theme="light"] .ui-answer-head{border-bottom-color:var(--line)}
+html[data-theme="light"] .ui-timer{background:var(--fill);color:var(--text)}
+html[data-theme="light"] .ui-dot{border-color:var(--line);color:var(--quiet)}
+html[data-theme="light"] .ui-dot.fill{background:#171b26;color:#fff;border-color:#171b26}
+html[data-theme="light"] .ui-big-btn.white{background:#171b26;color:#fff}
+html[data-theme="light"] .ui-big-btn.dark{background:var(--fill);color:var(--text)}
+html[data-theme="light"] .ui-plan-row{border-top-color:var(--line)}
+html[data-theme="light"] .ui-plan-add{color:var(--quiet)}
+html[data-theme="light"] #viewAi #chatKeyBox{background:var(--card)}
+html[data-theme="light"] .ui-ai-chips button{background:var(--fill);color:var(--text)}
+html[data-theme="light"] #viewAi .chat-compose{background:var(--fill)}
+html[data-theme="light"] #chatInput{color:var(--text)}
+html[data-theme="light"] #chatInput::placeholder{color:var(--faint)}
+html[data-theme="light"] .ui-attach-btn,html[data-theme="light"] .ui-fast{color:var(--text)}
+html[data-theme="light"] #chatSendBtn{background:#171b26;color:#fff}
+html[data-theme="light"] .ai-overlay{background:var(--ground)!important;color:var(--text)}
+html[data-theme="light"] .ai-sheet{background:var(--ground)!important;color:var(--text)}
+html[data-theme="light"] .ui-set-search{background-color:var(--card);border-color:var(--line);color:var(--text)}
+html[data-theme="light"] .ui-set-card,html[data-theme="light"] .ui-sub-card,html[data-theme="light"] .ui-menu-group,html[data-theme="light"] .ui-logout{background:var(--card);color:var(--text)}
+html[data-theme="light"] .ui-set-avatar{background:var(--fill)}
+html[data-theme="light"] .ui-set-sub{color:var(--quiet)}
+html[data-theme="light"] .ui-upgrade{background:#171b26;color:#fff}
+html[data-theme="light"] .ui-menu-row{color:var(--text)}
+html[data-theme="light"] .ui-menu-row+.ui-menu-row::before{border-top-color:var(--line)}
+html[data-theme="light"] .ui-menu-row.on{background:var(--fill)}
+html[data-theme="light"] .ui-logout{color:#d63a3a}
+html[data-theme="light"] .set-item,html[data-theme="light"] .sync-status-box,html[data-theme="light"] details,html[data-theme="light"] .confirm-box{background:var(--card);color:var(--text)}

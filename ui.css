@@ -935,3 +935,27 @@ html[data-theme="light"] .noise-menu .ncp-btn.danger{background:#fff}
 /* v64: 노트 첫 화면 초과 스크롤 제거 — body+wrap 이중 하단 여백(86+86)을 노트 탭에서만 탭바(62)+12로 축소 */
 body.ui-tab-notes{padding-bottom:0}
 body.ui-tab-notes .wrap{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+
+/* ---------- v65: 리뷰 3차 ---------- */
+/* 플래시카드 빈칸 라이트 저대비 -> #171b26 고대비 */
+html[data-theme="light"] .cloze-blank{color:#171b26;background:#e9e9ee;border-bottom-color:#171b26}
+html[data-theme="light"] .cloze-answer{color:#171b26;background:#e9e9ee;border-color:#c9ccd4}
+/* 데스크톱 설정: 480px 중앙 기둥 해제, 전체 폭 + 2컬럼, 스크롤바는 시트 오른쪽 끝 */
+@media(min-width:1100px){
+  #aiSetOverlay .ai-sheet{width:min(1160px,100%)!important;padding-left:32px!important;padding-right:32px!important;scrollbar-width:thin!important}
+  #aiSetOverlay .ai-sheet::-webkit-scrollbar{display:block!important;width:10px!important}
+  #aiSetOverlay .ai-sheet::-webkit-scrollbar-thumb{background:#3a3a3c;border-radius:999px}
+  .ui-set-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+  .ui-set-home .ui-set-search{grid-column:1/-1}
+  .ui-set-home .ui-logout{grid-column:1/-1}
+  .ui-set-home .ui-set-info{grid-column:1/-1}
+  .set-sec .set-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  .set-sec .set-list>.set-item{margin:0}
+}
+/* 설정>일반 등 섹션 스크롤 이동 시 상단 여백 확보 */
+.set-sec{scroll-margin-top:18px}
+#aiSetOverlay .ai-sheet{scroll-padding-top:18px}
+/* 카드 하단 Anki CSV 행이 하단 독에 가려지지 않게 여백 + 셔플/초기화 짝 맞춤 */
+#viewCards{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+#viewCards .card-csv-tools{margin-bottom:10px}
+#viewCards .row-tools .btn.small{min-height:38px}

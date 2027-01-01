@@ -794,3 +794,71 @@ body.study-panel-open .side-study{padding-top:8px!important;padding-bottom:calc(
 .side-study .sdp-week{height:60px}
 .side-study .pw-lab{line-height:1.3}
 .side-study .sdp-heat{max-width:152px}
+
+/* ---------- v60: 외부 리뷰 지적 + 뽀모도로 화면 높이 균형 ---------- */
+/* 뽀모도로: 과하게 줄여 밑 공간이 남던 칸을 화면 높이에 딱 맞게 다시 늘린다.
+   PC 3열 반반 정렬 유지, 그리드 높이를 뷰포트(탭바·헤더 제외)에 고정해
+   하단 빈 공간 없이 한 화면에 들어오고, 카드 내부만 필요 시 스크롤돼
+   글씨가 겹치지 않는다. */
+@media(min-width:1100px){
+  body.study-panel-open .side-study{padding-top:6px!important;padding-bottom:calc(70px + env(safe-area-inset-bottom))!important}
+  .side-study .sdp-head{padding:2px 2px 8px}
+  .side-study .sdp-scroll{
+    height:calc(100dvh - 62px - 46px - 22px - env(safe-area-inset-bottom));
+    grid-template-rows:1fr 1fr!important;
+    padding-bottom:0!important;
+  }
+  .side-study .sdp-scroll::after{display:none!important}
+  .sdp-scroll>.sdp-card{height:auto!important;min-height:0!important;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+  .sdp-scroll>.sdp-card>*{flex:0 0 auto}
+  .side-study .sdp-week{height:76px}
+  .side-study .sdp-heat{max-width:180px}
+}
+/* 하단 탭 텍스트 라벨 */
+.ui-tab{flex-direction:column;gap:1px}
+.ui-tab svg{width:20px;height:20px}
+.ui-tab-label{font-size:10.5px;font-weight:600;line-height:1.15;color:var(--quiet)}
+.ui-tab.on .ui-tab-label{color:var(--text)}
+/* 문서 첫 화면 불필요 스크롤바·설정 가운데 스크롤바 제거 */
+html,body{scrollbar-gutter:auto}
+#aiSetOverlay .ai-sheet{scrollbar-width:none}
+#aiSetOverlay .ai-sheet::-webkit-scrollbar{display:none;width:0;height:0}
+/* 데스크톱 넓은 폭 활용 (480px 기둥 해소) */
+@media(min-width:1100px){
+  .wrap{max-width:1160px}
+  .note-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .note-grid.ui-list{grid-template-columns:minmax(0,1fr)!important}
+  #viewQuiz .ui-exam-hero{max-width:none}
+  .flashcard{max-width:860px;margin-left:auto;margin-right:auto}
+}
+/* 격자↔목록 왕복 시 새로 만들기 카드 길이 고정 + 목록 압축 리스트 */
+.ui-create-card{height:220px;min-height:220px;align-self:start}
+.note-grid.ui-list{gap:8px!important}
+.note-grid.ui-list .ui-create-card{height:56px;min-height:56px;flex-direction:row;gap:8px;font-size:16px;border-radius:16px}
+.note-grid.ui-list .note-card{flex-direction:row;align-items:center;gap:12px;background:#1c1c1e!important;border-radius:16px;padding:10px 14px!important}
+html[data-theme="light"] .note-grid.ui-list .note-card{background:var(--card)!important}
+.note-grid.ui-list .nc-summary{display:none}
+.note-grid.ui-list .nc-title{order:1;flex:1 1 auto;min-width:0;font-size:16px;-webkit-line-clamp:1;padding-right:0}
+.note-grid.ui-list .nc-meta{order:2;flex:0 0 auto;font-size:13px}
+.note-grid.ui-list .nc-foot{order:3;flex:0 0 auto;font-size:12px}
+.note-grid.ui-list .ui-note-menu{position:static;flex:0 0 auto;width:32px;height:32px}
+.note-grid.ui-list .plus-star{position:static;flex:0 0 auto}
+/* 백색소음 삭제 버튼을 토글에서 분리 (오클릭 방지) */
+.sdp-noise-head .ncp-btn.danger{margin-left:14px;padding:0 6px;background:transparent;border-color:transparent;color:var(--faint);font-size:11.5px}
+.sdp-noise-head .ncp-btn.danger:hover,.sdp-noise-head .ncp-btn.danger:focus-visible{color:var(--bad);border-color:var(--bad-line)}
+/* 플리 다음 버튼 강조 완화 */
+#plNextBtn{background:#2c2c2e;color:#fff;font-weight:600}
+html[data-theme="light"] #plNextBtn{background:var(--fill);color:var(--text)}
+/* 글자 크기 슬라이더 기본 파란색 제거 */
+#plusFontScale{accent-color:#fff}
+html[data-theme="light"] #plusFontScale{accent-color:#171b26}
+input[type="range"]{accent-color:#fff}
+html[data-theme="light"] input[type="range"]{accent-color:#171b26}
+/* 카드 필터 5줄 압축: 칩 행을 한 줄 가로 스크롤로 */
+#viewCards .chiprow{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:none}
+#viewCards .chiprow::-webkit-scrollbar{display:none}
+#viewCards .chiprow .chip{flex:0 0 auto;white-space:nowrap;min-height:36px;padding:4px 12px;font-size:13px}
+/* 라이트 모드 토익 태그·과목 대비 상향 (무채색 체계) */
+html[data-theme="light"] .note-card .nc-sub{color:#171b26;font-weight:800}
+html[data-theme="light"] .note-card .nc-tag{color:#2b3040;font-weight:600}
+html[data-theme="light"] .nc-sub{color:#171b26}

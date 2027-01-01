@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=59">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=59">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=59">
-<link rel="manifest" href="./manifest.webmanifest?v=59">
-<link rel="stylesheet" href="./plus.css?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=60">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=60">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=60">
+<link rel="manifest" href="./manifest.webmanifest?v=60">
+<link rel="stylesheet" href="./plus.css?v=4">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
 <style>
@@ -541,7 +541,7 @@
   .audio-chip-name { min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.3; overflow-wrap: anywhere; }
   .audio-chip-size { font-family: var(--mono); font-size: 11px; color: var(--quiet); white-space: nowrap; flex: 0 0 auto; }
   .audio-chip-player { display: block; width: 100%; max-width: 100%; min-width: 0; height: 36px; margin: 0; border-radius: 10px; }
-  /* 마이크 녹음 — 🎙 녹음 버튼 · 녹음 중 빨간 점 + 경과 타이머 + ■ 정지 + 화면 꺼짐 주의 안내 */
+  /* 마이크 녹음 — <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> 녹음 버튼 · 녹음 중 빨간 점 + 경과 타이머 + ■ 정지 + 화면 꺼짐 주의 안내 */
   .rec-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
   .rec-btn { flex: 0 0 auto; white-space: nowrap; }
   .rec-btn.rec-on { border-color: var(--bad); color: var(--bad); }
@@ -1545,7 +1545,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=59">
+<link rel="stylesheet" href="./ui.css?v=60">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -1617,7 +1617,7 @@
           <button type="button" class="btn ghost back-btn" data-act="note-back">← 목록으로</button>
           <div class="detail-top-tools">
             <button type="button" class="btn small" id="noteShareBtn" data-act="note-share-open">공유</button>
-            <button type="button" class="btn small" id="notePrintBtn" data-act="note-print-open">🖨 PDF/인쇄</button>
+            <button type="button" class="btn small" id="notePrintBtn" data-act="note-print-open"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg> PDF/인쇄</button>
             <button type="button" class="btn small" id="noteEditBtn" data-act="note-edit-start"><svg class="ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg> 편집</button>
             <button type="button" class="btn small" id="noteSourceBtn" data-act="note-source-toggle" hidden>원본 나란히 보기</button>
           </div>
@@ -1626,7 +1626,7 @@
         <div id="noteEditPanel" class="card note-edit-panel" hidden></div>
         <article class="card detail-card" id="noteDetailCard">
           <div id="detailMeta" class="nc-meta"></div>
-          <h2 id="detailTitle" class="detail-title" hidden></h2>
+          <h2 id="detailTitle" class="detail-title" hidden>노트</h2>
           <p id="detailSummary" class="detail-summary"></p>
           <div id="noteSubChips" class="chiprow sub-chips" role="tablist" aria-label="노트 보기 방식"></div>
           <div id="noteSubBody" class="sub-body"></div>
@@ -1683,9 +1683,9 @@
       <div class="card chat-compose" id="chatCompose">
         <div id="chatAttachRow" class="chat-attach-row" hidden></div>
         <div class="row-tools">
-          <label class="btn small file-btn" for="chatFile">📎 사진 · PDF · 오디오 · TXT · MD 첨부</label>
+          <label class="btn small file-btn" for="chatFile"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 12.5-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 5a3.7 3.7 0 0 1 5.2 5.2l-8.2 8.2a1.8 1.8 0 0 1-2.6-2.6L14 9.2"/></svg> 사진 · PDF · 오디오 · TXT · MD 첨부</label>
           <input id="chatFile" class="file-input" type="file" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.pdf,.txt,.md,audio/*,.m4a,.mp3,.wav,.ogg,.webm,.aac,.flac,application/pdf,text/plain,text/markdown">
-          <button type="button" class="btn small rec-btn" id="chatRecBtn" data-act="chat-rec-toggle" aria-pressed="false">🎙 녹음</button>
+          <button type="button" class="btn small rec-btn" id="chatRecBtn" data-act="chat-rec-toggle" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> 녹음</button>
         </div>
         <div id="chatRecBar" class="rec-bar" hidden></div>
         <p id="chatRecErr" class="form-err rec-err" hidden></p>
@@ -1778,7 +1778,7 @@
     <section id="viewMaterials" class="view narrow" role="tabpanel" aria-label="자료" hidden>
       <div class="card mat-card">
         <h2 class="sec-title">새 강의 자료 추가</h2>
-        <p class="hint">강의 원문·메모·녹취를 붙여넣고 저장하면 노트 탭에 새 노트로 들어가요. ⚙ AI 설정에 무료 Gemini API 키를 저장하면 ✨ AI로 자동 정리로 요약·마인드맵·암기 체크·플래시카드·퀴즈를 한 번에 만들어요. PDF 파일은 최대 15MB까지, 강의 슬라이드·칠판·교재 사진은 최대 5장까지, 강의 녹음 오디오(.m4a·.mp3·.wav·.webm 등)는 15MB까지 바로 읽어요. 🎙 녹음 버튼으로 마이크에 대고 강의를 직접 녹음할 수도 있어요.</p>
+        <p class="hint">강의 원문·메모·녹취를 붙여넣고 저장하면 노트 탭에 새 노트로 들어가요. <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg> AI 설정에 무료 Gemini API 키를 저장하면 <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg> AI로 자동 정리로 요약·마인드맵·암기 체크·플래시카드·퀴즈를 한 번에 만들어요. PDF 파일은 최대 15MB까지, 강의 슬라이드·칠판·교재 사진은 최대 5장까지, 강의 녹음 오디오(.m4a·.mp3·.wav·.webm 등)는 15MB까지 바로 읽어요. <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> 녹음 버튼으로 마이크에 대고 강의를 직접 녹음할 수도 있어요.</p>
         <div class="field">
           <label class="field-label" for="matSubject">과목</label>
           <div class="mat-subject-row">
@@ -1811,16 +1811,16 @@
           <input id="matYoutube" class="input" type="url" inputmode="url" placeholder="youtu.be/... 또는 youtube.com/watch?v=..." autocomplete="off" maxlength="300">
           <div id="matYtPreview" class="yt-preview" hidden aria-live="polite"></div>
           <details class="yt-tip" id="ytTip">
-            <summary class="yt-tip-sum">💡 유튜브 스크립트, 한 번에 붙여넣기 팁</summary>
+            <summary class="yt-tip-sum"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg> 유튜브 스크립트, 한 번에 붙여넣기 팁</summary>
             <p class="yt-tip-body">유튜브는 브라우저 보안상 자막을 자동 수집할 수 없어요. 영상 설명란 '...더보기 → 스크립트 표시'에서 복사해 위 본문에 붙여넣으면 훨씬 정확하게 정리돼요!</p>
           </details>
         </div>
         <div class="file-row">
-          <label class="btn file-btn" for="matFile">📷 사진 · 🎙 오디오 · .txt / .md / .pdf 불러오기</label>
+          <label class="btn file-btn" for="matFile"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg> 사진 · <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> 오디오 · .txt / .md / .pdf 불러오기</label>
           <input id="matFile" class="file-input" type="file" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.heic,.heif,.txt,.md,.pdf,audio/*,.m4a,.mp3,.wav,.ogg,.webm,.aac,.flac,text/plain,application/pdf">
         </div>
         <div class="rec-row">
-          <button type="button" class="btn small rec-btn" id="matRecBtn" data-act="mat-rec-toggle" aria-pressed="false">🎙 녹음</button>
+          <button type="button" class="btn small rec-btn" id="matRecBtn" data-act="mat-rec-toggle" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> 녹음</button>
           <span class="field-hint rec-hint">마이크 권한을 허용하면 수업을 바로 녹음해 오디오로 첨부해요.</span>
         </div>
         <div id="matRecBar" class="rec-bar" hidden></div>
@@ -1843,7 +1843,7 @@
         <p id="matStatus" class="save-ok" hidden></p>
         <div class="mat-actions">
           <button type="button" class="btn primary wide" data-act="mat-save">브라우저에 바로 저장</button>
-          <button type="button" class="btn prompt-btn wide" id="aiGenBtn" data-act="mat-ai-generate">✨ AI로 자동 정리</button>
+          <button type="button" class="btn prompt-btn wide" id="aiGenBtn" data-act="mat-ai-generate"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg> AI로 자동 정리</button>
           <button type="button" class="btn wide" data-act="mat-ai-ask">AI에게 정리 요청하기</button>
         </div>
         <div id="aiPanel" class="ai-panel" hidden>
@@ -1853,14 +1853,14 @@
         </div>
       </div>
 
-      <p class="note-line">🎙 녹음은 이 브라우저에서 마이크 권한을 허용하면 바로 쓸 수 있어요. 폰 화면을 끄면 녹음이 끊길 수 있어요. 긴 수업은 기본 녹음기/클로바노트 파일 업로드를 권장해요.</p>
+      <p class="note-line"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> 녹음은 이 브라우저에서 마이크 권한을 허용하면 바로 쓸 수 있어요. 폰 화면을 끄면 녹음이 끊길 수 있어요. 긴 수업은 기본 녹음기/클로바노트 파일 업로드를 권장해요.</p>
     </section>
   </main>
 
   <!-- ================= ⏱ 오른쪽 스터디 패널 (뽀모도로 · 집중 기록 · 백색소음 · 내 오디오 · 플리) ================= -->
-  <aside id="sideStudyPanel" class="side-study" aria-label="스터디 패널" aria-hidden="true">
+  <aside id="sideStudyPanel" class="side-study" aria-label="뽀모도로" aria-hidden="true">
     <div class="sdp-head">
-      <span class="sdp-title"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg> 스터디</span>
+      <span class="sdp-title"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg> 뽀모도로</span>
       <span id="sdpHeadMeta" class="sdp-mini">뽀모도로 · 소음 · 플리</span>
       <button type="button" id="studyPanelCloseBtn" class="sdp-toggle" data-act="study-panel-close" aria-controls="sideStudyPanel" aria-expanded="false" aria-label="스터디 패널 닫기" title="닫기"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
@@ -1913,7 +1913,7 @@
         <div id="pomoWeekChart" class="sdp-week" role="img" aria-label="이번 주 집중 막대 차트"></div>
         <div class="sdp-sub-head"><span>최근 4주 잔디</span><span id="pomoHeatTotal" class="sdp-mini"></span></div>
         <div id="pomoHeatmap" class="sdp-heat" role="img" aria-label="최근 4주 집중 기록"></div>
-        <p id="pomoHeatStats" class="sdp-hint">최근 4주 기록이 없어요. 집중 세션을 마치면 여기에 쌓입니다.</p>
+        <p id="pomoHeatStats" class="sdp-hint">최근 4주 기록이 없어요. 집중 세션을 마치면 여기에 쌓여요.</p>
       </section>
 
       <!-- 백색소음 믹서 -->
@@ -2063,7 +2063,7 @@
         </div>
         <div class="sdp-row pl-controls">
           <button type="button" class="btn small" id="plPrevBtn" data-act="pl-prev"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14"/><path d="M19 5.5v13L9 12z"/></svg> 이전</button>
-          <button type="button" class="btn small primary" id="plNextBtn" data-act="pl-next">다음 <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14"/><path d="M5 5.5v13L15 12z"/></svg></button>
+          <button type="button" class="btn small" id="plNextBtn" data-act="pl-next">다음 <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14"/><path d="M5 5.5v13L15 12z"/></svg></button>
           <span class="sdp-switch-text" id="plLoopLabel">반복</span>
           <button type="button" class="switch" id="plLoopBtn" role="switch" aria-checked="false" aria-labelledby="plLoopLabel" title="플리 반복" data-act="pl-loop-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
         </div>
@@ -2079,7 +2079,7 @@
 <div id="aiSetOverlay" class="ai-overlay" hidden>
   <div class="ai-sheet" role="dialog" aria-modal="true" aria-labelledby="aiSetTitle">
     <div class="ai-sheet-head">
-      <h2 id="aiSetTitle" class="sec-title">⚙ 설정</h2>
+      <h2 id="aiSetTitle" class="sec-title">설정</h2>
       <button type="button" class="btn ghost small" data-act="ai-settings-close" aria-label="설정 닫기">닫기</button>
     </div>
     <div id="settingsTabs" class="seg cols4 set-tabs" role="tablist" aria-label="설정 분류"></div>
@@ -2106,7 +2106,7 @@
         <button type="button" class="btn primary" id="aiKeySave" data-act="ai-key-save">저장</button>
         <button type="button" class="btn danger-ghost" id="aiKeyDel" data-act="ai-key-del">키 삭제</button>
       </div>
-      <p class="field-hint">키는 이 브라우저의 localStorage에만 저장되고 GitHub나 외부 서버로 가지 않아요. 공용 PC에서는 사용 후 키를 삭제하세요.</p>
+      <p class="field-hint">키는 이 브라우저의 localStorage에만 저장되고 GitHub나 외부 서버로 가지 않아요. 공용 PC에서는 사용 후 키를 지워 주세요.</p>
     </div>
     <details class="ai-key-guide" id="aiKeyGuide">
       <summary class="ai-key-guide-sum">키가 없나요? 1분 무료 발급 방법</summary>
@@ -2151,7 +2151,7 @@
           <button type="button" class="btn primary" id="orKeySave" data-act="or-key-save">저장</button>
           <button type="button" class="btn danger-ghost" id="orKeyDel" data-act="or-key-del">키 삭제</button>
         </div>
-        <p class="field-hint">키는 이 브라우저의 localStorage(asn_openrouter_key)에만 저장되고 GitHub나 외부 서버로 가지 않아요. 공용 PC에서는 사용 후 키를 삭제하세요.</p>
+        <p class="field-hint">키는 이 브라우저의 localStorage(asn_openrouter_key)에만 저장되고 GitHub나 외부 서버로 가지 않아요. 공용 PC에서는 사용 후 키를 지워 주세요.</p>
       </div>
       <div class="field">
         <label class="field-label" for="orModelSelect">OpenRouter 모델</label>
@@ -2222,11 +2222,6 @@
             </select>
           </div>
           <p class="field-hint">실전 타이머 시험 설정과 진행 화면에 권장 시간으로 표시돼요.</p>
-        </div>
-        <div class="set-item">
-          <div class="sec-head">왼쪽 사이드바</div>
-          <label class="set-check-row" for="setSidebarCollapseToggle"><input type="checkbox" id="setSidebarCollapseToggle" data-act="sidebar-collapse-setting-toggle" aria-label="사이드바 접기/펴기 사용" checked> 사이드바 접기/펴기 사용</label>
-          <p class="field-hint">PC에서는 왼쪽 사이드바를 접고 펼 수 있고, 모바일에서는 햄버거 서랍을 써요. 끄면 PC는 사이드바가 고정되고 모바일은 상단 탭바로 돌아가요.</p>
         </div>
         <div class="set-item">
           <div class="sec-head">화면 · 글자 크기 · 테마</div>
@@ -2341,7 +2336,7 @@
           <hr class="set-divider">
           <div class="field">
             <div class="sec-head">Firestore 보안 규칙 (권장)</div>
-            <p class="field-hint">로그인한 본인(uid)만 자기 데이터를 읽고 쓸 수 있게 막아요. Firebase 콘솔 → Firestore Database → 규칙에 붙여넣고 게시하세요.</p>
+            <p class="field-hint">로그인한 본인(uid)만 자기 데이터를 읽고 쓸 수 있게 막아요. Firebase 콘솔 → Firestore Database → 규칙에 붙여넣고 게시해 주세요.</p>
             <pre id="syncRulesBlock" class="chat-code sync-rules"><code>rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -2357,9 +2352,9 @@ service cloud.firestore {
             <p class="field-hint">· <b>Gemini API 키(asn_gemini_key)는 위의 ‘Gemini API 키도 같이 동기화’ 스위치를 켰을 때만</b> 로그인한 본인 계정(uid)의 클라우드로 동기화돼요. 스위치를 끄면 이 기기의 키는 그대로 두고 동기화에서만 빼요.</p>
             <p class="field-hint">· <b>OpenRouter API 키(asn_openrouter_key)도 같은 스위치</b>로 함께 동기화돼요. 스위치가 켜진 상태로 로그아웃하면 이 기기에서 Gemini 키와 OpenRouter 키를 <b>모두</b> 자동으로 지워요.</p>
             <p class="field-hint">· <b>JSON 백업 파일에는 스위치 상태와 관계없이 API 키를 절대 넣지 않아요.</b> ‘전체 데이터 초기화’에서 ‘API 키는 유지’를 체크하면 Gemini·OpenRouter 키는 남아요.</p>
-            <p class="field-hint">· 공용 PC에서는 사용 후 <b>로그아웃</b>하세요. 스위치가 켜진 상태로 로그아웃하면 이 기기에 저장된 API 키가 자동으로 지워지고, 클라우드의 키는 그대로 남아 다음 로그인 때 다시 받아져요. 스위치를 끈 기기는 직접 넣은 키를 로그아웃해도 지우지 않아요.</p>
-            <p class="field-hint">· 다른 Firebase 프로젝트를 붙일 때는 Authentication → Settings → <b>승인된 도메인(Authorized domains)</b>에 <span class="mono">jaeyunhandsome.github.io</span>를 추가하고, Sign-in method에서 <b>Google</b>을 사용 설정하세요.</p>
-            <p class="field-hint">· 이 기기 화면 설정(사이드바 접기), 이 스위치(<span class="mono">asn_sync_include_key</span>), Firebase 설정 자체는 동기화하지 않아요.</p>
+            <p class="field-hint">· 공용 PC에서는 사용 후 <b>로그아웃</b>해 주세요. 스위치가 켜진 상태로 로그아웃하면 이 기기에 저장된 API 키가 자동으로 지워지고, 클라우드의 키는 그대로 남아 다음 로그인 때 다시 받아져요. 스위치를 끈 기기는 직접 넣은 키를 로그아웃해도 지우지 않아요.</p>
+            <p class="field-hint">· 다른 Firebase 프로젝트를 붙일 때는 Authentication → Settings → <b>승인된 도메인(Authorized domains)</b>에 <span class="mono">jaeyunhandsome.github.io</span>를 추가하고, Sign-in method에서 <b>Google</b>을 사용 설정해 주세요.</p>
+            <p class="field-hint">· 이 기기 화면 설정, 이 스위치(<span class="mono">asn_sync_include_key</span>), Firebase 설정 자체는 동기화하지 않아요.</p>
           </div>
         </div>
       </details>
@@ -3730,16 +3725,16 @@ function renderNoteList() {
     var nt = notes[k];
     var ch = checkStats(nt);
     var pct = ch.total ? Math.round(ch.done / ch.total * 100) : 0;
-    html += '<div class="note-card" role="button" tabindex="0" data-act="open-note" data-arg="' + esc(nt.id) + '">'
+    html += '<article class="note-card" role="button" tabindex="0" aria-label="' + esc(nt.title) + ' 노트 열기" data-act="open-note" data-arg="' + esc(nt.id) + '">'
       + '<div class="nc-meta"><span class="nc-sub">' + esc(nt.subject) + '</span>' + (nt.tag ? '<span class="nc-tag">' + esc(nt.tag) + '</span>' : '') + '</div>'
-      + '<div class="nc-title">' + esc(nt.title) + '</div>'
+      + '<h3 class="nc-title">' + esc(nt.title) + '</h3>'
       + (nt.summary ? '<div class="nc-summary">' + esc(nt.summary) + '</div>' : '<div class="nc-summary nc-nosum">요약 정리 전 — 원문 메모만 저장돼 있어요.</div>')
       + '<div class="nc-foot">'
       + (ch.total
           ? '<div class="nc-prog"><div class="prog"><i style="width:' + pct + '%"></i></div><span class="nc-progtxt mono">암기 ' + ch.done + '/' + ch.total + '</span></div>'
           : '<span class="nc-progtxt">암기 체크 없음</span>')
       + '<span class="nc-stats">카드 ' + (cardsByNote[nt.id] || 0) + ' · 퀴즈 ' + (quizByNote[nt.id] || 0) + '</span>'
-      + '</div></div>';
+      + '</div></article>';
   }
   if (listEl) listEl.innerHTML = html;
 }
@@ -3898,7 +3893,7 @@ function renderNoteActionButtons(n) {
       top.innerHTML = '<button type="button" class="btn primary wide" data-act="note-cards" data-arg="' + esc(n.id) + '">이 노트로 카드 풀기</button>'
         + '<button type="button" class="btn wide" data-act="note-quiz" data-arg="' + esc(n.id) + '">이 노트로 퀴즈 풀기</button>'
         + '<button type="button" class="btn prompt-btn wide" id="aiNoteQuizBtn" data-act="note-ai-quiz" data-arg="' + esc(n.id) + '"' + (state.aiQuizBusy ? ' disabled' : '') + '>'
-        + (state.aiQuizBusy ? 'AI가 문제를 만들고 있어요…' : '✨ AI 추가 문제 생성') + '</button>'
+        + (state.aiQuizBusy ? 'AI가 문제를 만들고 있어요…' : '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg> AI 추가 문제 생성') + '</button>'
         + ((state.noteAiStatus && state.noteAiStatus.text)
           ? '<p id="noteAiStatus" class="field-hint ' + (state.noteAiStatus.kind === 'ok' ? 'ai-msg-ok' : 'ai-msg-bad') + '">' + esc(state.noteAiStatus.text) + '</p>'
           : '');
@@ -4714,7 +4709,7 @@ function renderCardsView() {
   if (quEl) {
     quEl.innerHTML = chipHtml('card-queue', 'all', '전체 카드', scope.length, state.cardQueue === 'all')
       + chipHtml('card-queue', 'today', '오늘 복습', todayDue, state.cardQueue === 'today')
-      + chipHtml('card-queue', 'skim', '⚡ 스키밍', null, state.cardQueue === 'skim');
+      + chipHtml('card-queue', 'skim', '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg> 스키밍', null, state.cardQueue === 'skim');
   }
 
   // 진행률 (과목·노트 범위 기준)
@@ -4735,7 +4730,7 @@ function renderCardsView() {
     if (skimOn) {
       var skState = state.skim || { know: 0, learn: 0, total: 0 };
       skimBarEl.hidden = false;
-      skimBarEl.innerHTML = '<span>⚡ 스키밍</span>'
+      skimBarEl.innerHTML = '<span><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg> 스키밍</span>'
         + '<span>알고 있어요 <b class="skim-know-n">' + (skState.know || 0) + '</b> / 학습할게요 <b class="skim-learn-n">' + (skState.learn || 0) + '</b> / 남은 <b class="skim-left-n">' + state.cardDeck.length + '</b></span>';
     } else { skimBarEl.hidden = true; skimBarEl.innerHTML = ''; }
   }
@@ -4752,12 +4747,12 @@ function renderCardsView() {
     if (doneEl) {
       if (todayDone) {
         var nextAt = srsNextDueAt(dueIds, nowMs);
-        doneEl.innerHTML = '<div class="srs-done-title">오늘 복습할 카드를 다 봤어요! 🎉</div>'
+        doneEl.innerHTML = '<div class="srs-done-title">오늘 복습할 카드를 다 봤어요!</div>'
           + '<div class="done-sub">' + (nextAt ? '다음 복습 예정: ' + esc(srsFmtDue(nextAt)) : '다음 복습은 새 카드를 추가하면 다시 나와요.') + '</div>'
           + '<div class="confirm-row"><button type="button" class="btn primary" data-act="card-queue" data-arg="all">전체 카드 보기</button></div>';
         doneEl.hidden = false;
       } else if (skimDone) {
-        doneEl.innerHTML = '<div class="srs-done-title">⚡ 스키밍 완료!</div>'
+        doneEl.innerHTML = '<div class="srs-done-title"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg> 스키밍 완료!</div>'
           + '<div class="done-sub">알고 있어요 ' + (state.skim.know || 0) + ' · 학습할게요 ' + (state.skim.learn || 0) + ' · 남은 0</div>'
           + '<div class="confirm-row"><button type="button" class="btn primary" data-act="card-skim-restart">다시 스키밍</button>'
           + '<button type="button" class="btn" data-act="card-queue" data-arg="all">전체 카드 보기</button></div>';
@@ -5053,8 +5048,8 @@ function speakCurrentCard() {
     return false;
   }
   var tex = cardSpeakText(card);
-  state.ttsMsg = '🔊 ' + acc.id + ' (' + acc.lang + ') 발음 재생 · ' + tex.slice(0, 48) + (tex.length > 48 ? '…' : '');
-  toast('🔊 ' + acc.id + ' 발음 재생');
+  state.ttsMsg = '' + acc.id + ' (' + acc.lang + ') 발음 재생 · ' + tex.slice(0, 48) + (tex.length > 48 ? '…' : '');
+  toast(acc.id + ' 발음 재생');
   renderCardsView();
   return true;
 }
@@ -5382,7 +5377,7 @@ function choicesHtml(q, picked, mode, locked) {
       return '<div class="plus-short-review ' + (rok ? 'ok' : 'bad') + '">내 답: <b>' + esc(pv || '선택 안 함') + '</b> · 정답: <b>' + esc(answerText(q)) + '</b></div>';
     }
     var act2 = mode === 'exam' ? 'exam' : (mode === 'diag' ? 'diag' : 'practice');
-    return '<div class="plus-short-row"><input class="input plus-short-input" type="text" data-plus-short="' + act2 + '" placeholder="정답을 입력하세요" autocomplete="off" value="' + esc(pv) + '"' + (locked ? ' disabled' : '') + '>'
+    return '<div class="plus-short-row"><input class="input plus-short-input" type="text" data-plus-short="' + act2 + '" placeholder="정답을 입력해 주세요" autocomplete="off" value="' + esc(pv) + '"' + (locked ? ' disabled' : '') + '>'
       + '<button type="button" class="btn primary" data-plus-short-submit="' + act2 + '"' + (locked ? ' disabled' : '') + '>확인</button></div>'
       + (locked ? '<p class="field-hint">정답: <b>' + esc(answerText(q)) + '</b></p>' : '');
   }
@@ -6188,7 +6183,7 @@ function diagGenerateWeakAi() {
   if (!n) { state.diag.aiStatus = { text: '약점 노트를 찾을 수 없어요.', kind: 'err' }; renderQuizBody(); return; }
   var key = activeAiKey();
   if (!key) {
-    state.diag.aiStatus = { text: '약점 맞춤 문제를 만들려면 먼저 ⚙ AI 설정에서 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.', kind: 'err' };
+    state.diag.aiStatus = { text: '약점 맞춤 문제를 만들려면 먼저 <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg> AI 설정에서 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.', kind: 'err' };
     renderQuizBody();
     openAiSettings('약점 맞춤 문제를 만들려면 먼저 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.');
     return;
@@ -6288,7 +6283,7 @@ function diagReportHtml() {
       + '<div class="diag-weak-main">' + esc(wname) + ' <span class="mono quiet">' + w.noteCorrect + '/' + w.noteTotal + ' · ' + w.notePct + '%</span></div>'
       + '<div class="diag-actions">'
       + '<button type="button" class="btn primary wide" id="diagFocusBtn" data-act="diag-focus-weak">약점 집중 복습 →</button>'
-      + '<button type="button" class="btn wide" id="diagAiBtn" data-act="diag-ai-gen"' + (d.aiBusy ? ' disabled' : '') + '>' + (d.aiBusy ? 'AI가 약점 맞춤 문제를 만들고 있어요…' : '✨ 약점 AI 맞춤 문제 생성') + '</button>'
+      + '<button type="button" class="btn wide" id="diagAiBtn" data-act="diag-ai-gen"' + (d.aiBusy ? ' disabled' : '') + '>' + (d.aiBusy ? 'AI가 약점 맞춤 문제를 만들고 있어요…' : '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9z"/></svg> 약점 AI 맞춤 문제 생성') + '</button>'
       + '</div>'
       + '<p id="diagAiMsg" class="field-hint ' + (d.aiStatus && d.aiStatus.kind === 'ok' ? 'ai-msg-ok' : (d.aiStatus && d.aiStatus.kind === 'err' ? 'ai-msg-bad' : '')) + '"' + (d.aiStatus && d.aiStatus.text ? '' : ' hidden') + '>' + esc((d.aiStatus && d.aiStatus.text) || '') + '</p>'
       + '</div>';
@@ -6554,7 +6549,7 @@ function renderMatFeedback() {
   var genBtn = $('aiGenBtn');
   if (genBtn) {
     genBtn.disabled = !!(state.aiBusy || state.matPdfExtracting);
-    genBtn.textContent = state.aiBusy ? 'AI가 분석 중…' : '✨ AI로 자동 정리';
+    genBtn.textContent = state.aiBusy ? 'AI가 분석 중…' : '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg> AI로 자동 정리';
   }
   var saved = $('aiSavedLine');
   if (saved) { saved.textContent = state.aiSavedText || ''; saved.hidden = !state.aiSavedText; }
@@ -6623,7 +6618,7 @@ function renderMatPdfChunkPanel() {
     el.innerHTML = '<div class="chunk-head">긴 PDF 안내</div>'
       + '<p class="chunk-meta">이 PDF는 ' + state.matPdfLongPages + '쪽으로 길어요. 한 번에 읽히면 뒤쪽 내용이 빠질 수 있어요.</p>'
       + '<button type="button" class="btn small" data-act="mat-pdf-split"' + (busyNow ? ' disabled' : '') + '>텍스트를 추출해 분할 정리로 전환</button>'
-      + '<p class="hint">지금 그대로 ✨ AI로 자동 정리를 누르면 PDF 전체를 한 번에 읽혀요(스캔 PDF도 가능).</p>';
+      + '<p class="hint">지금 그대로 <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg> AI로 자동 정리를 누르면 PDF 전체를 한 번에 읽혀요(스캔 PDF도 가능).</p>';
     el.hidden = false;
     return;
   }
@@ -6836,7 +6831,7 @@ function applyMaterialPdf(name, size, b64) {
   if (t && !String(t.value || '').trim() && base) { t.value = base; state.matTitle = base; }
   saveMatDraft();
   if (_matPdfData) {
-    state.matMsg = 'PDF를 첨부했어요 (' + clean + (fmtBytes(state.matPdfSize) ? ', ' + fmtBytes(state.matPdfSize) : '') + '). ✨ AI로 자동 정리하면 PDF를 바로 읽어요.';
+    state.matMsg = 'PDF를 첨부했어요 (' + clean + (fmtBytes(state.matPdfSize) ? ', ' + fmtBytes(state.matPdfSize) : '') + '). <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg> AI로 자동 정리하면 PDF를 바로 읽어요.';
   } else {
     state.matMsg = PDF_GUIDE;
   }
@@ -6967,7 +6962,7 @@ function addMaterialImage(file, nameOverride) {
     var base = String(att.name || '').replace(/\.[^.]+$/, '').trim();
     if (t && !String(t.value || '').trim() && base) { t.value = base; state.matTitle = base; }
     saveMatDraft();
-    state.matMsg = '사진을 첨부했어요 (' + att.name + (fmtBytes(att.size) ? ', ' + fmtBytes(att.size) : '') + (att.resized ? ', 자동 축소' : '') + '). ✨ AI로 자동 정리하면 사진 속 내용을 바로 읽어요.';
+    state.matMsg = '사진을 첨부했어요 (' + att.name + (fmtBytes(att.size) ? ', ' + fmtBytes(att.size) : '') + (att.resized ? ', 자동 축소' : '') + '). <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg> AI로 자동 정리하면 사진 속 내용을 바로 읽어요.';
     renderMatFeedback();
     toast(att.resized ? '사진을 첨부했어요 (자동 축소)' : '사진을 첨부했어요');
   }, nameOverride);
@@ -7159,7 +7154,7 @@ function audioChipHtml(att, act, idx, label) {
     ? '<audio class="audio-chip-player" controls preload="metadata" src="' + esc(att.preview) + '"></audio>'
     : '<span class="field-hint">미리보기를 쓰려면 다시 선택해 주세요.</span>';
   return '<span class="audio-chip"><span class="audio-chip-head">'
-    + '<span class="audio-chip-name">🎙 ' + esc(att.name || '녹음') + '</span>'
+    + '<span class="audio-chip-name"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> ' + esc(att.name || '녹음') + '</span>'
     + (sub ? '<span class="audio-chip-size">' + esc(sub) + '</span>' : '')
     + '<button type="button" class="file-chip-x" data-act="' + esc(act) + '" data-arg="' + idx + '" aria-label="' + esc(label || '오디오 빼기') + '"><svg class="ico" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
     + '</span>' + player + '</span>';
@@ -7231,7 +7226,7 @@ function renderRecUi() {
     var onThis = !!st.active && st.target === tg;
     var pendingThis = !st.active && !!(st.pending) && st.pending === tg;
     if (btn) {
-      btn.textContent = onThis ? '■ 녹음 중지' : '🎙 녹음';
+      btn.textContent = onThis ? '■ 녹음 중지' : '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> 녹음';
       btn.setAttribute('aria-pressed', onThis ? 'true' : 'false');
       if (btn.classList && typeof btn.classList.toggle === 'function') btn.classList.toggle('rec-on', onThis);
     }
@@ -7434,7 +7429,7 @@ function setMatAudio(att) {
   if (t && !String(t.value || '').trim() && base) { t.value = base; state.matTitle = base; }
   saveMatDraft();
   var extra = att.recorded ? ' · 방금 녹음' : '';
-  state.matMsg = '오디오를 첨부했어요 (' + att.name + (fmtBytes(att.size) ? ', ' + fmtBytes(att.size) : '') + (att.durationText ? ', ' + att.durationText : '') + extra + '). ✨ AI로 자동 정리하면 오디오 내용을 바로 듣고 정리해요.';
+  state.matMsg = '오디오를 첨부했어요 (' + att.name + (fmtBytes(att.size) ? ', ' + fmtBytes(att.size) : '') + (att.durationText ? ', ' + att.durationText : '') + extra + '). <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg> AI로 자동 정리하면 오디오 내용을 바로 듣고 정리해요.';
   renderMatFeedback();
   toast(att.recorded ? '녹음을 첨부했어요' : '오디오를 첨부했어요');
 }
@@ -8792,7 +8787,7 @@ function aiGenerateFromMaterial() {
   var provider = getAiProvider();
   var key = activeAiKey();
   if (!key) {
-    state.matErr = 'AI로 자동 정리하려면 먼저 ⚙ AI 설정에서 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.';
+    state.matErr = 'AI로 자동 정리하려면 먼저 <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg> AI 설정에서 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.';
     state.matMsg = '';
     state.matNotice = '';
     renderMatFeedback();
@@ -9030,7 +9025,7 @@ function aiGenerateNoteQuizzes() {
   if (!n || state.aiQuizBusy) return;
   var key = activeAiKey();
   if (!key) {
-    state.noteAiStatus = { text: '추가 문제를 만들려면 먼저 ⚙ AI 설정에서 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.', kind: 'err' };
+    state.noteAiStatus = { text: '추가 문제를 만들려면 먼저 <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg> AI 설정에서 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.', kind: 'err' };
     renderNoteDetail();
     openAiSettings('노트 추가 문제를 만들려면 먼저 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.');
     return;
@@ -9985,8 +9980,8 @@ function chatMsgHtml(m, idx) {
   if (m.role === 'user') {
     var audioCount = 0;
     if (Array.isArray(m.media)) for (var qa = 0; qa < m.media.length; qa++) if (m.media[qa] && m.media[qa].kind === 'audio') audioCount++;
-    var extraKinds = ((m.images && m.images.length) ? ' · 🖼 사진 ' + m.images.length + '장' : '') + (audioCount ? ' · 🎙 오디오 ' + audioCount + '개' : '');
-    var files = (m.files && m.files.length) ? '<div class="chat-files">📎 첨부: ' + esc(m.files.join(', ')) + extraKinds + '</div>' : '';
+    var extraKinds = ((m.images && m.images.length) ? ' · 사진 ' + m.images.length + '장' : '') + (audioCount ? ' · 오디오 ' + audioCount + '개' : '');
+    var files = (m.files && m.files.length) ? '<div class="chat-files"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 12.5-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 5a3.7 3.7 0 0 1 5.2 5.2l-8.2 8.2a1.8 1.8 0 0 1-2.6-2.6L14 9.2"/></svg> 첨부: ' + esc(m.files.join(', ')) + extraKinds + '</div>' : '';
     return '<div class="tutor-msg user"><div class="tutor-who">나</div><div class="tutor-body chat-msg-body">' + esc(m.text) + '</div>' + files + chatMediaHtml(m) + '</div>';
   }
   var h = '<div class="tutor-msg ai"><div class="tutor-who">AI</div><div class="tutor-body chat-msg-body chat-rich">' + chatRichHtml(chatVisibleText(m.text)) + '</div>';
@@ -10084,8 +10079,8 @@ function renderAiChat() {
   var provHint = $('chatProvHint');
   if (provHint) {
     var provNow = getAiProvider();
-    if (provNow === 'openrouter' && !getOpenRouterKey()) { provHint.hidden = false; provHint.textContent = 'OpenRouter API 키가 아직 없어요. ⚙ 설정 → AI 설정 → OpenRouter에서 키를 저장하면 바로 대화할 수 있어요.'; }
-    else if (provNow === 'gemini' && !getApiKey()) { provHint.hidden = false; provHint.textContent = 'Gemini API 키가 아직 없어요. ⚙ 설정 → AI 설정에서 키를 저장하면 바로 대화할 수 있어요.'; }
+    if (provNow === 'openrouter' && !getOpenRouterKey()) { provHint.hidden = false; provHint.textContent = 'OpenRouter API 키가 아직 없어요. <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg> 설정 → AI 설정 → OpenRouter에서 키를 저장하면 바로 대화할 수 있어요.'; }
+    else if (provNow === 'gemini' && !getApiKey()) { provHint.hidden = false; provHint.textContent = 'Gemini API 키가 아직 없어요. <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg> 설정 → AI 설정에서 키를 저장하면 바로 대화할 수 있어요.'; }
     else { provHint.hidden = true; provHint.textContent = ''; }
   }
 
@@ -10764,7 +10759,7 @@ function renderSettingsSections() {
   show($('setSecStudy'), sec === 'study');
   show($('setSecData'), sec === 'data');
   show($('setSecSync'), sec === 'sync');
-  var tabs = [['ai', 'AI 설정'], ['study', '학습 · 화면'], ['data', '데이터 관리'], ['sync', '☁ 동기화']];
+  var tabs = [['ai', 'AI 설정'], ['study', '학습 · 화면'], ['data', '데이터 관리'], ['sync', '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.2 8.6 4.5 4.5 0 0 0 7 18z"/></svg> 동기화']];
   var th = '';
   for (var i = 0; i < tabs.length; i++) {
     th += '<button type="button" class="seg-btn' + (sec === tabs[i][0] ? ' on' : '') + '" role="tab" aria-selected="' + (sec === tabs[i][0] ? 'true' : 'false') + '" data-act="settings-section" data-arg="' + tabs[i][0] + '">' + tabs[i][1] + '</button>';
@@ -12375,7 +12370,7 @@ function fbSyncSaveConfig() {
   lsSet(FB_CONFIG_STORE, nextJson);
   S.configDraft = '';
   if (inp) inp.value = '';
-  S.configMsg = { text: 'Firebase 설정을 저장했어요 (프로젝트: ' + res.config.projectId + '). Google 로그인을 눌러 동기화를 시작하세요.', kind: 'ok' };
+  S.configMsg = { text: 'Firebase 설정을 저장했어요 (프로젝트: ' + res.config.projectId + '). Google 로그인을 눌러 동기화를 시작해 주세요.', kind: 'ok' };
   if (old !== nextJson) {
     fbSyncTeardownFirebase(true);
     S.phase = 'login';
@@ -12540,7 +12535,7 @@ function fbSyncRender() {
     if (bytes >= FB_SYNC_SIZE_WARN) {
       warn.hidden = false;
       if (chunkN > FB_SYNC_CHUNK_MAX) {
-        warn.textContent = '⚠ 동기화 데이터가 약 ' + fmtBytes(bytes) + '로 너무 커요. 약 400KB씩 청크 ' + chunkN + '개가 되어 안전 상한 ' + FB_SYNC_CHUNK_MAX + '개(약 ' + fmtBytes(FB_SYNC_CHUNK_BYTES * FB_SYNC_CHUNK_MAX) + ')를 넘으면 클라우드에 올리지 않아요. 노트 원문·채팅 기록을 줄여 주세요.';
+        warn.textContent = '동기화 데이터가 약 ' + fmtBytes(bytes) + '로 너무 커요. 약 400KB씩 청크 ' + chunkN + '개가 되어 안전 상한 ' + FB_SYNC_CHUNK_MAX + '개(약 ' + fmtBytes(FB_SYNC_CHUNK_BYTES * FB_SYNC_CHUNK_MAX) + ')를 넘으면 클라우드에 올리지 않아요. 노트 원문·채팅 기록을 줄여 주세요.';
       } else {
         warn.textContent = 'ℹ 동기화 데이터가 약 ' + fmtBytes(bytes) + '로 커서 Firestore 1MB 한도를 넘지 않게 약 400KB씩 ' + chunkN + '개 청크로 나눠 저장해요 (최대 ' + FB_SYNC_CHUNK_MAX + '청크 ≈ ' + fmtBytes(FB_SYNC_CHUNK_BYTES * FB_SYNC_CHUNK_MAX) + ').';
       }
@@ -12827,10 +12822,10 @@ function renderNotePrintPanel() {
   function chk(key, label) {
     return '<label class="print-opt"><input type="checkbox" data-print-opt="' + key + '"' + (opts[key] ? ' checked' : '') + '>' + label + '</label>';
   }
-  el.innerHTML = '<div class="sec-head">🖨 PDF / 인쇄로 내보내기</div>'
+  el.innerHTML = '<div class="sec-head"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg> PDF / 인쇄로 내보내기</div>'
     + '<p class="hint">인쇄 대화상자에서 대상을 ‘PDF로 저장’으로 고르면 PDF 파일로 저장돼요. 화이트 배경·검정 글씨 시험지 레이아웃으로 인쇄되고 사이드바·버튼은 자동으로 빠져요.</p>'
     + '<div class="print-opt-row">' + chk('summary', '요약·핵심·공식') + chk('mindmap', '마인드맵') + chk('checks', '암기 체크') + chk('cards', '카드') + chk('quiz', '퀴즈') + chk('raw', '원문 메모') + '</div>'
-    + '<div class="confirm-row"><button type="button" class="btn primary" id="notePrintGoBtn" data-act="note-print-go">🖨 인쇄 / PDF 저장</button>'
+    + '<div class="confirm-row"><button type="button" class="btn primary" id="notePrintGoBtn" data-act="note-print-go"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg> 인쇄 / PDF 저장</button>'
     + '<button type="button" class="btn ghost" data-act="note-print-close">닫기</button></div>';
   el.hidden = false;
 }
@@ -13144,7 +13139,7 @@ function startLargePdfChunkExtract(file, fname, size) {
     var t = $('matTitle');
     if (t && !String(t.value || '').trim() && base) { t.value = base; state.matTitle = base; }
     saveMatDraft();
-    state.matMsg = '큰 PDF(' + (fmtBytes(size) || fmtNum(size) + ' B') + ', ' + totalPages + '쪽)를 텍스트로 추출해 ' + chunks.length + '개 청크로 나눴어요. ✨ AI로 자동 정리 또는 아래 ‘전체 분할 정리’를 누르세요.';
+    state.matMsg = '큰 PDF(' + (fmtBytes(size) || fmtNum(size) + ' B') + ', ' + totalPages + '쪽)를 텍스트로 추출해 ' + chunks.length + '개 청크로 나눴어요. <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z"/></svg> AI로 자동 정리 또는 아래 ‘전체 분할 정리’를 누르세요.';
     renderMatFeedback();
     toast('큰 PDF를 ' + chunks.length + '개 청크로 나눴어요');
   }, function () {
@@ -13243,7 +13238,7 @@ function aiGenerateFromChunks(fromPage, toPage) {
   var provider = getAiProvider();
   var key = activeAiKey();
   if (!key) {
-    state.matErr = 'AI로 자동 정리하려면 먼저 ⚙ AI 설정에서 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.';
+    state.matErr = 'AI로 자동 정리하려면 먼저 <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg> AI 설정에서 ' + activeAiProviderKeyLabel() + '를 저장해 주세요.';
     state.matMsg = '';
     state.matNotice = '';
     renderMatFeedback();
@@ -13627,11 +13622,11 @@ function chatMediaHtml(m) {
   for (var i = 0; i < media.length; i++) {
     var md = media[i] || {};
     if (md.kind === 'pdf') {
-      h += '<button type="button" class="chat-media-pdf" data-act="chat-media-open" data-arg="' + esc(md.id) + '">📄 <span>PDF · ' + esc(md.name || 'PDF 파일') + '</span></button>';
+      h += '<button type="button" class="chat-media-pdf" data-act="chat-media-open" data-arg="' + esc(md.id) + '"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg> <span>PDF · ' + esc(md.name || 'PDF 파일') + '</span></button>';
     } else if (md.kind === 'audio') {
       h += md._data
-        ? '<span class="chat-media-audio"><audio class="chat-audio-player" controls preload="metadata" src="data:' + esc(md._mime || md.mimeType || 'audio/webm') + ';base64,' + esc(md._data) + '"></audio><span class="chat-media-audio-name">🎙 ' + esc(md.name || '녹음') + (fmtBytes(md.size) ? ' · ' + esc(fmtBytes(md.size)) : '') + '</span></span>'
-        : '<button type="button" class="chat-media-pdf" data-act="chat-media-open" data-arg="' + esc(md.id) + '">🎙 <span>오디오 · ' + esc(md.name || '녹음') + '</span></button>';
+        ? '<span class="chat-media-audio"><audio class="chat-audio-player" controls preload="metadata" src="data:' + esc(md._mime || md.mimeType || 'audio/webm') + ';base64,' + esc(md._data) + '"></audio><span class="chat-media-audio-name"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> ' + esc(md.name || '녹음') + (fmtBytes(md.size) ? ' · ' + esc(fmtBytes(md.size)) : '') + '</span></span>'
+        : '<button type="button" class="chat-media-pdf" data-act="chat-media-open" data-arg="' + esc(md.id) + '"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> <span>오디오 · ' + esc(md.name || '녹음') + '</span></button>';
     } else {
       var img = md._data
         ? '<img class="chat-thumb-img" src="data:' + esc(md._mime || md.mimeType || 'image/jpeg') + ';base64,' + esc(md._data) + '" alt="">'
@@ -13681,12 +13676,12 @@ function renderChatMediaModal() {
   var inner = '';
   if (mv.kind === 'pdf') {
     inner = '<div class="chat-media-modal" role="dialog" aria-modal="true" aria-label="PDF 첨부 정보">'
-      + '<div class="chat-media-cap"><b>📄 PDF · ' + esc(mv.name || 'PDF 파일') + '</b>' + (fmtBytes(mv.size) ? ' · ' + esc(fmtBytes(mv.size)) : '') + '</div>'
+      + '<div class="chat-media-cap"><b><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg> PDF · ' + esc(mv.name || 'PDF 파일') + '</b>' + (fmtBytes(mv.size) ? ' · ' + esc(fmtBytes(mv.size)) : '') + '</div>'
       + '<p class="field-hint">PDF 미리보기는 브라우저에서 지원하지 않아요. 이 PDF는 다음 질문에 자동으로 다시 함께 전송돼요.</p>'
       + '<button type="button" class="btn ghost" data-act="chat-media-close">닫기</button></div>';
   } else if (mv.kind === 'audio') {
     inner = '<div class="chat-media-modal" role="dialog" aria-modal="true" aria-label="오디오 첨부 정보">'
-      + '<div class="chat-media-cap"><b>🎙 오디오 · ' + esc(mv.name || '녹음') + '</b>' + (fmtBytes(mv.size) ? ' · ' + esc(fmtBytes(mv.size)) : '') + '</div>'
+      + '<div class="chat-media-cap"><b><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> 오디오 · ' + esc(mv.name || '녹음') + '</b>' + (fmtBytes(mv.size) ? ' · ' + esc(fmtBytes(mv.size)) : '') + '</div>'
       + (mv.data ? '<audio controls preload="metadata" src="data:' + esc(mv.mimeType || 'audio/webm') + ';base64,' + esc(mv.data) + '"></audio>'
         : '<p class="field-hint">' + (mv.loading ? '오디오를 불러오고 있어요…' : '이 오디오는 로컬 캐시에서 지워졌거나 찾을 수 없어요.') + '</p>')
       + '<p class="field-hint">이 오디오는 다음 질문에 자동으로 다시 함께 전송돼요(최근 2개 메시지).</p>'
@@ -14085,7 +14080,7 @@ function studyExamFormHtml() {
     + '</div>';
   h += '<div class="exam-form-row two">'
     + '<input id="examSubjectInput" aria-label="시험 과목" class="input" type="text" placeholder="과목 (선택)" autocomplete="off" maxlength="24" data-exam-field="subject" value="' + esc(f.subject || '') + '">'
-    + '<input id="examDateInput" class="input" type="date" data-exam-field="date" aria-label="시험 날짜" value="' + esc(f.date || '') + '">'
+    + '<input id="examDateInput" class="input" type="date" lang="ko-KR" data-exam-field="date" aria-label="시험 날짜 (연-월-일)" title="연-월-일 형식으로 골라 주세요" value="' + esc(f.date || '') + '">'
     + '</div>';
   if (state.examErr) h += '<p id="examErr" class="form-err" role="alert">' + esc(state.examErr) + '</p>';
   h += '<div class="confirm-row">'
@@ -15030,7 +15025,7 @@ function buildSharedNoteHtml(n) {
     body += '</ul></section>';
   }
   if (n.mindmap && n.mindmap.length) body += '<section><h2>마인드맵</h2>' + shareMindmapPreviewHtml(n.mindmap) + '</section>';
-  return '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(title) + '</title>\n<style>\n' + SHARED_HTML_CSS + '\n</style>\n</head>\n<body>\n<main class="wrap">\n<div class="card">\n<div class="top">' + esc(getAppTitle()) + ' · 공유된 읽기 전용 노트</div>\n' + body + '\n</div>\n<footer>이 파일은 ' + esc(getAppTitle()) + '에서 내보낸 읽기 전용 사본이에요. 스크립트와 외부 연결이 없어요.</footer>\n</main>\n</body>\n</html>\n';
+  return '<!DOCTYPE html>\n<html lang="ko-KR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + esc(title) + '</title>\n<style>\n' + SHARED_HTML_CSS + '\n</style>\n</head>\n<body>\n<main class="wrap">\n<div class="card">\n<div class="top">' + esc(getAppTitle()) + ' · 공유된 읽기 전용 노트</div>\n' + body + '\n</div>\n<footer>이 파일은 ' + esc(getAppTitle()) + '에서 내보낸 읽기 전용 사본이에요. 스크립트와 외부 연결이 없어요.</footer>\n</main>\n</body>\n</html>\n';
 }
 function renderSharePreview() {
   var ov = $('sharePreviewOverlay');
@@ -15635,21 +15630,21 @@ function chatActionAppendLabel(a) {
 function describeChatAction(a) {
   if (!a || typeof a !== 'object') return '';
   var lab = String(a.label || a.id || a.noteId || '');
-  if (a.type === 'update_note') return '✏️ ' + lab + ' ' + chatActionFieldsLabel(a.patch) + ' 수정';
-  if (a.type === 'append_note') return '➕ ' + lab + '에 ' + chatActionAppendLabel(a) + ' 추가';
-  if (a.type === 'create_note') return '🆕 새 노트: ' + (a.subject || '기타') + ' · ' + (a.title || '');
+  if (a.type === 'update_note') return '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg> ' + lab + ' ' + chatActionFieldsLabel(a.patch) + ' 수정';
+  if (a.type === 'append_note') return '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ' + lab + '에 ' + chatActionAppendLabel(a) + ' 추가';
+  if (a.type === 'create_note') return '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg> 새 노트: ' + (a.subject || '기타') + ' · ' + (a.title || '');
   if (a.type === 'add_cards') {
     var cs = a.cards || [], cloze = 0;
     for (var i = 0; i < cs.length; i++) if (hasCloze(cs[i].q)) cloze++;
     var what = (cs.length && cloze === cs.length) ? ('빈칸 카드 ' + cs.length + '장') : (cloze ? ('카드 ' + cs.length + '장(빈칸 ' + cloze + '장)') : ('카드 ' + cs.length + '장'));
-    return '➕ ' + what + ' 추가 · ' + lab;
+    return '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> ' + what + ' 추가 · ' + lab;
   }
-  if (a.type === 'add_quizzes') return '➕ 퀴즈 ' + ((a.quizzes || []).length) + '문항 추가 · ' + lab;
-  if (a.type === 'add_subject') return '📁 과목 추가: ' + a.name;
-  if (a.type === 'add_exam') return '📅 시험 추가: ' + a.title + ' (' + a.date + (a.subject ? ' · ' + a.subject : '') + ') → ' + examDdayLabel(a.date);
-  if (a.type === 'delete_note') return '🗑️ 노트 삭제 → 휴지통: ' + lab;
-  if (a.type === 'delete_card') return '🗑️ 카드 삭제 → 휴지통: ' + lab;
-  if (a.type === 'delete_quiz') return '🗑️ 문제 삭제 → 휴지통: ' + lab;
+  if (a.type === 'add_quizzes') return '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> 퀴즈 ' + ((a.quizzes || []).length) + '문항 추가 · ' + lab;
+  if (a.type === 'add_subject') return '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> 과목 추가: ' + a.name;
+  if (a.type === 'add_exam') return '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> 시험 추가: ' + a.title + ' (' + a.date + (a.subject ? ' · ' + a.subject : '') + ') → ' + examDdayLabel(a.date);
+  if (a.type === 'delete_note') return '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg> 노트 삭제 → 휴지통: ' + lab;
+  if (a.type === 'delete_card') return '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg> 카드 삭제 → 휴지통: ' + lab;
+  if (a.type === 'delete_quiz') return '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg> 문제 삭제 → 휴지통: ' + lab;
   return '• ' + String(a.type || '');
 }
 
@@ -15822,7 +15817,7 @@ function chatActionCardHtml(act, idx) {
   if (!items.length && st !== 'invalid' && !act.raw) return '';
   var cls = st === 'applied' ? 'done' : (st === 'cancelled' ? 'cancelled' : (st === 'partial' ? 'partial' : (st === 'invalid' ? 'invalid' : 'pending')));
   var h = '<div class="act-card ' + cls + '" id="chatActCard">';
-  h += '<div class="act-head"><span class="act-title">🧩 편집 제안</span><span class="act-badge">' + esc(chatActionBadge(st, act)) + '</span></div>';
+  h += '<div class="act-head"><span class="act-title"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v3a2.5 2.5 0 1 0 3 0h5v6h-3a2.5 2.5 0 1 0 0 3v6h-6v-3a2.5 2.5 0 1 0-3 0H3v-6h3a2.5 2.5 0 1 0 0-3H3V3h6z" transform="scale(.92) translate(1 1)"/></svg> 편집 제안</span><span class="act-badge">' + esc(chatActionBadge(st, act)) + '</span></div>';
   if (st === 'invalid') {
     h += '<p class="act-note">제안 형식이 올바르지 않아 적용하지 않았어요. 다시 요청해 주세요.</p>';
   } else if (items.length) {
@@ -15897,7 +15892,7 @@ function chatCtxHtml(m, idx) {
   var total = cards + quizzes;
   if (!notes.length && !total) return '';
   var open = !!(state.chat && String(state.chat.ctxOpen) === String(idx));
-  var h = '<div class="ctx-row"><button type="button" class="ctx-chip' + (open ? ' open' : '') + '" data-act="chat-ctx-toggle" data-arg="' + idx + '" aria-expanded="' + (open ? 'true' : 'false') + '">📚 참고됨: 노트 ' + notes.length + '개 · 카드 ' + total + '개</button>';
+  var h = '<div class="ctx-row"><button type="button" class="ctx-chip' + (open ? ' open' : '') + '" data-act="chat-ctx-toggle" data-arg="' + idx + '" aria-expanded="' + (open ? 'true' : 'false') + '"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg> 참고됨: 노트 ' + notes.length + '개 · 카드 ' + total + '개</button>';
   if (open) {
     h += '<div class="ctx-detail" id="chatCtxDetail">';
     for (var i = 0; i < notes.length; i++) h += '<span class="ctx-title">' + esc(notes[i]) + '</span>';
@@ -16106,7 +16101,7 @@ function renderNoteSourcePanel() {
   if (state.noteSourceKind === 'pdf') {
     var total = Number(state.noteSourceTotal) || 0;
     var page = Math.max(1, Number(state.noteSourcePage) || 1);
-    panel.innerHTML = '<div class="note-source-head"><span class="note-source-title">📄 ' + esc(rec.name || 'PDF') + '</span>'
+    panel.innerHTML = '<div class="note-source-head"><span class="note-source-title"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg> ' + esc(rec.name || 'PDF') + '</span>'
       + '<div class="note-source-tools">'
       + '<button type="button" class="btn small" id="noteSourcePrev" data-act="note-source-prev"' + (page <= 1 ? ' disabled' : '') + '>← 이전 쪽</button>'
       + '<span class="note-source-page" id="noteSourcePageLabel">' + page + (total ? ' / ' + total : '') + '</span>'
@@ -16115,7 +16110,7 @@ function renderNoteSourcePanel() {
       + '<div class="note-source-canvas-wrap"><canvas id="noteSourceCanvas" aria-label="PDF ' + page + '쪽 미리보기"></canvas></div>'
       + '<p class="note-source-hint" id="noteSourceHint">' + (state.noteSourceErr ? esc(state.noteSourceErr) : '인용 [p.N]을 누르면 그 쪽으로 이동해요.') + '</p>';
   } else {
-    panel.innerHTML = '<div class="note-source-head"><span class="note-source-title">🎙 ' + esc(rec.name || '녹음') + '</span>'
+    panel.innerHTML = '<div class="note-source-head"><span class="note-source-title"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg> ' + esc(rec.name || '녹음') + '</span>'
       + '<div class="note-source-tools"><button type="button" class="btn small ghost" data-act="note-source-close">접기</button></div></div>'
       + '<audio id="noteSourceAudio" controls preload="metadata" src="data:' + esc(rec.mimeType || 'audio/webm') + ';base64,' + esc(rec.data) + '"></audio>'
       + '<p class="note-source-hint" id="noteSourceHint">인용 [MM:SS]를 누르면 그 시각으로 이동해 재생해요.</p>';
@@ -16394,11 +16389,11 @@ var SP_LOG_RETENTION_DAYS = 365;
 var SP_DEFAULTS = { focus: 50, rest: 10, longBreak: 30, longInterval: 10, goal: 120 };
 var SP_WD_MON = ['월', '화', '수', '목', '금', '토', '일'];
 var SP_NOISE_CHANNELS = [
-  { id: 'rain',  name: '빗소리',            emoji: '🌧', base: 0.70, defVol: 70 },
-  { id: 'fire',  name: '모닥불',            emoji: '🔥', base: 0.78, defVol: 70 },
-  { id: 'cafe',  name: '카페·백색소음',     emoji: '☕', base: 0.58, defVol: 65 },
-  { id: 'waves', name: '파도·바람',         emoji: '🌊', base: 0.78, defVol: 70 },
-  { id: 'brown', name: '깊은 집중 (브라운)', emoji: '🌙', base: 0.62, defVol: 65 }
+  { id: 'rain',  name: '빗소리', base: 0.70, defVol: 70 },
+  { id: 'fire',  name: '모닥불', base: 0.78, defVol: 70 },
+  { id: 'cafe',  name: '카페·백색소음', base: 0.58, defVol: 65 },
+  { id: 'waves', name: '파도·바람', base: 0.78, defVol: 70 },
+  { id: 'brown', name: '깊은 집중 (브라운)', base: 0.62, defVol: 65 }
 ];
 var SP_NOISE_PRESETS = {
   rainy: { rain: 80, cafe: 30 },
@@ -16945,7 +16940,7 @@ function spRenderPomoStats(now) {
   var ht = $('pomoHeatTotal'); if (ht) ht.textContent = htotal > 0 ? '총 ' + spFmtDuration(htotal) : '';
   var hs = $('pomoHeatStats');
   if (hs) hs.textContent = htotal === 0
-    ? '최근 4주 기록이 없어요. 집중 세션을 마치면 여기에 쌓입니다.'
+    ? '최근 4주 기록이 없어요. 집중 세션을 마치면 여기에 쌓여요.'
     : '학습일 평균 ' + spFmtDuration(htotal / Math.max(1, active)) + ' · 최고 기록 ' + spFmtDuration(best) + ' · 학습일 ' + active + '일 / 28일';
 }
 function spRenderSubjectSelect() {
@@ -17613,6 +17608,7 @@ function spNoiseDeleteChannel(id) {
   var s = state.spSettings;
   var meta = spNoiseMeta(id);
   if (!meta) return;
+  if (!window.confirm('“' + meta.name + '” 채널을 삭제할까요?')) return;
   spNoiseStopChannel(id);
   spNoiseStopCustom(id);
   if (meta.custom) {
@@ -18480,7 +18476,7 @@ function spPlRenderQueue() {
   for (var i = 0; i < pl.items.length; i++) {
     var it = pl.items[i];
     var nowCls = it.id === pl.currentId ? ' now' : '';
-    var ico = it.kind === 'local' ? '📁' : (it.kind === 'spotify' ? '●' : '▶');
+    var ico = it.kind === 'local' ? '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>' : (it.kind === 'spotify' ? '●' : '▶');
     h += '<div class="pl-item' + nowCls + '" role="listitem" id="plItem_' + esc(it.id) + '">'
       + '<button type="button" class="pl-pick" data-act="pl-play" data-arg="' + esc(it.id) + '" title="지금 재생">'
       + '<span class="pl-ttl">' + (it.id === pl.currentId ? '♪ ' : '') + esc(it.title || '제목 없음') + '</span>'
@@ -18507,7 +18503,7 @@ function spPlRenderNow(force) {
     return;
   }
   now.hidden = false;
-  if (titleEl) titleEl.textContent = (cur.kind === 'local' ? '📁 ' : (cur.kind === 'spotify' ? 'Spotify · ' : 'YouTube · ')) + (cur.title || '지금 재생');
+  if (titleEl) titleEl.textContent = (cur.kind === 'local' ? '' : (cur.kind === 'spotify' ? 'Spotify · ' : 'YouTube · ')) + (cur.title || '지금 재생');
   if (cur.kind === 'local') {
     if (bigBtn) bigBtn.hidden = true;
     if (note) note.hidden = true;
@@ -19435,7 +19431,7 @@ if (typeof document !== 'undefined') {
   });
 })();
 </script>
-<script src="./plus.js?v=4"></script>
-<script src="./ui.js?v=59"></script>
+<script src="./plus.js?v=5"></script>
+<script src="./ui.js?v=60"></script>
 </body>
 </html>

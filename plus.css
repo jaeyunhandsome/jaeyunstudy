@@ -5,7 +5,7 @@ html[data-theme="light"] {
   color-scheme: light;
   --ground: #f4f5f9; --card: #ffffff; --fill: #eef0f6; --panel: #e6e9f2;
   --line: #d5dae6; --text: #171b26; --quiet: #4c5568; --faint: #6b7488;
-  --purple: #7c5cd6; --purple-soft: rgba(124,92,214,.12); --purple-line: rgba(124,92,214,.45);
+  --purple: #171b26; --purple-soft: rgba(23,27,38,.08); --purple-line: rgba(23,27,38,.35);
   --on-purple: #ffffff; --ok: #0d9668; --ok-soft: rgba(13,150,104,.12); --ok-line: rgba(13,150,104,.45);
   --bad: #d63a3a; --bad-soft: rgba(214,58,58,.10); --bad-line: rgba(214,58,58,.45);
 }
@@ -56,10 +56,10 @@ html[data-theme="light"] .top, html[data-theme="light"] .tabbar { background: rg
 .plus-occ-wrap { position: relative; margin: 12px auto; max-width: 560px; border-radius: 12px; overflow: hidden; line-height: 0; }
 .plus-occ-wrap img { width: 100%; height: auto; display: block; }
 .plus-occ-mask { position: absolute; background: #232a36; border: 2px solid var(--purple); border-radius: 6px; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; line-height: 1.2; text-align: center; padding: 2px; }
-.plus-occ-mask.revealed { background: rgba(124,92,214,.18); color: var(--text); align-items: flex-end; }
+.plus-occ-mask.revealed { background: rgba(23,27,38,.10); color: var(--text); align-items: flex-end; }
 .plus-occ-editor { position: relative; margin: 10px 0; border-radius: 12px; overflow: hidden; line-height: 0; touch-action: none; user-select: none; }
 .plus-occ-editor img { width: 100%; height: auto; display: block; pointer-events: none; }
-.plus-occ-draw { position: absolute; border: 2px dashed var(--purple); background: rgba(124,92,214,.25); }
+.plus-occ-draw { position: absolute; border: 2px dashed var(--purple); background: rgba(23,27,38,.14); }
 .plus-mask-item { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
 .plus-mask-item input { flex: 1; }
 .plus-wrong-item { border-top: 1px solid var(--line); padding: 10px 0; }
@@ -73,4 +73,5 @@ html[data-theme="light"] .top, html[data-theme="light"] .tabbar { background: rg
   .plus-short-row .btn { min-height: 44px; }
 }
 
-#plusThemeDark.on, #plusThemeLight.on { background: var(--purple-soft); border-color: var(--purple-line); color: var(--purple); font-weight: 700; }
+#plusThemeDark.on, #plusThemeLight.on { background: #fff; border: 2px solid #fff; color: #000; font-weight: 800; }
+html[data-theme="light"] #plusThemeDark.on, html[data-theme="light"] #plusThemeLight.on { background: #171b26; border-color: #171b26; color: #fff; }

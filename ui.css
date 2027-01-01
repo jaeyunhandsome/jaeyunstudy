@@ -411,3 +411,12 @@ html[data-theme="light"] #viewAi{background:var(--ground)}
 #chatSendBtn:disabled{background:#3a3a3c;color:#d1d1d6;opacity:1}
 html[data-theme="light"] #chatSendBtn{color:#fff}
 html[data-theme="light"] #chatSendBtn:disabled{background:#3a3f4d;color:#e8e8ea;opacity:1}
+
+/* ---------- v40: 전송 화살표 복구 (렌더가 SVG를 지우던 문제) ---------- */
+#chatSendBtn{color:#ffffff!important;background:#3a3a3c;opacity:1}
+#chatSendBtn svg{width:22px;height:22px;display:block;color:#ffffff;stroke:#ffffff;pointer-events:none;flex:0 0 auto}
+#chatSendBtn svg path{stroke:#ffffff}
+#chatSendBtn:disabled{background:#3a3a3c;color:#e8e8ea!important;opacity:1}
+#chatSendBtn:disabled svg,#chatSendBtn:disabled svg path{color:#e8e8ea;stroke:#e8e8ea}
+html[data-theme="light"] #chatSendBtn{background:#171b26;color:#ffffff!important}
+html[data-theme="light"] #chatSendBtn:disabled{background:#3a3f4d;color:#e8e8ea!important;opacity:1}

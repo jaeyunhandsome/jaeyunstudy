@@ -264,7 +264,8 @@
     if (b) b.click();
     menuRows.forEach(function (r) { r.classList.toggle('on', r === row); });
     if (row && row.getAttribute('data-ui-label') === '일반') {
-      if (sheet) sheet.scrollTo({ top: 0 });
+      var gt = $('setSecStudy');
+      if (gt) setTimeout(function () { gt.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
       return;
     }
     var target = { ai: 'setSecAi', study: 'setSecStudy', data: 'setSecData', sync: 'setSecSync' }[sec];
@@ -277,7 +278,7 @@
     setHome.innerHTML =
       '<input class="ui-set-search" id="uiSetSearch" type="search" placeholder="설정 검색" aria-label="설정 검색">' +
       '<button type="button" class="ui-set-card" id="uiProfileCard">' +
-      '<span class="ui-set-avatar"><img src="./icon-192.png?v=62" alt=""></span>' +
+      '<span class="ui-set-avatar"><img src="./icon-192.png?v=63" alt=""></span>' +
       '<span><span class="ui-set-name">익명</span><div class="ui-set-sub" id="uiProfileSub">로그인 안 됨</div></span>' +
       '<span class="ui-set-chev">›</span></button>' +
       '<div class="ui-sub-card"><span style="display:inline-flex">' + ICO.card.replace('<svg', '<svg width="28" height="28"') + '</span>' +

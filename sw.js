@@ -46,21 +46,22 @@
  * - 남은 이모지 7개(문서·시험·설정)를 모노크롬 선 아이콘으로 교체 배포에서 CACHE_NAME을 jaeyunstudy-v54로 올려 이전 앱 셸 캐시(jaeyunstudy-v53)를 활성화 시 정리한다.
  * - 탭바 크기·위치 고정과 스크롤바 거터 예약 배포에서 CACHE_NAME을 jaeyunstudy-v55로 올려 이전 앱 셸 캐시(jaeyunstudy-v54)를 활성화 시 정리한다.
  * - 뽀모도로 카드 높이 압축 배포에서 CACHE_NAME을 jaeyunstudy-v58으로 올려 이전 앱 셸 캐시(jaeyunstudy-v57)를 활성화 시 정리한다.
+ * - 집중 기록 카드 겹침(요일 라벨·잔디 문구) 수정 배포에서 CACHE_NAME을 jaeyunstudy-v59로 올려 이전 앱 셸 캐시(jaeyunstudy-v58)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v58';
+var CACHE_NAME = 'jaeyunstudy-v59';
 
 var APP_SHELL = [
   './',
   './index.html',
   './plus.js?v=4',
   './plus.css?v=3',
-  './ui.js?v=58',
-  './ui.css?v=58',
-  './manifest.webmanifest?v=58',
-  './favicon.png?v=58',
-  './apple-touch.png?v=58',
-  './icon-192.png?v=58',
-  './icon-512.png?v=58'
+  './ui.js?v=59',
+  './ui.css?v=59',
+  './manifest.webmanifest?v=59',
+  './favicon.png?v=59',
+  './apple-touch.png?v=59',
+  './icon-192.png?v=59',
+  './icon-512.png?v=59'
 ];
 
 /* 절대 캐시하지 않는 외부 API 호스트 */

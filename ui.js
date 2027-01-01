@@ -38,7 +38,14 @@
       if (c) c.click(); else ov.hidden = true;
     }
   }
+  function closePanel() {
+    if (document.body.classList.contains('study-panel-open')) {
+      var c = $('studyPanelCloseBtn');
+      if (c) c.click(); else document.body.classList.remove('study-panel-open');
+    }
+  }
   function goTab(name) {
+    closePanel();
     closeSettings();
     var b = document.querySelector('#tabbar [data-arg="' + name + '"]');
     if (b) b.click();
@@ -67,7 +74,7 @@
       var b = $('studyPanelBtn'); if (b) b.click();
       syncActive();
     }],
-    ['settings', ICO.gear, '설정', function () { var g = $('aiSetBtn'); if (g) g.click(); }]
+    ['settings', ICO.gear, '설정', function () { closePanel(); var g = $('aiSetBtn'); if (g) g.click(); }]
   ];
   var tabBtns = {};
   tabs.forEach(function (t) {
@@ -268,7 +275,7 @@
     setHome.innerHTML =
       '<input class="ui-set-search" id="uiSetSearch" type="search" placeholder="설정 검색" aria-label="설정 검색">' +
       '<button type="button" class="ui-set-card" id="uiProfileCard">' +
-      '<span class="ui-set-avatar"><img src="./icon-192.png?v=40" alt=""></span>' +
+      '<span class="ui-set-avatar"><img src="./icon-192.png?v=41" alt=""></span>' +
       '<span><span class="ui-set-name">익명</span><div class="ui-set-sub" id="uiProfileSub">로그인 안 됨</div></span>' +
       '<span class="ui-set-chev">›</span></button>' +
       '<div class="ui-sub-card"><span style="display:inline-flex">' + ICO.card.replace('<svg', '<svg width="28" height="28"') + '</span>' +

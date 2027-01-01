@@ -32,22 +32,22 @@
  * - 리뷰 마지막 다듬기(PC 학습 패널 우측 레일 2열 그리드·359px 이하 보조 폰트 11px) 배포에서 CACHE_NAME을 jaeyunstudy-v32로 올려 이전 앱 셸 캐시(jaeyunstudy-v31)를 활성화 시 정리한다.
  * - 리뷰 수정(스터디 패널 100dvh 내부 스크롤·PC 패널 폭 축소와 본문 우측 여백·359px 보조 폰트 인라인 값 11px) 배포에서 CACHE_NAME을 jaeyunstudy-v33으로 올려 이전 앱 셸 캐시(jaeyunstudy-v32)를 활성화 시 정리한다.
  * - 아이콘 통일(메뉴 3줄·compose·clipboard-check·반짝이/톱니·도크 stroke 1.75·입력창 +/↑ SVG) 배포에서 CACHE_NAME을 jaeyunstudy-v39로 올려 이전 앱 셸 캐시(jaeyunstudy-v38)를 활성화 시 정리한다.
- * - 전송 화살표 복구(렌더 textContent가 SVG를 지우던 문제, 밝은 ↑) 배포에서 CACHE_NAME을 jaeyunstudy-v40으로 올려 이전 앱 셸 캐시(jaeyunstudy-v39)를 활성화 시 정리한다.
+ * - 전송 화살표 복구(렌더 textContent가 SVG를 지우던 문제, 밝은 ↑) 배포에서 CACHE_NAME을 jaeyunstudy-v41으로 올려 이전 앱 셸 캐시(jaeyunstudy-v39)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v40';
+var CACHE_NAME = 'jaeyunstudy-v41';
 
 var APP_SHELL = [
   './',
   './index.html',
   './plus.js?v=3',
   './plus.css?v=3',
-  './ui.js?v=40',
-  './ui.css?v=40',
-  './manifest.webmanifest?v=40',
-  './favicon.png?v=40',
-  './apple-touch.png?v=40',
-  './icon-192.png?v=40',
-  './icon-512.png?v=40'
+  './ui.js?v=41',
+  './ui.css?v=41',
+  './manifest.webmanifest?v=41',
+  './favicon.png?v=41',
+  './apple-touch.png?v=41',
+  './icon-192.png?v=41',
+  './icon-512.png?v=41'
 ];
 
 /* 절대 캐시하지 않는 외부 API 호스트 */

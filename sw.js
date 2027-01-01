@@ -23,14 +23,17 @@
  * - 리뷰 최종 마감(사이드바 닫힘 시 좌측 햄버거 버튼을 우측 버튼과 같은 top:12px로 정렬) 배포에서 CACHE_NAME을 jaeyunstudy-v22로 올려 이전 앱 셸 캐시(jaeyunstudy-v21)를 활성화 시 정리한다.
  * - 리뷰 최종 다듬기(텍스트 입력창 aria-label 보강·헤딩 계층 정리) 배포에서 CACHE_NAME을 jaeyunstudy-v23으로 올려 이전 앱 셸 캐시(jaeyunstudy-v22)를 활성화 시 정리한다.
  * - 마지막 수정(숨겨진 h1 표시·좌우 버튼 너비 통일·스위치 라벨 연결) 배포에서 CACHE_NAME을 jaeyunstudy-v24로 올려 이전 앱 셸 캐시(jaeyunstudy-v23)를 활성화 시 정리한다.
+ * - 스크린샷 UI 개편(검정·회색 카드·하단 아이콘 탭바, ui.css/ui.js) 배포에서 CACHE_NAME을 jaeyunstudy-v25로 올려 이전 앱 셸 캐시(jaeyunstudy-v24)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v24';
+var CACHE_NAME = 'jaeyunstudy-v25';
 
 var APP_SHELL = [
   './',
   './index.html',
   './plus.js?v=3',
   './plus.css?v=3',
+  './ui.js?v=25',
+  './ui.css?v=25',
   './manifest.webmanifest',
   './icon.svg?v=2',
   './favicon-32.png?v=2',

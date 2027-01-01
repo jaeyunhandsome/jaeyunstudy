@@ -643,3 +643,18 @@ body.study-panel-open .side-study{
     gap:14px!important;
   }
 }
+
+/* ---------- v51: 뽀모도로 휠 스크롤 복구 (카드 정렬 유지) ----------
+   v50의 grid-auto-rows:1fr가 행을 컨테이너 높이에 맞춰 압축해
+   스크롤 범위가 사라졌다(휠/PageDown/End 무반응, 마지막 카드 하단 가림).
+   행 높이는 내용 기준(min-content)으로 잡아 스크롤이 생기게 하고,
+   같은 행 카드 높이 맞춤은 align-items:stretch로 유지한다.
+   카드 height:100%는 행 높이 계산과 순환해 압축을 부를 수 있어 auto로 풀고
+   stretch로 행을 채운다. 열 너비·간격·내부 여백 통일은 v50 그대로. */
+@media(min-width:1100px){
+  .side-study .sdp-scroll{
+    grid-auto-rows:min-content!important;
+    align-items:stretch!important;align-content:start!important;
+  }
+  .sdp-scroll>.sdp-card{height:auto;align-self:stretch}
+}

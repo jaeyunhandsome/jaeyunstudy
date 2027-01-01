@@ -27,22 +27,22 @@
  * - AI 인사말·칩 표시와 입력창 하단 고정, 시험 답안지 카드 모바일 넘침 수정 배포에서 CACHE_NAME을 jaeyunstudy-v26으로 올려 이전 앱 셸 캐시(jaeyunstudy-v25)를 활성화 시 정리한다.
  * - AI 입력창이 API 키 안내 카드를 가리지 않게 여백 조정 배포에서 CACHE_NAME을 jaeyunstudy-v27로 올려 이전 앱 셸 캐시(jaeyunstudy-v26)를 활성화 시 정리한다.
  * - 아이콘을 공주대 로고(icon-knu-*.png)로 교체 배포에서 CACHE_NAME을 jaeyunstudy-v29로 올려 이전 앱 셸 캐시(jaeyunstudy-v28)를 활성화 시 정리한다.
+ * - 실제 업로드된 아이콘 파일명(favicon.png·apple-touch.png·icon-192.png·icon-512.png, ?v=30)으로 참조 교체 배포에서 CACHE_NAME을 jaeyunstudy-v30으로 올려 이전 앱 셸 캐시(jaeyunstudy-v29)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v29';
+var CACHE_NAME = 'jaeyunstudy-v30';
 
 var APP_SHELL = [
   './',
   './index.html',
   './plus.js?v=3',
   './plus.css?v=3',
-  './ui.js?v=29',
-  './ui.css?v=29',
-  './manifest.webmanifest',
-  './favicon-knu-32.png',
-  './apple-touch-icon-knu.png',
-  './icon-knu-192.png',
-  './icon-knu-512.png',
-  './icon-knu-maskable-512.png'
+  './ui.js?v=30',
+  './ui.css?v=30',
+  './manifest.webmanifest?v=30',
+  './favicon.png?v=30',
+  './apple-touch.png?v=30',
+  './icon-192.png?v=30',
+  './icon-512.png?v=30'
 ];
 
 /* 절대 캐시하지 않는 외부 API 호스트 */

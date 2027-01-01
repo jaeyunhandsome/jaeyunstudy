@@ -275,7 +275,7 @@
     setHome.innerHTML =
       '<input class="ui-set-search" id="uiSetSearch" type="search" placeholder="설정 검색" aria-label="설정 검색">' +
       '<button type="button" class="ui-set-card" id="uiProfileCard">' +
-      '<span class="ui-set-avatar"><img src="./icon-192.png?v=42" alt=""></span>' +
+      '<span class="ui-set-avatar"><img src="./icon-192.png?v=43" alt=""></span>' +
       '<span><span class="ui-set-name">익명</span><div class="ui-set-sub" id="uiProfileSub">로그인 안 됨</div></span>' +
       '<span class="ui-set-chev">›</span></button>' +
       '<div class="ui-sub-card"><span style="display:inline-flex">' + ICO.card.replace('<svg', '<svg width="28" height="28"') + '</span>' +
@@ -351,6 +351,8 @@
     Object.keys(tabBtns).forEach(function (k) { tabBtns[k].classList.toggle('on', k === active); });
     if (tabBtns.pomo) tabBtns.pomo.setAttribute('aria-expanded', panelOpen ? 'true' : 'false');
     document.body.classList.toggle('ui-tab-ai', tab === 'ai' && !settingsOpen);
+    document.body.classList.toggle('ui-settings-open', !!settingsOpen);
+    document.documentElement.classList.toggle('ui-settings-open', !!settingsOpen);
     var homeTabs = { notes: '문서', cards: '카드', materials: '자료' };
     homeHead.style.display = homeTabs[tab] ? '' : 'none';
     var ht = $('uiHomeTitle'); if (ht && homeTabs[tab]) ht.textContent = homeTabs[tab];

@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=44">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=44">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=44">
-<link rel="manifest" href="./manifest.webmanifest?v=44">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=45">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=45">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=45">
+<link rel="manifest" href="./manifest.webmanifest?v=45">
 <link rel="stylesheet" href="./plus.css?v=3">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1545,7 +1545,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=44">
+<link rel="stylesheet" href="./ui.css?v=45">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -17538,6 +17538,7 @@ function spRenderSubjectSelect() {
    ===================================================================== */
 var spNoiseCtx = null;
 var spNoiseBus = null;
+var spNoiseWet = null;
 var spNoiseLowShelf = null;
 var spNoiseHighShelf = null;
 var spNoiseMasterGain = null;
@@ -17586,8 +17587,21 @@ function spNoiseFillBuffer(data, kind) {
 }
 function spNoiseMakeBuffer(ctx, seconds, kind) {
   var len = Math.max(1, Math.floor(ctx.sampleRate * seconds));
-  var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  var buf = ctx.createBuffer(2, len, ctx.sampleRate);
   spNoiseFillBuffer(buf.getChannelData(0), kind);
+  spNoiseFillBuffer(buf.getChannelData(1), kind);
+  return buf;
+}
+function spNoiseMakeImpulse(ctx) {
+  var len = Math.floor(ctx.sampleRate * 1.9);
+  var buf = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (var c = 0; c < 2; c++) {
+    var d = buf.getChannelData(c);
+    for (var i = 0; i < len; i++) {
+      var t = i / len;
+      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.6) * 0.5;
+    }
+  }
   return buf;
 }
 function spNoiseApplyMaster() {
@@ -17621,20 +17635,26 @@ function spNoiseEnsureCtx() {
       spNoiseMasterGain.gain.value = 0.9;
       var comp = spNoiseCtx.createDynamicsCompressor();
       try { comp.threshold.value = -16; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.25; } catch (e) {}
+      var verb = spNoiseCtx.createConvolver();
+      verb.buffer = spNoiseMakeImpulse(spNoiseCtx);
+      spNoiseWet = spNoiseCtx.createGain();
+      spNoiseWet.gain.value = 0.16;
+      spNoiseWet.connect(verb);
+      verb.connect(spNoiseLowShelf);
       spNoiseBus.connect(spNoiseLowShelf);
       spNoiseLowShelf.connect(spNoiseHighShelf);
       spNoiseHighShelf.connect(spNoiseMasterGain);
       spNoiseMasterGain.connect(comp);
       comp.connect(spNoiseCtx.destination);
       spNoiseBuffers = {
-        white: spNoiseMakeBuffer(spNoiseCtx, 3.1, 'white'),
-        pink: spNoiseMakeBuffer(spNoiseCtx, 5.3, 'pink'),
-        brown: spNoiseMakeBuffer(spNoiseCtx, 7.1, 'brown')
+        white: spNoiseMakeBuffer(spNoiseCtx, 11.3, 'white'),
+        pink: spNoiseMakeBuffer(spNoiseCtx, 13.7, 'pink'),
+        brown: spNoiseMakeBuffer(spNoiseCtx, 17.9, 'brown')
       };
       spNoiseApplyTone();
       spNoiseApplyMaster();
     } catch (e) {
-      spNoiseCtx = null; spNoiseBus = null; spNoiseLowShelf = null; spNoiseHighShelf = null; spNoiseMasterGain = null; spNoiseBuffers = null;
+      spNoiseCtx = null; spNoiseBus = null; spNoiseWet = null; spNoiseLowShelf = null; spNoiseHighShelf = null; spNoiseMasterGain = null; spNoiseBuffers = null;
       return null;
     }
   }
@@ -17717,7 +17737,7 @@ function spNoiseBurst(ctx, out, t, freq, q, peak, dur) {
   s.connect(f);
   f.connect(g);
   g.connect(out);
-  s.start(t, Math.random() * 2.5, dur + 0.03);
+  s.start(t, Math.random() * 9.5, dur + 0.03);
 }
 function spNoiseCrackle(ctx, out, t) {
   var r = Math.random();
@@ -17755,13 +17775,13 @@ function spNoiseBuildChannel(ctx, id) {
   };
   if (id === 'rain') {
     var hiss = spNoiseLoop(ctx, b.white, 0);
-    chain(hiss, [spNoiseBiquad(ctx, 'highpass', 900, 0.4), spNoiseBiquad(ctx, 'lowpass', 3800, 0.3), spNoiseGain(ctx, 0.30)], out);
+    chain(hiss, [spNoiseBiquad(ctx, 'highpass', 900, 0.4), spNoiseBiquad(ctx, 'lowpass', 3200, 0.3), spNoiseGain(ctx, 0.22)], out);
     srcs.push(hiss);
     var body = spNoiseLoop(ctx, b.pink, 1.7);
     chain(body, [spNoiseBiquad(ctx, 'lowpass', 520, 0.4), spNoiseGain(ctx, 0.50)], out);
     srcs.push(body);
     stops.push(spNoiseTicker(ctx, 0.05, 0.16, function (t) { spNoiseDrop(ctx, out, t); }));
-    stops.push(spNoiseTicker(ctx, 0.03, 0.11, function (t) {
+    stops.push(spNoiseTicker(ctx, 0.02, 0.08, function (t) {
       spNoiseBurst(ctx, out, t, 2600 + Math.random() * 3400, 1.1, 0.04 + Math.random() * 0.07, 0.02 + Math.random() * 0.035);
     }));
   } else if (id === 'fire') {
@@ -17788,6 +17808,10 @@ function spNoiseBuildChannel(ctx, id) {
     spNoiseLfo(ctx, srcs, 0.13, 0.22, mg.gain);
     spNoiseLfo(ctx, srcs, 0.07, 0.14, mg.gain);
     spNoiseLfo(ctx, srcs, 0.19, 0.13, mg2.gain);
+    /* 말소리 대역 버스트를 천천히 겹쳐 웅성거림처럼 */
+    stops.push(spNoiseTicker(ctx, 0.9, 2.4, function (t) {
+      spNoiseBurst(ctx, out, t, 320 + Math.random() * 520, 2.2, 0.05 + Math.random() * 0.06, 0.35 + Math.random() * 0.5);
+    }));
     stops.push(spNoiseTicker(ctx, 2.2, 6.0, function (t) {
       spNoiseBurst(ctx, out, t, 1900 + Math.random() * 900, 6, 0.012 + Math.random() * 0.014, 0.14 + Math.random() * 0.12);
     }));
@@ -17835,6 +17859,7 @@ function spNoiseStartChannel(id) {
   try {
     rec = spNoiseBuildChannel(spNoiseCtx, id);
     rec.gain.connect(spNoiseBus);
+    if (spNoiseWet) rec.gain.connect(spNoiseWet);
   } catch (e) { return; }
   spNoiseNodes[id] = rec;
   var t = spNoiseCtx.currentTime;
@@ -19635,6 +19660,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=3"></script>
-<script src="./ui.js?v=44"></script>
+<script src="./ui.js?v=45"></script>
 </body>
 </html>

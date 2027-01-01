@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=61">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=61">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=61">
-<link rel="manifest" href="./manifest.webmanifest?v=61">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=62">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=62">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=62">
+<link rel="manifest" href="./manifest.webmanifest?v=62">
 <link rel="stylesheet" href="./plus.css?v=4">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1545,7 +1545,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=61">
+<link rel="stylesheet" href="./ui.css?v=62">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -2062,8 +2062,9 @@
           <p id="plSpotifyNote" class="sdp-hint" hidden>Spotify는 브라우저 로그인 시 전곡, 비로그인 시 30초 미리듣기로 재생돼요.</p>
         </div>
         <div class="sdp-row pl-controls">
-          <button type="button" class="btn small" id="plPrevBtn" data-act="pl-prev"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14"/><path d="M19 5.5v13L9 12z"/></svg> 이전</button>
-          <button type="button" class="btn small" id="plNextBtn" data-act="pl-next">다음 <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14"/><path d="M5 5.5v13L15 12z"/></svg></button>
+          <button type="button" class="btn small" id="plPrevBtn" data-act="pl-prev" aria-label="이전 곡" title="이전 곡"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14"/><path d="M19 5.5v13L9 12z"/></svg></button>
+          <button type="button" class="btn small" id="plToggleBtn" data-act="pl-toggle" aria-label="일시정지" title="일시정지"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+          <button type="button" class="btn small" id="plNextBtn" data-act="pl-next" aria-label="다음 곡" title="다음 곡"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14"/><path d="M5 5.5v13L15 12z"/></svg></button>
           <span class="sdp-switch-text" id="plLoopLabel">반복</span>
           <button type="button" class="switch" id="plLoopBtn" role="switch" aria-checked="false" aria-labelledby="plLoopLabel" title="플리 반복" data-act="pl-loop-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
         </div>
@@ -18063,13 +18064,18 @@ function spPlValidYtId(v) { return /^[A-Za-z0-9_-]{11}$/.test(String(v || '')); 
 function spPlValidList(v) { v = String(v || ''); return /^[A-Za-z0-9_-]{6,64}$/.test(v) ? v : ''; }
 function spPlYtEmbed(videoId, list) {
   var base = 'https://www.youtube-nocookie.com/embed/';
-  if (videoId) return base + encodeURIComponent(videoId) + (list ? ('?list=' + encodeURIComponent(list)) : '');
-  return base + 'videoseries?list=' + encodeURIComponent(list);
+  if (videoId) return base + encodeURIComponent(videoId) + '?enablejsapi=1' + (list ? ('&list=' + encodeURIComponent(list)) : '');
+  return base + 'videoseries?list=' + encodeURIComponent(list) + '&enablejsapi=1';
+}
+function spPlEmbedSrc(cur) {
+  var u = String((cur && cur.embedUrl) || '');
+  if (cur && cur.kind === 'youtube' && u.indexOf('enablejsapi=1') < 0) u += (u.indexOf('?') >= 0 ? '&' : '?') + 'enablejsapi=1';
+  return u;
 }
 function spPlSafeEmbed(u) {
   u = String(u || '');
-  if (/^https:\/\/www\.youtube-nocookie\.com\/embed\/(videoseries|[A-Za-z0-9_-]{11})(\?list=[A-Za-z0-9_-]{6,64})?$/.test(u)) return u;
-  if (/^https:\/\/www\.youtube-nocookie\.com\/embed\?listType=search&list=[^&<>"']{1,200}$/.test(u)) return u;
+  if (/^https:\/\/www\.youtube-nocookie\.com\/embed\/(videoseries|[A-Za-z0-9_-]{11})(\?(list=[A-Za-z0-9_-]{6,64}(&enablejsapi=1)?|enablejsapi=1(&list=[A-Za-z0-9_-]{6,64})?))?$/.test(u)) return u;
+  if (/^https:\/\/www\.youtube-nocookie\.com\/embed\?listType=search&list=[^&<>"']{1,200}(&enablejsapi=1)?$/.test(u)) return u;
   if (/^https:\/\/open\.spotify\.com\/embed\/(track|album|playlist|episode)\/[A-Za-z0-9]{10,40}$/.test(u)) return u;
   return '';
 }
@@ -18229,7 +18235,7 @@ function spPlSuggestPick(title) {
   title = spCleanLabel(title, 80);
   if (!title) return;
   var pl = state.playlist;
-  var embedUrl = 'https://www.youtube-nocookie.com/embed?listType=search&list=' + encodeURIComponent(title);
+  var embedUrl = 'https://www.youtube-nocookie.com/embed?listType=search&list=' + encodeURIComponent(title) + '&enablejsapi=1';
   for (var i = 0; i < pl.items.length; i++) {
     if (pl.items[i].embedUrl === embedUrl) { spPlPlay(pl.items[i].id); spPlSuggestRender([]); return; }
   }
@@ -18314,6 +18320,7 @@ function spPlPlay(id) {
   var it = spPlFind(id);
   if (!it) return;
   state.playlist.currentId = it.id;
+  spPlPaused = false;
   spPlSave();
   spPlRenderAll(true);
   if (it.kind === 'local') spPlPlayLocal(it);
@@ -18334,6 +18341,7 @@ function spPlStep(dir) {
   }
   var it = pl.items[next];
   pl.currentId = it.id;
+  spPlPaused = false;
   spPlSave();
   spPlRenderAll(true);
   if (it.kind === 'local') spPlPlayLocal(it);
@@ -18341,6 +18349,69 @@ function spPlStep(dir) {
 }
 function spPlPrev() { spPlStep(-1); }
 function spPlNext() { spPlStep(1); }
+var spPlPaused = false;
+var spPlYtListening = false;
+function spPlPaintToggle() {
+  var btn = $('plToggleBtn');
+  if (!btn) return;
+  var label = spPlPaused ? '재생' : '일시정지';
+  btn.setAttribute('aria-label', label);
+  btn.setAttribute('title', label);
+  btn.innerHTML = spPlPaused
+    ? '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15L19 12z"/></svg>'
+    : '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
+}
+function spPlBindYtFrame() {
+  var emb = $('plEmbed');
+  var frame = emb ? emb.querySelector('iframe') : null;
+  if (!frame) return;
+  if (!spPlYtListening && typeof window !== 'undefined' && window.addEventListener) {
+    spPlYtListening = true;
+    window.addEventListener('message', function (ev) {
+      if (!ev || String(ev.origin || '').indexOf('youtube') < 0) return;
+      var data = ev.data;
+      try { if (typeof data === 'string') data = JSON.parse(data); } catch (e) { return; }
+      if (!data || data.event !== 'onStateChange') return;
+      if (data.info === 1) { spPlPaused = false; spPlPaintToggle(); }
+      else if (data.info === 2) { spPlPaused = true; spPlPaintToggle(); }
+    });
+  }
+  var sendListening = function () {
+    try { frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'plEmbed' }), '*'); } catch (e) {}
+  };
+  if (frame.addEventListener) frame.addEventListener('load', sendListening);
+  sendListening();
+}
+function spPlTogglePlay() {
+  var cur = spPlCurrent();
+  if (!cur) { spShowMsg($('plMsg'), '대기열이 비어 있어요. 링크를 먼저 추가해 주세요.', 'info'); return; }
+  if (cur.kind === 'local') {
+    var audio = $('plLocalAudio');
+    if (!audio) return;
+    if (audio.paused) {
+      if (!audio.src) { spPlPlayLocal(cur); spPlPaused = false; }
+      else {
+        try { var pr = audio.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+        spPlPaused = false;
+      }
+    } else {
+      try { audio.pause(); } catch (e2) {}
+      spPlPaused = true;
+    }
+    spPlPaintToggle();
+    return;
+  }
+  var emb = $('plEmbed');
+  var frame = emb ? emb.querySelector('iframe') : null;
+  if (!frame || !frame.contentWindow) { spShowMsg($('plMsg'), '재생 화면을 찾지 못했어요. 곡을 다시 눌러 주세요.', 'err'); return; }
+  var nextPaused = !spPlPaused;
+  try {
+    if (cur.kind === 'spotify') frame.contentWindow.postMessage({ command: 'toggle' }, '*');
+    else frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: nextPaused ? 'pauseVideo' : 'playVideo', args: [] }), '*');
+  } catch (e3) {}
+  spPlPaused = nextPaused;
+  spPlPaintToggle();
+}
 function spPlMove(id, dir) {
   var items = state.playlist.items;
   var idx = -1;
@@ -18465,6 +18536,7 @@ function spPlRenderQueue() {
   var box = $('plQueue');
   var st = $('plStatus');
   if (st) st.textContent = pl.items.length ? (pl.items.length + '곡' + (pl.loop ? ' · 반복' : '')) : '대기열 비어 있음';
+  spPlPaintToggle();
   var lb = $('plLoopBtn');
   if (lb) { lb.classList.toggle('on', !!pl.loop); lb.setAttribute('aria-checked', pl.loop ? 'true' : 'false'); }
   if (!box) return;
@@ -18524,10 +18596,11 @@ function spPlRenderNow(force) {
       spPlEmbedShownId = cur.id;
     } else {
       emb.className = 'pl-embed yt';
-      emb.innerHTML = '<iframe src="' + esc(cur.embedUrl) + '" title="' + esc('YouTube · ' + (cur.title || '플리')) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+      emb.innerHTML = '<iframe src="' + esc(spPlEmbedSrc(cur)) + '" title="' + esc('YouTube · ' + (cur.title || '플리')) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
       if (note) note.hidden = true;
       if (bigBtn) bigBtn.hidden = true;
       spPlEmbedShownId = cur.id;
+      spPlBindYtFrame();
     }
   }
 }
@@ -18983,6 +19056,7 @@ function handleAction(act, arg) {
     case 'pl-play': spPlPlay(arg); break;
     case 'pl-prev': spPlPrev(); break;
     case 'pl-next': spPlNext(); break;
+    case 'pl-toggle': spPlTogglePlay(); break;
     case 'pl-up': spPlMove(arg, -1); break;
     case 'pl-down': spPlMove(arg, 1); break;
     case 'pl-del': spPlRemove(arg); break;
@@ -19432,6 +19506,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=5"></script>
-<script src="./ui.js?v=61"></script>
+<script src="./ui.js?v=62"></script>
 </body>
 </html>

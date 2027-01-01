@@ -491,3 +491,24 @@ html[data-theme="light"] .sdp-heat .heat-cell{background:rgba(23,27,38,.10)}
   .sdp-scroll>.sdp-card:nth-child(4){grid-area:audio}
   .sdp-scroll>.sdp-card:nth-child(5){grid-area:playlist;grid-column:auto}
 }
+
+/* ---------- v43: PC 설정 단일 스크롤 + 넓은 화면 패널 빈 공간 ---------- */
+/* 1) 설정 열렸을 때 배경 페이지 스크롤 잠금: 스크롤바는 설정 본문 하나만 */
+html.ui-settings-open,body.ui-settings-open{overflow:hidden!important}
+#aiSetOverlay{overflow:hidden!important}
+#aiSetOverlay .ai-sheet{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+/* 2) PC 넓은 화면: 패널 열렸을 때 본문을 패널 옆까지 넓혀 검은 빈 공간 제거 */
+@media(min-width:1100px){
+  body.study-panel-open .wrap{
+    max-width:calc(100vw - min(480px,42vw) - 48px);
+    margin-left:24px;margin-right:auto;
+  }
+}
+@media(min-width:1500px){
+  body.study-panel-open .note-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  body.study-panel-open .note-grid.ui-list{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(min-width:1900px){
+  body.study-panel-open .note-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  body.study-panel-open .note-grid.ui-list{grid-template-columns:minmax(0,1fr)!important}
+}

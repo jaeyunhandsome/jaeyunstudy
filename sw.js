@@ -37,21 +37,22 @@
  * - PC 설정 단일 스크롤(배경 잠금)·넓은 화면 패널 빈 공간 수정 배포에서 CACHE_NAME을 jaeyunstudy-v43으로 올려 이전 앱 셸 캐시(jaeyunstudy-v42)를 활성화 시 정리한다.
  * - 백색소음 채널별 합성 개선(빗방울·크랙클·카페 웅성거림·파도 주기·브라운 공진 제거)과 뽀모도로 PC 전체 화면 탭 전환 배포에서 CACHE_NAME을 jaeyunstudy-v44로 올려 이전 앱 셸 캐시(jaeyunstudy-v43)를 활성화 시 정리한다.
   * - 백색소음 자연스러움 개선(긴 스테레오 루프·공간 울림·제목에 맞는 질감) 배포에서 CACHE_NAME을 jaeyunstudy-v45로 올려 이전 앱 셸 캐시(jaeyunstudy-v44)를 활성화 시 정리한다.
+  * - 플리 유튜브 연관검색어 4개 선택지(suggestqueries JSONP, API 키 없음) 배포에서 CACHE_NAME을 jaeyunstudy-v46으로 올려 이전 앱 셸 캐시(jaeyunstudy-v45)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v45';
+var CACHE_NAME = 'jaeyunstudy-v46';
 
 var APP_SHELL = [
   './',
   './index.html',
   './plus.js?v=3',
   './plus.css?v=3',
-  './ui.js?v=45',
-  './ui.css?v=45',
-  './manifest.webmanifest?v=45',
-  './favicon.png?v=45',
-  './apple-touch.png?v=45',
-  './icon-192.png?v=45',
-  './icon-512.png?v=45'
+  './ui.js?v=46',
+  './ui.css?v=46',
+  './manifest.webmanifest?v=46',
+  './favicon.png?v=46',
+  './apple-touch.png?v=46',
+  './icon-192.png?v=46',
+  './icon-512.png?v=46'
 ];
 
 /* 절대 캐시하지 않는 외부 API 호스트 */

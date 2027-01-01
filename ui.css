@@ -338,3 +338,39 @@ body.ui-tab-ai .study-panel-btn{
 #chatSendBtn:disabled{background:#3a3a3c;color:#c7c7cc;opacity:1}
 html[data-theme="light"] #chatSendBtn{background:#171b26;color:#fff}
 html[data-theme="light"] #chatSendBtn:disabled{background:#3a3f4d;color:#e8e8ea;opacity:1}
+
+/* ---------- v36: AI 탭 참고 이미지 맞춤 (버튼 축소·칩 2x2·입력창 하단 밀착) ---------- */
+/* 상단 원형 버튼 52px→44px (홈·AI 공통), 아이콘도 비례 축소 */
+.ui-circle{width:44px;height:44px}
+.ui-circle svg{width:20px;height:20px}
+.study-panel-btn{width:44px;height:44px!important}
+.study-panel-btn svg{width:19px;height:19px}
+body.ui-tab-ai .study-panel-btn{width:44px;height:44px!important}
+@media(max-width:420px){
+  .ui-circle{width:44px;height:44px}
+  body.ui-tab-ai .study-panel-btn{width:44px;height:44px!important}
+}
+/* AI 화면: 탭바 위까지 꽉 채우고 아래 빈칸 제거 (본문·래퍼 하단 여백 상쇄) */
+body.ui-tab-ai{padding-bottom:0}
+body.ui-tab-ai .wrap{padding-bottom:0}
+#viewAi{
+  height:calc(100dvh - 88px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  min-height:0;box-sizing:border-box;
+  padding-bottom:12px;
+}
+#viewAi #chatMsgs{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#viewAi .ui-ai-top,#viewAi .ui-ai-greet,#viewAi #chatKeyBox{flex:0 0 auto}
+#viewAi .chat-compose{position:static;flex:0 0 auto;margin-top:0}
+/* 인사말·칩: 참고처럼 가운데쯤, 칩 2x2 격자 */
+.ui-ai-greet{padding:11vh 6px 8px}
+.ui-ai-greet h2{font-size:25px}
+.ui-ai-chips{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;max-width:560px;margin:24px auto 0;
+}
+.ui-ai-chips button{padding:12px 8px;font-size:15px;min-height:46px;white-space:nowrap}
+/* 입력창: 2줄 구조 유지, 과도하지 않게 */
+#viewAi .chat-compose{padding:14px 16px 12px;border-radius:28px}
+#chatInput{font-size:17px}
+#chatSendBtn{width:44px;height:44px;min-height:44px}
+.ui-fast{font-size:15px}

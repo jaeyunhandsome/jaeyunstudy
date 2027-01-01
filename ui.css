@@ -740,3 +740,47 @@ body{scrollbar-gutter:stable}
   .sdp-scroll>.sdp-card:nth-child(5){grid-area:playlist;grid-column:auto}
   .sdp-scroll>.sdp-card{height:auto;align-self:stretch;min-height:0}
 }
+
+/* ---------- v58: 뽀모도로 카드 칸 높이 압축 ----------
+   전체 높이 약 1046px로 한 화면을 넘겨, 반반 배치·백색소음 전체 높이
+   정렬은 유지하되 카드 내부 여백·요소 간격·채널 행 높이를 줄인다.
+   기능 요소는 그대로 두고 크기만 압축한다. PC·모바일 공통. */
+body.study-panel-open .side-study{padding-top:8px!important;padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+.side-study .sdp-head{padding:4px 2px 6px;min-height:0}
+.side-study .sdp-scroll{gap:10px!important;padding-bottom:6px!important}
+.side-study .sdp-scroll::after{height:0!important}
+.sdp-scroll>.sdp-card{padding:10px 12px!important;gap:6px}
+.side-study .sdp-row .btn,.side-study .sdp-select,.side-study .sdp-input,
+.side-study .sdp-inline-form .btn,.side-study .pl-controls .btn{min-height:34px}
+.side-study .sdp-modes .seg-btn{min-height:32px}
+.side-study .sdp-time{font-size:28px;line-height:1.05}
+.side-study .sdp-today{font-size:18px}
+.side-study .sdp-week{height:68px}
+.side-study .sdp-heat{max-width:168px}
+.side-study .sdp-sum{min-height:32px}
+.side-study .sdp-details>*:not(summary){margin:0 0 6px}
+.side-study .sdp-hint{line-height:1.4}
+.side-study .sdp-presets{gap:5px}
+.side-study .sdp-presets .chip{min-height:28px;padding:1px 9px}
+.side-study .sdp-noise-list{gap:4px}
+.side-study .sdp-noise-ch{padding:0 6px 0 10px;border-radius:10px}
+.side-study .sdp-noise-head{min-height:28px}
+.side-study .sdp-noise-ch .sdp-range{height:14px}
+.side-study .sdp-range{height:18px}
+.side-study .sdp-switch-row{padding:3px 8px 3px 10px;border-radius:10px}
+.side-study .sdp-audio{height:30px}
+.side-study .sdp-tracks,.side-study .pl-queue,.side-study .sdp-custom-presets{gap:4px}
+.side-study .pl-now{padding:6px;gap:4px}
+.side-study .pl-embed.yt{aspect-ratio:auto;height:132px}
+.side-study .pl-embed.spotify iframe{height:110px}
+.side-study .pl-item{padding:2px 6px}
+.side-study .pl-pick{min-height:32px}
+@media(max-width:1099.98px){
+  .side-study .sdp-scroll{gap:8px!important}
+  .side-study .sdp-row .btn,.side-study .sdp-select,.side-study .sdp-input,
+  .side-study .sdp-inline-form .btn,.side-study .pl-controls .btn{min-height:38px}
+  .side-study .sdp-modes .seg-btn{min-height:36px}
+  .side-study .sdp-presets .chip{min-height:32px}
+  .side-study .sdp-noise-head{min-height:32px}
+  .side-study .sdp-noise-ch .sdp-range{height:18px}
+}

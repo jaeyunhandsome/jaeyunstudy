@@ -28,21 +28,22 @@
  * - AI 입력창이 API 키 안내 카드를 가리지 않게 여백 조정 배포에서 CACHE_NAME을 jaeyunstudy-v27로 올려 이전 앱 셸 캐시(jaeyunstudy-v26)를 활성화 시 정리한다.
  * - 아이콘을 공주대 로고(icon-knu-*.png)로 교체 배포에서 CACHE_NAME을 jaeyunstudy-v29로 올려 이전 앱 셸 캐시(jaeyunstudy-v28)를 활성화 시 정리한다.
  * - 실제 업로드된 아이콘 파일명(favicon.png·apple-touch.png·icon-192.png·icon-512.png, ?v=30)으로 참조 교체 배포에서 CACHE_NAME을 jaeyunstudy-v30으로 올려 이전 앱 셸 캐시(jaeyunstudy-v29)를 활성화 시 정리한다.
+ * - 리뷰 수정(학습 패널 레이어·라이트 테마 대비·별/배지 가독성·상세 격자보기 숨김·모바일 터치/폰트) 배포에서 CACHE_NAME을 jaeyunstudy-v31로 올려 이전 앱 셸 캐시(jaeyunstudy-v30)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v30';
+var CACHE_NAME = 'jaeyunstudy-v31';
 
 var APP_SHELL = [
   './',
   './index.html',
   './plus.js?v=3',
   './plus.css?v=3',
-  './ui.js?v=30',
-  './ui.css?v=30',
-  './manifest.webmanifest?v=30',
-  './favicon.png?v=30',
-  './apple-touch.png?v=30',
-  './icon-192.png?v=30',
-  './icon-512.png?v=30'
+  './ui.js?v=31',
+  './ui.css?v=31',
+  './manifest.webmanifest?v=31',
+  './favicon.png?v=31',
+  './apple-touch.png?v=31',
+  './icon-192.png?v=31',
+  './icon-512.png?v=31'
 ];
 
 /* 절대 캐시하지 않는 외부 API 호스트 */

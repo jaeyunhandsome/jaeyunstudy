@@ -78,7 +78,7 @@
   ];
   var tabBtns = {};
   tabs.forEach(function (t) {
-    var b = el('button', 'ui-tab', t[1]); b.type = 'button'; b.setAttribute('aria-label', t[2]); b.title = t[2];
+    var b = el('button', 'ui-tab', t[1] + '<span class="ui-tab-label">' + t[2] + '</span>'); b.type = 'button'; b.setAttribute('aria-label', t[2]); b.title = t[2];
     if (t[0] === 'pomo') { b.setAttribute('aria-controls', 'sideStudyPanel'); b.setAttribute('aria-expanded', 'false'); }
     b.addEventListener('click', t[3]); tabBtns[t[0]] = b; tabIn.appendChild(b);
   });
@@ -97,8 +97,7 @@
     '<div class="ui-subnav" role="tablist" aria-label="홈 화면">' +
     '<button type="button" data-ui-sub="notes">노트</button>' +
     '<button type="button" data-ui-sub="cards">카드</button>' +
-    '<button type="button" data-ui-sub="materials">자료</button>' +
-    '<button type="button" id="uiNoteSearchBtn">검색</button></div>' +
+    '<button type="button" data-ui-sub="materials">자료</button></div>' +
     '<div class="ui-viewrow" id="uiViewRow"><button type="button" class="ui-viewtoggle" id="uiViewToggle">격자 보기 ' + ICO.chevD + '</button></div>';
   if (main) main.insertBefore(homeHead, main.firstChild);
   homeHead.querySelectorAll('[data-ui-sub]').forEach(function (b) {
@@ -121,7 +120,6 @@
     s.classList.toggle('ui-show');
     if (s.classList.contains('ui-show')) s.focus();
   }
-  $('uiNoteSearchBtn').addEventListener('click', function () { goTab('notes'); toggleNoteSearch(); });
   $('uiViewToggle').addEventListener('click', function () {
     var list = $('noteList'); if (!list) return;
     var isList = list.classList.toggle('ui-list');
@@ -207,9 +205,9 @@
     var greet = el('div', 'ui-ai-greet');
     greet.innerHTML = '<h2>익명님, 무엇을 도와드릴까요?</h2><div class="ui-ai-chips">' +
       '<button type="button" data-ui-chip="photo">사진으로 문제 풀기</button>' +
-      '<button type="button" data-ui-chip="개념을 쉽게 설명해 줘: ">개념 쉽게 설명해줘</button>' +
-      '<button type="button" data-ui-chip="과제·레포트 초안을 써 줘. 주제: ">과제·레포트 초안 써줘</button>' +
-      '<button type="button" data-ui-chip="발표 자료를 만들어 줘. 주제: ">발표 자료 만들어줘</button></div>';
+      '<button type="button" data-ui-chip="개념을 쉽게 설명해 줘: ">개념 쉽게 설명</button>' +
+      '<button type="button" data-ui-chip="과제·리포트 초안을 써 줘. 주제: ">과제·리포트 초안</button>' +
+      '<button type="button" data-ui-chip="발표 자료를 만들어 줘. 주제: ">발표 자료 만들기</button></div>';
     var msgs = $('chatMsgs');
     if (msgs) viewAi.insertBefore(greet, msgs);
     $('uiAiMenu').addEventListener('click', function () { viewAi.classList.toggle('ui-ai-tools'); });
@@ -265,6 +263,10 @@
     var b = document.querySelector('#settingsTabs [data-arg="' + sec + '"]');
     if (b) b.click();
     menuRows.forEach(function (r) { r.classList.toggle('on', r === row); });
+    if (row && row.getAttribute('data-ui-label') === '일반') {
+      if (sheet) sheet.scrollTo({ top: 0 });
+      return;
+    }
     var target = { ai: 'setSecAi', study: 'setSecStudy', data: 'setSecData', sync: 'setSecSync' }[sec];
     var t = target && $(target);
     if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
@@ -275,7 +277,7 @@
     setHome.innerHTML =
       '<input class="ui-set-search" id="uiSetSearch" type="search" placeholder="설정 검색" aria-label="설정 검색">' +
       '<button type="button" class="ui-set-card" id="uiProfileCard">' +
-      '<span class="ui-set-avatar"><img src="./icon-192.png?v=59" alt=""></span>' +
+      '<span class="ui-set-avatar"><img src="./icon-192.png?v=60" alt=""></span>' +
       '<span><span class="ui-set-name">익명</span><div class="ui-set-sub" id="uiProfileSub">로그인 안 됨</div></span>' +
       '<span class="ui-set-chev">›</span></button>' +
       '<div class="ui-sub-card"><span style="display:inline-flex">' + ICO.card.replace('<svg', '<svg width="28" height="28"') + '</span>' +
@@ -333,6 +335,8 @@
       if (!out) return;
       var m = sub && sub.textContent.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
       out.textContent = m ? m[0] : '로그인 안 됨';
+      var lo = setHome.querySelector('.ui-logout');
+      if (lo) lo.style.display = m ? '' : 'none';
     }
     if (window.MutationObserver) {
       new MutationObserver(syncProfile).observe(overlay, { attributes: true, attributeFilter: ['hidden'] });
@@ -348,7 +352,11 @@
     var settingsOpen = overlay && !overlay.hidden;
     var panelOpen = document.body.classList.contains('study-panel-open');
     var active = settingsOpen ? 'settings' : panelOpen ? 'pomo' : (tab === 'quiz' ? 'exam' : tab === 'ai' ? 'ai' : 'home');
-    Object.keys(tabBtns).forEach(function (k) { tabBtns[k].classList.toggle('on', k === active); });
+    Object.keys(tabBtns).forEach(function (k) {
+      tabBtns[k].classList.toggle('on', k === active);
+      if (k === active) tabBtns[k].setAttribute('aria-current', 'page');
+      else tabBtns[k].removeAttribute('aria-current');
+    });
     if (tabBtns.pomo) tabBtns.pomo.setAttribute('aria-expanded', panelOpen ? 'true' : 'false');
     document.body.classList.toggle('ui-tab-ai', tab === 'ai' && !settingsOpen);
     document.body.classList.toggle('ui-settings-open', !!settingsOpen);

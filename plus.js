@@ -413,7 +413,7 @@
   function renderSearchResults(query) {
     var box = el('plusSearchResults'); if (!box) return;
     var q = String(query || '').trim().toLowerCase();
-    if (!q) { box.innerHTML = '<p class="field-hint">검색어를 입력하세요. 여러 단어는 모두 포함된 항목만 보여줘요.</p>'; return; }
+    if (!q) { box.innerHTML = '<p class="field-hint">검색어를 입력해 주세요. 여러 단어는 모두 포함된 항목만 보여줘요.</p>'; return; }
     var tokens = q.split(/\s+/);
     var hits = buildSearchIndex().map(function (item) {
       var score = searchScore(item.title + ' ' + item.text, tokens);
@@ -465,7 +465,7 @@
       ['2~6일', b.week], ['1~2주', b.twoWeek], ['2주~1달', b.month], ['새 카드', b.fresh]
     ];
     var max = Math.max.apply(null, cols.map(function (c) { return c[1]; }).concat([1]));
-    html += '<div class="plus-panel"><h3>🗓 복습 스케줄 미리보기</h3><div class="plus-bars">'
+    html += '<div class="plus-panel"><h3><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> 복습 스케줄 미리보기</h3><div class="plus-bars">'
       + cols.map(function (c) {
         return '<div class="plus-bar-col"><span class="plus-bar-num mono">' + c[1] + '</span>'
           + '<div class="plus-bar' + (c[2] && c[1] ? ' over' : '') + '" style="height:' + Math.max(3, Math.round(c[1] / max * 52)) + 'px"></div>'
@@ -585,7 +585,7 @@
     if (tools && !el('plusOccBtn')) {
       var b = document.createElement('button');
       b.type = 'button'; b.id = 'plusOccBtn'; b.className = 'btn small';
-      b.textContent = '🖼 이미지 가리기 카드';
+      b.innerHTML = '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg> 이미지 가리기 카드';
       b.addEventListener('click', function () { occState.open = !occState.open; renderOccPanel(); });
       tools.appendChild(b);
     }
@@ -594,7 +594,7 @@
     var notes = getNotes();
     var panel = document.createElement('div');
     panel.id = 'plusOccPanel'; panel.className = 'plus-panel';
-    panel.innerHTML = '<h3>🖼 이미지 가리기 카드 만들기</h3>'
+    panel.innerHTML = '<h3><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/></svg> 이미지 가리기 카드 만들기</h3>'
       + '<p class="field-hint">해부도·구조식 사진을 올리고, 가릴 부분을 드래그로 그어 주세요. 앞면은 가려지고 뒷면에서 이름이 드러나요. 이미지는 줄여서 저장되며 동기화·백업에 포함돼요.</p>'
       + '<div class="field"><label class="field-label" for="plusOccNote">노트</label><div class="select-wrap"><select id="plusOccNote" class="input select">'
       + notes.map(function (n) { return '<option value="' + escHtml(n.id) + '">' + escHtml(n.subject + ' · ' + n.title) + '</option>'; }).join('')
@@ -728,7 +728,7 @@
       takeSnapshot('복원 전 자동').then(function () {
         return restoreSnapshot(restore.getAttribute('data-plus-snap-restore'));
       }).then(function (ok) {
-        if (ok) { toast('복원했어요. 새로고침합니다'); setTimeout(function () { location.reload(); }, 600); }
+        if (ok) { toast('복원했어요. 새로 고칠게요'); setTimeout(function () { location.reload(); }, 600); }
         else toast('복원하지 못했어요');
       });
       return;

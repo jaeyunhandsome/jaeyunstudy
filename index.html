@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=43">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=43">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=43">
-<link rel="manifest" href="./manifest.webmanifest?v=43">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=44">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=44">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=44">
+<link rel="manifest" href="./manifest.webmanifest?v=44">
 <link rel="stylesheet" href="./plus.css?v=3">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1545,7 +1545,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=43">
+<link rel="stylesheet" href="./ui.css?v=44">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -17006,11 +17006,11 @@ var SP_LOG_RETENTION_DAYS = 365;
 var SP_DEFAULTS = { focus: 50, rest: 10, longBreak: 30, longInterval: 10, goal: 120 };
 var SP_WD_MON = ['월', '화', '수', '목', '금', '토', '일'];
 var SP_NOISE_CHANNELS = [
-  { id: 'rain',  name: '빗소리',            emoji: '🌧', base: 0.85, defVol: 70 },
-  { id: 'fire',  name: '모닥불',            emoji: '🔥', base: 0.60, defVol: 70 },
-  { id: 'cafe',  name: '카페·백색소음',     emoji: '☕', base: 0.42, defVol: 65 },
-  { id: 'waves', name: '파도·바람',         emoji: '🌊', base: 0.80, defVol: 70 },
-  { id: 'brown', name: '깊은 집중 (브라운)', emoji: '🌙', base: 0.55, defVol: 65 }
+  { id: 'rain',  name: '빗소리',            emoji: '🌧', base: 0.70, defVol: 70 },
+  { id: 'fire',  name: '모닥불',            emoji: '🔥', base: 0.78, defVol: 70 },
+  { id: 'cafe',  name: '카페·백색소음',     emoji: '☕', base: 0.58, defVol: 65 },
+  { id: 'waves', name: '파도·바람',         emoji: '🌊', base: 0.78, defVol: 70 },
+  { id: 'brown', name: '깊은 집중 (브라운)', emoji: '🌙', base: 0.62, defVol: 65 }
 ];
 var SP_NOISE_PRESETS = {
   rainy: { rain: 80, cafe: 30 },
@@ -17620,7 +17620,7 @@ function spNoiseEnsureCtx() {
       spNoiseMasterGain = spNoiseCtx.createGain();
       spNoiseMasterGain.gain.value = 0.9;
       var comp = spNoiseCtx.createDynamicsCompressor();
-      try { comp.threshold.value = -10; comp.knee.value = 8; comp.ratio.value = 6; comp.attack.value = 0.01; comp.release.value = 0.25; } catch (e) {}
+      try { comp.threshold.value = -16; comp.knee.value = 12; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.25; } catch (e) {}
       spNoiseBus.connect(spNoiseLowShelf);
       spNoiseLowShelf.connect(spNoiseHighShelf);
       spNoiseHighShelf.connect(spNoiseMasterGain);
@@ -17696,7 +17696,7 @@ function spNoiseDrop(ctx, out, t) {
   osc.frequency.setValueAtTime(f, t);
   osc.frequency.exponentialRampToValueAtTime(f * (0.55 + Math.random() * 0.25), t + 0.045);
   g.gain.setValueAtTime(0.0001, t);
-  g.gain.exponentialRampToValueAtTime(0.018 + Math.random() * 0.05, t + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.05 + Math.random() * 0.09, t + 0.004);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   osc.connect(g);
   g.connect(out);
@@ -17722,7 +17722,7 @@ function spNoiseBurst(ctx, out, t, freq, q, peak, dur) {
 function spNoiseCrackle(ctx, out, t) {
   var r = Math.random();
   if (r < 0.16) {
-    spNoiseBurst(ctx, out, t, 600 + Math.random() * 800, 0.9, 0.11 + Math.random() * 0.10, 0.05 + Math.random() * 0.06);
+    spNoiseBurst(ctx, out, t, 600 + Math.random() * 800, 0.9, 0.20 + Math.random() * 0.16, 0.05 + Math.random() * 0.06);
     var osc = ctx.createOscillator();
     var g = ctx.createGain();
     var f0 = 105 + Math.random() * 70;
@@ -17730,16 +17730,16 @@ function spNoiseCrackle(ctx, out, t) {
     osc.frequency.setValueAtTime(f0, t);
     osc.frequency.exponentialRampToValueAtTime(f0 * 0.5, t + 0.07);
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.07 + Math.random() * 0.05, t + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.10 + Math.random() * 0.07, t + 0.005);
     g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
     osc.connect(g);
     g.connect(out);
     osc.start(t);
     osc.stop(t + 0.13);
   } else if (r < 0.55) {
-    spNoiseBurst(ctx, out, t, 2200 + Math.random() * 2600, 1.4, 0.018 + Math.random() * 0.03, 0.012 + Math.random() * 0.02);
+    spNoiseBurst(ctx, out, t, 2200 + Math.random() * 2600, 1.4, 0.05 + Math.random() * 0.07, 0.012 + Math.random() * 0.02);
   } else {
-    spNoiseBurst(ctx, out, t, 1000 + Math.random() * 1800, 1.2, 0.03 + Math.random() * 0.045, 0.02 + Math.random() * 0.035);
+    spNoiseBurst(ctx, out, t, 1000 + Math.random() * 1800, 1.2, 0.08 + Math.random() * 0.10, 0.02 + Math.random() * 0.035);
   }
 }
 function spNoiseBuildChannel(ctx, id) {
@@ -17755,54 +17755,62 @@ function spNoiseBuildChannel(ctx, id) {
   };
   if (id === 'rain') {
     var hiss = spNoiseLoop(ctx, b.white, 0);
-    chain(hiss, [spNoiseBiquad(ctx, 'highpass', 480, 0.4), spNoiseBiquad(ctx, 'lowpass', 5200, 0.3), spNoiseGain(ctx, 0.85)], out);
+    chain(hiss, [spNoiseBiquad(ctx, 'highpass', 900, 0.4), spNoiseBiquad(ctx, 'lowpass', 3800, 0.3), spNoiseGain(ctx, 0.30)], out);
     srcs.push(hiss);
     var body = spNoiseLoop(ctx, b.pink, 1.7);
-    chain(body, [spNoiseBiquad(ctx, 'lowpass', 760, 0.5), spNoiseGain(ctx, 0.35)], out);
+    chain(body, [spNoiseBiquad(ctx, 'lowpass', 520, 0.4), spNoiseGain(ctx, 0.50)], out);
     srcs.push(body);
-    stops.push(spNoiseTicker(ctx, 0.09, 0.26, function (t) { spNoiseDrop(ctx, out, t); }));
+    stops.push(spNoiseTicker(ctx, 0.05, 0.16, function (t) { spNoiseDrop(ctx, out, t); }));
+    stops.push(spNoiseTicker(ctx, 0.03, 0.11, function (t) {
+      spNoiseBurst(ctx, out, t, 2600 + Math.random() * 3400, 1.1, 0.04 + Math.random() * 0.07, 0.02 + Math.random() * 0.035);
+    }));
   } else if (id === 'fire') {
     var roar = spNoiseLoop(ctx, b.brown, 0);
-    var lp = spNoiseBiquad(ctx, 'lowpass', 430, 0.8);
-    var rg = spNoiseGain(ctx, 0.9);
+    var lp = spNoiseBiquad(ctx, 'lowpass', 300, 0.4);
+    var rg = spNoiseGain(ctx, 0.42);
     chain(roar, [lp, rg], out);
     srcs.push(roar);
-    spNoiseLfo(ctx, srcs, 0.27, 0.22, rg.gain);
-    spNoiseLfo(ctx, srcs, 0.71, 90, lp.frequency);
-    stops.push(spNoiseTicker(ctx, 0.07, 0.42, function (t) { spNoiseCrackle(ctx, out, t); }));
+    spNoiseLfo(ctx, srcs, 0.27, 0.12, rg.gain);
+    spNoiseLfo(ctx, srcs, 0.71, 60, lp.frequency);
+    stops.push(spNoiseTicker(ctx, 0.04, 0.24, function (t) { spNoiseCrackle(ctx, out, t); }));
   } else if (id === 'cafe') {
     var pink = spNoiseLoop(ctx, b.pink, 0);
-    chain(pink, [spNoiseBiquad(ctx, 'lowpass', 4200, 0.3), spNoiseGain(ctx, 1.0)], out);
+    chain(pink, [spNoiseBiquad(ctx, 'lowpass', 1500, 0.3), spNoiseGain(ctx, 0.32)], out);
     srcs.push(pink);
     var mur = spNoiseLoop(ctx, b.pink, 2.6);
-    var mg = spNoiseGain(ctx, 0.55);
-    chain(mur, [spNoiseBiquad(ctx, 'bandpass', 520, 1.0), mg], out);
+    var mg = spNoiseGain(ctx, 0.75);
+    chain(mur, [spNoiseBiquad(ctx, 'bandpass', 480, 0.9), mg], out);
     srcs.push(mur);
-    spNoiseLfo(ctx, srcs, 0.31, 0.16, mg.gain);
-    spNoiseLfo(ctx, srcs, 0.117, 0.10, mg.gain);
-    var air = spNoiseLoop(ctx, b.white, 1.3);
-    chain(air, [spNoiseBiquad(ctx, 'highpass', 6500, 0.5), spNoiseGain(ctx, 0.1)], out);
-    srcs.push(air);
+    var mur2 = spNoiseLoop(ctx, b.pink, 4.1);
+    var mg2 = spNoiseGain(ctx, 0.38);
+    chain(mur2, [spNoiseBiquad(ctx, 'bandpass', 950, 1.1), mg2], out);
+    srcs.push(mur2);
+    spNoiseLfo(ctx, srcs, 0.13, 0.22, mg.gain);
+    spNoiseLfo(ctx, srcs, 0.07, 0.14, mg.gain);
+    spNoiseLfo(ctx, srcs, 0.19, 0.13, mg2.gain);
+    stops.push(spNoiseTicker(ctx, 2.2, 6.0, function (t) {
+      spNoiseBurst(ctx, out, t, 1900 + Math.random() * 900, 6, 0.012 + Math.random() * 0.014, 0.14 + Math.random() * 0.12);
+    }));
   } else if (id === 'waves') {
     var sea = spNoiseLoop(ctx, b.brown, 0);
-    var wlp = spNoiseBiquad(ctx, 'lowpass', 520, 0.6);
-    var swell = spNoiseGain(ctx, 0.55);
+    var wlp = spNoiseBiquad(ctx, 'lowpass', 420, 0.4);
+    var swell = spNoiseGain(ctx, 0.46);
     chain(sea, [wlp, swell], out);
     srcs.push(sea);
-    spNoiseLfo(ctx, srcs, 0.085, 0.40, swell.gain);
-    spNoiseLfo(ctx, srcs, 0.19, 0.06, swell.gain);
-    spNoiseLfo(ctx, srcs, 0.11, 170, wlp.frequency);
+    spNoiseLfo(ctx, srcs, 0.07, 0.42, swell.gain);
+    spNoiseLfo(ctx, srcs, 0.23, 0.04, swell.gain);
+    spNoiseLfo(ctx, srcs, 0.07, 190, wlp.frequency);
     var foam = spNoiseLoop(ctx, b.white, 1.3);
-    var foG = spNoiseGain(ctx, 0.10);
+    var foG = spNoiseGain(ctx, 0.055);
     chain(foam, [spNoiseBiquad(ctx, 'bandpass', 1500, 0.6), foG], out);
     srcs.push(foam);
-    spNoiseLfo(ctx, srcs, 0.085, 0.085, foG.gain);
+    spNoiseLfo(ctx, srcs, 0.07, 0.05, foG.gain);
   } else {
     var deep = spNoiseLoop(ctx, b.brown, 2.3);
-    chain(deep, [spNoiseBiquad(ctx, 'lowpass', 240, 0.5), spNoiseGain(ctx, 1.0)], out);
+    chain(deep, [spNoiseBiquad(ctx, 'highpass', 32, 0.3), spNoiseBiquad(ctx, 'lowpass', 175, 0.3), spNoiseGain(ctx, 0.85)], out);
     srcs.push(deep);
     var dair = spNoiseLoop(ctx, b.pink, 0.9);
-    chain(dair, [spNoiseBiquad(ctx, 'lowpass', 600, 0.4), spNoiseGain(ctx, 0.18)], out);
+    chain(dair, [spNoiseBiquad(ctx, 'lowpass', 380, 0.3), spNoiseGain(ctx, 0.06)], out);
     srcs.push(dair);
   }
   return {
@@ -19627,6 +19635,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=3"></script>
-<script src="./ui.js?v=43"></script>
+<script src="./ui.js?v=44"></script>
 </body>
 </html>

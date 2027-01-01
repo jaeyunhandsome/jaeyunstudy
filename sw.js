@@ -32,20 +32,20 @@
  * - 리뷰 마지막 다듬기(PC 학습 패널 우측 레일 2열 그리드·359px 이하 보조 폰트 11px) 배포에서 CACHE_NAME을 jaeyunstudy-v32로 올려 이전 앱 셸 캐시(jaeyunstudy-v31)를 활성화 시 정리한다.
  * - 리뷰 수정(스터디 패널 100dvh 내부 스크롤·PC 패널 폭 축소와 본문 우측 여백·359px 보조 폰트 인라인 값 11px) 배포에서 CACHE_NAME을 jaeyunstudy-v33으로 올려 이전 앱 셸 캐시(jaeyunstudy-v32)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v33';
+var CACHE_NAME = 'jaeyunstudy-v34';
 
 var APP_SHELL = [
   './',
   './index.html',
   './plus.js?v=3',
   './plus.css?v=3',
-  './ui.js?v=33',
-  './ui.css?v=33',
-  './manifest.webmanifest?v=33',
-  './favicon.png?v=33',
-  './apple-touch.png?v=33',
-  './icon-192.png?v=33',
-  './icon-512.png?v=33'
+  './ui.js?v=34',
+  './ui.css?v=34',
+  './manifest.webmanifest?v=34',
+  './favicon.png?v=34',
+  './apple-touch.png?v=34',
+  './icon-192.png?v=34',
+  './icon-512.png?v=34'
 ];
 
 /* 절대 캐시하지 않는 외부 API 호스트 */

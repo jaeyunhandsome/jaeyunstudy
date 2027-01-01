@@ -245,7 +245,7 @@
     setHome.innerHTML =
       '<input class="ui-set-search" id="uiSetSearch" type="search" placeholder="설정 검색" aria-label="설정 검색">' +
       '<button type="button" class="ui-set-card" id="uiProfileCard">' +
-      '<span class="ui-set-avatar"><img src="./icon-192.png?v=33" alt=""></span>' +
+      '<span class="ui-set-avatar"><img src="./icon-192.png?v=34" alt=""></span>' +
       '<span><span class="ui-set-name">익명</span><div class="ui-set-sub" id="uiProfileSub">로그인 안 됨</div></span>' +
       '<span class="ui-set-chev">›</span></button>' +
       '<div class="ui-sub-card"><span style="display:inline-flex">' + ICO.card.replace('<svg', '<svg width="28" height="28"') + '</span>' +
@@ -318,6 +318,7 @@
     var settingsOpen = overlay && !overlay.hidden;
     var active = settingsOpen ? 'settings' : (tab === 'quiz' ? 'exam' : tab === 'ai' ? 'ai' : 'home');
     Object.keys(tabBtns).forEach(function (k) { tabBtns[k].classList.toggle('on', k === active); });
+    document.body.classList.toggle('ui-tab-ai', tab === 'ai' && !settingsOpen);
     var homeTabs = { notes: '문서', cards: '카드', materials: '자료' };
     homeHead.style.display = homeTabs[tab] ? '' : 'none';
     var ht = $('uiHomeTitle'); if (ht && homeTabs[tab]) ht.textContent = homeTabs[tab];

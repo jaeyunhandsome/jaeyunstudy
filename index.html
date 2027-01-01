@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=67">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=67">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=67">
-<link rel="manifest" href="./manifest.webmanifest?v=67">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=68">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=68">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=68">
+<link rel="manifest" href="./manifest.webmanifest?v=68">
 <link rel="stylesheet" href="./plus.css?v=4">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1545,7 +1545,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=67">
+<link rel="stylesheet" href="./ui.css?v=68">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -18292,7 +18292,6 @@ function spPlSuggestPick(title) {
     for (var i = 0; i < pl.items.length; i++) {
       if (pl.items[i].embedUrl === embedUrl) {
         spShowMsg($('plMsg'), '이미 플리에 있는 영상이에요.', 'info');
-        spPlPlay(pl.items[i].id);
         return;
       }
     }
@@ -18301,15 +18300,15 @@ function spPlSuggestPick(title) {
       kind: 'youtube', url: 'https://www.youtube.com/watch?v=' + hit.videoId,
       embedUrl: embedUrl, title: hit.title || title, platform: 'YouTube', trackId: ''
     };
+    var wasEmpty = pl.items.length === 0;
     pl.items.push(item);
-    pl.currentId = item.id;
-    spPlPaused = false;
+    if (wasEmpty) { pl.currentId = item.id; spPlPaused = false; spPlAutoplayNext = true; }
     spPlSave();
     var se = $('plSearch'); if (se) se.value = '';
-    spShowMsg($('plMsg'), '플리에 추가했어요 · 「' + item.title + '」', 'ok');
-    spPlRenderAll(true);
-    spPlStopLocal();
-    toast('플리에 추가했어요');
+    spShowMsg($('plMsg'), (wasEmpty ? '플리에 추가했어요 · 「' : '대기열에 추가했어요 · 「') + item.title + '」', 'ok');
+    spPlRenderAll(wasEmpty);
+    if (wasEmpty) spPlStopLocal();
+    toast(wasEmpty ? '플리에 추가했어요' : '대기열에 추가했어요');
   }).catch(function () {
     if (seq !== spPlSearchSeq) return;
     spShowMsg($('plMsg'), '「' + title + '」 영상을 찾지 못했어요. 잠시 뒤 다시 고르거나 YouTube 링크를 직접 붙여넣어 주세요.', 'err');
@@ -18375,13 +18374,14 @@ function spPlAddFromInput() {
       kind: parsed.kind, url: parsed.url, embedUrl: parsed.embedUrl,
       title: title, platform: parsed.platform, trackId: ''
     };
+    var wasEmpty = pl.items.length === 0;
     pl.items.push(item);
-    if (!pl.currentId) pl.currentId = item.id;
+    if (wasEmpty) { pl.currentId = item.id; spPlPaused = false; spPlAutoplayNext = true; }
     spPlSave();
     if (urlEl) urlEl.value = '';
-    spShowMsg($('plMsg'), '플리에 추가했어요 · 「' + title + '」', 'ok');
-    spPlRenderAll(true);
-    toast('플리에 추가했어요');
+    spShowMsg($('plMsg'), (wasEmpty ? '플리에 추가했어요 · 「' : '대기열에 추가했어요 · 「') + title + '」', 'ok');
+    spPlRenderAll(wasEmpty);
+    toast(wasEmpty ? '플리에 추가했어요' : '대기열에 추가했어요');
   });
 }
 function spPlAddLocal(trackId) {
@@ -18401,12 +18401,14 @@ function spPlAddLocal(trackId) {
     return;
   }
   var item = { id: 'pl' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36), kind: 'local', url: '', embedUrl: '', title: meta.name, platform: '내 오디오', trackId: meta.id };
+  var wasEmpty = pl.items.length === 0;
   pl.items.push(item);
-  if (!pl.currentId) pl.currentId = item.id;
+  if (wasEmpty) { pl.currentId = item.id; spPlPaused = false; }
   spPlSave();
-  spShowMsg($('plMsg'), '「' + meta.name + '」을 플리에 추가했어요.', 'ok');
-  spPlRenderAll(true);
-  toast('플리에 추가했어요');
+  spShowMsg($('plMsg'), '「' + meta.name + '」을 ' + (wasEmpty ? '플리에' : '대기열에') + ' 추가했어요.', 'ok');
+  spPlRenderAll(wasEmpty);
+  if (wasEmpty) spPlPlayLocal(item);
+  toast(wasEmpty ? '플리에 추가했어요' : '대기열에 추가했어요');
 }
 function spPlPlay(id) {
   var it = spPlFind(id);
@@ -18442,6 +18444,7 @@ function spPlStep(dir) {
 function spPlPrev() { spPlStep(-1); }
 function spPlNext() { spPlStep(1); }
 var spPlPaused = false;
+var spPlAutoplayNext = false;
 var spPlYtListening = false;
 function spPlPaintToggle() {
   var btn = $('plToggleBtn');
@@ -18682,16 +18685,18 @@ function spPlRenderNow(force) {
     if (force === true) spPlStopLocal();
     if (cur.kind === 'spotify') {
       emb.className = 'pl-embed spotify' + (state.plEmbedBig ? ' big' : '');
-      emb.innerHTML = '<iframe src="' + esc(cur.embedUrl) + '" title="' + esc('Spotify · ' + (cur.title || '플리')) + '" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+      emb.innerHTML = '<iframe src="' + esc(cur.embedUrl + (spPlAutoplayNext ? '?autoplay=1' : '')) + '" title="' + esc('Spotify · ' + (cur.title || '플리')) + '" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
       if (note) { note.textContent = SP_SPOTIFY_NOTE; note.hidden = false; }
       if (bigBtn) bigBtn.hidden = false;
       spPlEmbedShownId = cur.id;
+      spPlAutoplayNext = false;
     } else {
       emb.className = 'pl-embed yt';
-      emb.innerHTML = '<iframe src="' + esc(spPlEmbedSrc(cur)) + '" title="' + esc('YouTube · ' + (cur.title || '플리')) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+      emb.innerHTML = '<iframe src="' + esc(spPlEmbedSrc(cur) + (spPlAutoplayNext ? '&autoplay=1' : '')) + '" title="' + esc('YouTube · ' + (cur.title || '플리')) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
       if (note) note.hidden = true;
       if (bigBtn) bigBtn.hidden = true;
       spPlEmbedShownId = cur.id;
+      spPlAutoplayNext = false;
       spPlBindYtFrame();
     }
   }
@@ -19598,6 +19603,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=5"></script>
-<script src="./ui.js?v=67"></script>
+<script src="./ui.js?v=68"></script>
 </body>
 </html>

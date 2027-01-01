@@ -398,3 +398,16 @@ html[data-theme="light"] #viewAi{background:var(--ground)}
 .ui-tabbar-in{grid-template-columns:repeat(5,1fr)}
 /* 뽀모도로 탭이 패널 토글을 대신하므로 플로팅·AI 상단 타이머 버튼은 숨긴다 */
 #studyPanelBtn,#studyPanelOpenBtn{display:none!important}
+
+/* ---------- v39: 아이콘 통일 (Lucide 느낌, 도크 5개 stroke-width 1.75) ---------- */
+/* 메뉴 3줄 햄버거 · compose(박스+연필) · 시험 clipboard-check · 반짝이 비율 · 톱니 가볍게는 ui.js ICO에서 교체 */
+/* 입력창 + : 텍스트 대신 도톰한 SVG (stroke 2.2) */
+.ui-attach-btn{display:inline-flex;align-items:center;justify-content:center}
+.ui-attach-btn svg{width:24px;height:24px;display:block}
+/* 전송 ↑ : 텍스트 대신 SVG, 비활성에서도 밝은 회색 선 */
+#chatSendBtn{display:inline-flex;align-items:center;justify-content:center;color:#f2f2f7}
+#chatSendBtn::after{content:none}
+#chatSendBtn svg{width:22px;height:22px;display:block}
+#chatSendBtn:disabled{background:#3a3a3c;color:#d1d1d6;opacity:1}
+html[data-theme="light"] #chatSendBtn{color:#fff}
+html[data-theme="light"] #chatSendBtn:disabled{background:#3a3f4d;color:#e8e8ea;opacity:1}

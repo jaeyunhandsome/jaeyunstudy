@@ -1,4 +1,4 @@
-/* JaeyunStudy UI 개편 — 스크린샷 구조(홈 문서/시험/AI/설정 + 하단 아이콘 탭바)
+/* JaeyunStudy UI 개편 — 스크린샷 구조(홈 문서/시험/AI/뽀모도로/설정 + 하단 아이콘 탭바)
    기존 탭·설정·데이터 로직은 그대로 쓰고, 새 화면 요소가 기존 버튼을 눌러 주는 방식으로 연결한다. */
 (function () {
   'use strict';
@@ -8,6 +8,7 @@
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>',
     exam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 11h6M9 15h6"/></svg>',
     spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4l1.7 5.3L18 11l-5.3 1.7L11 18l-1.7-5.3L4 11l5.3-1.7z"/><path d="M18.5 3.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
+    timer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>',
     gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>',
@@ -54,11 +55,22 @@
     ['home', ICO.home, '홈', function () { goTab('notes'); }],
     ['exam', ICO.exam, '시험', function () { goTab('quiz'); }],
     ['ai', ICO.spark, 'AI', function () { goTab('ai'); }],
+    ['pomo', ICO.timer, '뽀모도로', function () {
+      /* 기존 스터디 패널 토글을 그대로 눌러 연다/닫는다 (플로팅 버튼은 CSS로 숨김) */
+      var ov = $('aiSetOverlay');
+      var settingsWasOpen = !!(ov && !ov.hidden);
+      closeSettings();
+      var panelOpen = document.body.classList.contains('study-panel-open');
+      if (settingsWasOpen && panelOpen) { syncActive(); return; }
+      var b = $('studyPanelBtn'); if (b) b.click();
+      syncActive();
+    }],
     ['settings', ICO.gear, '설정', function () { var g = $('aiSetBtn'); if (g) g.click(); }]
   ];
   var tabBtns = {};
   tabs.forEach(function (t) {
     var b = el('button', 'ui-tab', t[1]); b.type = 'button'; b.setAttribute('aria-label', t[2]); b.title = t[2];
+    if (t[0] === 'pomo') { b.setAttribute('aria-controls', 'sideStudyPanel'); b.setAttribute('aria-expanded', 'false'); }
     b.addEventListener('click', t[3]); tabBtns[t[0]] = b; tabIn.appendChild(b);
   });
   tabbar.appendChild(tabIn); document.body.appendChild(tabbar);
@@ -256,7 +268,7 @@
     setHome.innerHTML =
       '<input class="ui-set-search" id="uiSetSearch" type="search" placeholder="설정 검색" aria-label="설정 검색">' +
       '<button type="button" class="ui-set-card" id="uiProfileCard">' +
-      '<span class="ui-set-avatar"><img src="./icon-192.png?v=37" alt=""></span>' +
+      '<span class="ui-set-avatar"><img src="./icon-192.png?v=38" alt=""></span>' +
       '<span><span class="ui-set-name">익명</span><div class="ui-set-sub" id="uiProfileSub">로그인 안 됨</div></span>' +
       '<span class="ui-set-chev">›</span></button>' +
       '<div class="ui-sub-card"><span style="display:inline-flex">' + ICO.card.replace('<svg', '<svg width="28" height="28"') + '</span>' +
@@ -327,18 +339,11 @@
   function syncActive() {
     var tab = currentTab();
     var settingsOpen = overlay && !overlay.hidden;
-    var active = settingsOpen ? 'settings' : (tab === 'quiz' ? 'exam' : tab === 'ai' ? 'ai' : 'home');
+    var panelOpen = document.body.classList.contains('study-panel-open');
+    var active = settingsOpen ? 'settings' : panelOpen ? 'pomo' : (tab === 'quiz' ? 'exam' : tab === 'ai' ? 'ai' : 'home');
     Object.keys(tabBtns).forEach(function (k) { tabBtns[k].classList.toggle('on', k === active); });
+    if (tabBtns.pomo) tabBtns.pomo.setAttribute('aria-expanded', panelOpen ? 'true' : 'false');
     document.body.classList.toggle('ui-tab-ai', tab === 'ai' && !settingsOpen);
-    /* AI 탭에서는 스터디(타이머) 버튼을 상단 바 연필 버튼 왼쪽에 나란히, 그 외에는 원래 자리로 */
-    var studyBtn = $('studyPanelBtn'), aiRight = $('uiAiTopRight'), aiNew = $('uiAiNew');
-    if (studyBtn && aiRight && aiNew) {
-      if (tab === 'ai' && !settingsOpen) {
-        if (studyBtn.parentNode !== aiRight) aiRight.insertBefore(studyBtn, aiNew);
-      } else if (studyBtn.parentNode === aiRight) {
-        document.body.appendChild(studyBtn);
-      }
-    }
     var homeTabs = { notes: '문서', cards: '카드', materials: '자료' };
     homeHead.style.display = homeTabs[tab] ? '' : 'none';
     var ht = $('uiHomeTitle'); if (ht && homeTabs[tab]) ht.textContent = homeTabs[tab];
@@ -355,6 +360,15 @@
   }
   if (overlay && window.MutationObserver) {
     new MutationObserver(syncActive).observe(overlay, { attributes: true, attributeFilter: ['hidden'] });
+  }
+  /* 패널 열림/닫힘(body.study-panel-open)이 바뀌면 뽀모도로 탭 활성 표시 동기화.
+     패널 안 닫기 버튼·백드롭·Esc로 닫아도 여기서 해제된다. */
+  if (window.MutationObserver) {
+    var lastPanelOpen = document.body.classList.contains('study-panel-open');
+    new MutationObserver(function () {
+      var nowOpen = document.body.classList.contains('study-panel-open');
+      if (nowOpen !== lastPanelOpen) { lastPanelOpen = nowOpen; syncActive(); }
+    }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
   syncActive();
 })();

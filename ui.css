@@ -395,3 +395,8 @@ html[data-theme="light"] #viewAi{background:var(--ground)}
 @media(min-width:1100px){
   body.study-panel-open #viewAi{left:12px;right:calc(min(480px,42vw) + 12px);margin:0}
 }
+
+/* ---------- v38: 하단 탭바 5탭 (홈/시험/AI/뽀모도로/설정) ---------- */
+.ui-tabbar-in{grid-template-columns:repeat(5,1fr)}
+/* 뽀모도로 탭이 패널 토글을 대신하므로 플로팅·AI 상단 타이머 버튼은 숨긴다 */
+#studyPanelBtn,#studyPanelOpenBtn{display:none!important}

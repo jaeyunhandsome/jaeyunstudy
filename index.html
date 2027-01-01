@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=65">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=65">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=65">
-<link rel="manifest" href="./manifest.webmanifest?v=65">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=66">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=66">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=66">
+<link rel="manifest" href="./manifest.webmanifest?v=66">
 <link rel="stylesheet" href="./plus.css?v=4">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1545,7 +1545,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=65">
+<link rel="stylesheet" href="./ui.css?v=66">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -2046,9 +2046,6 @@
         <div id="plSuggest" class="pl-suggest" role="listbox" aria-label="연관 검색어" hidden></div>
         <div class="sdp-inline-form">
           <input id="plUrl" aria-label="플레이리스트 링크" class="input sdp-input" type="url" placeholder="YouTube · YouTube Music · Spotify 링크" autocomplete="off" inputmode="url">
-        </div>
-        <div class="sdp-inline-form">
-          <input id="plTitle" aria-label="플레이리스트 제목" class="input sdp-input" type="text" maxlength="80" placeholder="제목 (선택)" autocomplete="off">
           <button type="button" class="btn small primary" id="plAddBtn" data-act="pl-add">+ 추가</button>
         </div>
         <p id="plMsg" class="sdp-hint" hidden></p>
@@ -18153,7 +18150,7 @@ function spPlLoad() {
       if (!it || typeof it !== 'object') continue;
       var kind = (it.kind === 'local' || it.kind === 'spotify' || it.kind === 'youtube') ? it.kind : '';
       if (!kind) continue;
-      var rec = { id: String(it.id || ('pl' + i)), kind: kind, title: spCleanLabel(it.title, 80), url: String(it.url || ''), platform: spCleanLabel(it.platform, 24) };
+      var rec = { id: String(it.id || ('pl' + i)), kind: kind, title: spCleanLabel(it.title, 120), url: String(it.url || ''), platform: spCleanLabel(it.platform, 24) };
       if (kind === 'local') {
         rec.trackId = String(it.trackId || '');
         if (!rec.trackId) continue;
@@ -18251,7 +18248,7 @@ function spPlPickVideo(data) {
     var it = arr[i] || {};
     var vid = String(it.videoId || (it.id && it.id.videoId) || '');
     if (spPlValidYtId(vid) && (!it.type || it.type === 'video')) {
-      return { videoId: vid, title: spCleanLabel(it.title || '', 80) };
+      return { videoId: vid, title: spCleanLabel(it.title || '', 120) };
     }
   }
   return null;
@@ -18318,8 +18315,27 @@ function spPlSuggestPick(title) {
     spShowMsg($('plMsg'), '「' + title + '」 영상을 찾지 못했어요. 잠시 뒤 다시 고르거나 YouTube 링크를 직접 붙여넣어 주세요.', 'err');
   });
 }
+function spPlFetchOembedTitle(parsed) {
+  /* 제목 입력칸 없이 실제 제목으로 통일한다: YouTube/Spotify 공식 oEmbed(CORS 허용)에서 제목을 가져온다. */
+  var urls = [];
+  if (parsed.kind === 'youtube') urls.push('https://www.youtube.com/oembed?url=' + encodeURIComponent(parsed.url) + '&format=json');
+  else if (parsed.kind === 'spotify') urls.push('https://open.spotify.com/oembed?url=' + encodeURIComponent(parsed.url));
+  urls.push('https://noembed.com/embed?url=' + encodeURIComponent(parsed.url));
+  var chain = Promise.reject(new Error('start'));
+  urls.forEach(function (url) {
+    chain = chain.catch(function () {
+      return spPlFetchJson(url, 6000).then(function (data) {
+        var t = spCleanLabel((data && data.title) || '', 120);
+        if (!t) throw new Error('no title');
+        return t;
+      });
+    });
+  });
+  return chain;
+}
+var spPlAddSeq = 0;
 function spPlAddFromInput() {
-  var urlEl = $('plUrl'), titleEl = $('plTitle');
+  var urlEl = $('plUrl');
   var parsed = spPlParseUrl(urlEl ? urlEl.value : '');
   if (!parsed.ok) {
     spShowMsg($('plMsg'), parsed.error, 'err');
@@ -18337,24 +18353,36 @@ function spPlAddFromInput() {
     spShowMsg($('plMsg'), '플리는 최대 ' + SP_PL_MAX + '곡까지 담을 수 있어요.', 'err');
     return;
   }
-  var title = spCleanLabel(titleEl ? titleEl.value : '', 80);
-  if (!title) {
-    title = parsed.platform;
-    if (parsed.kind === 'spotify' && parsed.spotifyType) title = 'Spotify ' + parsed.spotifyType;
-  }
-  var item = {
-    id: 'pl' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36),
-    kind: parsed.kind, url: parsed.url, embedUrl: parsed.embedUrl,
-    title: title, platform: parsed.platform, trackId: ''
-  };
-  pl.items.push(item);
-  if (!pl.currentId) pl.currentId = item.id;
-  spPlSave();
-  if (urlEl) urlEl.value = '';
-  if (titleEl) titleEl.value = '';
-  spShowMsg($('plMsg'), '플리에 추가했어요 · 「' + title + '」', 'ok');
-  spPlRenderAll(true);
-  toast('플리에 추가했어요');
+  var seq = ++spPlAddSeq;
+  var addBtn = $('plAddBtn');
+  if (addBtn) addBtn.disabled = true;
+  spShowMsg($('plMsg'), '제목을 가져오는 중이에요…', 'info');
+  spPlFetchOembedTitle(parsed).catch(function () {
+    var t = parsed.platform;
+    if (parsed.kind === 'spotify' && parsed.spotifyType) t = 'Spotify ' + parsed.spotifyType;
+    return t;
+  }).then(function (title) {
+    if (addBtn) addBtn.disabled = false;
+    if (seq !== spPlAddSeq) return;
+    for (var j = 0; j < pl.items.length; j++) {
+      if (pl.items[j].kind !== 'local' && pl.items[j].embedUrl === parsed.embedUrl) {
+        spShowMsg($('plMsg'), '이미 플리에 있는 링크예요.', 'info');
+        return;
+      }
+    }
+    var item = {
+      id: 'pl' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36),
+      kind: parsed.kind, url: parsed.url, embedUrl: parsed.embedUrl,
+      title: title, platform: parsed.platform, trackId: ''
+    };
+    pl.items.push(item);
+    if (!pl.currentId) pl.currentId = item.id;
+    spPlSave();
+    if (urlEl) urlEl.value = '';
+    spShowMsg($('plMsg'), '플리에 추가했어요 · 「' + title + '」', 'ok');
+    spPlRenderAll(true);
+    toast('플리에 추가했어요');
+  });
 }
 function spPlAddLocal(trackId) {
   var s = state.spSettings;
@@ -19570,6 +19598,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=5"></script>
-<script src="./ui.js?v=65"></script>
+<script src="./ui.js?v=66"></script>
 </body>
 </html>

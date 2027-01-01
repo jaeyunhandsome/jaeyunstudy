@@ -963,3 +963,37 @@ html[data-theme="light"] .cloze-answer{color:#171b26;background:#e9e9ee;border-c
 #viewCards{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
 #viewCards .card-csv-tools{margin-bottom:10px}
 #viewCards .row-tools .btn.small{min-height:38px}
+
+/* ---------- v69: 상단 탭 제목 영역 통일 ----------
+   홈·시험·AI·뽀모도로·설정 모두 같은 기준으로 맞춘다:
+   제목 칸 높이 52px, 좌우 여백 2px, 제목 글자 27px/700/행간 1.2,
+   화면 상단 여백 14px(+safe-area). 모바일·PC 공통. */
+:root{--ui-head-h:52px;--ui-head-title:27px}
+.ui-home-head,.ui-ai-top,.side-study .sdp-head,#aiSetOverlay .ai-sheet-head{
+  min-height:var(--ui-head-h);box-sizing:border-box;
+  display:flex;align-items:center;padding:0 2px;
+}
+.ui-home-head{justify-content:space-between}
+.ui-home-title,.ui-exam-kicker,.side-study .sdp-title,#aiSetOverlay .ai-sheet-head .sec-title{
+  font-size:var(--ui-head-title);font-weight:700;letter-spacing:-.02em;line-height:1.2;
+}
+/* 시험: 키커가 탭 제목 칸을 차지하고, 히어로 제목은 그 아래 소제목으로 */
+.ui-exam-hero{padding-top:0;gap:10px}
+.ui-exam-kicker{min-height:var(--ui-head-h);display:flex;align-items:center;padding:0 2px;box-sizing:border-box}
+.ui-exam-title{font-size:24px;margin-top:0}
+.ui-exam-desc{font-size:16px}
+/* AI: 상단 버튼 칸도 같은 높이, 인사말 제목도 같은 글자 크기 */
+.ui-ai-top{justify-content:space-between}
+.ui-ai-greet h2{font-size:var(--ui-head-title);line-height:1.2}
+/* 뽀모도로: 제목 아이콘도 제목 크기에 맞춤, 상단 여백 통일 */
+body.study-panel-open .side-study{padding-top:calc(14px + env(safe-area-inset-top))!important}
+.side-study .sdp-title{display:inline-flex;align-items:center;gap:8px}
+.side-study .sdp-title svg{width:24px;height:24px}
+@media(min-width:1100px){
+  /* 상단 여백 14 + 제목 칸 52 + 탭바 위 여유 12 + 탭바 62 = 140 */
+  .side-study .sdp-head{height:var(--ui-head-h);min-height:var(--ui-head-h)}
+  .side-study .sdp-scroll{height:calc(100dvh - 140px - env(safe-area-inset-bottom) - env(safe-area-inset-top))!important}
+}
+/* 설정: 시트 상단 여백과 제목 칸을 다른 탭과 동일하게 */
+#aiSetOverlay .ai-sheet{padding-top:calc(14px + env(safe-area-inset-top))!important}
+#aiSetOverlay .ai-sheet-head{justify-content:center;position:relative}

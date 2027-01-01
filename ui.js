@@ -192,7 +192,15 @@
         if (input) { input.value = v; input.focus(); }
       });
     });
-    function syncGreet() { greet.style.display = (msgs && msgs.children.length) ? 'none' : ''; }
+    function syncGreet() {
+      /* 빈 상태 안내(.empty-inline)만 있을 때는 인사말+칩을 그대로 보여준다 */
+      var hasMsg = false;
+      if (msgs) for (var i = 0; i < msgs.children.length; i++) {
+        if (!msgs.children[i].classList.contains('empty-inline')) { hasMsg = true; break; }
+      }
+      greet.style.display = hasMsg ? 'none' : '';
+      viewAi.classList.toggle('ui-ai-empty', !hasMsg);
+    }
     if (msgs && window.MutationObserver) new MutationObserver(syncGreet).observe(msgs, { childList: true });
     syncGreet();
     /* 입력창: + 첨부 토글 · 빠른 답변 · 원형 전송 */

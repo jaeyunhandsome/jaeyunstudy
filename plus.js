@@ -18,6 +18,11 @@
     return false;
   }
   var DAY = 86400000;
+  var ICO_STAR = '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg>';
+  var ICO_CLOCK = '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var ICO_SAVE = '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v13H5z"/><path d="M8 3v5h8V3M8 21v-7h8v7"/></svg>';
+  var ICO_TARGET = '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>';
+  var ICO_BOOK = '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
   function dayStart(ts) { var d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); }
   /* entries: [{dueAt, reps}] → 버킷 카운트 */
   function scheduleBuckets(entries, now) {
@@ -222,12 +227,12 @@
     var favs = favIds(); var rec = recentNotes();
     var old = el('plusFavRow'); if (old) old.remove();
     var chips = '';
-    favs.forEach(function (id) { var n = noteById(id); if (n) chips += '<button type="button" class="plus-note-chip" data-plus-open-note="' + escHtml(id) + '">⭐ ' + escHtml(n.title) + '</button>'; });
-    rec.forEach(function (r) { var n = noteById(r.id); if (n && favs.indexOf(r.id) < 0) chips += '<button type="button" class="plus-note-chip" data-plus-open-note="' + escHtml(r.id) + '">🕘 ' + escHtml(n.title) + '</button>'; });
+    favs.forEach(function (id) { var n = noteById(id); if (n) chips += '<button type="button" class="plus-note-chip" data-plus-open-note="' + escHtml(id) + '">' + ICO_STAR + ' ' + escHtml(n.title) + '</button>'; });
+    rec.forEach(function (r) { var n = noteById(r.id); if (n && favs.indexOf(r.id) < 0) chips += '<button type="button" class="plus-note-chip" data-plus-open-note="' + escHtml(r.id) + '">' + ICO_CLOCK + ' ' + escHtml(n.title) + '</button>'; });
     if (chips) {
       var row = document.createElement('div');
       row.id = 'plusFavRow'; row.className = 'plus-fav-row';
-      row.innerHTML = '<div class="sec-head">⭐ 즐겨찾기 · 최근 본 노트</div><div class="plus-chiprow">' + chips + '</div>';
+      row.innerHTML = '<div class="sec-head">' + ICO_STAR + ' 즐겨찾기 · 최근 본 노트</div><div class="plus-chiprow">' + chips + '</div>';
       var search = el('noteSearch');
       if (search && search.parentNode) search.parentNode.insertBefore(row, search);
       else wrap.insertBefore(row, wrap.firstChild);
@@ -263,7 +268,7 @@
     if (!hasData && !last) return;
     var div = document.createElement('div');
     div.id = 'plusBackupBanner'; div.className = 'plus-banner';
-    div.innerHTML = '<span>💾 ' + (last ? '마지막 백업이 ' + Math.floor((Date.now() - last) / DAY) + '일 전이에요.' : '아직 백업을 내보낸 적이 없어요.') + ' JSON 백업을 권장해요.</span>'
+    div.innerHTML = '<span>' + ICO_SAVE + ' ' + (last ? '마지막 백업이 ' + Math.floor((Date.now() - last) / DAY) + '일 전이에요.' : '아직 백업을 내보낸 적이 없어요.') + ' JSON 백업을 권장해요.</span>'
       + '<span class="plus-row"><button type="button" class="btn small primary" data-plus-backup-now="1">지금 백업</button>'
       + '<button type="button" class="btn small ghost" data-plus-backup-dismiss="1">닫기</button></span>';
     var strip = el('studyStrip');
@@ -477,7 +482,7 @@
     var exams = examsLoad().filter(function (e) { return examDaysLeft(e.date, now) >= 0; });
     if (exams.length) {
       var stats = studySubjectStats(now);
-      html += '<div class="plus-panel"><h3>🎯 시험 역산 플랜</h3>';
+      html += '<div class="plus-panel"><h3>' + ICO_TARGET + ' 시험 역산 플랜</h3>';
       exams.slice(0, 3).forEach(function (ex) {
         var scope = stats.filter(function (s) { return !ex.subject || s.name === ex.subject; });
         var agg = scope.reduce(function (a, s) {
@@ -534,7 +539,7 @@
     if (btnRow && !el('plusWrongBtn')) {
       var b = document.createElement('button');
       b.type = 'button'; b.id = 'plusWrongBtn'; b.className = 'btn small';
-      b.textContent = '📕 오답노트';
+      b.innerHTML = ICO_BOOK + ' 오답노트';
       b.addEventListener('click', function () { wrongNoteOpen = !wrongNoteOpen; renderWrongNote(); });
       btnRow.appendChild(b);
     }
@@ -543,9 +548,9 @@
     var panel = document.createElement('div');
     panel.id = 'plusWrongPanel'; panel.className = 'plus-panel';
     if (!agg.items.length) {
-      panel.innerHTML = '<h3>📕 오답노트</h3><p class="field-hint">아직 틀린 문제가 없어요. 퀴즈를 풀면 틀린 문제가 개념별로 쌓여요.</p>';
+      panel.innerHTML = '<h3>' + ICO_BOOK + ' 오답노트</h3><p class="field-hint">아직 틀린 문제가 없어요. 퀴즈를 풀면 틀린 문제가 개념별로 쌓여요.</p>';
     } else {
-      panel.innerHTML = '<h3>📕 오답노트 · 자주 틀리는 개념</h3>'
+      panel.innerHTML = '<h3>' + ICO_BOOK + ' 오답노트 · 자주 틀리는 개념</h3>'
         + '<div class="plus-chiprow">' + agg.subjects.map(function (s) {
             return '<span class="plus-note-chip">' + escHtml(s.subject) + ' · 오답 ' + s.wrong + '회 / ' + s.questions + '문항</span>';
           }).join('') + '</div>'

@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=53">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=53">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=53">
-<link rel="manifest" href="./manifest.webmanifest?v=53">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=54">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=54">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=54">
+<link rel="manifest" href="./manifest.webmanifest?v=54">
 <link rel="stylesheet" href="./plus.css?v=3">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1545,7 +1545,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=53">
+<link rel="stylesheet" href="./ui.css?v=54">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -1768,7 +1768,7 @@
       </div>
       <div class="row-tools quiz-tools">
         <button type="button" class="btn small" id="quizAddBtn" data-act="quiz-add-ask">+ 문제 추가</button>
-        <button type="button" class="btn small primary" id="quizDiagBtn" data-act="diag-start">🎯 빠른 진단 테스트</button>
+        <button type="button" class="btn small primary" id="quizDiagBtn" data-act="diag-start"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> 빠른 진단 테스트</button>
       </div>
       <div id="quizForm" class="card form-card" hidden></div>
       <div id="quizBody" class="quiz-body"></div>
@@ -2233,8 +2233,8 @@
           <label class="field-label" for="plusFontScale">글자 크기 <span id="plusFontVal" class="mono">100%</span></label>
           <input id="plusFontScale" type="range" min="85" max="130" step="5" value="100" style="width:100%" aria-label="글자 크기">
           <div class="confirm-row">
-            <button type="button" class="btn small" id="plusThemeDark" aria-pressed="false">🌙 다크</button>
-            <button type="button" class="btn small" id="plusThemeLight" aria-pressed="false">☀️ 라이트</button>
+            <button type="button" class="btn small" id="plusThemeDark" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> 다크</button>
+            <button type="button" class="btn small" id="plusThemeLight" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> 라이트</button>
           </div>
           <p class="field-hint">이 기기에만 저장돼요.</p>
         </div>
@@ -6218,7 +6218,7 @@ function diagStartHtml() {
   var qids = diagBuildQids(DIAG_MAX_Q);
   var hist = diagHistoryLoad();
   var h = '<div class="diag-start card">';
-  h += '<div class="sec-head">🎯 빠른 진단 테스트</div>';
+  h += '<div class="sec-head"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> 빠른 진단 테스트</div>';
   h += '<p class="hint">내장·저장 문제에서 과목과 노트를 고르게 섞어 최대 ' + DIAG_MAX_Q + '문항을 뽑아 지금 실력을 빠르게 진단해요. 끝나면 예상 숙련도 점수, 과목별 정답률 막대, 가장 약한 파트를 보여 주고 약점 복습으로 바로 이어 줘요.</p>';
   if (!qids.length) {
     h += '<div class="empty-inline">진단할 문제가 없어요. 자료 탭에서 노트를 만들거나 문제를 추가해 보세요.</div>';
@@ -6246,7 +6246,7 @@ function diagQuestionHtml() {
   var n = noteById(q.noteId);
   var last = d.idx >= d.qids.length - 1;
   var h = '<div class="q-card diag-card">';
-  h += '<div class="q-top"><span class="q-count mono">' + (d.idx + 1) + ' / ' + d.qids.length + '</span><span class="q-type">🎯 진단</span><span class="q-type">' + (q.type === 'ox' ? 'OX' : (q.type === 'short' ? '단답' : '객관식')) + '</span></div>';
+  h += '<div class="q-top"><span class="q-count mono">' + (d.idx + 1) + ' / ' + d.qids.length + '</span><span class="q-type"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> 진단</span><span class="q-type">' + (q.type === 'ox' ? 'OX' : (q.type === 'short' ? '단답' : '객관식')) + '</span></div>';
   h += '<div class="q-note">' + esc(n ? (n.subject + ' · ' + n.title) : '') + '</div>';
   h += '<h3 class="q-text">' + esc(q.q) + '</h3>';
   h += choicesHtml(q, d.picked, 'diag', d.answered);
@@ -6266,7 +6266,7 @@ function diagReportHtml() {
   if (!rep) return '';
   var d = state.diag;
   var h = '<div class="diag-report card">';
-  h += '<div class="sec-head">🎯 빠른 진단 결과</div>';
+  h += '<div class="sec-head"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg> 빠른 진단 결과</div>';
   h += '<div class="diag-head"><div class="diag-score mono">' + rep.pct + '<span class="diag-pct-sign">%</span></div>'
     + '<div class="diag-score-side"><div class="diag-score-title">예상 숙련도 점수</div>'
     + '<div class="diag-honest">내장·저장 문제 기준 진단 · 공식 시험 점수가 아니에요</div>'
@@ -19435,7 +19435,7 @@ if (typeof document !== 'undefined') {
   });
 })();
 </script>
-<script src="./plus.js?v=3"></script>
-<script src="./ui.js?v=53"></script>
+<script src="./plus.js?v=4"></script>
+<script src="./ui.js?v=54"></script>
 </body>
 </html>

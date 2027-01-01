@@ -658,3 +658,28 @@ body.study-panel-open .side-study{
   }
   .sdp-scroll>.sdp-card{height:auto;align-self:stretch}
 }
+
+/* ---------- v52: 뽀모도로 일반 문서 흐름 (fixed 패널 폐지, body 스크롤) ----------
+   fixed 패널+내부 스크롤 구조에서는 휠이 전혀 먹지 않았다.
+   다른 탭처럼 문서 흐름에 놓고 body 스크롤로 내려간다. */
+body:not(.study-panel-open) .side-study{display:none!important}
+body.study-panel-open #main{display:none!important}
+html:not(.ui-settings-open),body.study-panel-open:not(.ui-settings-open){overflow-y:auto!important;overflow-x:clip}
+body.study-panel-open .wrap{max-width:1160px!important;margin-left:auto!important;margin-right:auto!important;padding-left:16px;padding-right:16px}
+body.study-panel-open .side-study{
+  position:static!important;inset:auto!important;
+  display:block!important;width:100%!important;max-width:1120px!important;
+  height:auto!important;max-height:none!important;min-height:0!important;
+  margin:0 auto!important;box-sizing:border-box;
+  overflow:visible!important;visibility:visible!important;transform:none!important;
+  pointer-events:auto!important;background:transparent!important;border:0!important;
+  padding:calc(14px + env(safe-area-inset-top)) 0 calc(110px + env(safe-area-inset-bottom))!important;
+  scroll-padding-bottom:0;
+}
+html[data-theme="light"] body.study-panel-open .side-study{background:transparent!important}
+.side-study .sdp-head{position:sticky;top:0;z-index:2;background:#000;padding:8px 2px 10px}
+.side-study .sdp-scroll{
+  height:auto!important;max-height:none!important;min-height:0!important;
+  overflow:visible!important;padding-bottom:24px!important;
+}
+.side-study .sdp-scroll::after{height:24px!important}

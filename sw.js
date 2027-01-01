@@ -43,21 +43,24 @@
  * - 뽀모도로 휠 스크롤 복구(행 높이 min-content, 카드 정렬 유지) 배포에서 CACHE_NAME을 jaeyunstudy-v51로 올려 이전 앱 셸 캐시(jaeyunstudy-v50)를 활성화 시 정리한다.
  * - 뽀모도로 일반 문서 흐름 전환(fixed 패널 폐지, body 스크롤) 배포에서 CACHE_NAME을 jaeyunstudy-v52로 올려 이전 앱 셸 캐시(jaeyunstudy-v51)를 활성화 시 정리한다.
  * - 백색소음 사용자 지정 채널(파일·URL 추가, 채널 삭제)과 토익 외 문서 정리 배포에서 CACHE_NAME을 jaeyunstudy-v53로 올려 이전 앱 셸 캐시(jaeyunstudy-v52)를 활성화 시 정리한다.
+ * - 남은 이모지 7개(문서·시험·설정)를 모노크롬 선 아이콘으로 교체 배포에서 CACHE_NAME을 jaeyunstudy-v54로 올려 이전 앱 셸 캐시(jaeyunstudy-v53)를 활성화 시 정리한다.
+ * - 탭바 크기·위치 고정과 스크롤바 거터 예약 배포에서 CACHE_NAME을 jaeyunstudy-v55로 올려 이전 앱 셸 캐시(jaeyunstudy-v54)를 활성화 시 정리한다.
+ * - 설정 화면 글씨 축소 배포에서 CACHE_NAME을 jaeyunstudy-v56으로 올려 이전 앱 셸 캐시(jaeyunstudy-v55)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v53';
+var CACHE_NAME = 'jaeyunstudy-v56';
 
 var APP_SHELL = [
   './',
   './index.html',
-  './plus.js?v=3',
+  './plus.js?v=4',
   './plus.css?v=3',
-  './ui.js?v=53',
-  './ui.css?v=53',
-  './manifest.webmanifest?v=53',
-  './favicon.png?v=53',
-  './apple-touch.png?v=53',
-  './icon-192.png?v=53',
-  './icon-512.png?v=53'
+  './ui.js?v=56',
+  './ui.css?v=56',
+  './manifest.webmanifest?v=56',
+  './favicon.png?v=56',
+  './apple-touch.png?v=56',
+  './icon-192.png?v=56',
+  './icon-512.png?v=56'
 ];
 
 /* 절대 캐시하지 않는 외부 API 호스트 */

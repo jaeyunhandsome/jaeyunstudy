@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=41">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=41">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=41">
-<link rel="manifest" href="./manifest.webmanifest?v=41">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=42">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=42">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=42">
+<link rel="manifest" href="./manifest.webmanifest?v=42">
 <link rel="stylesheet" href="./plus.css?v=3">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1545,7 +1545,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=41">
+<link rel="stylesheet" href="./ui.css?v=42">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -1868,7 +1868,7 @@
       <!-- 뽀모도로 타이머 -->
       <section class="sdp-card" aria-label="뽀모도로 타이머">
         <div class="sdp-card-head">
-          <span class="sdp-card-title">🍅 뽀모도로</span>
+          <span class="sdp-card-title"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg> 뽀모도로</span>
           <span id="pomoState" class="sdp-mini">대기</span>
         </div>
         <div class="seg cols3 sdp-modes" role="tablist" aria-label="타이머 모드">
@@ -1901,7 +1901,7 @@
       <!-- 집중 기록 -->
       <section class="sdp-card" aria-label="집중 기록">
         <div class="sdp-card-head">
-          <span class="sdp-card-title">📊 집중 기록</span>
+          <span class="sdp-card-title"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> 집중 기록</span>
           <span id="pomoGoalPct" class="sdp-mini mono">0%</span>
         </div>
         <div class="sdp-goal-row">
@@ -1919,21 +1919,21 @@
       <!-- 백색소음 믹서 -->
       <section class="sdp-card" aria-label="백색소음 믹서">
         <div class="sdp-card-head">
-          <span class="sdp-card-title">🎧 백색소음</span>
+          <span class="sdp-card-title"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></svg> 백색소음</span>
           <span id="noiseStatus" class="sdp-mini">꺼짐</span>
         </div>
         <div class="sdp-row">
           <button type="button" class="btn primary sdp-grow" id="noisePlayBtn" data-act="noise-toggle" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg> 재생</button>
         </div>
         <div class="chiprow sdp-presets" id="noisePresetRow" role="group" aria-label="내장 프리셋">
-          <button type="button" class="chip noise-preset" id="noisePresetRainy" data-act="noise-preset" data-arg="rainy">🌧 비 오는 날</button>
-          <button type="button" class="chip noise-preset" id="noisePresetFire" data-act="noise-preset" data-arg="fire">🔥 모닥불</button>
-          <button type="button" class="chip noise-preset" id="noisePresetDeep" data-act="noise-preset" data-arg="deep">🌙 깊은 집중</button>
+          <button type="button" class="chip noise-preset" id="noisePresetRainy" data-act="noise-preset" data-arg="rainy"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18.6 8 3.8 3.8 0 0 1 17.5 15z"/><path d="M8 18l-1 2M12.5 18l-1 2M17 18l-1 2"/></svg> 비 오는 날</button>
+          <button type="button" class="chip noise-preset" id="noisePresetFire" data-act="noise-preset" data-arg="fire"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1.5-4C15 8 14 9 13 9c.5-2 0-4-1-6z"/><path d="M12 21a6 6 0 0 1-6-6c0-2 1-3.5 2-5"/></svg> 모닥불</button>
+          <button type="button" class="chip noise-preset" id="noisePresetDeep" data-act="noise-preset" data-arg="deep"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> 깊은 집중</button>
         </div>
         <div id="noiseList" class="sdp-noise-list">
           <div class="sdp-noise-ch" id="noiseRow_rain">
             <div class="sdp-noise-head">
-              <label class="sdp-noise-label" for="noiseSw_rain"><span aria-hidden="true">🌧</span> 빗소리</label>
+              <label class="sdp-noise-label" for="noiseSw_rain"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18.6 8 3.8 3.8 0 0 1 17.5 15z"/><path d="M8 18l-1 2M12.5 18l-1 2M17 18l-1 2"/></svg> 빗소리</label>
               <span class="sdp-noise-val" id="noiseVal_rain">70%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_rain" data-act="noise-ch-toggle" data-arg="rain" aria-label="빗소리 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
             </div>
@@ -1941,7 +1941,7 @@
           </div>
           <div class="sdp-noise-ch" id="noiseRow_fire">
             <div class="sdp-noise-head">
-              <label class="sdp-noise-label" for="noiseSw_fire"><span aria-hidden="true">🔥</span> 모닥불</label>
+              <label class="sdp-noise-label" for="noiseSw_fire"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1.5-4C15 8 14 9 13 9c.5-2 0-4-1-6z"/><path d="M12 21a6 6 0 0 1-6-6c0-2 1-3.5 2-5"/></svg> 모닥불</label>
               <span class="sdp-noise-val" id="noiseVal_fire">70%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_fire" data-act="noise-ch-toggle" data-arg="fire" aria-label="모닥불 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
             </div>
@@ -1949,7 +1949,7 @@
           </div>
           <div class="sdp-noise-ch" id="noiseRow_cafe">
             <div class="sdp-noise-head">
-              <label class="sdp-noise-label" for="noiseSw_cafe"><span aria-hidden="true">☕</span> 카페·백색소음</label>
+              <label class="sdp-noise-label" for="noiseSw_cafe"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 5c0-1 .8-1 .8-2M11 5c0-1 .8-1 .8-2"/></svg> 카페·백색소음</label>
               <span class="sdp-noise-val" id="noiseVal_cafe">65%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_cafe" data-act="noise-ch-toggle" data-arg="cafe" aria-label="카페·백색소음 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
             </div>
@@ -1957,7 +1957,7 @@
           </div>
           <div class="sdp-noise-ch" id="noiseRow_waves">
             <div class="sdp-noise-head">
-              <label class="sdp-noise-label" for="noiseSw_waves"><span aria-hidden="true">🌊</span> 파도·바람</label>
+              <label class="sdp-noise-label" for="noiseSw_waves"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 14c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></svg> 파도·바람</label>
               <span class="sdp-noise-val" id="noiseVal_waves">70%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_waves" data-act="noise-ch-toggle" data-arg="waves" aria-label="파도·바람 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
             </div>
@@ -1965,7 +1965,7 @@
           </div>
           <div class="sdp-noise-ch" id="noiseRow_brown">
             <div class="sdp-noise-head">
-              <label class="sdp-noise-label" for="noiseSw_brown"><span aria-hidden="true">🌙</span> 깊은 집중 (브라운)</label>
+              <label class="sdp-noise-label" for="noiseSw_brown"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> 깊은 집중 (브라운)</label>
               <span class="sdp-noise-val" id="noiseVal_brown">65%</span>
               <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_brown" data-act="noise-ch-toggle" data-arg="brown" aria-label="깊은 집중 브라운 노이즈 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
             </div>
@@ -1996,7 +1996,7 @@
       <!-- 내 오디오 (커스텀 파일 반복 재생) -->
       <section class="sdp-card" aria-label="내 오디오 반복 재생">
         <div class="sdp-card-head">
-          <span class="sdp-card-title">📁 내 오디오</span>
+          <span class="sdp-card-title"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> 내 오디오</span>
           <span id="noiseTrackStatus" class="sdp-mini">0개</span>
         </div>
         <div class="file-row">
@@ -2018,7 +2018,7 @@
       <!-- 🎵 플리 (Playlist Queue) -->
       <section class="sdp-card" aria-label="플리 대기열">
         <div class="sdp-card-head">
-          <span class="sdp-card-title">🎵 플리</span>
+          <span class="sdp-card-title"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> 플리</span>
           <span id="plStatus" class="sdp-mini">대기열 비어 있음</span>
         </div>
         <div class="sdp-inline-form">
@@ -2040,8 +2040,9 @@
         </div>
         <div class="sdp-row pl-controls">
           <button type="button" class="btn small" id="plPrevBtn" data-act="pl-prev"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14"/><path d="M19 5.5v13L9 12z"/></svg> 이전</button>
-          <button type="button" class="btn small primary sdp-grow" id="plNextBtn" data-act="pl-next">다음 <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14"/><path d="M5 5.5v13L15 12z"/></svg></button>
-          <button type="button" class="switch" id="plLoopBtn" role="switch" aria-checked="false" aria-label="플리 반복" title="플리 반복" data-act="pl-loop-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
+          <button type="button" class="btn small primary" id="plNextBtn" data-act="pl-next">다음 <svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14"/><path d="M5 5.5v13L15 12z"/></svg></button>
+          <span class="sdp-switch-text" id="plLoopLabel">반복</span>
+          <button type="button" class="switch" id="plLoopBtn" role="switch" aria-checked="false" aria-labelledby="plLoopLabel" title="플리 반복" data-act="pl-loop-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
         </div>
         <div id="plQueue" class="pl-queue" role="list"></div>
         <p class="sdp-hint">YouTube·YouTube Music·Spotify 공식 임베드만 사용해요. 음원 추출·다운로드는 하지 않아요.</p>
@@ -14767,7 +14768,7 @@ function renderStudyStrip() {
   el.innerHTML = '';
   var h = '<div class="study-strip-card">'
     + '<button type="button" class="study-strip-head" data-act="study-toggle" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="sideStudyPanel">'
-    + '<span class="study-strip-title">📊 학습 현황</span>'
+    + '<span class="study-strip-title"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> 학습 현황</span>'
     + '<span class="study-strip-sum"><span class="ss-item">오늘 복습 <b class="mono">' + today.cards + '</b></span>'
     + '<span class="ss-dot" aria-hidden="true">·</span><span class="ss-item">연속 <b class="mono">' + streak.current + '일</b></span>'
     + '<span class="ss-dot" aria-hidden="true">·</span><span class="ss-item">' + (near ? ('가장 가까운 시험 <b class="mono">' + esc(examDdayLabel(near.date, now)) + '</b>') : '예정된 시험 없음') + '</span></span>'
@@ -17223,10 +17224,8 @@ function spIsWide() {
   return false;
 }
 function spInitialOpen() {
-  var raw = lsGet(SP_OPEN_STORE);
-  if (raw === '1') return true;
-  if (raw === '0') return false;
-  return spIsWide();
+  /* 하단 도크 탭 구조에서는 첫 로드에 뽀모도로가 활성으로 뜨지 않게 항상 닫힌 상태로 시작한다 */
+  return false;
 }
 function spUpdateToggleBtn() {
   var b = $('studyPanelBtn');
@@ -19628,6 +19627,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=3"></script>
-<script src="./ui.js?v=41"></script>
+<script src="./ui.js?v=42"></script>
 </body>
 </html>

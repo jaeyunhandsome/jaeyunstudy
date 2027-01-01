@@ -122,7 +122,6 @@ body{background:#000;color:#fff;padding-bottom:calc(86px + env(safe-area-inset-b
 #chatInput::placeholder{color:#aeaeb2;font-weight:600}
 #viewAi .chat-compose .confirm-row{align-items:center;gap:10px;margin-top:8px}
 .ui-attach-btn{appearance:none;border:0;background:transparent;color:#fff;font-size:30px;font-weight:300;width:44px;height:44px;cursor:pointer;line-height:1}
-.ui-fast{font-weight:700;font-size:16px;margin-right:auto}
 #chatSendBtn{width:48px;height:48px;min-height:48px;border-radius:50%;background:#48484a;color:#000;font-size:0;padding:0;margin-left:auto;flex:0 0 auto}
 #chatSendBtn::after{content:"↑";font-size:22px;font-weight:700}
 #chatRenameBtn,#chatDeleteBtn{display:none}
@@ -235,7 +234,7 @@ html[data-theme="light"] .ui-ai-chips button{background:var(--fill);color:var(--
 html[data-theme="light"] #viewAi .chat-compose{background:var(--fill)}
 html[data-theme="light"] #chatInput{color:var(--text)}
 html[data-theme="light"] #chatInput::placeholder{color:var(--faint)}
-html[data-theme="light"] .ui-attach-btn,html[data-theme="light"] .ui-fast{color:var(--text)}
+html[data-theme="light"] .ui-attach-btn{color:var(--text)}
 html[data-theme="light"] #chatSendBtn{background:#171b26;color:#fff}
 html[data-theme="light"] .ai-overlay{background:var(--ground)!important;color:var(--text)}
 html[data-theme="light"] .ai-sheet{background:var(--ground)!important;color:var(--text)}
@@ -373,7 +372,6 @@ body.ui-tab-ai .wrap{padding-bottom:0}
 #viewAi .chat-compose{padding:14px 16px 12px;border-radius:28px}
 #chatInput{font-size:17px}
 #chatSendBtn{width:44px;height:44px;min-height:44px}
-.ui-fast{font-size:15px}
 
 /* ---------- v37: AI 입력창 탭바 잘림 수정 ---------- */
 /* dvh 높이 계산 대신 AI 화면을 탭바 위 영역에 고정: 탭바 높이(8+56+10+safe-area)만큼 띄워

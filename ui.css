@@ -512,3 +512,41 @@ html.ui-settings-open,body.ui-settings-open{overflow:hidden!important}
   body.study-panel-open .note-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
   body.study-panel-open .note-grid.ui-list{grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* ---------- v44: 뽀모도로 PC도 전체 화면 탭 + 아이콘 겹침 제거 ---------- */
+/* 사이드 패널(우측 레일) 폐지: 모든 폭에서 탭바 위 본문 전체를 차지하는 탭 화면.
+   백드롭 없음, 본문 밀어내기 없음, 탭바(z90)는 항상 위에 눌린다. */
+.study-backdrop{display:none!important;pointer-events:none!important}
+body.study-panel-open .wrap{max-width:880px;margin-left:auto;margin-right:auto}
+body.study-panel-open #viewAi{left:0;right:0;margin:0 auto}
+body.study-panel-open .side-study{
+  position:fixed!important;top:0!important;left:0!important;right:0!important;
+  bottom:calc(62px + env(safe-area-inset-bottom))!important;
+  width:100%!important;max-width:100%!important;
+  height:auto!important;max-height:none!important;
+  z-index:60!important;border-left:0!important;
+  padding:calc(14px + env(safe-area-inset-top)) 16px 12px;
+  background:#000;transform:none!important;visibility:visible!important;
+  display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;
+}
+html[data-theme="light"] body.study-panel-open .side-study{background:var(--ground)}
+.side-study .sdp-head{width:100%;max-width:1120px;margin:0 auto;box-sizing:border-box;flex:0 0 auto}
+.side-study .sdp-scroll{width:100%;max-width:1120px;margin:0 auto;box-sizing:border-box}
+@media(min-width:1100px){
+  .side-study .sdp-scroll{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-areas:"pomo record noise" "audio playlist playlist";
+    align-items:start;gap:14px;
+    padding:14px 2px calc(28px + env(safe-area-inset-bottom));
+  }
+  .sdp-scroll>.sdp-card:nth-child(1){grid-area:pomo}
+  .sdp-scroll>.sdp-card:nth-child(2){grid-area:record}
+  .sdp-scroll>.sdp-card:nth-child(3){grid-area:noise}
+  .sdp-scroll>.sdp-card:nth-child(4){grid-area:audio}
+  .sdp-scroll>.sdp-card:nth-child(5){grid-area:playlist;grid-column:auto}
+}
+/* 아이콘 겹침 방지: 헤더/카드 제목 아이콘은 고정 크기·축소 금지, 제목은 말줄임 */
+.sdp-title,.sdp-card-title{min-width:0}
+.sdp-title svg,.sdp-card-title svg,.sdp-noise-label svg,.sdp-presets .chip svg{flex:0 0 auto}
+.ui-tab svg{flex:0 0 auto;display:block}
+#studyPanelBtn,#studyPanelOpenBtn,#studyPanelCloseBtn{display:none!important}

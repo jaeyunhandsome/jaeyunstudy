@@ -35,21 +35,22 @@
  * - 전송 화살표 복구(렌더 textContent가 SVG를 지우던 문제, 밝은 ↑) 배포에서 CACHE_NAME을 jaeyunstudy-v41으로 올려 이전 앱 셸 캐시(jaeyunstudy-v39)를 활성화 시 정리한다.
  * - PC 버그(초기 활성 탭·설정 이중 스크롤·패널 여백/플리·라이트 다중 활성)와 공통 마감(중복 닫기 제거·라인 아이콘·모바일 미세 여백) 배포에서 CACHE_NAME을 jaeyunstudy-v42로 올려 이전 앱 셸 캐시(jaeyunstudy-v41)를 활성화 시 정리한다.
  * - PC 설정 단일 스크롤(배경 잠금)·넓은 화면 패널 빈 공간 수정 배포에서 CACHE_NAME을 jaeyunstudy-v43으로 올려 이전 앱 셸 캐시(jaeyunstudy-v42)를 활성화 시 정리한다.
+ * - 백색소음 채널별 합성 개선(빗방울·크랙클·카페 웅성거림·파도 주기·브라운 공진 제거)과 뽀모도로 PC 전체 화면 탭 전환 배포에서 CACHE_NAME을 jaeyunstudy-v44로 올려 이전 앱 셸 캐시(jaeyunstudy-v43)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v43';
+var CACHE_NAME = 'jaeyunstudy-v44';
 
 var APP_SHELL = [
   './',
   './index.html',
   './plus.js?v=3',
   './plus.css?v=3',
-  './ui.js?v=43',
-  './ui.css?v=43',
-  './manifest.webmanifest?v=43',
-  './favicon.png?v=43',
-  './apple-touch.png?v=43',
-  './icon-192.png?v=43',
-  './icon-512.png?v=43'
+  './ui.js?v=44',
+  './ui.css?v=44',
+  './manifest.webmanifest?v=44',
+  './favicon.png?v=44',
+  './apple-touch.png?v=44',
+  './icon-192.png?v=44',
+  './icon-512.png?v=44'
 ];
 
 /* 절대 캐시하지 않는 외부 API 호스트 */

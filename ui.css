@@ -600,3 +600,23 @@ html[data-theme="light"] .side-study .sdp-head{background:var(--ground)}
   .side-study .sdp-scroll{grid-auto-rows:min-content;align-content:start}
 }
 .sdp-scroll>.sdp-card{flex:0 0 auto;min-height:min-content}
+
+/* ---------- v49: 뽀모도로 스크롤 끝 여백 확대 ----------
+   스크롤 컨테이너(.side-study)의 padding-bottom은 내용이 넘칠 때
+   브라우저에 따라 스크롤 범위에 반영되지 않아 마지막 카드(내 오디오·플리)
+   하단이 하단 내비게이션에 잘린 채 끝까지 드러나지 않았다.
+   .sdp-scroll 뒤에 실제 높이 스페이서(::after)를 넣어 스크롤 범위를
+   탭바 높이(62px) 이상으로 확실히 늘린다. PC·모바일 공통. */
+body.study-panel-open .side-study{
+  padding-bottom:calc(24px + env(safe-area-inset-bottom))!important;
+  scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+.side-study .sdp-scroll{
+  padding-bottom:calc(96px + env(safe-area-inset-bottom))!important;
+}
+.side-study .sdp-scroll::after{
+  content:"";display:block;flex:0 0 auto;
+  height:calc(120px + env(safe-area-inset-bottom));
+  grid-column:1/-1;
+}
+.sdp-scroll>.sdp-card:last-child{margin-bottom:0}

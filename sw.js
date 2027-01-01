@@ -41,21 +41,22 @@
  * - 뽀모도로 스크롤 끝 여백 확대(마지막 카드 하단이 탭바에 잘리지 않게) 배포에서 CACHE_NAME을 jaeyunstudy-v49로 올려 이전 앱 셸 캐시(jaeyunstudy-v48)를 활성화 시 정리한다.
  * - 뽀모도로 카드 칸 정렬(열 너비·행 높이·간격·내부 여백 통일) 배포에서 CACHE_NAME을 jaeyunstudy-v50으로 올려 이전 앱 셸 캐시(jaeyunstudy-v49)를 활성화 시 정리한다.
  * - 뽀모도로 휠 스크롤 복구(행 높이 min-content, 카드 정렬 유지) 배포에서 CACHE_NAME을 jaeyunstudy-v51로 올려 이전 앱 셸 캐시(jaeyunstudy-v50)를 활성화 시 정리한다.
+ * - 뽀모도로 일반 문서 흐름 전환(fixed 패널 폐지, body 스크롤) 배포에서 CACHE_NAME을 jaeyunstudy-v52로 올려 이전 앱 셸 캐시(jaeyunstudy-v51)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v51';
+var CACHE_NAME = 'jaeyunstudy-v52';
 
 var APP_SHELL = [
   './',
   './index.html',
   './plus.js?v=3',
   './plus.css?v=3',
-  './ui.js?v=51',
-  './ui.css?v=51',
-  './manifest.webmanifest?v=51',
-  './favicon.png?v=51',
-  './apple-touch.png?v=51',
-  './icon-192.png?v=51',
-  './icon-512.png?v=51'
+  './ui.js?v=52',
+  './ui.css?v=52',
+  './manifest.webmanifest?v=52',
+  './favicon.png?v=52',
+  './apple-touch.png?v=52',
+  './icon-192.png?v=52',
+  './icon-512.png?v=52'
 ];
 
 /* 절대 캐시하지 않는 외부 API 호스트 */

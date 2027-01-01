@@ -550,3 +550,9 @@ html[data-theme="light"] body.study-panel-open .side-study{background:var(--grou
 .sdp-title svg,.sdp-card-title svg,.sdp-noise-label svg,.sdp-presets .chip svg{flex:0 0 auto}
 .ui-tab svg{flex:0 0 auto;display:block}
 #studyPanelBtn,#studyPanelOpenBtn,#studyPanelCloseBtn{display:none!important}
+
+/* ---------- v46: 플리 유튜브 연관검색어 선택지 ---------- */
+.pl-suggest{display:flex;flex-direction:column;gap:6px}
+.pl-suggest[hidden]{display:none!important}
+.pl-suggest-item{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;min-height:44px;padding:10px 12px;text-align:left;font-size:14px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-suggest-item:active{background:var(--fill)}

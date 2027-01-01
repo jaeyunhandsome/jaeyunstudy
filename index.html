@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=45">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=45">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=45">
-<link rel="manifest" href="./manifest.webmanifest?v=45">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=46">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=46">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=46">
+<link rel="manifest" href="./manifest.webmanifest?v=46">
 <link rel="stylesheet" href="./plus.css?v=3">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1545,7 +1545,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=45">
+<link rel="stylesheet" href="./ui.css?v=46">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -2021,6 +2021,10 @@
           <span class="sdp-card-title"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> 플리</span>
           <span id="plStatus" class="sdp-mini">대기열 비어 있음</span>
         </div>
+        <div class="sdp-inline-form">
+          <input id="plSearch" aria-label="유튜브 제목 검색" class="input sdp-input" type="search" placeholder="제목 검색 (예: 아이유 밤편지)" autocomplete="off">
+        </div>
+        <div id="plSuggest" class="pl-suggest" role="listbox" aria-label="연관 검색어" hidden></div>
         <div class="sdp-inline-form">
           <input id="plUrl" aria-label="플레이리스트 링크" class="input sdp-input" type="url" placeholder="YouTube · YouTube Music · Spotify 링크" autocomplete="off" inputmode="url">
         </div>
@@ -18396,6 +18400,7 @@ function spPlYtEmbed(videoId, list) {
 function spPlSafeEmbed(u) {
   u = String(u || '');
   if (/^https:\/\/www\.youtube-nocookie\.com\/embed\/(videoseries|[A-Za-z0-9_-]{11})(\?list=[A-Za-z0-9_-]{6,64})?$/.test(u)) return u;
+  if (/^https:\/\/www\.youtube-nocookie\.com\/embed\?listType=search&list=[^&<>"']{1,200}$/.test(u)) return u;
   if (/^https:\/\/open\.spotify\.com\/embed\/(track|album|playlist|episode)\/[A-Za-z0-9]{10,40}$/.test(u)) return u;
   return '';
 }
@@ -18502,6 +18507,77 @@ function spPlFind(id) {
 function spPlCurrent() {
   if (!state.playlist.currentId) return null;
   return spPlFind(state.playlist.currentId);
+}
+var spPlSuggestTimer = null;
+var spPlSuggestSeq = 0;
+function spPlSuggestRender(list) {
+  var box = $('plSuggest');
+  if (!box) return;
+  if (!list || !list.length) { box.hidden = true; box.innerHTML = ''; return; }
+  var h = '';
+  for (var i = 0; i < list.length && i < 4; i++) {
+    h += '<button type="button" class="pl-suggest-item" role="option" data-act="pl-suggest-pick" data-arg="' + esc(list[i]) + '">' + esc(list[i]) + '</button>';
+  }
+  box.innerHTML = h;
+  box.hidden = false;
+}
+function spPlSuggestFetch(q) {
+  var seq = ++spPlSuggestSeq;
+  var cb = '__plSuggestCb' + seq;
+  var script = document.createElement('script');
+  var done = false;
+  var cleanup = function () {
+    try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+    if (script.parentNode) script.parentNode.removeChild(script);
+  };
+  window[cb] = function (data) {
+    if (done) return; done = true; cleanup();
+    if (seq !== spPlSuggestSeq) return;
+    var out = [];
+    try {
+      var arr = (data && data[1]) || [];
+      for (var i = 0; i < arr.length && out.length < 4; i++) {
+        var t = Array.isArray(arr[i]) ? String(arr[i][0] || '') : String(arr[i] || '');
+        t = t.trim();
+        if (t && out.indexOf(t) < 0) out.push(t);
+      }
+    } catch (e) {}
+    spPlSuggestRender(out);
+  };
+  script.onerror = function () { if (!done) { done = true; cleanup(); if (seq === spPlSuggestSeq) spPlSuggestRender([]); } };
+  script.src = 'https://suggestqueries.google.com/complete/search?client=youtube&ds=yt&hl=ko&q=' + encodeURIComponent(q) + '&callback=' + cb;
+  document.head.appendChild(script);
+  setTimeout(function () { if (!done) { done = true; cleanup(); } }, 6000);
+}
+function spPlSuggestInput() {
+  var el = $('plSearch');
+  var q = el ? String(el.value || '').trim() : '';
+  if (spPlSuggestTimer) clearTimeout(spPlSuggestTimer);
+  if (q.length < 1) { spPlSuggestSeq++; spPlSuggestRender([]); return; }
+  spPlSuggestTimer = setTimeout(function () { spPlSuggestFetch(q); }, 280);
+}
+function spPlSuggestPick(title) {
+  title = spCleanLabel(title, 80);
+  if (!title) return;
+  var pl = state.playlist;
+  var embedUrl = 'https://www.youtube-nocookie.com/embed?listType=search&list=' + encodeURIComponent(title);
+  for (var i = 0; i < pl.items.length; i++) {
+    if (pl.items[i].embedUrl === embedUrl) { spPlPlay(pl.items[i].id); spPlSuggestRender([]); return; }
+  }
+  if (pl.items.length >= SP_PL_MAX) { spShowMsg($('plMsg'), '플리는 최대 ' + SP_PL_MAX + '곡까지 담을 수 있어요.', 'err'); return; }
+  var item = {
+    id: 'pl' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36),
+    kind: 'youtube', url: 'https://www.youtube.com/results?search_query=' + encodeURIComponent(title),
+    embedUrl: embedUrl, title: title, platform: 'YouTube 검색', trackId: ''
+  };
+  pl.items.push(item);
+  pl.currentId = item.id;
+  spPlSave();
+  spPlSuggestRender([]);
+  var se = $('plSearch'); if (se) se.value = '';
+  spShowMsg($('plMsg'), '플리에 추가했어요 · 「' + title + '」', 'ok');
+  spPlRenderAll(true);
+  toast('플리에 추가했어요');
 }
 function spPlAddFromInput() {
   var urlEl = $('plUrl'), titleEl = $('plTitle');
@@ -19227,6 +19303,7 @@ function handleAction(act, arg) {
     case 'track-del': spTrackDelete(arg); break;
     case 'track-loop-toggle': spToggleTrackLoop(); break;
     case 'pl-add': spPlAddFromInput(); break;
+    case 'pl-suggest-pick': spPlSuggestPick(arg); break;
     case 'pl-add-track': spPlAddLocal(arg); break;
     case 'pl-play': spPlPlay(arg); break;
     case 'pl-prev': spPlPrev(); break;
@@ -19440,6 +19517,7 @@ function bindEvents() {
     document.addEventListener('paste', onDocPaste);
     document.addEventListener('change', onDocChange);
     document.addEventListener('input', onDocInput);
+    var pls = $('plSearch'); if (pls) pls.addEventListener('input', spPlSuggestInput);
     document.addEventListener('visibilitychange', onVisibilityChangeForWake);
   }
   if (typeof window !== 'undefined' && window && typeof window.addEventListener === 'function') {
@@ -19660,6 +19738,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=3"></script>
-<script src="./ui.js?v=45"></script>
+<script src="./ui.js?v=46"></script>
 </body>
 </html>

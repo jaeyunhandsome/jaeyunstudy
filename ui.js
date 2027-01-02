@@ -234,10 +234,8 @@
     /* 입력창: + 첨부 토글 · 원형 전송 */
     var compose = $('chatCompose');
     var row = compose ? compose.querySelector('.confirm-row') : null;
-    /* v87: + 첨부/녹음 메뉴를 입력창 위가 아니라 + 버튼 행 아래로 내린다 */
+    /* v88: + 첨부/녹음 메뉴를 + 버튼 오른쪽 빈 공간에 가로로 배치 (별도 행·빈 공간 없음) */
     if (compose) {
-      var tools = compose.querySelector('.row-tools');
-      if (tools) compose.appendChild(tools);
       var recBar = $('chatRecBar');
       if (recBar) compose.appendChild(recBar);
     }
@@ -245,6 +243,18 @@
       var attach = el('button', 'ui-attach-btn', ICO.plus); attach.type = 'button'; attach.setAttribute('aria-label', '첨부 열기');
       attach.addEventListener('click', function () { viewAi.classList.toggle('ui-ai-attach'); });
       row.insertBefore(attach, row.firstChild);
+      var tools = compose ? compose.querySelector('.row-tools') : null;
+      if (tools) {
+        var fileLabel = tools.querySelector('.file-btn');
+        if (fileLabel) {
+          fileLabel.setAttribute('aria-label', '사진 · PDF · 오디오 · TXT · MD 첨부');
+          fileLabel.setAttribute('title', '사진 · PDF · 오디오 · TXT · MD 첨부');
+          for (var ti = 0; ti < fileLabel.childNodes.length; ti++) {
+            if (fileLabel.childNodes[ti].nodeType === 3) fileLabel.childNodes[ti].textContent = ' 파일 첨부';
+          }
+        }
+        row.insertBefore(tools, attach.nextSibling);
+      }
     }
     var send = $('chatSendBtn');
     if (send) { send.innerHTML = ICO.arrowUp; send.setAttribute('aria-label', '보내기'); }

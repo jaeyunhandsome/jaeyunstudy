@@ -1448,7 +1448,9 @@ html[data-theme="light"] #aiSetOverlay.ui-settings-view .ai-sheet{background:tra
 html[data-theme="light"] .ui-set-info-page{background:var(--card);color:var(--text)}
 html[data-theme="light"] .ui-set-back{color:var(--text)}
 
-/* ---------- v87: AI + 첨부/녹음 메뉴를 입력창 아래(+ 행 아래)로 ---------- */
-#viewAi.ui-ai-attach .chat-compose .row-tools{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
-html[data-theme="light"] #viewAi.ui-ai-attach .chat-compose .row-tools{border-top-color:rgba(0,0,0,.08)}
+/* ---------- v88: AI + 첨부/녹음 메뉴를 + 오른쪽 빈 공간에 가로 배치 ---------- */
+#viewAi .chat-compose .confirm-row .row-tools{display:none}
+#viewAi.ui-ai-attach .chat-compose .confirm-row .row-tools{display:flex;flex:1 1 auto;min-width:0;gap:8px;margin:0;padding:0;border:0}
+#viewAi .chat-compose .confirm-row .row-tools .btn{flex:1 1 0;min-width:0;min-height:44px;padding:0 10px;font-size:13px;white-space:nowrap;border-radius:999px}
+#viewAi .chat-compose .confirm-row .row-tools .rec-btn{flex:0 0 auto}
 #viewAi .chat-compose #chatRecBar{margin-top:8px}

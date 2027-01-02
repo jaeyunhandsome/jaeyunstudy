@@ -1474,3 +1474,29 @@ html[data-theme="light"] .ui-set-back{color:var(--text)}
     grid-template-areas:"pomo playlist noise" "record audio noise"!important;
   }
 }
+
+/* ---------- v91: 하단 탭바 미세 움직임 재발 방지 ----------
+   원인 1) v55에서 예약한 scrollbar-gutter:stable을 뒤쪽
+   html,body{scrollbar-gutter:auto}가 덮어, 탭마다 스크롤바 유무가
+   바뀌면(설정 열 때 overflow:hidden 포함) 본문 폭이 변해
+   가운데 정렬된 탭바가 좌우로 미세하게 밀렸다.
+   원인 2) .ui-tab:active{transform:scale(.96)} 탭 누를 때 축소.
+   거터를 다시 예약하고, 탭바 폭을 스크롤바와 무관한 100vw로
+   고정하며, 눌림 축소를 없애고 탭 내부 크기를 고정한다. */
+html{scrollbar-gutter:stable}
+body{scrollbar-gutter:stable}
+.ui-tabbar{
+  position:fixed;left:0;right:auto;bottom:0;
+  width:100vw;max-width:100vw;
+  height:calc(62px + env(safe-area-inset-bottom));
+  min-height:calc(62px + env(safe-area-inset-bottom));
+  max-height:calc(62px + env(safe-area-inset-bottom));
+  box-sizing:border-box;transform:translateZ(0);
+  padding:6px 10px calc(8px + env(safe-area-inset-bottom));
+  margin:0;
+}
+.ui-tabbar-in{width:100%;height:48px;min-height:48px;max-height:48px;max-width:640px;margin:0 auto;box-sizing:border-box}
+.ui-tab{height:48px;min-height:48px;max-height:48px;padding:0;margin:0;box-sizing:border-box;transform:none}
+.ui-tab:active{transform:none}
+.ui-tab svg{width:20px;height:20px;flex:0 0 auto;display:block}
+.ui-tab-label{height:12px;line-height:12px;flex:0 0 auto}

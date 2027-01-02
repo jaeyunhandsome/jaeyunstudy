@@ -1409,3 +1409,41 @@ html[data-theme="light"] #aiSetOverlay.ui-settings-view .ai-sheet{background:tra
 @media(min-width:1024px){
   #aiSetOverlay.ui-settings-view .ai-sheet{width:min(960px,100%)!important}
 }
+
+/* ---------- v85: 설정 목록/항목 페이지 분리 ----------
+   목록(data-set-page=list)에는 메뉴만 보이고 섹션은 숨긴다.
+   항목 페이지에서는 해당 섹션만 보이고 메뉴는 숨긴다. */
+#aiSetOverlay[data-set-page="list"] .ai-sheet>#setSecAi,
+#aiSetOverlay[data-set-page="list"] .ai-sheet>#setSecStudy,
+#aiSetOverlay[data-set-page="list"] .ai-sheet>#setSecData,
+#aiSetOverlay[data-set-page="list"] .ai-sheet>#setSecSync,
+#aiSetOverlay[data-set-page="list"] #aiSetMsg,
+#aiSetOverlay[data-set-page="info"] #aiSetMsg{display:none!important}
+#aiSetOverlay:not([data-set-page="list"]) .ui-set-home{display:none!important}
+#aiSetOverlay[data-set-page="ai"] .ai-sheet>#setSecStudy,
+#aiSetOverlay[data-set-page="ai"] .ai-sheet>#setSecData,
+#aiSetOverlay[data-set-page="ai"] .ai-sheet>#setSecSync,
+#aiSetOverlay[data-set-page="study"] .ai-sheet>#setSecAi,
+#aiSetOverlay[data-set-page="study"] .ai-sheet>#setSecData,
+#aiSetOverlay[data-set-page="study"] .ai-sheet>#setSecSync,
+#aiSetOverlay[data-set-page="data"] .ai-sheet>#setSecAi,
+#aiSetOverlay[data-set-page="data"] .ai-sheet>#setSecStudy,
+#aiSetOverlay[data-set-page="data"] .ai-sheet>#setSecSync,
+#aiSetOverlay[data-set-page="sync"] .ai-sheet>#setSecAi,
+#aiSetOverlay[data-set-page="sync"] .ai-sheet>#setSecStudy,
+#aiSetOverlay[data-set-page="sync"] .ai-sheet>#setSecData,
+#aiSetOverlay[data-set-page="info"] .ai-sheet>#setSecAi,
+#aiSetOverlay[data-set-page="info"] .ai-sheet>#setSecStudy,
+#aiSetOverlay[data-set-page="info"] .ai-sheet>#setSecData,
+#aiSetOverlay[data-set-page="info"] .ai-sheet>#setSecSync{display:none!important}
+#aiSetOverlay[data-set-page="ai"] .ai-sheet>#setSecAi,
+#aiSetOverlay[data-set-page="study"] .ai-sheet>#setSecStudy,
+#aiSetOverlay[data-set-page="data"] .ai-sheet>#setSecData,
+#aiSetOverlay[data-set-page="sync"] .ai-sheet>#setSecSync{display:flex!important}
+.ui-set-back{position:absolute;left:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 10px 0 2px;background:none;border:0;color:var(--accent,#fff);font-size:16px;font-weight:600;cursor:pointer}
+.ui-set-back[hidden]{display:none!important}
+.ui-set-back svg{width:22px;height:22px;flex:0 0 auto}
+.ui-set-info-page{background:#1c1c1e;border-radius:22px;padding:20px;margin:22px 0 0;color:#e8e8ea;font-size:15.5px;line-height:1.7}
+.ui-set-info-page[hidden]{display:none!important}
+html[data-theme="light"] .ui-set-info-page{background:var(--card);color:var(--text)}
+html[data-theme="light"] .ui-set-back{color:var(--text)}

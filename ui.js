@@ -267,19 +267,41 @@
     main.appendChild(overlay);
   }
   var menuRows = [];
-  function openSection(sec, row) {
+  /* v85: 설정 목록/항목 페이지 분리 — 목록에는 메뉴만, 항목을 누르면 그 섹션만
+     따로 페이지로 열리고 뒤로 버튼으로 목록에 돌아온다. */
+  var setPage = null; /* null=목록, {sec,label} 또는 {info,label} */
+  var pendingAiPage = false;
+  var setBackBtn = null, setInfoPage = null, setHomeEl = null;
+  function applySetPage() {
+    if (!overlay) return;
+    overlay.setAttribute('data-set-page', setPage ? (setPage.sec || 'info') : 'list');
+    var title = $('aiSetTitle');
+    if (title) title.textContent = setPage ? setPage.label : '설정';
+    if (setBackBtn) setBackBtn.hidden = !setPage;
+    if (setInfoPage) {
+      var showInfo = !!(setPage && setPage.info);
+      setInfoPage.hidden = !showInfo;
+      if (showInfo) setInfoPage.textContent = setPage.info;
+    }
+  }
+  function goSetList() { setPage = null; applySetPage(); window.scrollTo({ top: 0 }); }
+  function openSection(sec, row, label) {
     var b = document.querySelector('#settingsTabs [data-arg="' + sec + '"]');
     if (b) b.click();
     menuRows.forEach(function (r) { r.classList.toggle('on', r === row); });
-    if (row && row.getAttribute('data-ui-label') === '일반') {
-      var gt = $('setSecStudy');
-      if (gt) setTimeout(function () { gt.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
-      return;
-    }
-    var target = { ai: 'setSecAi', study: 'setSecStudy', data: 'setSecData', sync: 'setSecSync' }[sec];
-    var t = target && $(target);
-    if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    setPage = { sec: sec, label: label || (row && row.getAttribute('data-ui-label')) || '설정' };
+    applySetPage();
+    window.scrollTo({ top: 0 });
   }
+  function openInfo(label, text) {
+    setPage = { info: text, label: label };
+    applySetPage();
+    window.scrollTo({ top: 0 });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-act="ai-settings-open"]') : null;
+    if (t && t.getAttribute('data-arg') === 'ai') pendingAiPage = true;
+  }, true);
   if (sheet) {
     var title = $('aiSetTitle'); if (title) title.textContent = '설정';
     var setHome = el('div', 'ui-set-home');
@@ -303,12 +325,9 @@
         var r = el('button', 'ui-menu-row', item[1] + '<span>' + item[0] + '</span><span class="ui-set-chev">›</span>');
         r.type = 'button'; r.setAttribute('data-ui-label', item[0]);
         if (item[2].indexOf('info:') === 0) {
-          r.addEventListener('click', function () {
-            var old = setHome.querySelector('.ui-set-info'); if (old) old.remove();
-            var p = el('p', 'ui-set-info', item[2].slice(5));
-            g.parentNode.insertBefore(p, g.nextSibling);
-            p.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          });
+          (function (label, text) {
+            r.addEventListener('click', function () { openInfo(label, text); });
+          })(item[0], item[2].slice(5));
         } else {
           r.setAttribute('data-ui-sec', item[2]);
           r.addEventListener('click', function () { openSection(item[2], r); });
@@ -323,12 +342,43 @@
     logout.addEventListener('click', function () {
       var out = $('syncSignOutBtn');
       if (out) { out.click(); return; }
-      openSection('sync');
+      openSection('sync', null, '동기화');
     });
     setHome.appendChild(logout);
     var tabsEl = $('settingsTabs');
     if (tabsEl) sheet.insertBefore(setHome, tabsEl); else sheet.appendChild(setHome);
-    $('uiProfileCard').addEventListener('click', function () { openSection('sync'); });
+    setHomeEl = setHome;
+    setInfoPage = el('p', 'ui-set-info-page');
+    setInfoPage.hidden = true;
+    sheet.appendChild(setInfoPage);
+    var head = sheet.querySelector('.ai-sheet-head');
+    if (head) {
+      setBackBtn = el('button', 'ui-set-back',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg><span>설정</span>');
+      setBackBtn.type = 'button';
+      setBackBtn.setAttribute('aria-label', '설정 목록으로 돌아가기');
+      setBackBtn.hidden = true;
+      setBackBtn.addEventListener('click', goSetList);
+      head.insertBefore(setBackBtn, head.firstChild);
+    }
+    applySetPage();
+    if (window.MutationObserver) {
+      var wasOpen = !overlay.hidden;
+      new MutationObserver(function () {
+        var nowOpen = !overlay.hidden;
+        if (nowOpen && !wasOpen) {
+          var msg = $('aiSetMsg');
+          if (pendingAiPage || (msg && msg.textContent.trim())) {
+            pendingAiPage = false;
+            openSection('ai', null, 'AI 설정');
+          } else {
+            goSetList();
+          }
+        }
+        wasOpen = nowOpen;
+      }).observe(overlay, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    $('uiProfileCard').addEventListener('click', function () { openSection('sync', null, '동기화'); });
     $('uiSetSearch').addEventListener('input', function () {
       var q = this.value.trim();
       setHome.querySelectorAll('.ui-menu-row').forEach(function (r) {

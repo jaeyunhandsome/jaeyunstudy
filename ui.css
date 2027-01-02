@@ -1190,3 +1190,86 @@ html[data-theme="light"] .uc-sheet{--uc-surface:#f0f0f7;--uc-border:rgba(20,20,4
 .uc-trophy{width:52px;height:52px;border-radius:50%;background:var(--uc-trophy);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
 .uc-trophy svg{width:27px;height:27px}
 .uc-group-more{appearance:none;background:none;border:0;color:var(--uc-quiet);font-weight:800;min-width:44px;cursor:pointer}
+
+/* ---------- v74: 긴급 버그 + 데스크톱 축소 ---------- */
+/* 설정: 시트 내부는 기본 1열 스택, 아이콘 찌그러짐 방지 */
+.ui-set-home{display:block}
+.ui-set-home>*{box-sizing:border-box;max-width:100%}
+.ui-sub-card>span:first-child{flex:0 0 auto;display:inline-flex}
+.ui-sub-card svg,.ui-menu-row svg,.ui-logout svg{flex-shrink:0}
+.ui-sub-card .ui-set-name{white-space:nowrap;word-break:keep-all}
+.ui-sub-card>span:nth-child(2){min-width:0;flex:1 1 auto}
+.ui-menu-row>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:480px){
+  .ui-set-home .ui-set-card,.ui-set-home .ui-sub-card,.ui-set-home .ui-menu-group,.ui-set-home .ui-logout{width:100%}
+  .ui-sub-card{flex-direction:column;align-items:stretch;gap:12px}
+  .ui-sub-card .ui-upgrade{margin-left:0;width:100%;min-height:44px}
+  .ui-menu-row{padding:16px;gap:12px}
+}
+/* 데스크톱 설정: 960px 폭 + 2컬럼 단일 스크롤, 중앙 스크롤바 제거 */
+@media(min-width:1024px){
+  #aiSetOverlay .ai-sheet{width:min(960px,100%)!important;padding-left:32px!important;padding-right:32px!important;scrollbar-width:none!important}
+  #aiSetOverlay .ai-sheet::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+  .ui-set-home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+  .ui-set-home .ui-set-search,.ui-set-home .ui-logout,.ui-set-home .ui-set-info{grid-column:1/-1}
+  .set-sec .set-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  .set-sec .set-list>.set-item{margin:0}
+}
+/* 카드 학습 설정 요약 아이콘 (리터럴 ~~✓ 대체 SVG) */
+.uc-sum-ico{display:inline-flex;vertical-align:-3px;margin-right:3px}
+.uc-sum-ico svg{width:16px;height:16px;flex:0 0 auto}
+/* 예문 만들기 단색 SVG 아이콘 (다크/라이트 공통) */
+.uc-card-actions button{display:inline-flex;align-items:center;gap:6px}
+.uc-card-actions button svg{width:15px;height:15px;flex:0 0 auto;color:var(--uc-tint-text)}
+/* 카드 초기 화면: 시작 버튼이 하단 독에 가리지 않게 허브 압축 */
+.uc-hub{margin-top:4px}
+.uc-goal{padding:16px 18px}
+.uc-goal-num{margin:2px 0 0}
+.uc-goal-num b{font-size:34px}
+.uc-goal-msg{margin-bottom:10px}
+.uc-goal-chips{margin-top:10px}
+.uc-hub-title{margin:16px 2px 10px}
+.uc-mode{min-height:58px}
+.uc-start-card{padding:14px 16px;margin-top:12px}
+.uc-start-btn{margin-top:12px}
+/* 백색소음 슬라이더 하단 여백 */
+.side-study .sdp-noise-ch{padding-bottom:6px}
+.side-study .sdp-noise-ch .sdp-range{padding-bottom:11px;box-sizing:content-box}
+/* 그룹 선택 시트 오른쪽 잘림 방지 */
+.uc-sheet{max-width:min(640px,100vw);overflow-x:hidden}
+.uc-group-list{grid-template-columns:minmax(0,1fr)}
+.uc-group-row{width:100%;box-sizing:border-box;min-width:0}
+.uc-group-main{min-width:0}
+.uc-group-pct{flex:0 1 auto;min-width:0}
+.uc-group-more{flex:0 0 44px;padding:0;min-width:44px}
+/* 데스크톱(>=1024px) 컴팩트 스케일 + 타이포 위계 */
+@media(min-width:1024px){
+  body{font-size:15px}
+  h1{font-size:23px}
+  h2{font-size:18px}
+  .ui-big-btn{min-height:50px;font-size:16px;max-width:360px;margin-left:auto;margin-right:auto}
+  .uc-start-btn{min-height:48px;font-size:15px;max-width:420px;margin-left:auto;margin-right:auto}
+  .uc-fab{width:52px;height:52px}
+  .uc-fab svg{width:24px;height:24px}
+  .uc-mode{min-height:54px;font-size:15px;padding:8px 16px}
+  .uc-mode-ico{width:38px;height:38px;border-radius:12px}
+  .uc-mode-ico svg{width:20px;height:20px}
+  .uc-card{padding:15px}
+  .uc-card-front{font-size:18px;margin-top:10px}
+  .uc-card-back{font-size:15px;margin-top:8px}
+  .chip,.seg-btn{min-height:34px}
+  .ui-exam-hero{gap:8px}
+  .ui-exam-title{font-size:22px}
+  .ui-exam-desc{font-size:15px}
+  .ui-answer-card{padding:14px 16px;margin-top:4px}
+  .ui-answer-head{padding-bottom:10px;font-size:15px}
+  .ui-answer-grid{gap:10px 20px;padding-top:12px}
+  .ui-answer-row{font-size:15px}
+  .ui-dot{max-width:26px;font-size:12.5px}
+  .ui-plan-row{padding-top:12px;margin-top:0;font-size:16px}
+  #viewAi .chat-compose{padding:10px 14px;border-radius:24px}
+  #chatInput{font-size:15px;min-height:28px}
+  .uc-goal{padding:14px 18px}
+  .uc-goal-num b{font-size:30px}
+  .uc-hub-title,.uc-list-head h3{font-size:18px}
+}

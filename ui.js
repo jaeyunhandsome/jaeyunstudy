@@ -278,7 +278,7 @@
     setHome.innerHTML =
       '<input class="ui-set-search" id="uiSetSearch" type="search" placeholder="설정 검색" aria-label="설정 검색">' +
       '<button type="button" class="ui-set-card" id="uiProfileCard">' +
-      '<span class="ui-set-avatar"><img src="./icon-192.png?v=73" alt=""></span>' +
+      '<span class="ui-set-avatar"><img src="./icon-192.png?v=74" alt=""></span>' +
       '<span><span class="ui-set-name">익명</span><div class="ui-set-sub" id="uiProfileSub">로그인 안 됨</div></span>' +
       '<span class="ui-set-chev">›</span></button>' +
       '<div class="ui-sub-card"><span style="display:inline-flex">' + ICO.card.replace('<svg', '<svg width="28" height="28"') + '</span>' +
@@ -660,7 +660,7 @@
       var dc = $('ucDueChip'); if (dc) dc.textContent = '오늘 복습 ' + goal;
       var gm = $('ucGoalMsg'); if (gm) gm.textContent = pct === 100 && scope.length ? '전부 외웠어요. 트로피 달성!' : '한 개만 맞혀도 불씨가 살아나요';
       var sum = $('ucStartSum');
-      if (sum) sum.innerHTML = '<span class="uc-sum-hard">~</span><span class="uc-sum-normal">~</span><span class="uc-sum-easy">✓</span> ' +
+      if (sum) sum.innerHTML = '<span class="uc-sum-ico uc-sum-hard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 12c2.5-4 5-4 7.5 0s5 4 7.5 0 3.5-3 5-1.5"/></svg></span><span class="uc-sum-ico uc-sum-normal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 12c2.5-4 5-4 7.5 0s5 4 7.5 0 3.5-3 5-1.5"/></svg></span><span class="uc-sum-ico uc-sum-easy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span> ' +
         ucEsc(UC.quizWay) + ' · ' + (UC.count ? UC.count + '문제 구간' : '구간 없음') + ' · ' + scope.length + '카드';
       var sb = $('ucStartBtn');
       if (sb) sb.textContent = UC.mode === 'auto' && UC.autoTimer ? '자동재생 멈추기' : '시작하기';
@@ -695,7 +695,7 @@
           '<div class="uc-card-back">' + ucEsc(c.a) + '</div>' +
           (UC.showEx && c.ex ? '<div class="uc-card-ex">' + ucEsc(c.ex) + '</div>' : '') +
           '<div class="uc-card-actions">' +
-          '<button type="button" data-uc-card-act="ai" data-uc-id="' + ucEsc(c.id) + '">✦ 예문 만들기</button>' +
+          '<button type="button" data-uc-card-act="ai" data-uc-id="' + ucEsc(c.id) + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.9 3.1L23 19l-3.1.9L19 23l-.9-3.1L15 19l3.1-.9z"/></svg><span>예문 만들기</span></button>' +
           '<button type="button" data-uc-card-act="study" data-uc-id="' + ucEsc(c.id) + '">이 카드 학습</button>' +
           '</div></article>';
       }).join('');

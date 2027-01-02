@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=79">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=79">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=79">
-<link rel="manifest" href="./manifest.webmanifest?v=79">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=80">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=80">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=80">
+<link rel="manifest" href="./manifest.webmanifest?v=80">
 <link rel="stylesheet" href="./plus.css?v=4">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1549,7 +1549,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=79">
+<link rel="stylesheet" href="./ui.css?v=80">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -2065,7 +2065,7 @@
             <button type="button" class="pl-mini" id="plBigBtn" data-act="pl-embed-big" aria-label="임베드 크게·작게" title="크게·작게" hidden><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
           </div>
           <div id="plEmbed" class="pl-embed"></div>
-          <audio id="plLocalAudio" class="sdp-audio" preload="none" controls></audio>
+          <audio id="plLocalAudio" class="sdp-audio" preload="none" controls hidden></audio>
           <p id="plSpotifyNote" class="sdp-hint" hidden>Spotify는 브라우저 로그인 시 전곡, 비로그인 시 30초 미리듣기로 재생돼요.</p>
         </div>
         <div class="sdp-row pl-controls">
@@ -18683,9 +18683,10 @@ function spPlRenderQueue() {
   box.innerHTML = h;
 }
 function spPlRenderNow(force) {
-  var now = $('plNow'), emb = $('plEmbed'), note = $('plSpotifyNote'), titleEl = $('plNowTitle'), bigBtn = $('plBigBtn');
+  var now = $('plNow'), emb = $('plEmbed'), note = $('plSpotifyNote'), titleEl = $('plNowTitle'), bigBtn = $('plBigBtn'), localAudio = $('plLocalAudio');
   if (!now || !emb) return;
   var cur = spPlCurrent();
+  if (localAudio) localAudio.hidden = !cur || cur.kind !== 'local';
   if (!cur) {
     now.hidden = true;
     spPlEmbedShownId = '';
@@ -19631,6 +19632,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=5"></script>
-<script src="./ui.js?v=79"></script>
+<script src="./ui.js?v=80"></script>
 </body>
 </html>

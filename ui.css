@@ -1447,3 +1447,8 @@ html[data-theme="light"] #aiSetOverlay.ui-settings-view .ai-sheet{background:tra
 .ui-set-info-page[hidden]{display:none!important}
 html[data-theme="light"] .ui-set-info-page{background:var(--card);color:var(--text)}
 html[data-theme="light"] .ui-set-back{color:var(--text)}
+
+/* ---------- v87: AI + 첨부/녹음 메뉴를 입력창 아래(+ 행 아래)로 ---------- */
+#viewAi.ui-ai-attach .chat-compose .row-tools{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08)}
+html[data-theme="light"] #viewAi.ui-ai-attach .chat-compose .row-tools{border-top-color:rgba(0,0,0,.08)}
+#viewAi .chat-compose #chatRecBar{margin-top:8px}

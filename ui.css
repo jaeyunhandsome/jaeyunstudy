@@ -1464,3 +1464,13 @@ html[data-theme="light"] .ui-set-back{color:var(--text)}
     grid-template-areas:"pomo playlist noise" "record audio audio"!important;
   }
 }
+
+/* ---------- v90: PC 백색소음 칸 아래로 늘리기 ----------
+   백색소음(noise)이 1·2행 모두 차지해 길게 늘어난다.
+   PC 3열: 1행 뽀모도로·플리·백색소음, 2행 집중기록·내 오디오·백색소음(이어짐).
+   모바일 순서는 DOM 순서 그대로. */
+@media(min-width:1100px){
+  .side-study .sdp-scroll{
+    grid-template-areas:"pomo playlist noise" "record audio noise"!important;
+  }
+}

@@ -1314,7 +1314,7 @@ body.ui-sub-materials #uiSearchBtn,body.ui-sub-materials #uiCardsBtn,body.ui-sub
 .mat-guide{margin:-4px 0 2px}
 .mat-guide summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--quiet);padding:6px 2px;min-height:32px;display:flex;align-items:center}
 .mat-guide .hint{margin:2px 0 6px}
-.mat-subject-row .select-wrap::after{font-size:19px;right:12px;color:var(--text,#fff)}
+.mat-subject-row .select-wrap::after{width:19px;height:19px;right:12px;background-color:var(--text,#fff)}
 .mat-subject-row .select{padding-right:42px}
 /* 3) 설정 메뉴: 좁은 시트에서는 메뉴 그룹도 1열 스택해 라벨 말줄임 해소 */
 @container (max-width:700px){
@@ -1329,3 +1329,14 @@ body.ui-sub-cards #uiSortBtn{display:none!important}
 .sdp-form-grid input:disabled{opacity:.45}
 #pomoSettingsBox .sdp-switch-row{margin:4px 0 2px}
 #pomoLongHint{margin:0 0 8px}
+
+/* ---------- v78: 잔존 버그·마감 3가지 ---------- */
+/* 1) .nc-summary/.nc-title은 flex 아이템이라 display:-webkit-box가 flow-root로
+   blockification돼 line-clamp가 죽는다. 내부 span에 clamp를 걸어 실제 적용 */
+.note-card .nc-clamp4{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.note-card .nc-clamp2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* 3) 모바일 FAB가 자동재생 행 > 를 가리지 않게 하단 여백 확대 */
+@media(max-width:700px){
+  .uc-hub{padding-bottom:112px}
+  .uc-list{padding-bottom:112px}
+}

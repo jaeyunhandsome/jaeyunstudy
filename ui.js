@@ -818,3 +818,26 @@
   closePanel();
   syncActive();
 })();
+
+/* v79: 백색소음 슬라이더 채움 표시 (커스텀 썸이라 트랙 채움을 직접 그림) */
+(function () {
+  function paint(el) {
+    if (!el || el.type !== 'range') return;
+    var min = +el.min || 0, max = +el.max || 100, v = +el.value || 0;
+    var pct = max > min ? ((v - min) / (max - min)) * 100 : 0;
+    var light = document.documentElement.getAttribute('data-theme') === 'light';
+    var fill = light ? '#171b26' : '#fff';
+    var rest = light ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.22)';
+    el.style.setProperty('--sdp-fill', 'linear-gradient(to right,' + fill + ' 0 ' + pct + '%,' + rest + ' ' + pct + '% 100%)');
+  }
+  function paintAll() {
+    document.querySelectorAll('.sdp-noise-ch .sdp-range').forEach(paint);
+  }
+  document.addEventListener('input', function (e) {
+    if (e.target && e.target.classList && e.target.classList.contains('sdp-range')) paint(e.target);
+  }, true);
+  if (window.MutationObserver) {
+    new MutationObserver(paintAll).observe(document.body, { childList: true, subtree: true });
+  }
+  paintAll();
+})();

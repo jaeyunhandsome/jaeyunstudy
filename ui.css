@@ -85,7 +85,7 @@ body{background:#000;color:#fff;padding-bottom:calc(86px + env(safe-area-inset-b
 .ui-answer-row b{width:16px;flex:0 0 auto;font-weight:600}
 .ui-dot{flex:1 1 0;min-width:0;max-width:34px;aspect-ratio:1;border-radius:50%;border:1.5px solid #48484a;display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:#d8d8dc}
 .ui-dot.fill{background:#fff;color:#000;border-color:#fff;font-weight:700}
-.ui-big-btn{appearance:none;border:0;width:100%;min-height:68px;border-radius:999px;font-size:20px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.ui-big-btn{appearance:none;border:0;width:100%;min-height:52px;border-radius:999px;font-size:16px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
 .ui-big-btn.white{background:#f2f2f4;color:#000}
 .ui-big-btn.dark{background:#1c1c1e;color:#fff}
 .ui-plan-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2c2c2e;padding-top:22px;margin-top:8px;font-size:19px;font-weight:600}

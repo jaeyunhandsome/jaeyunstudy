@@ -166,7 +166,7 @@
       '<div class="ui-answer-card"><div class="ui-answer-head"><span>답안지</span><span class="ui-timer">39:58</span></div>' +
       '<div class="ui-answer-grid">' + dots + '</div></div>' +
       '<button type="button" class="ui-big-btn white" id="uiExamMake">+ 시험지 만들기</button>' +
-      '<button type="button" class="ui-big-btn dark" id="uiExamVariant">' + ICO.doc.replace('<svg', '<svg width="24" height="24"') + ' 족보로 변형 문제 만들기</button>' +
+      '<button type="button" class="ui-big-btn dark" id="uiExamVariant">' + ICO.doc.replace('<svg', '<svg width="20" height="20"') + ' 족보로 변형 문제 만들기</button>' +
       '<div class="ui-plan-row"><span style="display:inline-flex;gap:10px;align-items:center">' + ICO.cal + '시험 계획</span>' +
       '<button type="button" class="ui-plan-add" id="uiPlanAdd">+ 계획 추가</button></div>';
     viewQuiz.insertBefore(hero, viewQuiz.firstChild);

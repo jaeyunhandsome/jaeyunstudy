@@ -1387,3 +1387,25 @@ html[data-theme="light"] .side-study .sdp-noise-ch .sdp-range::-moz-range-thumb{
   .sdp-scroll>.sdp-card:nth-child(4){grid-area:noise}
   .sdp-scroll>.sdp-card:nth-child(5){grid-area:audio;grid-column:auto}
 }
+
+/* ---------- v83: 설정을 시트/오버레이가 아니라 따로 탭 페이지로 ----------
+   #aiSetOverlay를 #main 안으로 옮긴 뒤(ui.js), 고정 오버레이·내부 스크롤을 풀어
+   다른 탭처럼 전체 화면 페이지로 전환되고 페이지 스크롤로 내려간다. */
+html.ui-settings-open,body.ui-settings-open{overflow:visible!important}
+#aiSetOverlay.ui-settings-view{
+  position:static!important;inset:auto!important;z-index:auto!important;
+  display:block;background:transparent!important;padding:0!important;
+  overflow:visible!important;align-items:initial!important;justify-content:initial!important;
+}
+#aiSetOverlay.ui-settings-view[hidden]{display:none!important}
+body.ui-settings-open #main>*:not(#aiSetOverlay){display:none!important}
+#aiSetOverlay.ui-settings-view .ai-sheet{
+  width:100%!important;height:auto!important;max-height:none!important;
+  overflow:visible!important;background:transparent!important;
+  margin:0 auto;padding:0 0 calc(110px + env(safe-area-inset-bottom))!important;
+  scrollbar-width:auto!important;
+}
+html[data-theme="light"] #aiSetOverlay.ui-settings-view .ai-sheet{background:transparent!important}
+@media(min-width:1024px){
+  #aiSetOverlay.ui-settings-view .ai-sheet{width:min(960px,100%)!important}
+}

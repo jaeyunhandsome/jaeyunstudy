@@ -74,7 +74,7 @@
       var b = $('studyPanelBtn'); if (b) b.click();
       syncActive();
     }],
-    ['settings', ICO.gear, '설정', function () { closePanel(); var g = $('aiSetBtn'); if (g) g.click(); }]
+    ['settings', ICO.gear, '설정', function () { closePanel(); var g = $('aiSetBtn'); if (g) g.click(); window.scrollTo({ top: 0 }); }]
   ];
   var tabBtns = {};
   tabs.forEach(function (t) {
@@ -255,9 +255,17 @@
     }
   }
 
-  /* ---------- 설정 화면 ---------- */
+  /* ---------- 설정 화면 (v83: 시트/오버레이가 아니라 따로 탭 페이지) ----------
+     기존 설정 DOM·기능은 그대로 두고, 오버레이 노드를 #main 안으로 옮겨
+     다른 탭처럼 문서 흐름에서 페이지 전환되게 한다. 스크롤은 페이지(body)가 한다. */
   var overlay = $('aiSetOverlay');
   var sheet = overlay ? overlay.querySelector('.ai-sheet') : null;
+  if (overlay && main && overlay.parentNode !== main) {
+    overlay.classList.add('ui-settings-view');
+    overlay.removeAttribute('aria-modal');
+    if (sheet) { sheet.removeAttribute('role'); sheet.removeAttribute('aria-modal'); }
+    main.appendChild(overlay);
+  }
   var menuRows = [];
   function openSection(sec, row) {
     var b = document.querySelector('#settingsTabs [data-arg="' + sec + '"]');

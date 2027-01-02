@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=81">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=81">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=81">
-<link rel="manifest" href="./manifest.webmanifest?v=81">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=82">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=82">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=82">
+<link rel="manifest" href="./manifest.webmanifest?v=82">
 <link rel="stylesheet" href="./plus.css?v=4">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1161,7 +1161,7 @@
     #printSheet .katex { color: #111; }
   }
 
-  /* ---------- ⏱ 오른쪽 스터디 패널 (뽀모도로 · 집중 기록 · 백색소음 · 내 오디오 · 플리) ---------- */
+  /* ---------- ⏱ 오른쪽 스터디 패널 (뽀모도로 · 플리 · 집중 기록 · 백색소음 · 내 오디오) ---------- */
   .study-panel-btn {
     position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom));
     z-index: 66; appearance: none; border: 1px solid var(--purple-line);
@@ -1549,7 +1549,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=81">
+<link rel="stylesheet" href="./ui.css?v=82">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -1862,7 +1862,7 @@
     </section>
   </main>
 
-  <!-- ================= ⏱ 오른쪽 스터디 패널 (뽀모도로 · 집중 기록 · 백색소음 · 내 오디오 · 플리) ================= -->
+  <!-- ================= ⏱ 오른쪽 스터디 패널 (뽀모도로 · 플리 · 집중 기록 · 백색소음 · 내 오디오) ================= -->
   <aside id="sideStudyPanel" class="side-study" aria-label="뽀모도로" aria-hidden="true">
     <div class="sdp-head">
       <span class="sdp-title"><svg class="ico" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg> 뽀모도로</span>
@@ -1907,7 +1907,40 @@
           <button type="button" class="btn wide" id="pomoSettingsSaveBtn" data-act="pomo-settings-save">설정 저장</button>
         </details>
       </section>
-
+      <!-- 🎵 플리 (Playlist Queue) -->
+      <section class="sdp-card" aria-label="플리 대기열">
+        <div class="sdp-card-head">
+          <span class="sdp-card-title"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> 플리</span>
+          <span id="plStatus" class="sdp-mini">대기열 비어 있음</span>
+        </div>
+        <div class="sdp-inline-form">
+          <input id="plSearch" aria-label="유튜브 제목 검색" class="input sdp-input" type="search" placeholder="제목 검색 (예: 아이유 밤편지)" autocomplete="off">
+        </div>
+        <div id="plSuggest" class="pl-suggest" role="listbox" aria-label="연관 검색어" hidden></div>
+        <div class="sdp-inline-form">
+          <input id="plUrl" aria-label="플레이리스트 링크" class="input sdp-input" type="url" placeholder="YouTube · YouTube Music · Spotify 링크" autocomplete="off" inputmode="url">
+          <button type="button" class="btn small primary" id="plAddBtn" data-act="pl-add">+ 추가</button>
+        </div>
+        <p id="plMsg" class="sdp-hint" hidden></p>
+        <div id="plNow" class="pl-now" hidden>
+          <div class="pl-now-head">
+            <span id="plNowTitle" class="pl-now-title"></span>
+            <button type="button" class="pl-mini" id="plBigBtn" data-act="pl-embed-big" aria-label="임베드 크게·작게" title="크게·작게" hidden><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+          </div>
+          <div id="plEmbed" class="pl-embed"></div>
+          <audio id="plLocalAudio" class="sdp-audio" preload="none" controls hidden></audio>
+          <p id="plSpotifyNote" class="sdp-hint" hidden>Spotify는 브라우저 로그인 시 전곡, 비로그인 시 30초 미리듣기로 재생돼요.</p>
+        </div>
+        <div class="sdp-row pl-controls">
+          <button type="button" class="btn small" id="plPrevBtn" data-act="pl-prev" aria-label="이전 곡" title="이전 곡"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14"/><path d="M19 5.5v13L9 12z"/></svg></button>
+          <button type="button" class="btn small" id="plToggleBtn" data-act="pl-toggle" aria-label="일시정지" title="일시정지"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+          <button type="button" class="btn small" id="plNextBtn" data-act="pl-next" aria-label="다음 곡" title="다음 곡"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14"/><path d="M5 5.5v13L15 12z"/></svg></button>
+          <span class="sdp-switch-text" id="plLoopLabel">반복</span>
+          <button type="button" class="switch" id="plLoopBtn" role="switch" aria-checked="false" aria-labelledby="plLoopLabel" title="플리 반복" data-act="pl-loop-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
+        </div>
+        <div id="plQueue" class="pl-queue" role="list"></div>
+        <p class="sdp-hint">YouTube·YouTube Music·Spotify 공식 임베드만 사용해요. 음원 추출·다운로드는 하지 않아요.</p>
+      </section>
       <!-- 집중 기록 -->
       <section class="sdp-card" aria-label="집중 기록">
         <div class="sdp-card-head">
@@ -1925,7 +1958,6 @@
         <div id="pomoHeatmap" class="sdp-heat" role="img" aria-label="최근 4주 집중 기록"></div>
         <p id="pomoHeatStats" class="sdp-hint">최근 4주 기록이 없어요. 집중 세션을 마치면 여기에 쌓여요.</p>
       </section>
-
       <!-- 백색소음 믹서 -->
       <section class="sdp-card" aria-label="백색소음 믹서">
         <div class="sdp-card-head">
@@ -1968,7 +2000,6 @@
         </div>
         <p id="noiseNote" class="sdp-hint">직접 추가한 파일·URL 채널을 섞어 들을 수 있어요. 고른 채널·볼륨은 자동으로 저장돼요.</p>
       </section>
-
       <!-- 내 오디오 (커스텀 파일 반복 재생) -->
       <section class="sdp-card" aria-label="내 오디오 반복 재생">
         <div class="sdp-card-head">
@@ -1989,41 +2020,6 @@
         <div class="sdp-range-label"><span>내 오디오 볼륨</span><span id="noiseTrackVolVal" class="mono">80%</span></div>
         <input type="range" class="sdp-range" id="noiseTrackVol" min="0" max="100" step="1" value="80" aria-label="내 오디오 볼륨">
         <audio id="noiseTrackAudio" class="sdp-audio" preload="none"></audio>
-      </section>
-
-      <!-- 🎵 플리 (Playlist Queue) -->
-      <section class="sdp-card" aria-label="플리 대기열">
-        <div class="sdp-card-head">
-          <span class="sdp-card-title"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> 플리</span>
-          <span id="plStatus" class="sdp-mini">대기열 비어 있음</span>
-        </div>
-        <div class="sdp-inline-form">
-          <input id="plSearch" aria-label="유튜브 제목 검색" class="input sdp-input" type="search" placeholder="제목 검색 (예: 아이유 밤편지)" autocomplete="off">
-        </div>
-        <div id="plSuggest" class="pl-suggest" role="listbox" aria-label="연관 검색어" hidden></div>
-        <div class="sdp-inline-form">
-          <input id="plUrl" aria-label="플레이리스트 링크" class="input sdp-input" type="url" placeholder="YouTube · YouTube Music · Spotify 링크" autocomplete="off" inputmode="url">
-          <button type="button" class="btn small primary" id="plAddBtn" data-act="pl-add">+ 추가</button>
-        </div>
-        <p id="plMsg" class="sdp-hint" hidden></p>
-        <div id="plNow" class="pl-now" hidden>
-          <div class="pl-now-head">
-            <span id="plNowTitle" class="pl-now-title"></span>
-            <button type="button" class="pl-mini" id="plBigBtn" data-act="pl-embed-big" aria-label="임베드 크게·작게" title="크게·작게" hidden><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
-          </div>
-          <div id="plEmbed" class="pl-embed"></div>
-          <audio id="plLocalAudio" class="sdp-audio" preload="none" controls hidden></audio>
-          <p id="plSpotifyNote" class="sdp-hint" hidden>Spotify는 브라우저 로그인 시 전곡, 비로그인 시 30초 미리듣기로 재생돼요.</p>
-        </div>
-        <div class="sdp-row pl-controls">
-          <button type="button" class="btn small" id="plPrevBtn" data-act="pl-prev" aria-label="이전 곡" title="이전 곡"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14"/><path d="M19 5.5v13L9 12z"/></svg></button>
-          <button type="button" class="btn small" id="plToggleBtn" data-act="pl-toggle" aria-label="일시정지" title="일시정지"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
-          <button type="button" class="btn small" id="plNextBtn" data-act="pl-next" aria-label="다음 곡" title="다음 곡"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5v14"/><path d="M5 5.5v13L15 12z"/></svg></button>
-          <span class="sdp-switch-text" id="plLoopLabel">반복</span>
-          <button type="button" class="switch" id="plLoopBtn" role="switch" aria-checked="false" aria-labelledby="plLoopLabel" title="플리 반복" data-act="pl-loop-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
-        </div>
-        <div id="plQueue" class="pl-queue" role="list"></div>
-        <p class="sdp-hint">YouTube·YouTube Music·Spotify 공식 임베드만 사용해요. 음원 추출·다운로드는 하지 않아요.</p>
       </section>
     </div>
   </aside>
@@ -19576,6 +19572,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=5"></script>
-<script src="./ui.js?v=81"></script>
+<script src="./ui.js?v=82"></script>
 </body>
 </html>

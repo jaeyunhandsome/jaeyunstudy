@@ -1454,3 +1454,13 @@ html[data-theme="light"] .ui-set-back{color:var(--text)}
 #viewAi .chat-compose .confirm-row .row-tools .btn{flex:1 1 0;min-width:0;min-height:44px;padding:0 10px;font-size:13px;white-space:nowrap;border-radius:999px}
 #viewAi .chat-compose .confirm-row .row-tools .rec-btn{flex:0 0 auto}
 #viewAi .chat-compose #chatRecBar{margin-top:8px}
+
+/* ---------- v89: PC에서 집중기록·백색소음 위치 교환 ----------
+   백색소음을 휠 없이 바로 쓰게 1행으로 올리고 집중기록은 2행으로.
+   PC 3열: 1행 뽀모도로·플리·백색소음, 2행 집중기록·내 오디오(2열 스팬).
+   모바일 순서는 DOM 순서 그대로(뽀모도로·플리·집중기록·백색소음·내 오디오). */
+@media(min-width:1100px){
+  .side-study .sdp-scroll{
+    grid-template-areas:"pomo playlist noise" "record audio audio"!important;
+  }
+}

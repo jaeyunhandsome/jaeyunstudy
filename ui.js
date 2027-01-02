@@ -278,7 +278,7 @@
     setHome.innerHTML =
       '<input class="ui-set-search" id="uiSetSearch" type="search" placeholder="설정 검색" aria-label="설정 검색">' +
       '<button type="button" class="ui-set-card" id="uiProfileCard">' +
-      '<span class="ui-set-avatar"><img src="./icon-192.png?v=72" alt=""></span>' +
+      '<span class="ui-set-avatar"><img src="./icon-192.png?v=73" alt=""></span>' +
       '<span><span class="ui-set-name">익명</span><div class="ui-set-sub" id="uiProfileSub">로그인 안 됨</div></span>' +
       '<span class="ui-set-chev">›</span></button>' +
       '<div class="ui-sub-card"><span style="display:inline-flex">' + ICO.card.replace('<svg', '<svg width="28" height="28"') + '</span>' +
@@ -346,6 +346,430 @@
     }
     syncProfile();
   }
+
+  /* ---------- v73: 카드 탭 전면 리디자인 (참고 이미지 구조) ----------
+     기존 데이터·학습 로직(state/getAllCards/renderCardsView/data-act)은 그대로 쓰고
+     목록·허브·바텀시트·그룹 선택·학습 설정 UI만 새로 얹는다. */
+  var viewCards = $('viewCards');
+  if (viewCards && window.getAllCards && window.state) {
+    viewCards.classList.add('uc-on');
+    var UC = {
+      sort: '등록순', search: '', bookmarkOnly: false, mode: 'flash',
+      count: 0, autoRead: false, showEx: true, autoTimer: null, quizWay: '단어 보고 뜻 맞히기'
+    };
+    function ucEsc(s) { return window.esc ? window.esc(s) : String(s == null ? '' : s); }
+    function ucBookmarks() {
+      try { var v = JSON.parse(localStorage.getItem('asn_card_bookmarks') || '[]'); return Array.isArray(v) ? v : []; }
+      catch (e) { return []; }
+    }
+    function ucSetBookmarks(list) { try { localStorage.setItem('asn_card_bookmarks', JSON.stringify(list)); } catch (e) {} }
+    function ucStatus(id) { var s = window.lsGet('asn_card_' + id); return s === 'know' ? 'know' : (s === 'hard' ? 'hard' : 'new'); }
+    function ucScopeCards() {
+      var all = window.getAllCards(), out = [];
+      for (var i = 0; i < all.length; i++) {
+        var n = window.noteById(all[i].noteId); if (!n) continue;
+        if (state.cardSubject !== 'all' && n.subject !== state.cardSubject) continue;
+        if (state.cardNote !== 'all' && all[i].noteId !== state.cardNote) continue;
+        out.push(all[i]);
+      }
+      return out;
+    }
+    function ucGroupName() {
+      if (state.cardNote !== 'all') { var n = window.noteById(state.cardNote); if (n) return n.title; }
+      if (state.cardSubject !== 'all') return state.cardSubject;
+      return '모든 그룹';
+    }
+    function ucRefresh() {
+      if (!window.renderCardsView) return;
+      window.renderCardsView();
+      ucRender();
+    }
+    function ucSetCurrent(id) {
+      var idx = state.cardDeck.indexOf(id);
+      if (idx < 0) { state.cardDeck = ucScopeCards().map(function (c) { return c.id; }); idx = state.cardDeck.indexOf(id); }
+      if (idx >= 0) { state.cardIdx = idx; state.cardFlipped = false; window.renderCardsView(); }
+    }
+
+    var ucRoot = el('div', 'uc-root');
+    ucRoot.innerHTML =
+      '<div class="uc-head">' +
+      '<button type="button" class="uc-group-btn" id="ucGroupBtn" aria-haspopup="dialog" aria-label="그룹 선택 열기"><span id="ucGroupName">모든 그룹</span>' + ICO.chevD + '</button>' +
+      '<div class="uc-head-btns">' +
+      '<button type="button" class="uc-circle" id="ucShuffleBtn" aria-label="셔플" title="셔플"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h4l10 10h2M20 7h-2l-3.2 3.2M4 17h4l2.8-2.8"/><path d="m17 4 3 3-3 3M17 14l3 3-3 3"/></svg></button>' +
+      '<button type="button" class="uc-circle" id="ucSearchBtn" aria-label="카드 검색" aria-expanded="false" title="검색">' + ICO.search + '</button>' +
+      '<button type="button" class="uc-circle" id="ucMoreBtn" aria-label="카드 메뉴" aria-haspopup="dialog" title="메뉴"><span class="uc-dots" aria-hidden="true">···</span></button>' +
+      '</div></div>' +
+      '<div class="uc-search" id="ucSearchBox" hidden><input type="search" id="ucSearchInput" placeholder="카드 앞면·뒷면 검색" aria-label="카드 검색어"></div>' +
+      '<section class="uc-hub" aria-label="학습 허브">' +
+      '<div class="uc-goal"><div class="uc-goal-label">오늘의 학습 목표</div>' +
+      '<div class="uc-goal-num"><b id="ucGoalDone">0</b><span id="ucGoalTotal"> / 0</span></div>' +
+      '<div class="uc-goal-msg" id="ucGoalMsg">한 개만 맞혀도 불씨가 살아나요</div>' +
+      '<div class="uc-goal-bar" role="progressbar" aria-label="오늘 목표 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ucGoalBarWrap"><i id="ucGoalBar"></i></div>' +
+      '<div class="uc-goal-chips"><span id="ucKnowChip">알고 있음 0</span><span id="ucDueChip">오늘 복습 0</span></div></div>' +
+      '<h3 class="uc-hub-title">어떻게 학습할까요?</h3>' +
+      '<div class="uc-modes" role="list">' +
+      '<button type="button" class="uc-mode" data-uc-mode="flash" aria-current="true"><span class="uc-mode-ico tint-violet">' + ICO.card + '</span><span>플래시카드</span><span class="uc-chev">›</span></button>' +
+      '<button type="button" class="uc-mode" data-uc-mode="quiz"><span class="uc-mode-ico tint-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span>객관식퀴즈</span><span class="uc-chev">›</span></button>' +
+      '<button type="button" class="uc-mode" data-uc-mode="cloze"><span class="uc-mode-ico tint-green">' + ICO.pencil + '</span><span>빈칸·쓰기</span><span class="uc-chev">›</span></button>' +
+      '<button type="button" class="uc-mode" data-uc-mode="auto"><span class="uc-mode-ico tint-orange"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span>자동재생</span><span class="uc-chev">›</span></button>' +
+      '</div>' +
+      '<div class="uc-start-card"><div class="uc-start-info"><div class="uc-start-label">학습 설정</div>' +
+      '<div class="uc-start-sum" id="ucStartSum"></div></div>' +
+      '<button type="button" class="uc-change-btn" id="ucChangeBtn" aria-haspopup="dialog">변경</button></div>' +
+      '<button type="button" class="uc-start-btn" id="ucStartBtn">시작하기</button>' +
+      '</section>' +
+      '<div class="uc-list-head"><h3>카드 목록</h3><span id="ucListCount"></span></div>' +
+      '<div class="uc-list" id="ucList"></div>' +
+      '<p class="uc-empty" id="ucEmpty" hidden>조건에 맞는 카드가 없어요.</p>';
+    viewCards.insertBefore(ucRoot, viewCards.firstChild);
+
+    var ucFab = el('button', 'uc-fab', ICO.plus); ucFab.type = 'button';
+    ucFab.setAttribute('aria-label', '새 카드 추가'); ucFab.title = '새 카드';
+    document.body.appendChild(ucFab);
+    ucFab.addEventListener('click', function () {
+      var b = $('cardAddBtn'); if (b) b.click();
+      var f = $('cardForm'); if (f) setTimeout(function () { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+    });
+
+    /* 오버레이 공통 (바텀시트/모달) */
+    var ucOverlay = el('div', 'uc-overlay'); ucOverlay.hidden = true;
+    ucOverlay.innerHTML = '<div class="uc-sheet" role="dialog" aria-modal="true" aria-label="카드 메뉴"><div class="uc-handle" aria-hidden="true"></div><div class="uc-sheet-body" id="ucSheetBody"></div></div>';
+    document.body.appendChild(ucOverlay);
+    var ucSheetBody = ucOverlay.querySelector('#ucSheetBody');
+    function ucOpen(html, label) {
+      ucSheetBody.innerHTML = html;
+      ucOverlay.querySelector('.uc-sheet').setAttribute('aria-label', label || '카드 메뉴');
+      ucOverlay.hidden = false;
+      document.body.classList.add('uc-sheet-open');
+      var first = ucSheetBody.querySelector('button,input,select'); if (first) first.focus();
+    }
+    function ucClose() { ucOverlay.hidden = true; document.body.classList.remove('uc-sheet-open'); }
+    ucOverlay.addEventListener('click', function (e) { if (e.target === ucOverlay) ucClose(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ucOverlay.hidden) ucClose(); });
+
+    function ucChip(act, val, label, on) {
+      return '<button type="button" class="uc-chip' + (on ? ' on' : '') + '" data-uc-act="' + act + '" data-uc-val="' + ucEsc(val) + '"' + (on ? ' aria-current="true"' : '') + '>' + ucEsc(label) + '</button>';
+    }
+    function ucOpenMore() {
+      var subjects = window.getSubjects ? window.getSubjects() : [];
+      var subjChips = ucChip('subject', 'all', '전체 과목', state.cardSubject === 'all');
+      subjects.forEach(function (s) { subjChips += ucChip('subject', s, s, state.cardSubject === s); });
+      ucOpen(
+        '<div class="uc-sec"><div class="uc-sec-title"><span class="uc-sec-ico">⇅</span>정렬</div>' +
+        '<label class="uc-select-row"><span class="uc-sr">정렬 방식</span><select id="ucSortSel" aria-label="정렬 방식">' +
+        ['등록순', '앞면 가나다순', '헷갈림 먼저', '미학습 먼저'].map(function (o) {
+          return '<option' + (UC.sort === o ? ' selected' : '') + '>' + o + '</option>';
+        }).join('') + '</select></label></div>' +
+        '<div class="uc-sec"><div class="uc-sec-title"><span class="uc-sec-ico">◉</span>보여줄 카드</div>' +
+        '<div class="uc-chiprow" role="group" aria-label="복습 범위">' +
+        ucChip('queue', 'all', '전체 카드', state.cardQueue === 'all') +
+        ucChip('queue', 'today', '오늘 복습', state.cardQueue === 'today') +
+        ucChip('queue', 'skim', '스키밍', state.cardQueue === 'skim') + '</div>' +
+        '<div class="uc-chiprow" role="group" aria-label="학습 상태 필터">' +
+        ucChip('status', 'all', '전체 상태', state.cardStatus === 'all') +
+        ucChip('status', 'hard', '헷갈림만', state.cardStatus === 'hard') +
+        ucChip('status', 'new', '미학습', state.cardStatus === 'new') + '</div>' +
+        '<div class="uc-chiprow" role="group" aria-label="과목 필터">' + subjChips + '</div></div>' +
+        '<div class="uc-sec"><div class="uc-sec-title"><span class="uc-sec-ico">▸</span>모아 보기</div>' +
+        '<button type="button" class="uc-row-btn" id="ucBookmarkOnly" aria-pressed="' + UC.bookmarkOnly + '"><span>중요한 카드 (북마크만)</span><span class="uc-chev">' + (UC.bookmarkOnly ? '켜짐' : '›') + '</span></button></div>' +
+        '<div class="uc-sec"><div class="uc-sec-title"><span class="uc-sec-ico">☰</span>목록</div><div class="uc-menu-list">' +
+        '<button type="button" class="uc-menu-row" data-act="card-speak-accent"><span>음성 설정 (발음 억양 바꾸기)</span><span class="uc-chev">›</span></button>' +
+        '<button type="button" class="uc-menu-row" id="ucEditBtn"><span>목록 편집 (현재 카드 수정)</span><span class="uc-chev">›</span></button>' +
+        '<button type="button" class="uc-menu-row" data-act="anki-export"><span>Anki CSV 내보내기</span><span class="uc-chev">›</span></button>' +
+        '<label class="uc-menu-row" for="csvImportFile"><span>CSV 가져오기</span><span class="uc-chev">›</span></label>' +
+        '<button type="button" class="uc-menu-row danger" id="ucResetBtn"><span>기록 초기화</span><span class="uc-chev">›</span></button>' +
+        '</div></div>', '카드 메뉴');
+      var sel = $('ucSortSel');
+      if (sel) sel.addEventListener('change', function () { UC.sort = sel.value; ucRender(); });
+      var bm = $('ucBookmarkOnly');
+      if (bm) bm.addEventListener('click', function () { UC.bookmarkOnly = !UC.bookmarkOnly; ucRender(); ucOpenMore(); });
+      var ed = $('ucEditBtn');
+      if (ed) ed.addEventListener('click', function () {
+        ucClose(); var b = $('cardEditBtn'); if (b) b.click();
+        var f = $('cardForm'); if (f) setTimeout(function () { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+      });
+      var rs = $('ucResetBtn');
+      if (rs) rs.addEventListener('click', function () {
+        ucClose();
+        var b = viewCards.querySelector('[data-act="card-reset-ask"]'); if (b) b.click();
+        var c = $('cardResetConfirm'); if (c) setTimeout(function () { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+      });
+      ucSheetBody.querySelectorAll('[data-uc-act]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var act = b.getAttribute('data-uc-act'), val = b.getAttribute('data-uc-val');
+          if (act === 'queue') state.cardQueue = val;
+          if (act === 'status') state.cardStatus = val;
+          if (act === 'subject') { state.cardSubject = val; state.cardNote = 'all'; }
+          state.cardIdx = 0; state.cardFlipped = false;
+          ucRefresh(); ucOpenMore();
+        });
+      });
+    }
+    function ucOpenGroups() {
+      var notes = window.getNotes ? window.getNotes() : [];
+      var all = window.getAllCards();
+      function stats(list) {
+        var know = 0; list.forEach(function (c) { if (ucStatus(c.id) === 'know') know++; });
+        return { n: list.length, pct: list.length ? Math.round(know / list.length * 100) : 0 };
+      }
+      function row(id, title, sub, st, on) {
+        var right = st.pct === 100 && st.n > 0
+          ? '<span class="uc-trophy" aria-label="100% 외웠어요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2.2 1.8 4 4 4M17 6h3a1 1 0 0 1 1 1c0 2.2-1.8 4-4 4"/></svg></span>'
+          : '<span class="uc-group-pct"><b>' + st.pct + '%</b><small>외웠어요</small></span>';
+        return '<div class="uc-group-row' + (on ? ' on' : '') + '">' +
+          '<button type="button" class="uc-group-main" data-uc-group="' + ucEsc(id) + '"' + (on ? ' aria-current="true"' : '') + '>' +
+          '<span class="uc-radio' + (on ? ' on' : '') + '" aria-hidden="true"></span>' +
+          '<span class="uc-group-text"><b>' + ucEsc(title) + '</b><small>' + ucEsc(sub) + '</small></span>' + right + '</button>' +
+          (id !== 'all' ? '<button type="button" class="uc-group-more" data-uc-group-more="' + ucEsc(id) + '" aria-label="' + ucEsc(title) + ' 그룹 메뉴">···</button>' : '') +
+          '</div>';
+      }
+      var html = '<div class="uc-sheet-head"><button type="button" class="uc-circle" id="ucGroupBack" aria-label="뒤로가기">‹</button>' +
+        '<h3>그룹 선택</h3>' +
+        '<button type="button" class="uc-circle" id="ucGroupNew" aria-label="새 그룹 만들기">+</button></div>' +
+        '<input type="search" class="uc-group-search" id="ucGroupSearch" placeholder="찾고 싶은 그룹 이름을 입력하세요." aria-label="그룹 검색">' +
+        '<div class="uc-chiprow"><span class="uc-chip on" aria-current="true">전체 ' + notes.length + '</span>' +
+        '<button type="button" class="uc-chip" id="ucNewCollection">+ 새 컬렉션</button></div>' +
+        '<div class="uc-group-list" id="ucGroupList">' +
+        row('all', '모든 그룹', notes.length + '개 그룹 · ' + all.length + ' 카드', stats(all), state.cardNote === 'all' && state.cardSubject === 'all');
+      notes.forEach(function (n) {
+        var list = all.filter(function (c) { return c.noteId === n.id; });
+        html += row(n.id, n.title, list.length + ' 카드 · ' + (n.subject || ''), stats(list), state.cardNote === n.id);
+      });
+      html += '</div>';
+      ucOpen(html, '그룹 선택');
+      $('ucGroupBack').addEventListener('click', ucClose);
+      function newGroup() { ucClose(); goTab('materials'); }
+      $('ucGroupNew').addEventListener('click', newGroup);
+      $('ucNewCollection').addEventListener('click', newGroup);
+      var gs = $('ucGroupSearch');
+      gs.addEventListener('input', function () {
+        var q = gs.value.trim();
+        ucSheetBody.querySelectorAll('.uc-group-row').forEach(function (r) {
+          r.style.display = (!q || r.textContent.indexOf(q) >= 0) ? '' : 'none';
+        });
+      });
+      ucSheetBody.querySelectorAll('[data-uc-group]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-uc-group');
+          state.cardNote = id; state.cardSubject = 'all'; state.cardIdx = 0; state.cardFlipped = false;
+          ucClose(); ucRefresh();
+        });
+      });
+      ucSheetBody.querySelectorAll('[data-uc-group-more]').forEach(function (b) {
+        b.addEventListener('click', function () { ucOpenMore(); });
+      });
+    }
+    function ucOpenChange() {
+      var ways = ['단어 보고 뜻 맞히기', '뜻 보고 단어 맞히기', '단어 보고 발음 맞히기', '발음 듣고 뜻 맞히기', '단어와 뜻 무작위 출제'];
+      ucOpen(
+        '<div class="uc-sheet-head"><button type="button" class="uc-circle" id="ucChangeClose" aria-label="닫기">✕</button><h3>학습 설정</h3><span class="uc-head-spacer"></span></div>' +
+        '<div class="uc-sec"><div class="uc-sec-title">단어 레벨</div><div class="uc-chiprow" role="group" aria-label="난이도">' +
+        ucChip('status', 'all', 'hard, normal, easy', state.cardStatus === 'all') +
+        ucChip('status', 'hard', '어려움만', state.cardStatus === 'hard') +
+        ucChip('status', 'new', '미학습만', state.cardStatus === 'new') + '</div></div>' +
+        '<div class="uc-sec"><div class="uc-sec-title">퀴즈 방식</div><div class="uc-radio-list" role="radiogroup" aria-label="퀴즈 방식">' +
+        ways.map(function (w) {
+          var on = UC.quizWay === w;
+          return '<button type="button" class="uc-radio-row" role="radio" aria-checked="' + on + '" data-uc-way="' + ucEsc(w) + '"' + (on ? ' aria-current="true"' : '') + '><span>' + ucEsc(w) + '</span><span class="uc-radio' + (on ? ' on' : '') + '" aria-hidden="true">' + (on ? '✓' : '') + '</span></button>';
+        }).join('') + '</div></div>' +
+        '<div class="uc-sec"><div class="uc-sec-title">구간별 문제 수</div>' +
+        '<p class="uc-sec-desc">설정한 수만큼 나누어 구간별로 학습해요.</p><div class="uc-chiprow" role="group" aria-label="문제 수">' +
+        [0, 10, 20, 30, 40, 50].map(function (n) {
+          return ucChip('count', String(n), n === 0 ? '구간 없음' : n + '문제', UC.count === n);
+        }).join('') + '</div></div>' +
+        '<div class="uc-sec"><div class="uc-sec-title">상세 설정</div><div class="uc-menu-list">' +
+        '<button type="button" class="uc-menu-row" id="ucAutoRead" aria-pressed="' + UC.autoRead + '"><span>자동 읽기<small>다음 문제로 넘어갈 때 단어를 읽어줘요.</small></span><span class="uc-toggle' + (UC.autoRead ? ' on' : '') + '" aria-hidden="true"></span></button>' +
+        '<button type="button" class="uc-menu-row" id="ucShowEx" aria-pressed="' + UC.showEx + '"><span>예문·설명 표시<small>카드 목록에 설명을 함께 보여줘요.</small></span><span class="uc-toggle' + (UC.showEx ? ' on' : '') + '" aria-hidden="true"></span></button>' +
+        '<button type="button" class="uc-menu-row" id="ucBookmarkOnly2" aria-pressed="' + UC.bookmarkOnly + '"><span>북마크만 보기<small>중요한 카드만 모아 학습해요.</small></span><span class="uc-toggle' + (UC.bookmarkOnly ? ' on' : '') + '" aria-hidden="true"></span></button>' +
+        '</div></div>' +
+        '<button type="button" class="uc-start-btn" id="ucChangeStart">시작하기</button>', '학습 설정');
+      $('ucChangeClose').addEventListener('click', ucClose);
+      ucSheetBody.querySelectorAll('[data-uc-act]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var act = b.getAttribute('data-uc-act'), val = b.getAttribute('data-uc-val');
+          if (act === 'status') state.cardStatus = val;
+          if (act === 'count') UC.count = Number(val) || 0;
+          ucRefresh(); ucOpenChange();
+        });
+      });
+      ucSheetBody.querySelectorAll('[data-uc-way]').forEach(function (b) {
+        b.addEventListener('click', function () { UC.quizWay = b.getAttribute('data-uc-way'); ucRender(); ucOpenChange(); });
+      });
+      $('ucAutoRead').addEventListener('click', function () { UC.autoRead = !UC.autoRead; ucOpenChange(); });
+      $('ucShowEx').addEventListener('click', function () { UC.showEx = !UC.showEx; ucRender(); ucOpenChange(); });
+      $('ucBookmarkOnly2').addEventListener('click', function () { UC.bookmarkOnly = !UC.bookmarkOnly; ucRender(); ucOpenChange(); });
+      $('ucChangeStart').addEventListener('click', function () { ucClose(); ucStart(); });
+    }
+    function ucStart() {
+      if (UC.mode === 'quiz') { goTab('quiz'); return; }
+      if (UC.count > 0 && state.cardDeck.length > UC.count) {
+        state.cardDeck = state.cardDeck.slice(0, UC.count); state.cardIdx = 0; window.renderCardsView();
+      }
+      var fw = $('flashWrap');
+      if (fw) fw.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (UC.mode === 'auto') ucAutoPlay();
+    }
+    function ucAutoPlay() {
+      if (UC.autoTimer) { clearInterval(UC.autoTimer); UC.autoTimer = null; ucRender(); return; }
+      UC.autoTimer = setInterval(function () {
+        var fc = $('flashcard'); if (!fc || viewCards.hidden) { clearInterval(UC.autoTimer); UC.autoTimer = null; return; }
+        if (!state.cardFlipped) { fc.click(); if (UC.autoRead) { var s = fc.querySelector('[data-act="card-speak"]'); if (s) s.click(); } }
+        else { var nx = viewCards.querySelector('[data-act="card-next"]'); if (nx) nx.click(); }
+      }, 3000);
+      ucRender();
+    }
+
+    $('ucGroupBtn').addEventListener('click', ucOpenGroups);
+    $('ucMoreBtn').addEventListener('click', ucOpenMore);
+    $('ucChangeBtn').addEventListener('click', ucOpenChange);
+    $('ucStartBtn').addEventListener('click', ucStart);
+    $('ucShuffleBtn').addEventListener('click', function () {
+      var b = viewCards.querySelector('[data-act="card-shuffle"]'); if (b) b.click(); ucRender();
+    });
+    $('ucSearchBtn').addEventListener('click', function () {
+      var box = $('ucSearchBox'); box.hidden = !box.hidden;
+      this.setAttribute('aria-expanded', box.hidden ? 'false' : 'true');
+      if (!box.hidden) $('ucSearchInput').focus();
+    });
+    $('ucSearchInput').addEventListener('input', function () { UC.search = this.value.trim(); ucRender(); });
+    ucRoot.querySelectorAll('[data-uc-mode]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        UC.mode = b.getAttribute('data-uc-mode');
+        ucRoot.querySelectorAll('[data-uc-mode]').forEach(function (x) {
+          var on = x === b;
+          if (on) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current');
+          x.classList.toggle('on', on);
+        });
+        if (UC.mode === 'cloze') { UC.search = ''; }
+        ucRender(); ucStart();
+      });
+    });
+
+    function ucRender() {
+      var gn = $('ucGroupName'); if (gn) gn.textContent = ucGroupName();
+      var scope = ucScopeCards();
+      var know = scope.filter(function (c) { return ucStatus(c.id) === 'know'; }).length;
+      var due = window.srsDueCount ? window.srsDueCount(scope.map(function (c) { return c.id; }), Date.now()) : 0;
+      var goal = Math.max(due, 0);
+      var gd = $('ucGoalDone'); if (gd) gd.textContent = know;
+      var gt = $('ucGoalTotal'); if (gt) gt.textContent = ' / ' + scope.length;
+      var pct = scope.length ? Math.round(know / scope.length * 100) : 0;
+      var bar = $('ucGoalBar'); if (bar) bar.style.width = pct + '%';
+      var bw = $('ucGoalBarWrap'); if (bw) bw.setAttribute('aria-valuenow', String(pct));
+      var kc = $('ucKnowChip'); if (kc) kc.textContent = '알고 있음 ' + know + ' · ' + pct + '%';
+      var dc = $('ucDueChip'); if (dc) dc.textContent = '오늘 복습 ' + goal;
+      var gm = $('ucGoalMsg'); if (gm) gm.textContent = pct === 100 && scope.length ? '전부 외웠어요. 트로피 달성!' : '한 개만 맞혀도 불씨가 살아나요';
+      var sum = $('ucStartSum');
+      if (sum) sum.innerHTML = '<span class="uc-sum-hard">~</span><span class="uc-sum-normal">~</span><span class="uc-sum-easy">✓</span> ' +
+        ucEsc(UC.quizWay) + ' · ' + (UC.count ? UC.count + '문제 구간' : '구간 없음') + ' · ' + scope.length + '카드';
+      var sb = $('ucStartBtn');
+      if (sb) sb.textContent = UC.mode === 'auto' && UC.autoTimer ? '자동재생 멈추기' : '시작하기';
+
+      var bookmarks = ucBookmarks();
+      var list = scope.filter(function (c) {
+        if (state.cardStatus === 'hard' && ucStatus(c.id) !== 'hard') return false;
+        if (state.cardStatus === 'new' && ucStatus(c.id) !== 'new') return false;
+        if (UC.bookmarkOnly && bookmarks.indexOf(c.id) < 0) return false;
+        if (UC.mode === 'cloze' && !(window.hasCloze && window.hasCloze(c.q))) return false;
+        if (UC.search && (c.q + ' ' + c.a + ' ' + (c.ex || '')).indexOf(UC.search) < 0) return false;
+        return true;
+      });
+      if (UC.sort === '앞면 가나다순') list.sort(function (a, b) { return String(a.q).localeCompare(String(b.q), 'ko'); });
+      if (UC.sort === '헷갈림 먼저') list.sort(function (a, b) { return (ucStatus(a.id) === 'hard' ? 0 : 1) - (ucStatus(b.id) === 'hard' ? 0 : 1); });
+      if (UC.sort === '미학습 먼저') list.sort(function (a, b) { return (ucStatus(a.id) === 'new' ? 0 : 1) - (ucStatus(b.id) === 'new' ? 0 : 1); });
+      var lc = $('ucListCount'); if (lc) lc.textContent = list.length + '개';
+      var listEl = $('ucList'); if (!listEl) return;
+      var badgeMap = { hard: ['어려움', 'hard'], new: ['보통', 'normal'], know: ['쉬움', 'easy'] };
+      listEl.innerHTML = list.map(function (c) {
+        var st = ucStatus(c.id), bm = bookmarks.indexOf(c.id) >= 0;
+        var note = window.noteById(c.noteId);
+        return '<article class="uc-card">' +
+          '<div class="uc-card-top"><span class="uc-badge ' + badgeMap[st][1] + '" aria-label="상태 ' + badgeMap[st][0] + '">~</span>' +
+          '<span class="uc-card-note">' + ucEsc(note ? note.title : '') + '</span>' +
+          '<span class="uc-card-btns">' +
+          '<button type="button" class="uc-circle tint" data-uc-card-act="speak" data-uc-id="' + ucEsc(c.id) + '" aria-label="발음 듣기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>' +
+          '<button type="button" class="uc-circle' + (bm ? ' bookmarked' : '') + '" data-uc-card-act="bookmark" data-uc-id="' + ucEsc(c.id) + '" aria-label="북마크" aria-pressed="' + bm + '"><svg viewBox="0 0 24 24" fill="' + (bm ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>' +
+          '<button type="button" class="uc-circle" data-uc-card-act="menu" data-uc-id="' + ucEsc(c.id) + '" aria-label="카드 메뉴">···</button>' +
+          '</span></div>' +
+          '<div class="uc-card-front">' + (window.clozeCardFrontHtml ? window.clozeCardFrontHtml(c.q) : ucEsc(c.q)) + '</div>' +
+          '<div class="uc-card-back">' + ucEsc(c.a) + '</div>' +
+          (UC.showEx && c.ex ? '<div class="uc-card-ex">' + ucEsc(c.ex) + '</div>' : '') +
+          '<div class="uc-card-actions">' +
+          '<button type="button" data-uc-card-act="ai" data-uc-id="' + ucEsc(c.id) + '">✦ 예문 만들기</button>' +
+          '<button type="button" data-uc-card-act="study" data-uc-id="' + ucEsc(c.id) + '">이 카드 학습</button>' +
+          '</div></article>';
+      }).join('');
+      var empty = $('ucEmpty'); if (empty) empty.hidden = list.length > 0;
+      listEl.querySelectorAll('[data-uc-card-act]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var act = b.getAttribute('data-uc-card-act'), id = b.getAttribute('data-uc-id');
+          var card = window.cardById(id);
+          if (act === 'bookmark') {
+            var bm2 = ucBookmarks(), i = bm2.indexOf(id);
+            if (i >= 0) bm2.splice(i, 1); else bm2.push(id);
+            ucSetBookmarks(bm2); ucRender(); return;
+          }
+          if (act === 'speak') {
+            ucSetCurrent(id);
+            var s = $('flashcard') && $('flashcard').querySelector('[data-act="card-speak"]');
+            if (s) s.click(); else { var fw = $('flashWrap'); if (fw) fw.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+            return;
+          }
+          if (act === 'study') {
+            ucSetCurrent(id);
+            var fw2 = $('flashWrap'); if (fw2) fw2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+          if (act === 'ai' && card) {
+            goTab('ai');
+            var input = $('chatInput');
+            if (input) {
+              input.value = '다음 카드로 예문과 설명을 만들어 줘.\n앞면: ' + card.q + '\n뒷면: ' + card.a;
+              input.dispatchEvent(new Event('input', { bubbles: true })); input.focus();
+            }
+            return;
+          }
+          if (act === 'menu') {
+            ucSetCurrent(id);
+            ucOpen('<div class="uc-sec"><div class="uc-sec-title">카드</div><div class="uc-menu-list">' +
+              '<button type="button" class="uc-menu-row" id="ucCardEdit"><span>수정</span><span class="uc-chev">›</span></button>' +
+              '<button type="button" class="uc-menu-row" id="ucCardStudy"><span>이 카드 학습</span><span class="uc-chev">›</span></button>' +
+              '<button type="button" class="uc-menu-row danger" id="ucCardDelete"><span>삭제</span><span class="uc-chev">›</span></button>' +
+              '</div></div>', '카드 메뉴');
+            $('ucCardEdit').addEventListener('click', function () {
+              ucClose(); var eb = $('cardEditBtn'); if (eb) eb.click();
+              var f = $('cardForm'); if (f) setTimeout(function () { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+            });
+            $('ucCardStudy').addEventListener('click', function () {
+              ucClose(); var fw3 = $('flashWrap'); if (fw3) fw3.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+            $('ucCardDelete').addEventListener('click', function () {
+              ucClose(); var db = $('cardDeleteBtn'); if (db) db.click();
+              var cfm = $('cardDeleteConfirm'); if (cfm) setTimeout(function () { cfm.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+            });
+          }
+        });
+      });
+    }
+    ucRender();
+    /* 기존 렌더(필터 칩·플래시카드)가 바뀌면 목록·허브도 동기화 */
+    var ucSyncTimer = null;
+    function ucSync() {
+      clearTimeout(ucSyncTimer);
+      ucSyncTimer = setTimeout(function () { if (!viewCards.hidden) ucRender(); }, 80);
+    }
+    if (window.MutationObserver) {
+      ['cardQueueChips', 'cardSubjectChips', 'cardNoteChips', 'cardStatusChips', 'flashcard'].forEach(function (id) {
+        var t = $(id); if (t) new MutationObserver(ucSync).observe(t, { childList: true });
+      });
+      new MutationObserver(function () {
+        ucFab.style.display = viewCards.hidden ? 'none' : '';
+        if (!viewCards.hidden) ucRender();
+      }).observe(viewCards, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    ucFab.style.display = viewCards.hidden ? 'none' : '';
+  }
+
 
   /* ---------- 활성 탭 표시 동기화 ---------- */
   function syncActive() {

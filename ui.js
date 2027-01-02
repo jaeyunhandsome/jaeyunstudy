@@ -234,6 +234,13 @@
     /* 입력창: + 첨부 토글 · 원형 전송 */
     var compose = $('chatCompose');
     var row = compose ? compose.querySelector('.confirm-row') : null;
+    /* v87: + 첨부/녹음 메뉴를 입력창 위가 아니라 + 버튼 행 아래로 내린다 */
+    if (compose) {
+      var tools = compose.querySelector('.row-tools');
+      if (tools) compose.appendChild(tools);
+      var recBar = $('chatRecBar');
+      if (recBar) compose.appendChild(recBar);
+    }
     if (row) {
       var attach = el('button', 'ui-attach-btn', ICO.plus); attach.type = 'button'; attach.setAttribute('aria-label', '첨부 열기');
       attach.addEventListener('click', function () { viewAi.classList.toggle('ui-ai-attach'); });

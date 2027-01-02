@@ -1044,3 +1044,12 @@ body.ui-tab-notes .wrap{padding-bottom:0}
   /* 상단 여백 14 + 제목 칸 44 + 탭바 위 여유 12 + 탭바 62 = 132 */
   .side-study .sdp-scroll{height:calc(100dvh - 132px - env(safe-area-inset-bottom) - env(safe-area-inset-top))!important}
 }
+
+/* ---------- v72: 모바일 카드 필터 칩 잘림 수정 ----------
+   2열 그리드가 모바일에서도 적용돼 각 칩 행이 반 폭에 갇히고
+   가로 스크롤이 숨겨져 오른쪽이 잘려 보였다. 모바일은 한 열 전체 폭 + 줄바꿈. */
+@media(max-width:700px){
+  #viewCards{display:block}
+  #viewCards .chiprow{flex-wrap:wrap;overflow:visible;margin:0 0 8px}
+  #viewCards .chiprow .chip{flex:0 1 auto}
+}

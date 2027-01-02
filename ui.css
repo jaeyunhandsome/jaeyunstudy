@@ -1325,3 +1325,7 @@ body.ui-sub-materials #uiSearchBtn,body.ui-sub-materials #uiCardsBtn,body.ui-sub
 .note-card .nc-summary{-webkit-line-clamp:4;min-height:110px;padding-bottom:18px}
 /* 5) 카드 탭: 노트 전용 정렬 버튼 숨김 (라벨 문맥 불일치) */
 body.ui-sub-cards #uiSortBtn{display:none!important}
+/* v77: 뽀모도로 긴 휴식 온오프 — 꺼지면 긴 휴식 입력 비활성 표시 */
+.sdp-form-grid input:disabled{opacity:.45}
+#pomoSettingsBox .sdp-switch-row{margin:4px 0 2px}
+#pomoLongHint{margin:0 0 8px}

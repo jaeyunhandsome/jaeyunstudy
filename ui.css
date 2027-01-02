@@ -1305,3 +1305,23 @@ body.ui-sub-cards #uiSearchBtn{display:none!important}
   .uc-hub{padding-bottom:88px}
   .uc-list{padding-bottom:88px}
 }
+
+/* ---------- v76: 간격·마감 5가지 ---------- */
+/* 1) 서브내비와 본문 사이 숨통 */
+.ui-subnav{margin-bottom:14px}
+/* 2) 자료 탭: 쓰지 않는 상단 원형 버튼 숨김, 안내 접기, 과목 화살표 확대 */
+body.ui-sub-materials #uiSearchBtn,body.ui-sub-materials #uiCardsBtn,body.ui-sub-materials #uiSortBtn{display:none!important}
+.mat-guide{margin:-4px 0 2px}
+.mat-guide summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--quiet);padding:6px 2px;min-height:32px;display:flex;align-items:center}
+.mat-guide .hint{margin:2px 0 6px}
+.mat-subject-row .select-wrap::after{font-size:19px;right:12px;color:var(--text,#fff)}
+.mat-subject-row .select{padding-right:42px}
+/* 3) 설정 메뉴: 좁은 시트에서는 메뉴 그룹도 1열 스택해 라벨 말줄임 해소 */
+@container (max-width:700px){
+  .ui-set-home .ui-menu-group{grid-column:1/-1;width:100%;box-sizing:border-box}
+  .ui-menu-row{padding:16px 18px;gap:12px}
+}
+/* 4) 노트 미리보기: 4줄로 줄이고 높이 맞춤해 마지막 줄 잘림 해소 */
+.note-card .nc-summary{-webkit-line-clamp:4;min-height:110px;padding-bottom:18px}
+/* 5) 카드 탭: 노트 전용 정렬 버튼 숨김 (라벨 문맥 불일치) */
+body.ui-sub-cards #uiSortBtn{display:none!important}

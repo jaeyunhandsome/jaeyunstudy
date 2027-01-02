@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=77">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=77">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=77">
-<link rel="manifest" href="./manifest.webmanifest?v=77">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=78">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=78">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=78">
+<link rel="manifest" href="./manifest.webmanifest?v=78">
 <link rel="stylesheet" href="./plus.css?v=4">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -449,8 +449,12 @@
   .field-label { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
   .select-wrap { position: relative; }
   .select-wrap::after {
-    content: '▾'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
-    color: var(--quiet); pointer-events: none; font-size: 12px;
+    content: ''; position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    width: 15px; height: 15px; pointer-events: none; background-color: var(--quiet);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    -webkit-mask-size: contain; mask-size: contain;
+    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+    -webkit-mask-position: center; mask-position: center;
   }
   .select { appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer; }
   .mat-subject-row { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
@@ -1545,7 +1549,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=77">
+<link rel="stylesheet" href="./ui.css?v=78">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -3734,8 +3738,8 @@ function renderNoteList() {
     var pct = ch.total ? Math.round(ch.done / ch.total * 100) : 0;
     html += '<article class="note-card" role="button" tabindex="0" aria-label="' + esc(nt.title) + ' 노트 열기" data-act="open-note" data-arg="' + esc(nt.id) + '">'
       + '<div class="nc-meta"><span class="nc-sub">' + esc(nt.subject) + '</span>' + (nt.tag ? '<span class="nc-tag">' + esc(nt.tag) + '</span>' : '') + '</div>'
-      + '<h3 class="nc-title">' + esc(nt.title) + '</h3>'
-      + (nt.summary ? '<div class="nc-summary">' + esc(nt.summary) + '</div>' : '<div class="nc-summary nc-nosum">요약 정리 전 — 원문 메모만 저장돼 있어요.</div>')
+      + '<h3 class="nc-title"><span class="nc-clamp2">' + esc(nt.title) + '</span></h3>'
+      + (nt.summary ? '<div class="nc-summary"><span class="nc-clamp4">' + esc(nt.summary) + '</span></div>' : '<div class="nc-summary nc-nosum"><span class="nc-clamp4">요약 정리 전 — 원문 메모만 저장돼 있어요.</span></div>')
       + '<div class="nc-foot">'
       + (ch.total
           ? '<div class="nc-prog"><div class="prog"><i style="width:' + pct + '%"></i></div><span class="nc-progtxt mono">암기 ' + ch.done + '/' + ch.total + '</span></div>'
@@ -19627,6 +19631,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=5"></script>
-<script src="./ui.js?v=77"></script>
+<script src="./ui.js?v=78"></script>
 </body>
 </html>

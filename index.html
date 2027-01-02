@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=80">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=80">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=80">
-<link rel="manifest" href="./manifest.webmanifest?v=80">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=81">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=81">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=81">
+<link rel="manifest" href="./manifest.webmanifest?v=81">
 <link rel="stylesheet" href="./plus.css?v=4">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1549,7 +1549,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=80">
+<link rel="stylesheet" href="./ui.css?v=81">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -1935,58 +1935,6 @@
         <div class="sdp-row">
           <button type="button" class="btn primary sdp-grow" id="noisePlayBtn" data-act="noise-toggle" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg> 재생</button>
         </div>
-        <div class="chiprow sdp-presets" id="noisePresetRow" role="group" aria-label="내장 프리셋">
-          <button type="button" class="chip noise-preset" id="noisePresetRainy" data-act="noise-preset" data-arg="rainy"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18.6 8 3.8 3.8 0 0 1 17.5 15z"/><path d="M8 18l-1 2M12.5 18l-1 2M17 18l-1 2"/></svg> 비 오는 날</button>
-          <button type="button" class="chip noise-preset" id="noisePresetFire" data-act="noise-preset" data-arg="fire"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1.5-4C15 8 14 9 13 9c.5-2 0-4-1-6z"/><path d="M12 21a6 6 0 0 1-6-6c0-2 1-3.5 2-5"/></svg> 모닥불</button>
-          <button type="button" class="chip noise-preset" id="noisePresetDeep" data-act="noise-preset" data-arg="deep"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> 깊은 집중</button>
-        </div>
-        <div id="noiseList" class="sdp-noise-list">
-          <div class="sdp-noise-ch" id="noiseRow_rain">
-            <div class="sdp-noise-head">
-              <label class="sdp-noise-label" for="noiseSw_rain"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15a4.5 4.5 0 1 1 .8-8.9A5.5 5.5 0 0 1 18.6 8 3.8 3.8 0 0 1 17.5 15z"/><path d="M8 18l-1 2M12.5 18l-1 2M17 18l-1 2"/></svg> 빗소리</label>
-              <span class="sdp-noise-val" id="noiseVal_rain">70%</span>
-              <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_rain" data-act="noise-ch-toggle" data-arg="rain" aria-label="빗소리 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
-              <details class="noise-menu"><summary aria-label="채널 메뉴">⋯</summary><button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="rain" aria-label="빗소리 채널 삭제">채널 삭제</button></details>
-            </div>
-            <input type="range" class="sdp-range" id="noiseRange_rain" min="0" max="100" step="1" value="70" aria-label="빗소리 볼륨">
-          </div>
-          <div class="sdp-noise-ch" id="noiseRow_fire">
-            <div class="sdp-noise-head">
-              <label class="sdp-noise-label" for="noiseSw_fire"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3-2 4.5-2 7a4 4 0 0 0 8 0c0-1.5-.5-2.5-1.5-4C15 8 14 9 13 9c.5-2 0-4-1-6z"/><path d="M12 21a6 6 0 0 1-6-6c0-2 1-3.5 2-5"/></svg> 모닥불</label>
-              <span class="sdp-noise-val" id="noiseVal_fire">70%</span>
-              <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_fire" data-act="noise-ch-toggle" data-arg="fire" aria-label="모닥불 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
-              <details class="noise-menu"><summary aria-label="채널 메뉴">⋯</summary><button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="fire" aria-label="모닥불 채널 삭제">채널 삭제</button></details>
-            </div>
-            <input type="range" class="sdp-range" id="noiseRange_fire" min="0" max="100" step="1" value="70" aria-label="모닥불 볼륨">
-          </div>
-          <div class="sdp-noise-ch" id="noiseRow_cafe">
-            <div class="sdp-noise-head">
-              <label class="sdp-noise-label" for="noiseSw_cafe"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 5c0-1 .8-1 .8-2M11 5c0-1 .8-1 .8-2"/></svg> 카페·백색소음</label>
-              <span class="sdp-noise-val" id="noiseVal_cafe">65%</span>
-              <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_cafe" data-act="noise-ch-toggle" data-arg="cafe" aria-label="카페·백색소음 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
-              <details class="noise-menu"><summary aria-label="채널 메뉴">⋯</summary><button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="cafe" aria-label="카페·백색소음 채널 삭제">채널 삭제</button></details>
-            </div>
-            <input type="range" class="sdp-range" id="noiseRange_cafe" min="0" max="100" step="1" value="65" aria-label="카페·백색소음 볼륨">
-          </div>
-          <div class="sdp-noise-ch" id="noiseRow_waves">
-            <div class="sdp-noise-head">
-              <label class="sdp-noise-label" for="noiseSw_waves"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2M2 14c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></svg> 파도·바람</label>
-              <span class="sdp-noise-val" id="noiseVal_waves">70%</span>
-              <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_waves" data-act="noise-ch-toggle" data-arg="waves" aria-label="파도·바람 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
-              <details class="noise-menu"><summary aria-label="채널 메뉴">⋯</summary><button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="waves" aria-label="파도·바람 채널 삭제">채널 삭제</button></details>
-            </div>
-            <input type="range" class="sdp-range" id="noiseRange_waves" min="0" max="100" step="1" value="70" aria-label="파도·바람 볼륨">
-          </div>
-          <div class="sdp-noise-ch" id="noiseRow_brown">
-            <div class="sdp-noise-head">
-              <label class="sdp-noise-label" for="noiseSw_brown"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg> 깊은 집중 (브라운)</label>
-              <span class="sdp-noise-val" id="noiseVal_brown">65%</span>
-              <button type="button" class="switch" role="switch" aria-checked="false" id="noiseSw_brown" data-act="noise-ch-toggle" data-arg="brown" aria-label="깊은 집중 브라운 노이즈 켜기·끄기"><span class="switch-knob" aria-hidden="true"></span></button>
-              <details class="noise-menu"><summary aria-label="채널 메뉴">⋯</summary><button type="button" class="ncp-btn danger" data-act="noise-ch-delete" data-arg="brown" aria-label="깊은 집중 채널 삭제">채널 삭제</button></details>
-            </div>
-            <input type="range" class="sdp-range" id="noiseRange_brown" min="0" max="100" step="1" value="65" aria-label="깊은 집중 볼륨">
-          </div>
-        </div>
         <div id="noiseCustomList" class="sdp-noise-list"></div>
         <div class="sdp-inline-form">
           <input id="noiseChName" aria-label="새 채널 이름" class="input sdp-input" type="text" maxlength="30" placeholder="채널 이름 (예: 내 빗소리)" autocomplete="off">
@@ -1998,7 +1946,6 @@
         <div class="sdp-row">
           <label class="btn small file-btn" for="noiseChFile">+ 파일로 채널 추가</label>
           <input id="noiseChFile" class="file-input" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg">
-          <button type="button" class="btn small ghost" id="noiseChRestore" data-act="noise-ch-restore" hidden>기본 채널 복원</button>
         </div>
         <p class="sdp-hint">내 파일이나 URL로 소리 채널을 만들 수 있어요. 파일은 이 기기에 저장돼 새로고침 후에도 남아요. 채널은 삭제 버튼으로 지울 수 있어요.</p>
         <details class="sdp-details" id="noiseTuneBox">
@@ -2011,7 +1958,7 @@
             <input id="noisePresetName" aria-label="백색소음 프리셋 이름" class="input sdp-input" type="text" maxlength="24" placeholder="프리셋 이름 (예: 비 오는 도서관)" autocomplete="off">
             <button type="button" class="btn small" id="noisePresetSaveBtn" data-act="noise-preset-save">저장</button>
           </div>
-          <p class="sdp-hint">지금 켠 채널·볼륨·마스터·톤을 나만의 프리셋으로 저장해요. 내장 프리셋 3개는 그대로 둬요.</p>
+          <p class="sdp-hint">지금 켠 채널·볼륨·마스터·톤을 나만의 프리셋으로 저장해요.</p>
           <div id="noiseCustomPresets" class="sdp-custom-presets"></div>
         </details>
         <p id="noiseMsg" class="sdp-hint" hidden></p>
@@ -2019,7 +1966,7 @@
           <label class="sdp-switch-text" for="noiseSyncBtn">타이머와 함께 켜기·끄기</label>
           <button type="button" class="switch" id="noiseSyncBtn" role="switch" aria-checked="false" aria-label="타이머와 함께 켜기·끄기" data-act="noise-sync-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
         </div>
-        <p id="noiseNote" class="sdp-hint">기본 채널은 기기에서 바로 합성해 재생하고, 직접 추가한 파일·URL 채널도 함께 섞어 들을 수 있어요. 고른 채널·볼륨은 자동으로 저장돼요.</p>
+        <p id="noiseNote" class="sdp-hint">직접 추가한 파일·URL 채널을 섞어 들을 수 있어요. 고른 채널·볼륨은 자동으로 저장돼요.</p>
       </section>
 
       <!-- 내 오디오 (커스텀 파일 반복 재생) -->
@@ -16399,18 +16346,9 @@ var SP_OPEN_STORE = 'asn_study_panel_open';
 var SP_LOG_RETENTION_DAYS = 365;
 var SP_DEFAULTS = { focus: 50, rest: 10, longBreak: 30, longInterval: 10, goal: 120 };
 var SP_WD_MON = ['월', '화', '수', '목', '금', '토', '일'];
-var SP_NOISE_CHANNELS = [
-  { id: 'rain',  name: '빗소리', base: 0.70, defVol: 70 },
-  { id: 'fire',  name: '모닥불', base: 0.78, defVol: 70 },
-  { id: 'cafe',  name: '카페·백색소음', base: 0.58, defVol: 65 },
-  { id: 'waves', name: '파도·바람', base: 0.78, defVol: 70 },
-  { id: 'brown', name: '깊은 집중 (브라운)', base: 0.62, defVol: 65 }
-];
-var SP_NOISE_PRESETS = {
-  rainy: { rain: 80, cafe: 30 },
-  fire:  { fire: 85, cafe: 25, brown: 20 },
-  deep:  { brown: 70, cafe: 25 }
-};
+/* v81: 기본 채널·간편설정(내장 프리셋) 제거 — 사용자 지정 채널만 사용. 옛 저장값의 기본 채널 id는 정규화에서 걸러져 다시 살아나지 않는다. */
+var SP_NOISE_CHANNELS = [];
+var SP_NOISE_PRESETS = {};
 var SP_CUSTOM_PRESET_MAX = 12;
 var SP_CUSTOM_CHANNEL_MAX = 12;
 var SP_TRACK_MAX_BYTES = 20 * 1024 * 1024;
@@ -16578,7 +16516,9 @@ function spNormalizeSettings(raw) {
 }
 function spLoadSettings() {
   var raw = parseJsonObj(lsGet(SP_SETTINGS_STORE));
-  return spNormalizeSettings(raw);
+  var clean = spNormalizeSettings(raw);
+  if (raw) { try { lsSet(SP_SETTINGS_STORE, JSON.stringify(clean)); } catch (e) {} }
+  return clean;
 }
 function spSaveSettings() {
   lsSet(SP_SETTINGS_STORE, JSON.stringify(state.spSettings));
@@ -17389,7 +17329,11 @@ function spNoiseStart(quiet) {
   var allCh = spAllChannels();
   for (var i = 0; i < allCh.length; i++) if (s.noiseOn[allCh[i].id]) anyOn = true;
   if (!anyOn) {
-    spNoiseApplyPreset(hasOwnKey(SP_NOISE_PRESETS, s.noisePreset) ? s.noisePreset : 'rainy');
+    var msg = allCh.length ? '켤 채널을 먼저 골라 주세요.' : '파일이나 URL로 채널을 먼저 추가해 주세요.';
+    spShowMsg($('noiseMsg'), msg, 'info');
+    if (!quiet) toast(msg);
+    spNoisePaint();
+    return false;
   }
   var ctx = spNoiseEnsureCtx();
   var customOn = false;
@@ -17522,7 +17466,7 @@ function spNoiseRenderChannels() {
   if (!box) return;
   var s = state.spSettings;
   var list = s.customChannels || [];
-  var h = '';
+  var h = list.length ? '' : '<p class="sdp-hint">아직 채널이 없어요. 아래에서 파일이나 URL로 채널을 추가해 주세요.</p>';
   for (var i = 0; i < list.length; i++) {
     var c = list[i];
     var on = !!s.noiseOn[c.id];
@@ -19632,6 +19576,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=5"></script>
-<script src="./ui.js?v=80"></script>
+<script src="./ui.js?v=81"></script>
 </body>
 </html>

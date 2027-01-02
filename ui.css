@@ -1032,3 +1032,15 @@ body.ui-tab-notes .wrap{padding-bottom:0}
   .side-study .sdp-noise-ch{padding-bottom:10px}
   .side-study .sdp-noise-ch .sdp-range{margin-bottom:6px}
 }
+
+/* ---------- v71: 상단 탭 제목 한 단계 축소 ----------
+   제목 27px→22px, 제목 칸 52px→44px. 홈·시험·AI·뽀모도로·설정 공통, 모바일·PC 동일. */
+:root{--ui-head-h:44px;--ui-head-title:22px}
+/* 시험 히어로 소제목도 제목보다 작게 비례 축소 */
+.ui-exam-title{font-size:20px}
+/* 뽀모도로 제목 아이콘 비례 축소 */
+.side-study .sdp-title svg{width:20px;height:20px}
+@media(min-width:1100px){
+  /* 상단 여백 14 + 제목 칸 44 + 탭바 위 여유 12 + 탭바 62 = 132 */
+  .side-study .sdp-scroll{height:calc(100dvh - 132px - env(safe-area-inset-bottom) - env(safe-area-inset-top))!important}
+}

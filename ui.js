@@ -278,7 +278,7 @@
     setHome.innerHTML =
       '<input class="ui-set-search" id="uiSetSearch" type="search" placeholder="설정 검색" aria-label="설정 검색">' +
       '<button type="button" class="ui-set-card" id="uiProfileCard">' +
-      '<span class="ui-set-avatar"><img src="./icon-192.png?v=74" alt=""></span>' +
+      '<span class="ui-set-avatar"><img src="./icon-192.png?v=75" alt=""></span>' +
       '<span><span class="ui-set-name">익명</span><div class="ui-set-sub" id="uiProfileSub">로그인 안 됨</div></span>' +
       '<span class="ui-set-chev">›</span></button>' +
       '<div class="ui-sub-card"><span style="display:inline-flex">' + ICO.card.replace('<svg', '<svg width="28" height="28"') + '</span>' +
@@ -395,7 +395,7 @@
       '<div class="uc-head">' +
       '<button type="button" class="uc-group-btn" id="ucGroupBtn" aria-haspopup="dialog" aria-label="그룹 선택 열기"><span id="ucGroupName">모든 그룹</span>' + ICO.chevD + '</button>' +
       '<div class="uc-head-btns">' +
-      '<button type="button" class="uc-circle" id="ucShuffleBtn" aria-label="셔플" title="셔플"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h4l10 10h2M20 7h-2l-3.2 3.2M4 17h4l2.8-2.8"/><path d="m17 4 3 3-3 3M17 14l3 3-3 3"/></svg></button>' +
+      '<button type="button" class="uc-circle" id="ucShuffleBtn" aria-label="셔플" title="셔플"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 14 4 4-4 4"></path><path d="m18 2 4 4-4 4"></path><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"></path><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"></path><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"></path></svg></button>' +
       '<button type="button" class="uc-circle" id="ucSearchBtn" aria-label="카드 검색" aria-expanded="false" title="검색">' + ICO.search + '</button>' +
       '<button type="button" class="uc-circle" id="ucMoreBtn" aria-label="카드 메뉴" aria-haspopup="dialog" title="메뉴"><span class="uc-dots" aria-hidden="true">···</span></button>' +
       '</div></div>' +
@@ -785,6 +785,7 @@
     if (tabBtns.pomo) tabBtns.pomo.setAttribute('aria-expanded', panelOpen ? 'true' : 'false');
     document.body.classList.toggle('ui-tab-ai', tab === 'ai' && !settingsOpen);
     document.body.classList.toggle('ui-tab-notes', tab === 'notes' && !settingsOpen && !panelOpen);
+    document.body.classList.toggle('ui-sub-cards', tab === 'cards' && !settingsOpen);
     document.body.classList.toggle('ui-settings-open', !!settingsOpen);
     document.documentElement.classList.toggle('ui-settings-open', !!settingsOpen);
     var homeTabs = { notes: '문서', cards: '카드', materials: '자료' };

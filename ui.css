@@ -1273,3 +1273,35 @@ html[data-theme="light"] .uc-sheet{--uc-surface:#f0f0f7;--uc-border:rgba(20,20,4
   .uc-goal-num b{font-size:30px}
   .uc-hub-title,.uc-list-head h3{font-size:18px}
 }
+
+/* ---------- v75: 셔플 아이콘·설정 카드 붕괴·검색 중복·FAB 겹침 ---------- */
+/* 카드 탭에서는 상단 통합 검색 숨김 (모든 그룹 행 카드 검색 하나만) */
+body.ui-sub-cards #uiSearchBtn{display:none!important}
+/* 설정: 시트 폭과 무관하게 구독/프로필 카드는 한 줄 전체 폭, 메뉴만 데스크톱 2열.
+   좁은 열에 갇혀 텍스트 폭이 0으로 붕괴되는 경로를 구조적으로 차단 */
+.ui-set-home{container-type:inline-size}
+.ui-set-home .ui-set-card,.ui-set-home .ui-sub-card{grid-column:1/-1;width:100%;box-sizing:border-box}
+.ui-sub-card>span:nth-child(2){flex:1 1 auto;min-width:max-content}
+.ui-sub-card .ui-set-name,.ui-sub-card .ui-set-sub{white-space:nowrap;word-break:keep-all;overflow:visible}
+.ui-menu-row>span:not(.ui-set-chev){flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ui-menu-row .ui-set-chev{flex:0 0 auto}
+.ui-menu-row svg{flex:0 0 auto}
+@media(max-width:1023px){
+  .ui-set-home{display:block!important}
+  .ui-set-home .ui-menu-group{width:100%;box-sizing:border-box}
+}
+@container (max-width:560px){
+  .ui-sub-card{flex-direction:column;align-items:stretch;gap:12px;padding:18px}
+  .ui-sub-card .ui-upgrade{margin-left:0;width:100%;min-height:44px}
+}
+@media(max-width:480px){
+  .ui-sub-card{flex-direction:column;align-items:stretch;gap:12px;padding:18px}
+  .ui-sub-card .ui-upgrade{margin-left:0;width:100%;min-height:44px}
+}
+/* 모바일 FAB: 작게 + 허브 하단 여백으로 자동재생 행을 끝까지 스크롤해 노출 */
+@media(max-width:700px){
+  .uc-fab{width:54px;height:54px;right:14px;bottom:calc(62px + 14px + env(safe-area-inset-bottom))}
+  .uc-fab svg{width:25px;height:25px}
+  .uc-hub{padding-bottom:88px}
+  .uc-list{padding-bottom:88px}
+}

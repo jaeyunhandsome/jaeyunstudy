@@ -50,20 +50,20 @@
  * - 외부 리뷰 지적 수정과 뽀모도로 화면 높이 균형 배포에서 CACHE_NAME을 jaeyunstudy-v60으로 올려 이전 앱 셸 캐시(jaeyunstudy-v59)를 활성화 시 정리한다.
  * - 뽀모도로 하단 빈 공간·집중기록 겹침 근본 수정 배포에서 CACHE_NAME을 jaeyunstudy-v61으로 올려 이전 앱 셸 캐시(jaeyunstudy-v60)를 활성화 시 정리한다.
  */
-var CACHE_NAME = 'jaeyunstudy-v74';
+var CACHE_NAME = 'jaeyunstudy-v75';
 
 var APP_SHELL = [
   './',
   './index.html',
   './plus.js?v=5',
   './plus.css?v=4',
-  './ui.js?v=74',
-  './ui.css?v=74',
-  './manifest.webmanifest?v=74',
-  './favicon.png?v=74',
-  './apple-touch.png?v=74',
-  './icon-192.png?v=74',
-  './icon-512.png?v=74'
+  './ui.js?v=75',
+  './ui.css?v=75',
+  './manifest.webmanifest?v=75',
+  './favicon.png?v=75',
+  './apple-touch.png?v=75',
+  './icon-192.png?v=75',
+  './icon-512.png?v=75'
 ];
 
 /* 절대 캐시하지 않는 외부 API 호스트 */

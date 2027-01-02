@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="JaeyunStudy — 노트·플래시카드·퀴즈를 한곳에서. 간격 반복 복습, 시험 역산 플랜, AI 자료 정리와 뽀모도로 스터디 패널까지 갖춘 개인 학습 앱.">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=76">
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=76">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=76">
-<link rel="manifest" href="./manifest.webmanifest?v=76">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=77">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon.png?v=77">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch.png?v=77">
+<link rel="manifest" href="./manifest.webmanifest?v=77">
 <link rel="stylesheet" href="./plus.css?v=4">
 <script>try{var _pt=localStorage.getItem("plus_theme");if(_pt==="light")document.documentElement.setAttribute("data-theme","light");var _pf=parseFloat(localStorage.getItem("plus_font_scale"));if(_pf>=0.85&&_pf<=1.3)document.documentElement.style.setProperty("--plus-font",_pf);}catch(e){}</script>
 <title>JaeyunStudy</title>
@@ -1545,7 +1545,7 @@
     .study-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
-<link rel="stylesheet" href="./ui.css?v=76">
+<link rel="stylesheet" href="./ui.css?v=77">
 </head>
 <body>
 <div class="wrap" id="wrap">
@@ -1872,10 +1872,10 @@
           <span class="sdp-card-title"><svg class="sdp-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4"/><path d="M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg> 뽀모도로</span>
           <span id="pomoState" class="sdp-mini">대기</span>
         </div>
-        <div class="seg cols3 sdp-modes" role="tablist" aria-label="타이머 모드">
+        <div class="seg cols2 sdp-modes" id="pomoModes" role="tablist" aria-label="타이머 모드">
           <button type="button" class="seg-btn on" id="pomoModeFocus" data-act="pomo-mode" data-arg="focus" role="tab" aria-selected="true">집중 50분</button>
           <button type="button" class="seg-btn" id="pomoModeBreak" data-act="pomo-mode" data-arg="break" role="tab" aria-selected="false">휴식 10분</button>
-          <button type="button" class="seg-btn" id="pomoModeLong" data-act="pomo-mode" data-arg="long" role="tab" aria-selected="false">긴 휴식 30분</button>
+          <button type="button" class="seg-btn" id="pomoModeLong" data-act="pomo-mode" data-arg="long" role="tab" aria-selected="false" hidden>긴 휴식 30분</button>
         </div>
         <div id="pomoTime" class="sdp-time mono" role="timer">50:00</div>
         <div class="sdp-sub"><span id="pomoModeLabel">집중</span> · <span id="pomoSubjectLabel">기타</span></div>
@@ -1887,7 +1887,12 @@
         <label class="sdp-field-label" for="pomoSubject">과목 연동</label>
         <div class="select-wrap"><select id="pomoSubject" class="input select sdp-select" aria-label="집중 과목"></select></div>
         <details class="sdp-details" id="pomoSettingsBox">
-          <summary class="sdp-sum">타이머 설정 (50 / 10 / 30 · 목표 120분)</summary>
+          <summary class="sdp-sum">타이머 설정 (50 / 10 · 목표 120분)</summary>
+          <div class="sdp-switch-row">
+            <label class="sdp-switch-text" for="pomoLongToggle">긴 휴식 사용</label>
+            <button type="button" class="switch" id="pomoLongToggle" role="switch" aria-checked="false" aria-label="긴 휴식 사용" data-act="pomo-long-toggle"><span class="switch-knob" aria-hidden="true"></span></button>
+          </div>
+          <p class="sdp-hint" id="pomoLongHint">끄면 긴 휴식 없이 짧은 휴식만 반복해요.</p>
           <div class="sdp-form-grid">
             <label for="pomoFocusMin">집중(분)<input id="pomoFocusMin" aria-label="집중 시간(분)" class="input sdp-num" type="number" min="1" max="120" inputmode="numeric" value="50"></label>
             <label for="pomoRestMin">휴식(분)<input id="pomoRestMin" aria-label="휴식 시간(분)" class="input sdp-num" type="number" min="1" max="60" inputmode="numeric" value="10"></label>
@@ -16373,7 +16378,7 @@ function onBeforeUnloadGuard(e) {
    ⏱ 오른쪽 스터디 패널 — 뽀모도로 · 집중 기록 · 백색소음(커스텀) · 내 오디오 · 🎵 플리
    - localStorage (asn_* → JSON 백업·Firebase 동기화에 자동 포함, API 키 없음)
        asn_study_panel_open : '1' | '0'  데스크톱 오른쪽 패널 열림 상태(기기 설정, 동기화 제외)
-       asn_pomo_settings_v1 : { focus, rest, longBreak, longInterval, goal, subject,
+       asn_pomo_settings_v1 : { focus, rest, longEnabled, longBreak, longInterval, goal, subject,
                                 noiseOn:{id:bool}, noiseVol:{id:0..100}, noisePreset,
                                 master, tone, syncTimer,
                                 customPresets:[{id,name,on,vol,master,tone}],
@@ -16501,7 +16506,7 @@ function spCleanChannels(src, fallbackOn, fallbackVol, channels) {
 function spSettingsDefaults() {
   var ch = spCleanChannels(null, false, null);
   return {
-    focus: SP_DEFAULTS.focus, rest: SP_DEFAULTS.rest, longBreak: SP_DEFAULTS.longBreak,
+    focus: SP_DEFAULTS.focus, rest: SP_DEFAULTS.rest, longEnabled: false, longBreak: SP_DEFAULTS.longBreak,
     longInterval: SP_DEFAULTS.longInterval, goal: SP_DEFAULTS.goal, subject: '기타',
     noiseOn: ch.on, noiseVol: ch.vol, noisePreset: '', master: 90, tone: 50, syncTimer: false,
     customPresets: [], customTracks: [], trackVol: 80, trackLoop: true, noiseDeleted: [], customChannels: []
@@ -16512,6 +16517,7 @@ function spNormalizeSettings(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return d;
   d.focus = spClampInt(raw.focus, 1, 120, SP_DEFAULTS.focus);
   d.rest = spClampInt(raw.rest, 1, 60, SP_DEFAULTS.rest);
+  d.longEnabled = !!raw.longEnabled;
   d.longBreak = spClampInt(raw.longBreak, 1, 60, SP_DEFAULTS.longBreak);
   d.longInterval = spClampInt(raw.longInterval, 2, 10, SP_DEFAULTS.longInterval);
   d.goal = spClampInt(raw.goal, 30, 600, SP_DEFAULTS.goal);
@@ -16735,7 +16741,13 @@ function spPomoPaint() {
   var mf = $('pomoModeFocus'), mb = $('pomoModeBreak'), ml = $('pomoModeLong');
   if (mf) { mf.textContent = '집중 ' + s.focus + '분'; mf.classList.toggle('on', spPomo.mode === 'focus'); mf.setAttribute('aria-selected', spPomo.mode === 'focus' ? 'true' : 'false'); }
   if (mb) { mb.textContent = '휴식 ' + s.rest + '분'; mb.classList.toggle('on', spPomo.mode === 'break'); mb.setAttribute('aria-selected', spPomo.mode === 'break' ? 'true' : 'false'); }
-  if (ml) { ml.textContent = '긴 휴식 ' + s.longBreak + '분'; ml.classList.toggle('on', spPomo.mode === 'long'); ml.setAttribute('aria-selected', spPomo.mode === 'long' ? 'true' : 'false'); }
+  if (ml) { ml.textContent = '긴 휴식 ' + s.longBreak + '분'; ml.hidden = !s.longEnabled; ml.classList.toggle('on', spPomo.mode === 'long'); ml.setAttribute('aria-selected', spPomo.mode === 'long' ? 'true' : 'false'); }
+  var modesEl = $('pomoModes');
+  if (modesEl) { modesEl.classList.toggle('cols3', !!s.longEnabled); modesEl.classList.toggle('cols2', !s.longEnabled); }
+  var lt = $('pomoLongToggle');
+  if (lt) { lt.classList.toggle('on', !!s.longEnabled); lt.setAttribute('aria-checked', s.longEnabled ? 'true' : 'false'); }
+  var lIn = $('pomoLongMin'); if (lIn) lIn.disabled = !s.longEnabled;
+  var ivIn = $('pomoIntervalMin'); if (ivIn) ivIn.disabled = !s.longEnabled;
   spUpdateToggleBtn();
   spSetDocTitle();
 }
@@ -16789,6 +16801,7 @@ function spPomoTick() {
 }
 function spPomoSetMode(next) {
   if (next !== 'focus' && next !== 'break' && next !== 'long') return;
+  if (next === 'long' && !state.spSettings.longEnabled) return;
   var wasRunning = spPomo.running;
   spStopPomoTick();
   if (wasRunning) spNoiseOnTimerStop();
@@ -16830,7 +16843,7 @@ function spPomoFinish(manual) {
     var mins = manual ? Math.max(1, Math.round(elapsed / 60)) : Math.max(1, Math.round(total / 60));
     var subj = spCleanSubject(state.spSettings.subject);
     var e = spLogAdd(mins, subj);
-    var isLong = e.sessions % state.spSettings.longInterval === 0;
+    var isLong = !!state.spSettings.longEnabled && e.sessions % state.spSettings.longInterval === 0;
     var nextMode = isLong ? 'long' : 'break';
     var nextMins = isLong ? state.spSettings.longBreak : state.spSettings.rest;
     spPomo.mode = nextMode;
@@ -16847,6 +16860,15 @@ function spPomoFinish(manual) {
     spPlayChime();
     toast(manual ? '휴식 완료 · 집중 모드로 돌아왔어요' : '휴식 완료 · 다시 집중해볼까요');
   }
+}
+function spToggleLongBreak() {
+  var s = state.spSettings;
+  s.longEnabled = !s.longEnabled;
+  spSaveSettings();
+  if (!s.longEnabled && spPomo.mode === 'long') spPomoSetMode('break');
+  spSyncPomoForm();
+  spPomoPaint();
+  toast(s.longEnabled ? '긴 휴식을 켰어요' : '긴 휴식을 껐어요 · 짧은 휴식만 반복해요');
 }
 function spSavePomoSettings() {
   var s = state.spSettings;
@@ -16873,7 +16895,7 @@ function spSyncPomoForm() {
   var sum = $('pomoSettingsBox');
   if (sum) {
     var sm = sum.querySelector ? sum.querySelector('summary') : null;
-    if (sm) sm.textContent = '타이머 설정 (' + s.focus + ' / ' + s.rest + ' / ' + s.longBreak + ' · 목표 ' + s.goal + '분)';
+    if (sm) sm.textContent = '타이머 설정 (' + s.focus + ' / ' + s.rest + (s.longEnabled ? ' / ' + s.longBreak : '') + ' · 목표 ' + s.goal + '분)';
   }
 }
 
@@ -19135,6 +19157,7 @@ function handleAction(act, arg) {
     case 'pomo-done': spPomoFinish(true); break;
     case 'pomo-mode': spPomoSetMode(arg); break;
     case 'pomo-settings-save': spSavePomoSettings(); break;
+    case 'pomo-long-toggle': spToggleLongBreak(); break;
     case 'noise-toggle': if (spNoisePlaying) spNoiseStop(false); else spNoiseStart(false); break;
     case 'noise-preset': spNoiseUseBuiltinPreset(arg); break;
     case 'noise-ch-toggle': spNoiseToggleChannel(arg); break;
@@ -19604,6 +19627,6 @@ if (typeof document !== 'undefined') {
 })();
 </script>
 <script src="./plus.js?v=5"></script>
-<script src="./ui.js?v=76"></script>
+<script src="./ui.js?v=77"></script>
 </body>
 </html>

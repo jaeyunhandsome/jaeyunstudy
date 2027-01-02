@@ -288,10 +288,7 @@
       '<button type="button" class="ui-set-card" id="uiProfileCard">' +
       '<span class="ui-set-avatar"><img src="./icon-192.png?v=77" alt=""></span>' +
       '<span><span class="ui-set-name">익명</span><div class="ui-set-sub" id="uiProfileSub">로그인 안 됨</div></span>' +
-      '<span class="ui-set-chev">›</span></button>' +
-      '<div class="ui-sub-card"><span style="display:inline-flex">' + ICO.card.replace('<svg', '<svg width="28" height="28"') + '</span>' +
-      '<span><div class="ui-set-name">구독</div><div class="ui-set-sub">기본 플랜</div></span>' +
-      '<button type="button" class="ui-upgrade" id="uiUpgrade">업그레이드</button></div>';
+      '<span class="ui-set-chev">›</span></button>';
     var groups = [
       [['일반', ICO.gear, 'study'], ['AI 설정', ICO.sliders, 'ai'], ['맞춤 설정', ICO.pencil, 'study'],
        ['알림', ICO.bell, 'study'], ['사용량', ICO.gauge, 'data'], ['데이터', ICO.db, 'data'], ['동기화', ICO.cloud, 'sync']],
@@ -332,7 +329,6 @@
     var tabsEl = $('settingsTabs');
     if (tabsEl) sheet.insertBefore(setHome, tabsEl); else sheet.appendChild(setHome);
     $('uiProfileCard').addEventListener('click', function () { openSection('sync'); });
-    $('uiUpgrade').addEventListener('click', function () { openSection('sync'); });
     $('uiSetSearch').addEventListener('input', function () {
       var q = this.value.trim();
       setHome.querySelectorAll('.ui-menu-row').forEach(function (r) {
